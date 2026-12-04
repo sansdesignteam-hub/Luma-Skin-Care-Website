@@ -23,3 +23,4 @@ Aturan: hanya PM di main yang memberi ID (`scripts/next-id.sh`). Isi keputusan m
 | D-015 | 2026-12-04 | Satu putaran perbaikan material Cleanser (kaca, gel, gelembung, dip tube) oleh worker 3D yang sama sebelum merge. | Pengguna: "Perbaiki 1 putaran lagi" | memperbarui D-012 |
 | D-016 | 2026-12-04 | Halaman preview 3D diperluas ke Toner, Serum, dan Moisturizer, berurutan, oleh worker 3D yang sama dengan pola dan batas D-012/D-015. | Pengguna: "lanjut ke tiga product lain" | memperbarui D-012 |
 | D-017 | 2026-12-04 | Halaman preview 3D juga dibagikan sebagai Orca artifact dan versinya diperbarui bersama artifact claude.ai. | Pengguna: "Share artifactnya ke Orca artifact … jadi nanti update terbaru ada di Orca artifact juga" | memperbarui D-012 |
+| D-018 | 2026-12-04 | Rencana membagikan preview sebagai Orca artifact dibatalkan; preview hanya diperbarui di artifact claude.ai. | Pengguna: "Tidak jadi deh" | menggantikan D-017 |
