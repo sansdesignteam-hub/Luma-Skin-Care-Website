@@ -7,7 +7,7 @@ Diperbarui: 2026-12-04
 - Gerbang: [x] G1 Brief & lingkup · [ ] G2 Arah · [ ] G3 Mockup section berat · [ ] G4 Fondasi · [ ] G5 Rilis pertama
 - Production: belum ada
 - Staging: belum ada
-- Fokus minggu ini: brief arah untuk Strategy dan Visual
+- Fokus minggu ini: preview 3D Cleanser (D-012); setelah itu F2 Arah
 
 ## 1. Tujuan
 - Pembaca utama: calon klien (D-004)
