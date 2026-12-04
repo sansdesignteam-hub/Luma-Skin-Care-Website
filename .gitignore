@@ -14,3 +14,6 @@ dist/
 .mcp.json
 *.blend1
 *.log
+
+# Bundel preview untuk dibagikan (dibuat ulang oleh scripts/build-preview-bundle.py)
+.share/
