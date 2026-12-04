@@ -8,7 +8,7 @@ Berlaku untuk semua agen (Codex, Claude Code, worker Orca). Standar asal: Standa
 3. Brief tugasmu di `briefs/` (jika kamu worker).
 
 ## Aturan inti
-- Proyek: {{PROJECT_TYPE}}, misalnya design exploration untuk portofolio dan bukan produk/klien nyata. Tulis ini dengan jujur.
+- Proyek: design exploration untuk portofolio (skincare Luma), bukan produk/klien nyata (D-002, D-003). Tulis ini dengan jujur.
 - Bahasa output website: **English**. Diskusi dan dokumen internal boleh berbahasa Indonesia.
 - Tidak ada keputusan tanpa persetujuan eksplisit pengguna. Rekomendasi atau diam bukan persetujuan.
 - Konten rekaan (nama, harga, spesifikasi, persona) diberi label ilustratif sampai disetujui. Jangan mengarang hasil bisnis, testimoni, riset, atau klaim kesehatan.
@@ -30,6 +30,6 @@ Berlaku untuk semua agen (Codex, Claude Code, worker Orca). Standar asal: Standa
 - **Commit:** `type(scope): D-NNN ringkasan` + baris Co-Authored-By sesuai model.
 - **Worker** tidak me-merge ke `main`/`dev` dan tidak me-deploy production.
 - **QA:** ID kartu `G-` global, `M-` mobile, `HE-` hero, `Sx-` section, `F-` fondasi. Status ditulis di kartu.
-- **URL:** staging = {{STAGING_URL}}, production = {{PROD_URL}}. Uji ulang HP dilakukan di production.
+- **URL:** staging dan production di Vercel, URL belum ada (D-009). Uji ulang HP dilakukan di production.
 - **Section berat** (3D, video, scroll pin/scrub, transisi kompleks) baru dikodekan setelah mockup per state disetujui (G3).
 - **Anggaran performa:** lihat `context/brief.md` § Anggaran. Setiap tugas Developer wajib lolos anggaran ini.

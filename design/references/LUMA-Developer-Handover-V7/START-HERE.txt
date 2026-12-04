@@ -1,0 +1,7 @@
+LUMA BEAUTÉ / DEVELOPER HANDOVER V7 — LOGO SYNCHRONIZATION / REVIEW EDITION
+
+Use the single V7 PDF first. Each product has one front appearance master. The Refined V2 logo is now synchronized in the V4 editable and outlined SVG, transparent UV PNG, placement guide, updated front master, logo-bearing horizontal composites, label detail crop, and branded open-product concept. The previous V6 package and V3 artwork are superseded; do not mix versions. Exact branding source: V4 outlined SVG or UV PNG. Do not trace the photo text.
+
+72 visual references: 4 front masters, 28 horizontal composites, 8 top/bottom concepts, 16 material crops, 12 open/dispensing concepts and 4 formula textures. 16 V4 artwork files. No alternative masters or prototype Blender models. Closure, shape, material and formula references were not regenerated for the logo update. V4 UV pixel data outside the logo region are identical to V3; SVG elements outside the logo are preserved. Front images are localized 2D logo composites and require visual signoff; this is not a manufacturing or physical 3D specification.
+
+Horizontal views are approximated 2D cylindrical projections, not independent physically rotated photos. Top/bottom, open packaging, neck, reducer, cap fit, fluid behavior and gold finish are visual concepts. Moisturizer open image uses a lower-resolution source. Developer must validate physical geometry, UV scale, QR scan, actual material and relative product dimensions before final 3D or turntable rendering.

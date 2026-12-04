@@ -7,3 +7,13 @@ Aturan: hanya PM di main yang memberi ID (`scripts/next-id.sh`). Isi keputusan m
 | ID | Tanggal | Keputusan | Sumber persetujuan | Hubungan |
 | --- | --- | --- | --- | --- |
 | D-001 | 2026-12-04 | Proyek Luma dijalankan dengan Standar Workflow AI v1.0. | Pengguna: "…" | — |
+| D-002 | 2026-12-04 | Luma adalah proyek konsep portofolio (design exploration), bukan produk atau klien nyata. Konten rekaan diberi label ilustratif. | Pengguna (G1 1/4): "Konsep portofolio" | — |
+| D-003 | 2026-12-04 | Luma adalah produk skincare berisi cleanser, toner, serum, dan moisturizer. Foto produk disediakan pengguna. | Pengguna (G1 2/4): "Luma ini adalah product skincare (cleanser, toner, serum, dan moisturizer), foto produknya sudah ada, nanti saya kirimkan foldernya." | — |
+| D-004 | 2026-12-04 | Pembaca utama situs adalah calon klien; yang dibuktikan adalah kemampuan membuat landing page premium yang imersif dan tetap cepat. | Pengguna (G1 3/4): "Calon klien" | — |
+| D-005 | 2026-12-04 | Rilis pertama adalah satu landing page (sekitar 5–7 section) berbahasa Inggris, tanpa checkout, CMS, akun, atau multi-bahasa. | Pengguna (G1 4/4): "Satu landing page" | — |
+| D-006 | 2026-12-04 | Karakter dan identitas brand Luma mengacu pada folder `LUMA-Developer-Handover-V7`. | Pengguna: "Karakter brand sudah ada gambarannya di Folder LUMA-Developer-Handover-v7" | — |
+| D-007 | 2026-12-04 | Landing page menampilkan harga produk ilustratif dalam USD dan diberi label ilustratif. | Pengguna: "Harga ilustratif" | — |
+| D-008 | 2026-12-04 | Viewport desain 1440 (desktop) dan 390 (mobile), dengan anggaran performa seperti di `brief.md` §4. | Pengguna (anggaran performa): "Pakai usulan" | — |
+| D-009 | 2026-12-04 | Hosting Vercel (`main` production, `dev` staging); agen menguji Mac Chrome/Safari dan pengguna menguji Android serta iPhone di production. Proyek selesai bila semua section tayang, anggaran lolos, dan studi kasus ditulis. | Pengguna (hosting, uji perangkat, kriteria selesai): "Pakai usulan" | — |
+| D-010 | 2026-12-04 | G1 (brief & lingkup) disetujui. Audiens tidak ditetapkan di G1; Strategy mengusulkannya di F2. | Pengguna: "Setujui G1"; audiens: "Strategy yang usulkan" | memperbarui D-004 |
+| D-011 | 2026-12-04 | Handover V7 disimpan di `design/references/LUMA-Developer-Handover-V7/`, di-commit lokal tanpa push, dan branch peran disamakan dengan `main`. | Pengguna: "Pindahkan & commit" | memperbarui D-006 |

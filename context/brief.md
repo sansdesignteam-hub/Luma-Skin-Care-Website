@@ -3,28 +3,30 @@
 Diperbarui: 2026-12-04
 
 ## Status (≤ 15 baris, diperbarui di setiap gerbang)
-- Fase: F1 Brief
-- Gerbang: [ ] G1 Brief & lingkup · [ ] G2 Arah · [ ] G3 Mockup section berat · [ ] G4 Fondasi · [ ] G5 Rilis pertama
+- Fase: F2 Arah
+- Gerbang: [x] G1 Brief & lingkup · [ ] G2 Arah · [ ] G3 Mockup section berat · [ ] G4 Fondasi · [ ] G5 Rilis pertama
 - Production: belum ada
 - Staging: belum ada
-- Fokus minggu ini: —
+- Fokus minggu ini: brief arah untuk Strategy dan Visual
 
 ## 1. Tujuan
-- Pembaca utama:
-- Kemampuan / pesan yang ingin dibuktikan:
-- Jenis proyek (konsep / klien nyata):
+- Pembaca utama: calon klien (D-004)
+- Kemampuan / pesan yang ingin dibuktikan: landing page premium yang imersif dan tetap cepat (D-004)
+- Jenis proyek (konsep / klien nyata): konsep portofolio, bukan klien nyata (D-002)
 
 ## 2. Produk, brand, audiens
-- Konsep:
-- Audiens (asumsi atau hasil riset? sebutkan):
-- Karakter brand:
-- Harga / paket (ilustratif?):
+- Konsep: Luma, skincare: cleanser, toner, serum, moisturizer (D-003). Referensi produk: `design/references/LUMA-Developer-Handover-V7/` (D-011).
+- Audiens (asumsi atau hasil riset? sebutkan): belum ditetapkan; Strategy mengusulkan di F2 sebagai asumsi (D-010)
+- Karakter brand: mengacu Handover V7 (D-006, D-011). Nama pada logo: Luma Beauté. Font EB Garamond + Inter. Warna: Espresso Plum #3D272B, Warm Ivory #F8F1E7, Champagne #C5A083, Rose Clay #C77E73, Honey Amber #BA8242, Muted Plum #906074, Olive Sage #85876A.
+- Status handover: edisi review; geometri fisik, UV final, dan scan QR belum divalidasi. Referensi sudut 045–315° adalah komposit 2D, bukan foto putar.
+- Produk: Purifying Gel Cleanser 120 mL · Hydrating Essence Toner 150 mL · Brightening Serum 30 mL · Barrier Repair Moisturizer 50 mL
+- Harga / paket (ilustratif?): harga ilustratif USD, berlabel (D-007); angka belum ditetapkan
 
 ## 3. Lingkup
-- Masuk lingkup:
-- Di luar lingkup:
-- Bahasa output website:
-- Perangkat target: desktop {{W}} · mobile {{W}}
+- Masuk lingkup: satu landing page, sekitar 5–7 section (D-005)
+- Di luar lingkup: checkout, CMS, akun, multi-bahasa (D-005)
+- Bahasa output website: English (D-005)
+- Perangkat target: desktop 1440 · mobile 390 (D-008)
 
 ## 4. Anggaran performa (ditetapkan di G1)
 | Ukuran | Target |
@@ -39,13 +41,13 @@ Diperbarui: 2026-12-04
 | Perangkat | Browser | Siapa yang menguji | Di mana |
 | --- | --- | --- | --- |
 | Mac desktop | Chrome, Safari | Agen | build lokal + production |
-| Android | Chrome | {{PEMILIK}} | production |
-| iPhone | Safari, Chrome | {{PEMILIK}} | production |
+| Android | Chrome | Pengguna | production |
+| iPhone | Safari, Chrome | Pengguna | production |
 
 ## 6. Hosting dan rilis
-- Production: {{PROD_URL}} (dari `main`)
-- Staging: {{STAGING_URL}} (dari `dev`)
+- Production: Vercel, dari `main`; URL belum ada (D-009)
+- Staging: Vercel, dari `dev`; URL belum ada (D-009)
 - Catatan: jika memakai Git LFS, aktifkan dukungan LFS di pengaturan project hosting.
 
 ## 7. Kriteria selesai proyek
--
+- Semua section tayang, anggaran performa lolos, studi kasus ditulis (D-009)

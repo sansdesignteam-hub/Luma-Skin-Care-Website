@@ -1,0 +1,465 @@
+{
+  "version": "V7 review",
+  "artwork": "V4",
+  "logo": "Refined V2",
+  "visual_assets": 72,
+  "artwork_files": 16,
+  "status": "Logo synchronized; visual review and physical 3D validation pending",
+  "files": [
+    {
+      "path": "01-Cleanser/01-Angle-References/Cleanser-045-Visual-Reference.png",
+      "bytes": 549491,
+      "sha256": "9e046bb9d64af431d42c5ee40002d6191c2da9ec1ee3f41f75a55398a9290008"
+    },
+    {
+      "path": "01-Cleanser/01-Angle-References/Cleanser-090-Visual-Reference.png",
+      "bytes": 537300,
+      "sha256": "f2c09f01e2c2c131fa27b6ea621c92362191a2e96b9a498bc907301cb52e86a9"
+    },
+    {
+      "path": "01-Cleanser/01-Angle-References/Cleanser-135-Visual-Reference.png",
+      "bytes": 551337,
+      "sha256": "56fa7a51b4f0707cf08ddca3c8262e9a99d2272b614df76025fd069e2ddbe11e"
+    },
+    {
+      "path": "01-Cleanser/01-Angle-References/Cleanser-180-Visual-Reference.png",
+      "bytes": 587043,
+      "sha256": "3413b7ce7f732e84b0fb09ee8c114aae688602f80480ca74c1a41569f608725a"
+    },
+    {
+      "path": "01-Cleanser/01-Angle-References/Cleanser-225-Visual-Reference.png",
+      "bytes": 564375,
+      "sha256": "7d661d5b2fcc6a4fc317ccd580ff31f1f890cf3ed506275211b860d9eb29185b"
+    },
+    {
+      "path": "01-Cleanser/01-Angle-References/Cleanser-270-Visual-Reference.png",
+      "bytes": 554594,
+      "sha256": "66d2b19be9f00d61993cd6a8407e221595e3d9a7df54a7c33de1b7653ebc7743"
+    },
+    {
+      "path": "01-Cleanser/01-Angle-References/Cleanser-315-Visual-Reference.png",
+      "bytes": 548823,
+      "sha256": "dd5c4685e47a7c115c29d7c04af0c2894e643cdf6fc91445a8e03a9b6df1a137"
+    },
+    {
+      "path": "01-Cleanser/01-Cleanser-Product-Master.png",
+      "bytes": 562205,
+      "sha256": "4cdb0afdbae54c3190bc4579fbe4aa7504dff2c9ab412678caf4003d4961b678"
+    },
+    {
+      "path": "01-Cleanser/02-Detail-Crops/01-Cleanser-Closure.png",
+      "bytes": 75434,
+      "sha256": "e0f1cdea9aaa1c317a0d8782dfa7677d44709e2d550fc57139d2a5b0c3dcf1b0"
+    },
+    {
+      "path": "01-Cleanser/02-Detail-Crops/02-Cleanser-Shoulder-or-Rim.png",
+      "bytes": 85585,
+      "sha256": "2a4f8a15e497e8980a1c0757dfcf93af77776b6dcd04aa9b94d6ca4a66754881"
+    },
+    {
+      "path": "01-Cleanser/02-Detail-Crops/03-Cleanser-Label-and-Surface.png",
+      "bytes": 163348,
+      "sha256": "2abcc8c095b1d0a1528f1e67d6b6b47dfb0a7728f27a5205bf7ac0e974a7cd02"
+    },
+    {
+      "path": "01-Cleanser/02-Detail-Crops/04-Cleanser-Glass-Base.png",
+      "bytes": 46272,
+      "sha256": "3b823430611b328ecfbf14b3901da04de72299da9e363d7011b59e88deee360b"
+    },
+    {
+      "path": "01-Cleanser/03-Label-Artwork-V4/Cleanser-360-V4-Editable.svg",
+      "bytes": 957656,
+      "sha256": "8d6a5a829889384335ca691331c2ed833729f1253c7b43ef6b382eaa31aa158a"
+    },
+    {
+      "path": "01-Cleanser/03-Label-Artwork-V4/Cleanser-360-V4-Outlined.svg",
+      "bytes": 758625,
+      "sha256": "48cad630ad2e8b259e575c6998b46601f75998c9c4687c138ab0d51e62d027a9"
+    },
+    {
+      "path": "01-Cleanser/03-Label-Artwork-V4/Cleanser-V4-Placement-Guide.png",
+      "bytes": 287047,
+      "sha256": "9dc5b1537b1d08f61e0867cb364b579e687d02a1f8131ff13816916da21a8107"
+    },
+    {
+      "path": "01-Cleanser/03-Label-Artwork-V4/Cleanser-V4-UV-Transparent.png",
+      "bytes": 310896,
+      "sha256": "1de8a84751fb38a0f6aedb6a488364a28f58b0bc842c9c3570301896e8acecb6"
+    },
+    {
+      "path": "01-Cleanser/04-Construction-Concepts/Cleanser-Bottom-AI-Concept.png",
+      "bytes": 90080,
+      "sha256": "0e58b923d274765c952881612e991a53bdfd1e9d7f97202efea4a85959de83c2"
+    },
+    {
+      "path": "01-Cleanser/04-Construction-Concepts/Cleanser-Top-AI-Concept.png",
+      "bytes": 90648,
+      "sha256": "cb52c3124e307ff279f12ee103293b052dc10ec4a37c4cbb9f7fdef6ce589f02"
+    },
+    {
+      "path": "01-Cleanser/05-Open-Packaging/01-Cleanser-Branded-Open-Packaging-Concept.png",
+      "bytes": 456506,
+      "sha256": "f19a31614f74686e4ad6d92ef5c6008516f28b8835dd8544583ced5634af1f00"
+    },
+    {
+      "path": "01-Cleanser/05-Open-Packaging/02-Cleanser-Bottle-Opening.png",
+      "bytes": 568457,
+      "sha256": "f6f486c02c44152783de880421e0b3e12a5f2caba9f017aabe776c76e042c8df"
+    },
+    {
+      "path": "01-Cleanser/05-Open-Packaging/03-Cleanser-Gel-Dispensing.png",
+      "bytes": 451261,
+      "sha256": "12c9c48b50badcce90268b3b19c64913b520221acd5103459046d810e3bf24c5"
+    },
+    {
+      "path": "01-Cleanser/06-Formula-Texture/Cleanser-Sensory-Texture-V1.png",
+      "bytes": 2408585,
+      "sha256": "448869547717389443c927f1be299cb9b38395f8754b3056ca384d79ba911cd6"
+    },
+    {
+      "path": "02-Toner/01-Angle-References/Toner-045-Visual-Reference.png",
+      "bytes": 607226,
+      "sha256": "0d01bf181e081b3bc3b7571f3318586b5f1a64c8ba65dd5bfdb2d92f7b55419f"
+    },
+    {
+      "path": "02-Toner/01-Angle-References/Toner-090-Visual-Reference.png",
+      "bytes": 599816,
+      "sha256": "54f8609487bf5b00e64ffad34a3aab85c2badb32a88e0a2df2a64cb190917ffc"
+    },
+    {
+      "path": "02-Toner/01-Angle-References/Toner-135-Visual-Reference.png",
+      "bytes": 608767,
+      "sha256": "fa2ea708f539c29ab62cf0f5df849709b52b214f4ad445839363c5206465aa43"
+    },
+    {
+      "path": "02-Toner/01-Angle-References/Toner-180-Visual-Reference.png",
+      "bytes": 621633,
+      "sha256": "5e6fdff5638f04a110421db90494495157061cfc9bb0cc0f5699a5e80c175bd2"
+    },
+    {
+      "path": "02-Toner/01-Angle-References/Toner-225-Visual-Reference.png",
+      "bytes": 617049,
+      "sha256": "96dd6c3be4176f411847458f57e0dc4409c0e00d5a26925cf44b0f03567c81aa"
+    },
+    {
+      "path": "02-Toner/01-Angle-References/Toner-270-Visual-Reference.png",
+      "bytes": 615712,
+      "sha256": "cbd76178dda91f63e28d3dc923173f32e3bd968df541054e640dcfcc9600ab71"
+    },
+    {
+      "path": "02-Toner/01-Angle-References/Toner-315-Visual-Reference.png",
+      "bytes": 606998,
+      "sha256": "94f41aa9dbdc586ce892bef8db71de90053aad2e5abf20781cb4fe87ea009374"
+    },
+    {
+      "path": "02-Toner/02-Detail-Crops/01-Toner-Closure.png",
+      "bytes": 107666,
+      "sha256": "0c3bfc7174878043b13200c1bea4d882e7f1437be41bcc357eb3b6c9f7089ac1"
+    },
+    {
+      "path": "02-Toner/02-Detail-Crops/02-Toner-Shoulder-or-Rim.png",
+      "bytes": 67537,
+      "sha256": "8fb052842a8ffe603fccea4bc9eb0e619c9bfcac03a3c7841c7e4b4b5ebee1dd"
+    },
+    {
+      "path": "02-Toner/02-Detail-Crops/03-Toner-Label-and-Surface.png",
+      "bytes": 166192,
+      "sha256": "2b5a194b3652ef1e3f2d3714dd6c925fedaa9a923bc38853fc3b5fce3aff9575"
+    },
+    {
+      "path": "02-Toner/02-Detail-Crops/04-Toner-Glass-Base.png",
+      "bytes": 44333,
+      "sha256": "76bb90429fee12ab6b5a252269a3b797b8d328104d2b8e01dbaa3b02bca1cbe1"
+    },
+    {
+      "path": "02-Toner/02-Toner-Product-Master.png",
+      "bytes": 599849,
+      "sha256": "87c7a65c7a4d9b7ed4e2c0f40b72020153cdfc38e52f7c38ef2eaebb0c90dbde"
+    },
+    {
+      "path": "02-Toner/03-Label-Artwork-V4/Toner-360-V4-Editable.svg",
+      "bytes": 961001,
+      "sha256": "ff339ec6ccfc2d7596d173c5e143241d8fe9dbacd512d234072385990b1464fb"
+    },
+    {
+      "path": "02-Toner/03-Label-Artwork-V4/Toner-360-V4-Outlined.svg",
+      "bytes": 719603,
+      "sha256": "a4ccffcdfa096b9099d6b383b3d5ea7f58b5fce7d6e5293fae544a75bbce3cb5"
+    },
+    {
+      "path": "02-Toner/03-Label-Artwork-V4/Toner-V4-Placement-Guide.png",
+      "bytes": 291678,
+      "sha256": "1afe86a22da4c376bea55faa6ffd330c8a120147edc0dc1ce60eddcde76f9e50"
+    },
+    {
+      "path": "02-Toner/03-Label-Artwork-V4/Toner-V4-UV-Transparent.png",
+      "bytes": 293260,
+      "sha256": "1599ffe53a10983f936294cadb89dd58caaa8e9709846cd2598aa36d127f6e38"
+    },
+    {
+      "path": "02-Toner/04-Construction-Concepts/Toner-Bottom-AI-Concept.png",
+      "bytes": 250030,
+      "sha256": "350287141956c61ed69c0fbb787ff8009421512c42315ca417107cddf2667bbf"
+    },
+    {
+      "path": "02-Toner/04-Construction-Concepts/Toner-Top-AI-Concept.png",
+      "bytes": 259426,
+      "sha256": "aee89e2fbec710d05c644a8eacc3438817410ecf9b381dba800870b05207eb39"
+    },
+    {
+      "path": "02-Toner/05-Open-Packaging/01-Toner-Branded-Open-Packaging-Concept.png",
+      "bytes": 1137476,
+      "sha256": "c73c5227cc17105f10040fbe7d35038381c7c0be39844c40f57b8c7fe5d9c951"
+    },
+    {
+      "path": "02-Toner/05-Open-Packaging/02-Toner-Reducer-Detail.png",
+      "bytes": 322798,
+      "sha256": "bc10a1f4b5a894ce62b468d9784d0b885c79d488c2e1f75aeb65be01ee82fefe"
+    },
+    {
+      "path": "02-Toner/05-Open-Packaging/03-Toner-Essence-Pouring-Crop.png",
+      "bytes": 187947,
+      "sha256": "39b513366f37d3ffa8f4ba5d300a89578af47c882c52dcc7ab3dcf0215bf4b17"
+    },
+    {
+      "path": "02-Toner/06-Formula-Texture/Toner-Sensory-Texture-V1.png",
+      "bytes": 2262430,
+      "sha256": "d60d22d1bf0fdb751ba1ae804610ba13e26dc990504ee96cb997eea6222fce61"
+    },
+    {
+      "path": "03-Serum/01-Angle-References/Serum-045-Visual-Reference.png",
+      "bytes": 505228,
+      "sha256": "62b16e55c94ae4b43b7b4fc5261175f6f7816e07574d0fdec13c011578d0bddc"
+    },
+    {
+      "path": "03-Serum/01-Angle-References/Serum-090-Visual-Reference.png",
+      "bytes": 504624,
+      "sha256": "59f79d6cb50889ca1369b4b370c0c54f730f3d48eb74569a7ef9c83568cd07f9"
+    },
+    {
+      "path": "03-Serum/01-Angle-References/Serum-135-Visual-Reference.png",
+      "bytes": 511522,
+      "sha256": "d87346f74fa58708bab08109140d9c16c21f221490a07415ff2432f10e540b19"
+    },
+    {
+      "path": "03-Serum/01-Angle-References/Serum-180-Visual-Reference.png",
+      "bytes": 524446,
+      "sha256": "33f77f5091d096a4f3c216d08246a40bba799e51afc6b2e3b2055b9def9ce650"
+    },
+    {
+      "path": "03-Serum/01-Angle-References/Serum-225-Visual-Reference.png",
+      "bytes": 523359,
+      "sha256": "70e37d2311a8cd117a07cb8feeb89a00b488673457abfba4e1bae03686e7a3ec"
+    },
+    {
+      "path": "03-Serum/01-Angle-References/Serum-270-Visual-Reference.png",
+      "bytes": 516198,
+      "sha256": "f93fedb6ad81463bed8fe1290c2d36e59e727ee9a75983db81e67377dcda2384"
+    },
+    {
+      "path": "03-Serum/01-Angle-References/Serum-315-Visual-Reference.png",
+      "bytes": 507718,
+      "sha256": "65d30bef10a5787985558d438c8fb8a1a244cd6b7ce7694c722d91c075d48cdd"
+    },
+    {
+      "path": "03-Serum/02-Detail-Crops/01-Serum-Closure.png",
+      "bytes": 113367,
+      "sha256": "d3a9d8df16a463432ccc626dfba5c7c7777ed6838573b716eac0aa663ec4cd49"
+    },
+    {
+      "path": "03-Serum/02-Detail-Crops/02-Serum-Shoulder-or-Rim.png",
+      "bytes": 59636,
+      "sha256": "c43b44680bcb81e6ff11bc7075f378bb0a2ba76235efab6f114e9060b955d029"
+    },
+    {
+      "path": "03-Serum/02-Detail-Crops/03-Serum-Label-and-Surface.png",
+      "bytes": 101630,
+      "sha256": "773e82c54f04bb956132a1ece03aaa27fa8e666bac48f2ad8bd112be6fe14f6a"
+    },
+    {
+      "path": "03-Serum/02-Detail-Crops/04-Serum-Glass-Base.png",
+      "bytes": 38052,
+      "sha256": "b12d4a71867284d3357983bb3f657349c43dd478901faad4c15015942d536efb"
+    },
+    {
+      "path": "03-Serum/03-Label-Artwork-V4/Serum-360-V4-Editable.svg",
+      "bytes": 954322,
+      "sha256": "f1148c99763e04f2c4084bc919946e37bc514eeb7f87f4401dc14be3f838be69"
+    },
+    {
+      "path": "03-Serum/03-Label-Artwork-V4/Serum-360-V4-Outlined.svg",
+      "bytes": 786871,
+      "sha256": "2b3884dcbe1c3c3f45d3d72de7a5069c5206dfe872417d6eb855e895d1b654ae"
+    },
+    {
+      "path": "03-Serum/03-Label-Artwork-V4/Serum-V4-Placement-Guide.png",
+      "bytes": 307866,
+      "sha256": "52ecc0c64c0492b2f7d604a3c490dc41461aeeb1632878e58a198ebedf7ab5d9"
+    },
+    {
+      "path": "03-Serum/03-Label-Artwork-V4/Serum-V4-UV-Transparent.png",
+      "bytes": 317462,
+      "sha256": "c3c248a0f2a2a896cdab46a42feda5a83b7b2ea8274ac6ae489f5239ba6860ab"
+    },
+    {
+      "path": "03-Serum/03-Serum-Product-Master.png",
+      "bytes": 497054,
+      "sha256": "46ad117de5462b50792c71309d893f0792fb4b039075ed7677938f47ceb7956d"
+    },
+    {
+      "path": "03-Serum/04-Construction-Concepts/Serum-Bottom-AI-Concept.png",
+      "bytes": 239193,
+      "sha256": "9ba251b45cfeec8a99182c827aa9a11427927cbb524a39cc09984067e13a74fd"
+    },
+    {
+      "path": "03-Serum/04-Construction-Concepts/Serum-Top-AI-Concept.png",
+      "bytes": 234637,
+      "sha256": "acfc8ee3c0b655cb0c8b4a335bd6a2d689702112d2bc3fb611085894877372ed"
+    },
+    {
+      "path": "03-Serum/05-Open-Packaging/01-Serum-Branded-Open-Packaging-Concept.png",
+      "bytes": 484338,
+      "sha256": "91732b5c5c82fd514dc5e56fa1af2f5ce28e8f484e7668e95a7660b9edcc32df"
+    },
+    {
+      "path": "03-Serum/05-Open-Packaging/02-Serum-Bottle-Neck.png",
+      "bytes": 581161,
+      "sha256": "9593d01e237ddbe1f7603bce12063ee77387c3f5eae5e7552c4915c1d79ae0e3"
+    },
+    {
+      "path": "03-Serum/05-Open-Packaging/03-Serum-Serum-Droplet.png",
+      "bytes": 470891,
+      "sha256": "fcaf482257775704398483dc492b51335072a41619b5a1bdf16df48f997f2ed5"
+    },
+    {
+      "path": "03-Serum/06-Formula-Texture/Serum-Sensory-Texture-V1.png",
+      "bytes": 2094709,
+      "sha256": "6215bcac0c7cd7b120d506f42d3c0f4e40d9cdc6583db8d02780b3c1f6b9e80a"
+    },
+    {
+      "path": "04-Moisturizer/01-Angle-References/Moisturizer-045-Visual-Reference.png",
+      "bytes": 715615,
+      "sha256": "046cf9084f78130e8256c71c9fc542b650a9ea8904626ec9e23e4dd7da418db4"
+    },
+    {
+      "path": "04-Moisturizer/01-Angle-References/Moisturizer-090-Visual-Reference.png",
+      "bytes": 707021,
+      "sha256": "eac093a826bd3092e8d78aa068c19a5c25e2fdffdcbd4f790d96ca01ca4bad31"
+    },
+    {
+      "path": "04-Moisturizer/01-Angle-References/Moisturizer-135-Visual-Reference.png",
+      "bytes": 718918,
+      "sha256": "58777352e3bb9529fd463617a39c3b50de0c843fac8107851846ba3ff519a76e"
+    },
+    {
+      "path": "04-Moisturizer/01-Angle-References/Moisturizer-180-Visual-Reference.png",
+      "bytes": 744061,
+      "sha256": "5cc479a4035951d7a9b026bb2f39408b18823d99ec3c226cecae10aad345fae5"
+    },
+    {
+      "path": "04-Moisturizer/01-Angle-References/Moisturizer-225-Visual-Reference.png",
+      "bytes": 732393,
+      "sha256": "95d947abb37d7708779a4167faf543a91b707dbc2be3688a47b7d7c7a3ca9a74"
+    },
+    {
+      "path": "04-Moisturizer/01-Angle-References/Moisturizer-270-Visual-Reference.png",
+      "bytes": 732670,
+      "sha256": "b31eab72a8dad75861784a26fe8ecaa3438d41f34d6cf065672b134402534a91"
+    },
+    {
+      "path": "04-Moisturizer/01-Angle-References/Moisturizer-315-Visual-Reference.png",
+      "bytes": 721263,
+      "sha256": "5b8b499ff42b58df3303127ae03cbb4b451aab8571cb44a06d7405e6735060f3"
+    },
+    {
+      "path": "04-Moisturizer/02-Detail-Crops/01-Moisturizer-Closure.png",
+      "bytes": 248428,
+      "sha256": "a304a2abf98fd0d049272ad155d769263f8e7f7a6d1076a7288244e9638c08f1"
+    },
+    {
+      "path": "04-Moisturizer/02-Detail-Crops/02-Moisturizer-Shoulder-or-Rim.png",
+      "bytes": 108324,
+      "sha256": "bfa195942ad7b92567754e7961b4df1fe0a71763953de146578c398c1d85eb5d"
+    },
+    {
+      "path": "04-Moisturizer/02-Detail-Crops/03-Moisturizer-Label-and-Surface.png",
+      "bytes": 108278,
+      "sha256": "da0bf0cfa96b89c1127451e25861d0b96b1e4817a24e295ad326640a8aac5697"
+    },
+    {
+      "path": "04-Moisturizer/02-Detail-Crops/04-Moisturizer-Glass-Base.png",
+      "bytes": 101524,
+      "sha256": "d3c94533255ccf474086440e063066ecdc63293e5f3426c1a987d4302cf79cca"
+    },
+    {
+      "path": "04-Moisturizer/03-Label-Artwork-V4/Moisturizer-360-V4-Editable.svg",
+      "bytes": 961584,
+      "sha256": "0da3746f1ae72404204936c12f7d6d9c28e156ba654e92626e01481c5e816f80"
+    },
+    {
+      "path": "04-Moisturizer/03-Label-Artwork-V4/Moisturizer-360-V4-Outlined.svg",
+      "bytes": 925688,
+      "sha256": "6c7a85bbc66727bc7c8deabcabc991167ad2acc9ba1b04724984dc67322f45ab"
+    },
+    {
+      "path": "04-Moisturizer/03-Label-Artwork-V4/Moisturizer-V4-Placement-Guide.png",
+      "bytes": 178791,
+      "sha256": "96c0e1f9dd2112375fd3981339405546ed64d83c26495eea830754c1d5f58a9d"
+    },
+    {
+      "path": "04-Moisturizer/03-Label-Artwork-V4/Moisturizer-V4-UV-Transparent.png",
+      "bytes": 386856,
+      "sha256": "4a3ce9938a45dc9685c4a4492127aff694b948464066e6efd02e2dd86e87cd0e"
+    },
+    {
+      "path": "04-Moisturizer/04-Construction-Concepts/Moisturizer-Bottom-AI-Concept.png",
+      "bytes": 252863,
+      "sha256": "63d9ca866bb457a7b879536317af6a3eb8b77ce03bb49dba85e53f5d22492194"
+    },
+    {
+      "path": "04-Moisturizer/04-Construction-Concepts/Moisturizer-Top-AI-Concept.png",
+      "bytes": 287555,
+      "sha256": "06bef5d5abff15967405ff69887b9af59db00b2230f84819723cfd4e47fc587e"
+    },
+    {
+      "path": "04-Moisturizer/04-Moisturizer-Product-Master.png",
+      "bytes": 705437,
+      "sha256": "a209c84bc32c17dd7023e3b1d2679a5844beff6a65925004f0ec94cddcee6f62"
+    },
+    {
+      "path": "04-Moisturizer/05-Open-Packaging/01-Moisturizer-Branded-Open-Packaging-Concept.png",
+      "bytes": 248048,
+      "sha256": "8d033dcdf71fe6430f7f9384d2b2f2d6ba93d9e929e7e019d3b58cad5bc93b64"
+    },
+    {
+      "path": "04-Moisturizer/05-Open-Packaging/02-Moisturizer-Open-Rim-and-Cream.png",
+      "bytes": 62429,
+      "sha256": "c8690cb02638a8c529d39f53ded69e7197e6633e9cff97993268ec65f9fcc599"
+    },
+    {
+      "path": "04-Moisturizer/05-Open-Packaging/03-Moisturizer-Cream-Scooping.png",
+      "bytes": 53106,
+      "sha256": "5becc00b9a18de5f5ef0bb53233fc1c26ffb5e287c0ff9488024b8283932a3c9"
+    },
+    {
+      "path": "04-Moisturizer/06-Formula-Texture/Moisturizer-Sensory-Texture-V1.png",
+      "bytes": 1848494,
+      "sha256": "534b4d0fe2570e90568e25c9fa70ecd4640109bf38783e554ad3616f6680ec97"
+    },
+    {
+      "path": "LUMA-3D-Product-Master-Developer-Handover-Guide-V7-Review.pdf",
+      "bytes": 3183365,
+      "sha256": "e092359560aca1cabea7c72ab39c0ba43691cecc1c9151e5550b0efdf7fb7d13"
+    },
+    {
+      "path": "START-HERE.txt",
+      "bytes": 1512,
+      "sha256": "8a89c187707341f91dd6a6536b7bba352f14b29a47d960a3576f477ae7763820"
+    },
+    {
+      "path": "luma-primary-espresso-refined-v2.svg",
+      "bytes": 2657,
+      "sha256": "2a64ed98c201b1b0fb57414d014ec6589bece9083b2b11ab1b97b7f491e3ea58"
+    }
+  ]
+}
