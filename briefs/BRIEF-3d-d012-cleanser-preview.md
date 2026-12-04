@@ -4,7 +4,7 @@
 | --- | --- |
 | Keputusan | **D-012** (`context/decisions.md`) |
 | Model | Claude Fable 5.2, effort high. Alasan: realisme 3D dan material kaca (baris "Paling berat" di standar §2). |
-| Commit dasar | `main@<lihat git log; commit yang memuat brief ini>` |
+| Commit dasar | `main@4e1054e (brief ini); sha penuh: `git log -1 --format=%H main`` |
 | Branch kerja | `3d` (worktree peran 3D Designer) |
 | Acuan | `design/references/LUMA-Developer-Handover-V7/` (baca `START-HERE.txt` dan PDF V7, terutama hal. 2–5, 18–20) |
 
