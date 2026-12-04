@@ -7,7 +7,7 @@ Diperbarui: 2026-12-04
 - Gerbang: [x] G1 Brief & lingkup · [ ] G2 Arah · [ ] G3 Mockup section berat · [ ] G4 Fondasi · [ ] G5 Rilis pertama
 - Production: belum ada
 - Staging: belum ada
-- Fokus minggu ini: review visual preview 3D empat produk (branch `3d`@ebb4c79, belum di-merge); setelah itu F2 Arah
+- Fokus minggu ini: iterasi visual 3D (D-019) dan redesign halaman preview (D-020); setelah itu F2 Arah
 
 ## 1. Tujuan
 - Pembaca utama: calon klien (D-004)
