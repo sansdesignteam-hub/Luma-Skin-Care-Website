@@ -1,13 +1,13 @@
 # Brief: Luma
 
-Diperbarui: 2026-12-04
+Diperbarui: 2026-12-07
 
 ## Status (≤ 15 baris, diperbarui di setiap gerbang)
-- Fase: F2 Arah
+- Fase: F2 Arah (ditunda, D-022)
 - Gerbang: [x] G1 Brief & lingkup · [ ] G2 Arah · [ ] G3 Mockup section berat · [ ] G4 Fondasi · [ ] G5 Rilis pertama
 - Production: belum ada
 - Staging: belum ada
-- Fokus minggu ini: iterasi visual 3D (D-019) dan redesign halaman preview (D-020); setelah itu F2 Arah
+- Fokus minggu ini: 3D kemasan empat produk di halaman preview (D-022); pengembangan website ditunda. Preview: https://luma-3d-preview.vercel.app (D-021)
 
 ## 1. Tujuan
 - Pembaca utama: calon klien (D-004)
