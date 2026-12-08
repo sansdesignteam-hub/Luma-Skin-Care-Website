@@ -7,7 +7,7 @@ Diperbarui: 2026-12-08
 - Gerbang: [x] G1 Brief & lingkup · [ ] G2 Arah · [ ] G3 Mockup section berat · [ ] G4 Fondasi · [ ] G5 Rilis pertama
 - Production: belum ada
 - Staging: belum ada
-- Fokus minggu ini: revisi kemasan 3D (D-023) lalu gerak cairan (D-024) di preview https://luma-3d-preview.vercel.app; pengembangan website ditunda (D-022)
+- Fokus minggu ini: D-023 sudah tayang di https://luma-3d-preview.vercel.app; berikutnya bukti Stage 3A dan QA checklist (D-025), lalu gerak cairan (D-024); pengembangan website ditunda (D-022)
 
 ## 1. Tujuan
 - Pembaca utama: calon klien (D-004)
