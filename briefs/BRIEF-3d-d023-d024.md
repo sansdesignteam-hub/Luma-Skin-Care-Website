@@ -4,6 +4,7 @@
 | --- | --- |
 | Keputusan | **D-023**, **D-024** (`context/decisions.md` di main) |
 | Model | Claude Opus 5.5, effort high. Alasan: shader, geometri, dan simulasi ringan di viewer yang sama. |
+| Model revisi | Opus 5.5 dulu. PM boleh menaikkan ke Fable 5.2 jika review menemukan kekurangan yang memang butuh model itu. Pengguna, 2026-12-08: "jika ada yang belum sesuai dan ternyata tugasnya perlu model AI Fable, bisa kamu arahkan 3D designer-nya buat merevisinya menggunakan Fable. Kalau ternyata revisinya bisa diatasi dengan Opus malah bagus." |
 | Commit dasar | `3d@02b0293` |
 | Branch kerja | `3d` |
 
