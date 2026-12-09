@@ -1,0 +1,337 @@
+# Luma — Moodboard Style
+Frosted glass, liquid inside
+Chromatic still life
+Floating sculpture
+Formula swatch, clean ground
+Polpharma — kaca tebal, cairan dan gelembung mikro
+• Kaca bening tebal, cairan terlihat di dalam, cahaya lembut dari samping.
+• Pinjam: ketebalan kaca, meniscus alami, gelembung mikro untuk Cleanser & Toner (Material lock guideline).
+• Terapkan di: Hero dan Ritual.
+• Tinggalkan: teal dingin dan nuansa lab.
+Arah: tactile, presisi, tidak klinis.
+
+Link: https://www.polpharmabiologics.com/
+Agrumea — color blocking + bahan asli
+• Produk di latar satu warna gelap yang senada dengan label, bahan asli di sekitarnya.
+• Pinjam: color blocking matte per produk (Chromatic Editorial).
+• Terapkan di: Ritual dan kartu koleksi.
+• Untuk Luma: tetap minimal; satu produk, satu warna, ruang kosong untuk teks.
+
+Link: https://www.agrumeafarm.it/en/dispensa/caponata
+Duyu — produk melayang diagonal
+• Kemasan melayang diagonal, bayangan cahaya jendela, latar satu tone.
+• Pinjam: posisi diagonal terkontrol + ruang kosong aman untuk teks (Floating Sculpture).
+• Terapkan di: Opening (produk jatuh), Philosophy dan transisi antar ritual.
+• Tinggalkan: kemasan kotak, palet teal.
+
+Link: https://duyucare.dops.agency/
+True Kind — swatch tekstur besar
+• Swatch krim/formula besar di latar abu terang, daftar komitmen kecil di sampingnya.
+• Pinjam: swatch dengan viskositas meyakinkan (Liquid & Texture).
+• Terapkan di: hotspot hover hero dan state Ritual.
+• Tinggalkan: klaim ‘100% transparent’ dan ikon garis mereka.
+
+Link: https://truekindskincare.com/
+STYLE LUMA — ringkasan (diperbarui ke Brand Guidelines V5 · 05 Des)
+Soft science, sensory beauty. Chromatic sensory luxury: kaca frosted matte dengan ketebalan terlihat, formula yang terasa nyata (gel, esens, serum, krim), cahaya diffused satu arah, bayangan natural, ruang kosong yang disengaja. Empat chapter warna dalam satu sistem; karton pastel (Palette B) dengan interior lebih kaya sebagai momen reveal. Manusia: natural, inklusif — semua model berhijab, styling modest, tanpa whitening. Hindari CGI sintetis, gloss berlebih dan label yang di-retype AI.
+Brand Guidelines V5 — visual DNA baru
+V5 p.10 — Visual DNA: chromatic sensory luxury
+V5 p.11 — Photography & styling, 8 gaya
+V5 p.13 — Secondary packaging: pastel shell, interior kaya
+V5 p.19 — Empat karton, satu keluarga
+Visual DNA — macro lighting konsisten, permukaan taktil, bentuk organik, transisi tonal lembut, negative space yang disengaja.
+• Pakai: tekstur Sensory Collection V1 untuk momen macro tiap chapter (gel, esens, serum, krim).
+• Untuk Luma: satu formula = satu momen sensori per chapter, bukan efek dekoratif.
+Photography — 8 gaya: katalog, chromatic editorial, macro detail, floating sculpture, liquid & texture, human interaction, inclusive beauty, product family.
+• Lighting: key besar diffused dari arah, fill tipis, bayangan natural.
+• Wajib: semua citra manusia memakai model berhijab, rambut tertutup, kulit natural.
+Karton — pastel di luar, warna kaya di dalam, tinta varian untuk tipografi, inner flap Warm Ivory dengan logogram + pesan tiga baris.
+• Pinjam: hidden color reveal sebagai beat “Open the box” di tiap chapter.
+• Wordmark hanya diputar bottom-to-top di tiga karton tinggi; moisturizer tetap horizontal.
+Product family — tepat empat produk, bentuk & skala asli dipertahankan (Cleanser 120 mL, Toner 150 mL, Serum 30 mL, Moisturizer 50 mL).
+• Material lock: kaca frosted matte, cairan dimensional, meniscus natural, highlight terkontrol.
+• Jangan: plastik glossy, cap generik, varian karangan.
+Human moment — hijab only
+Hijab hero — close-up cahaya pagi
+Hijab gesture — skincare natural
+Hijab duo — inklusif, modest
+Arah foto manusia (AI, sementara → campaign shoot)
+• Close-up hero, gesture skincare, duo portrait — posisi & ukuran berbeda untuk editorial parallax.
+• Rambut tertutup, styling modest, kulit natural tanpa retouch berlebihan, warna busana mengikuti empat chapter (rose, sand, plum, sage).
+• Dipakai di Storyboard V3 Section 12 dan strip ritual pagi → malam.
+
+# Luma — Moodboard Color
+LUMA BEAUTÉ — FINAL COLOUR PALETTE
+Three core colours, four chapters.
+Warna dari Brand Guideline V2 (terkunci). Skala 50–950, token dan kontras ada di Foundation · Color Palette + Token Color System (masih perlu diperbarui ke Luma).
+CORE
+Espresso Plum
+#3D272B
+TEKS + TOMBOL UTAMA + BG GELAP
+Headline, body dan CTA di atas Ivory; background Opening, akhir Philosophy dan footer.
+Warm Ivory
+#F8F1E7
+BACKGROUND TERANG UTAMA
+Kanvas utama Hero, Human editorial, Collection; teks di atas warna gelap/chapter.
+Champagne
+#C5A083
+SATU-SATUNYA AKSEN
+Garis, nomor, progres, hover pill, divider. Tidak pernah jadi background penuh atau tombol utama.
+CHAPTERS · base / tint / dark (dark = usulan, cek kontras)
+Rose Clay
+tint  #F0D3CE
+dark  #8E4E48
+#C77E73
+01 · CLEANSE · 120 mL
+Background chapter Cleanse + blob hero saat Cleanser aktif. Tint untuk kartu, dark untuk teks di atas tint.
+Honey Amber
+tint  #F3DFBD
+dark  #805323
+#BA8242
+02 · PREP · 150 mL
+Background chapter Prep + blob hero saat Toner aktif.
+Muted Plum
+tint  #E7D5E2
+dark  #603C50
+#906074
+03 · TREAT · 30 mL
+Background chapter Treat + blob hero saat Serum aktif.
+Olive Sage
+tint  #DEE1CF
+dark  #555941
+#85876A
+04 · MOISTURIZE · 50 mL
+Background chapter Moisturize + blob hero saat Moisturizer aktif.
+PROPORSI DI SELURUH HALAMAN
+Warm Ivory 45%
+Rose 6%
+Amber 6%
+Plum 6%
+Sage 6%
+Espresso Plum 25%
+Champagne ≤ 4%: hanya garis, nomor, progres dan pusat ring portal. Warna chapter muncul di hero (disc per SKU), ring portal, chapter A/B (pastel Palette B) dan tint kartu Collection. Teks selalu di atas permukaan solid yang sudah dicek kontrasnya (V5 p.23).
+BACKGROUND PER SECTION
+S00
+Opening
+Logo: Warm Ivory
+S01
+Hero
++ blob warna produk aktif
+S02
+Philosophy
+Masuk dari Ivory → Espresso
+S03
+Ritual
+Rose → Amber → Plum → Sage
+S04
+Human
+Foto kulit asli
+S05
+Collection
+Footer: Espresso Plum
+DO
+•  Teks di Ivory/tint = Espresso Plum; teks di Espresso atau warna chapter = Warm Ivory.
+•  Satu warna chapter aktif per layar, mengikuti produk yang aktif.
+•  Champagne hanya untuk detail tipis (garis, nomor, progres).
+•  Warna kemasan mengikuti master visual; produk tidak di-recolor.
+DON'T
+•  Tidak ada hex baru di luar palet brand (teal Polpharma, lime SweetTape, biru Zeyra tidak dipakai).
+•  Tidak pakai putih #FFFFFF atau hitam #000000 murni sebagai background.
+•  Champagne bukan tombol utama atau background penuh.
+•  Maksimal satu gradien per section; hindari gloss dan efek CGI berlebihan.
+Polpharma — Tonal satu hue
+Polpharma — tonal satu warna
+• Gradien halus gelap → terang dalam satu hue, teks terang di atasnya.
+• Untuk Luma: Philosophy (Ivory → Espresso Plum) dan latar tiap chapter ritual (base → tint), tidak pernah lintas hue.
+
+Link: https://www.polpharmabiologics.com/
+SweetTape — Satu blok, satu warna
+SweetTape — color blocking per chapter
+• Tiap blok konten punya satu warna penuh yang tegas.
+• Untuk Luma: ambil prinsip ‘satu chapter = satu warna’, tapi pakai warna muted brand (bukan neon) dan tint untuk kartu.
+
+Link: https://sweet-tape.com/
+Palmo — Netral hangat + aksen kecil
+Palmo — kanvas krem, aksen kecil
+• Background krem, produk jadi titik warna, badge angka jadi satu-satunya aksen.
+• Untuk Luma: Warm Ivory sebagai kanvas utama, Champagne untuk label dan angka kecil saja.
+
+Link: https://www.palmo.co.in/
+Brand Guidelines V5 — warna (baru)
+V5 p.05 — Core + empat palet produk (base / tint / dark)
+V5 p.14 — Palette B: pastel exterior, rich interior, ink
+V5 p.21 — Digital color system: peran warna
+V5 p.23 — UI tokens & state (WCAG 2.2 AA)
+V5 p.25 — 11-step product scales
+V5 p.26 — Warm Neutral + Champagne scales
+V5 p.24 — Chromatic storytelling: surface → ritual
+Aturan warna V5 untuk website
+• Global: Warm Ivory #F8F1E7 (surface), Espresso Plum #3D272B (teks & nav, 12.29:1), muted text #523D3F, Champagne #C5A083 dekoratif saja.
+• Per chapter: section = Palette B exterior (#F5E5E0 / #F5ECDA / #EFE3EB / #E9ECDF), highlight = primary, reveal = interior (#B57469 / #AA7947 / #946D80 / #808268), heading & CTA = ink (#85403A / #80501F / #70465E / #4F5A37).
+• Skala 50–950 hanya untuk peran UI baru setelah dicek kontrasnya.
+
+# Luma — Moodboard Typography
+Polpharma — Calm serif statement
+Duyu — Serif besar + sans kecil
+Clean Hugs — Display + baris tenang
+• Polpharma: serif display ringan, center, leading lega, satu kalimat per layar.
+• Pinjam: satu statement per layar, reveal per baris.
+• Untuk Luma: Marcellus Regular untuk Philosophy dan headline ritual, kata aksen memakai Instrument Serif Italic.
+
+Link: https://www.polpharmabiologics.com/
+• Duyu: daftar fungsi dalam serif italic besar, sub-label sans kecil, item non-aktif pudar.
+• Pinjam: kontras serif besar + Inter kecil, state aktif/pudar saat scroll.
+• Untuk Luma: index ritual 01–04; italic tidak dipakai (brand: Regular).
+
+Link: https://duyucare.dops.agency/
+• Clean Hugs: display serif lebar dengan baris kedua abu.
+• Pinjam: hierarki dua tingkat, headline gelap + baris kedua lebih terang.
+• Untuk Luma: headline Espresso Plum + baris kedua Espresso 60%, tanpa uppercase di headline.
+
+Link: https://www.cleanhugs.com/
+Luma — Type direction
+Terkunci — Marcellus Regular (judul) + Instrument Serif Italic (kata aksen) + Inter Regular / Semi Bold (body & UI) · update 07 Des
+Begin with clarity.
+Cleanse.
+THE DAILY RITUAL / 01 · 120 mL
+A clear routine of four considered steps, from the feel of each formula to the everyday experience.
+Explore product   →
+KENAPA COCOK — Marcellus memberi judul yang tenang dan klasik, Instrument Serif Italic menambah sentuhan editorial pada kata aksen, Inter menjaga UI, label dan info produk tetap jelas. Wordmark Luma tetap SVG outline, bukan font.
+• Final V5: Marcellus Regular untuk headline, nama produk dan statement editorial; Instrument Serif Italic khusus kata aksen italic; Inter Regular untuk body/UI, Semi Bold untuk label, tombol dan eyebrow.
+• Skala web: display 72–112 · H1 48–72 · H2 32–48 · body 16–18 · UI 14 · caption 12; mobile turun responsif.
+• Wordmark Luma Beauté & logomark adalah vektor Refined V2 — tidak pernah di-typeset dengan font.
+• Hindari teks huruf kapital semua untuk copy.
+Skala tipe → Foundation · Typography (text style + variable). Tidak diduplikasi di Moodboard.
+V5 p.06 — Editorial meets precision
+V5 p.03 — The signature: logo system
+
+# Luma — Moodboard Layout V4
+LUMA BEAUTÉ / MOODBOARD PER SECTION · PREMIUM TIER · UPDATE 07 DES 2026 · SINKRON DENGAN STORYBOARD V4
+Ten beats, one ritual.
+Tiap baris = satu section (atau satu kelompok section) di Storyboard V4 (🎯 Storyboard → Storyboard Luma — V4): label section, 3–4 referensi layout/gerak, dan catatan tujuan · yang dipinjam · ciri khas Luma. Empat chapter produk digabung dalam satu baris karena memakai mekanik yang sama.
+Urutan: 00 Intro · 01 Hero · 02 Prologue + ritual portal · 03 Cleanse · 04 Prep · 05 Treat · 06 Moisturize · 07 Editorial · 08 Collection → Finale · 09 Footer
+00
+Intro — logomark
+Bright Biotech — Scroll zoom: tanaman → daun → partikel → botol
+https://www.brightbiotech.co.uk/
+True Kind — Garis tipis membelah layar, wordmark muncul
+https://truekindskincare.com/
+Duyu — Loader produk jatuh + angka progres 100%
+https://duyucare.dops.agency/
+SECTION 00 · INTRO — logomark, a quiet signature
+Tujuan: mulai dari identitas, bukan loading screen — hanya logomark tiga kelopak, tanpa wordmark atau copy.
+Pinjam: reveal logo 3D lewat cahaya (Bright Biotech), garis tipis yang membuka layar (True Kind), progres preload yang jujur (Duyu).
+Ciri khas Luma: espresso → Warm Ivory, logomark Refined V2 di-extrude tipis dengan satin Champagne; 1,8 s, bisa di-skip.
+LINK (cek referensi)
+1. Bright Biotech — Scroll zoom: tanaman → daun → partikel → botol — https://www.brightbiotech.co.uk/
+2. True Kind — Garis tipis membelah layar, wordmark muncul — https://truekindskincare.com/
+3. Duyu — Loader produk jatuh + angka progres 100% — https://duyucare.dops.agency/
+01
+Hero — ritual wheel
+Agrumea Farm — Pola gerak: produk aktif diam, lainnya mengorbit
+https://www.agrumeafarm.it/en
+Dialed — Headline besar + produk naik dari bawah
+https://www.dialedcoffee.com/
+SweetTape — Produk besar + selector di samping
+https://sweet-tape.com/
+Palmo — produk turun di depan headline, lengkung ke section berikutnya
+https://palmo.co.in/
+SECTION 01 · HERO — ritual wheel, lalu masuk ke kemasan
+Tujuan: empat ritual berputar membangun rasa ingin tahu, lalu produk turun ke kartonnya.
+Pinjam: produk aktif diam sementara lainnya mengorbit (Agrumea), produk naik di depan headline besar (Dialed), selector varian (SweetTape), produk turun ke kemasan (Palmo).
+Ciri khas Luma: disc per SKU + teks ritual italic, “Every ritual begins in its box.”
+LINK (cek referensi)
+1. Agrumea Farm — Pola gerak: produk aktif diam, lainnya mengorbit — https://www.agrumeafarm.it/en
+2. Dialed — Headline besar + produk naik dari bawah — https://www.dialedcoffee.com/
+3. SweetTape — Produk besar + selector di samping — https://sweet-tape.com/
+4. Palmo — produk turun di depan headline, lengkung ke section berikutnya — https://palmo.co.in/
+02
+Prologue + ritual portal
+Agrumea Farm — 4 kartu produk (pola Standard → di-upgrade)
+https://www.agrumeafarm.it/en
+Polpharma Biologics — Statement serif besar di tengah
+https://www.polpharmabiologics.com/
+SECTION 02 · PROLOGUE + RITUAL PORTAL — satu-satunya unboxing dan satu-satunya zoom ring
+Tujuan: satu pin pembuka. Empat karton dibuka bersamaan dan botol naik keluar; botol lalu mengecil menjadi gugus lingkaran bertulisan yang di-zoom sampai pusat Rose Clay menjadi latar Cleanse. Unboxing dan zoom ring tidak diulang di chapter berikutnya.
+Pinjam: empat produk sejajar (Agrumea), satu kalimat tenang per layar (Polpharma), zoom + teks melingkar + pusat gradasi (Ciao Energy, acuan utama transisi), produk dalam lingkaran (Active Hop).
+Ciri khas Luma: karton Palette B di lantai ivory → botol keluar bersamaan → gugus ring netral hangat bertulisan Marcellus → warna chapter pertama.
+LINK (cek referensi)
+1. Agrumea Farm — 4 kartu produk (pola Standard → di-upgrade) — https://www.agrumeafarm.it/en
+2. Polpharma Biologics — Statement serif besar di tengah — https://www.polpharmabiologics.com/
+3. Ciao Energy — gugus lingkaran bertulisan di-zoom sampai pusat warna memenuhi layar — https://ciaoenergy.com/
+4. Active Hop — Baris nama varian raksasa, baris aktif berwarna & produk sticky berganti; orbit pil klaim untuk detail — https://www.active-hop.com/
+Active Hop — Baris nama varian raksasa, baris aktif berwarna & produk sticky berganti; orbit pil klaim untuk detail
+https://www.active-hop.com/
+Ciao Energy — gugus lingkaran bertulisan di-zoom sambil berputar sampai pusat warnanya memenuhi layar
+https://ciaoenergy.com/
+03–06
+Empat chapter — satu per produk
+True Kind — Tetes formula makro + headline serif
+https://truekindskincare.com/
+Brand Guidelines V5 p.17 — Hidden color reveal: closed → open → discovery
+SECTION 03–06 · CLEANSE · PREP · TREAT · MOISTURIZE — satu pin per produk, tiga beat, tanpa karton
+Tujuan: tiap produk dapat satu chapter ringkas: masuk → aksi khas produk → keluar. Karton tidak dibuka lagi; antar chapter cukup wipe warna ke latar chapter berikutnya.
+Pinjam: hidden color reveal untuk wipe warna (Brand Guidelines V5 p.17), tetes formula makro (True Kind), produk berputar dengan latar ikut berganti (Dialed), makro tekstur penuh layar (Zeyra Glow).
+Ciri khas Luma: Cleanse diagonal + gel, Prep horizontal + tuang esens, Treat macro gelap + satu tetes, Moisturize radial + krim dilihat dari atas.
+LINK (cek referensi)
+1. Brand Guidelines V5 p.17 — Hidden color reveal: closed → open → discovery — lihat PDF Brand Guidelines V5
+2. True Kind — Tetes formula makro + headline serif — https://truekindskincare.com/
+3. Dialed — Produk berputar saat scroll, warna latar ikut, varian + buy card — https://www.dialedcoffee.com/
+4. Zeyra Glow — Makro tekstur bahan mengisi layar — https://zeyraglow.com/
+Dialed — Produk berputar saat scroll, warna latar ikut, varian + buy card
+https://www.dialedcoffee.com/
+Zeyra Glow — Makro tekstur bahan mengisi layar
+https://zeyraglow.com/
+07
+Editorial — human moment
+Editorial collage — foto parallax berlapis (screenshot brief V7)
+True Kind — Split: potret makro + kartu produk
+https://truekindskincare.com/
+Clean Hugs — Tangan beragam warna kulit + serif besar
+https://www.cleanhugs.com/
+Palmo — headline besar + foto parallax miring
+https://palmo.co.in/
+SECTION 07 · EDITORIAL — a moment for yourself
+Tujuan: dari mekanisme ke manusia; foto editorial berlapis dengan kecepatan parallax berbeda + strip ritual pagi → malam.
+Pinjam: kolase foto berlapis (editorial ref), potret makro split (True Kind), tangan + serif besar (Clean Hugs), foto parallax miring (Palmo).
+Ciri khas Luma: semua model berhijab, styling modest, warna busana mengikuti empat chapter.
+LINK (cek referensi)
+1. Editorial collage — foto parallax berlapis (screenshot brief V7)
+2. True Kind — Split: potret makro + kartu produk — https://truekindskincare.com/
+3. Clean Hugs — Tangan beragam warna kulit + serif besar — https://www.cleanhugs.com/
+4. Palmo — headline besar + foto parallax miring — https://palmo.co.in/
+08
+Collection → Finale
+Palmo — kartu varian di panggung gelap
+https://palmo.co.in/
+Zeyra Glow — Grid produk + satu kalimat tenang
+https://zeyraglow.com/
+SECTION 08 · COLLECTION → FINALE — keempat produk kembali ke karton, satu pin
+Tujuan: merangkum keempat produk dalam satu panggung, lalu tiap produk turun masuk ke kartonnya. Ini satu-satunya momen karton setelah Prologue, jadi karton membuka dan menutup cerita.
+Pinjam: kartu varian di panggung gelap (Palmo), grid produk + satu kalimat tenang (Zeyra Glow), produk turun di depan headline (Palmo), still life hangat dengan cahaya samping (Leandra Isler).
+Ciri khas Luma: empat karton Palette B berjajar, harga opsional (menunggu keputusan), lengkung lembut ke footer.
+LINK (cek referensi)
+1. Palmo — kartu varian di panggung gelap — https://palmo.co.in/
+2. Zeyra Glow — Grid produk + satu kalimat tenang — https://zeyraglow.com/
+3. Palmo — produk turun di depan headline, lengkung ke section berikutnya — https://palmo.co.in/
+4. Leandra Isler — Still life hangat, film grain, cahaya samping — https://www.leandra-isler.ch/en
+Palmo — produk turun di depan headline, lengkung ke section berikutnya
+https://palmo.co.in/
+Leandra Isler — Still life hangat, film grain, cahaya samping
+https://www.leandra-isler.ch/en
+09
+Footer — karton melayang
+Palmo — footer wordmark + lengkung
+https://palmo.co.in/
+Agrumea Farm — Footer: wordmark raksasa di warna gelap brand
+https://www.agrumeafarm.it/en
+Cleo — Latar gradient kabut dari foto yang di-blur, panel bersudut bulat, foto cahaya alami yang hangat
+https://web.meetcleo.com/
+SECTION 09 · FOOTER — a floating farewell
+Tujuan: empat karton yang baru ditutup menjadi visual penutup, satu bidang Warm Ivory, kredit Sans Brothers lengkap.
+Pinjam: lengkung + wordmark footer (Palmo), wordmark besar di warna brand (Agrumea), gradient kabut lembut (Cleo).
+Ciri khas Luma: V3 mengikuti V7 (tanpa logo besar & bar coklat); V2/prototype memakai wordmark Luma Beauté + bar espresso — pilih saat finalisasi.
+LINK (cek referensi)
+1. Palmo — footer wordmark + lengkung — https://palmo.co.in/
+2. Agrumea Farm — Footer: wordmark raksasa di warna gelap brand — https://www.agrumeafarm.it/en
+3. Cleo — Latar gradient kabut dari foto yang di-blur, panel bersudut bulat, foto cahaya alami yang hangat — https://web.meetcleo.com/

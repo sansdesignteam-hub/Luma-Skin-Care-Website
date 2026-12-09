@@ -1,0 +1,280 @@
+# Competitor Moodboard — Luma
+LUMA BEAUTÉ  /  COMPETITOR MOODBOARD · 04 DES 2026
+Three references, three jobs.
+Agrumea Farm, Duyu dan True Kind (kartu di bawah) dibaca untuk melihat apa yang masing-masing ajarkan: cara memilih produk, cara bercerita lewat scroll, dan cara skincare terasa jujur dan sensorial. Update Premium 04 Des: ditambah Polpharma, Dialed, Bright Biotech, Leandra Isler, Otsuka /zeroz, Zeyra Glow, Clean Hugs dan SweetTape per section. Yang diambil hanya pola gerak/struktur; desain mengikuti signature HALO Luma — tidak ada logo, copy, layout atau aset yang dipakai ulang.
+Concept project for Sans Brothers
+Bukan produk atau klien nyata
+Dibaca & screenshot 04 Des 2026
+01 / REFERENCES
+What each one teaches.
+INTERACTION REFERENCE
+Agrumea Farm
+agrumeafarm.it/en · agrumeafarm.it/en/dispensa/caponata
+YANG DITUNJUKKAN HALAMAN
+Satu produk aktif di tengah, produk lain blur di samping; scroll dan hover memutar produk sehingga label terbaca. Halaman produk dibuka dengan nama produk raksasa serif.
+DIPELAJARI UNTUK KONSEP
+Hero dengan satu produk aktif + hover rotate yang membuka info label (komposisi, cara pakai).
+TIDAK DIAMBIL
+Palet merah-oranye, maskot, tipografi dan bentuk blob mereka. Kategori makanan, bukan skincare.
+NARRATIVE REFERENCE
+Duyu Care
+duyucare.dops.agency
+YANG DITUNJUKKAN HALAMAN
+Satu produk ‘mengikuti’ pembaca: jatuh di loader, lalu sticky di kiri sementara poin bernomor [01]–[04] berganti di kanan.
+DIPELAJARI UNTUK KONSEP
+Ritual 4 langkah sebagai satu chapter pinned dengan index bernomor dan produk yang tetap terlihat.
+TIDAK DIAMBIL
+Klaim kesehatan tiroid, palet hitam-teal, kapsul melayang sebagai dekorasi.
+SKINCARE TONE REFERENCE
+True Kind
+truekindskincare.com
+YANG DITUNJUKKAN HALAMAN
+Pembuka makro tetes formula di kulit, potret dengan tekstur kulit asli, kartu produk miring dan swatch formula di samping daftar komitmen.
+DIPELAJARI UNTUK KONSEP
+Cara membuat skincare terasa sensorial dan jujur: makro tekstur, kulit asli, swatch per produk.
+TIDAK DIAMBIL
+Klaim ‘clean’ / ‘1800 bahan’, angka efikasi dan copy mereka. Luma tidak memakai klaim yang belum terverifikasi.
+02 / FROM REFERENCE TO PAGE
+Three jobs for the concept page.
+01
+Pilih dengan mudah
+Pengunjung memilih 1 dari 4 produk di hero dan langsung melihat isinya lewat hover rotate.
+Study: Agrumea, satu produk aktif + label terbaca. SweetTape, selector produk.
+02
+Rasakan formulanya
+Setiap langkah ritual punya warna, tekstur dan satu kalimat; produk tetap terlihat saat scroll.
+Study: Duyu, produk sticky + index bernomor. Zeyra Glow, makro tekstur.
+03
+Mulai ritualnya
+Empat produk kembali sebagai satu rangkaian dengan CTA yang jelas dan footer bertanda tangan brand.
+Dicakup di Section 05: kartu koleksi + footer (referensi: Agrumea, Zeyra Glow).
+03 / PAGE STRUCTURE · 04 DES
+From references to the storyboard.
+9 section paket Premium (update 04 Des) — patokan Standard: oriel-skincare.vercel.app. Tiga screenshot per section ada di “Luma — Moodboard Layout”; state lengkap ada di 🎯 Storyboard → Storyboard Luma; hi-fi di 🔥 Playground & Design → Design Luma — Premium v4 (auto layout).
+#
+Section
+Yang dilakukan
+Referensi & arah
+00
+Opening — halo reveal
+Titik cahaya Champagne → cincin → logo di dalam cincin → cincin membesar seperti iris dan menjadi halo hero.
+Duyu angka progres · SweetTape panel → hero.
+01
+Hero — Halo orbit
+Produk aktif tegak di halo warna chapter; produk lain berputar di cincin orbit; headline per produk; indeks 01–04; hover = label belakang.
+Agrumea (pola orbit) · Dialed headline · SweetTape selector.
+02
+Manifesto — glass drops
+4 tetes kaca warna chapter; “Skincare, distilled to a quiet pause.” reveal per kata; tetes menyatu jadi satu.
+Polpharma gelembung + serif · Leandra Isler ritme reveal.
+03
+From drop to bottle
+Tetes di-zoom di atas Espresso → callout bahan → partikel Champagne membentuk botol.
+Bright Biotech zoom · Polpharma vial · True Kind tetes.
+04
+The Ritual — sticky chapters
+4 chapter pinned: produk sticky di halo, berputar ke label belakang; (01)(02)(03) bernomor; switcher varian + sticky buy card.
+Duyu sticky bernomor · Dialed rotate, varian, buy card.
+05
+How it feels — benefit index
+Clarity, Hydration, Radiance, Softness dalam EB italic; tetes tekstur melayang; hover = kartu tekstur ikut kursor.
+Duyu daftar italic · Dialed ingredient list · Zeyra tekstur.
+06
+Made for you — human
+Editorial asimetris → foto grup full-bleed → kutipan pelanggan.
+True Kind split · Clean Hugs tangan · Leandra Isler tone.
+07
+Build your ritual
+Rak produk + daftar langkah yang bisa dicentang; set & tombol ikut berubah.
+Clean Hugs langkah · Agrumea kartu (patokan Standard) · Zeyra.
+08
+Closing + footer
+Lineup 4 produk di Espresso + satu CTA, footer newsletter + wordmark transparan.
+Otsuka spotlight · Agrumea footer · Zeyra.
+04 / GUARDRAILS
+Principles, not copy.
+•  Referensi dipakai untuk belajar struktur, bukan meniru identitas, layout, copy atau aset.
+•  Klaim, testimoni, sertifikasi dan angka efikasi kompetitor tidak berlaku untuk Luma.
+•  Tidak ada klaim klinis atau efikasi; bahasa tenang, presisi, tanpa hype (brand voice).
+•  Logo dan label selalu dari file vektor / Label V3 asli, tidak diketik ulang atau di-generate ulang AI.
+PRODUCT CONTEXT
+4 produk · 1 ritual
+Cleanse 120 mL · Prep 150 mL · Treat 30 mL · Moisturize 50 mL.
+
+Produk konsep portfolio: formulasi, dimensi fisik, harga dan klaim belum terverifikasi. Harga tidak ditampilkan di landing page sampai ada keputusan.
+BELUM DIVERIFIKASI
+Screenshot diambil 04 Des 2026 di desktop 1512 px. Belum dicek: perilaku mobile semua referensi, alur PDP/checkout mereka, dan Dolce&Gabbana Velvet (halaman tidak termuat saat dibuka).
+PERLU DIPUTUSKAN
+•  Hero: jumlah produk orbit yang terlihat di mobile (usulan 1 tiap sisi)
+•  Ritual: rotate produk di mobile → swipe depan/belakang
+•  Isi Label V3 (bahan kunci) untuk hover label, Ritual (03) dan callout section 03
+•  Harga set & kutipan pelanggan asli untuk section 06–07
+Sumber (dibaca 04 Des 2026): https://www.agrumeafarm.it/en · https://duyucare.dops.agency/ · https://truekindskincare.com/ · https://www.polpharmabiologics.com/ · https://www.dialedcoffee.com/ · https://www.brightbiotech.co.uk/ · https://www.leandra-isler.ch/en · https://otsuka-air.jp/ · https://zeyraglow.com/ · https://www.cleanhugs.com/ · https://sweet-tape.com/ · patokan Standard: https://oriel-skincare.vercel.app/
+
+# Analisa & audit — Luma
+LUMA BEAUTÉ / LANDING PAGE · PREMIUM TIER · STORYTELLING STORYBOARD
+Satu tetes cahaya, sembilan section.
+Storyboard draft V2 dan referensi dianalisa ulang untuk paket Premium: lebih banyak storytelling dibanding Standard (oriel-skincare), tapi tiap section tetap punya tugas jelas. Hasilnya 9 section dengan signature HALO. Moodboard per section ada di “Luma — Moodboard Layout”; state per section di 🎯 Storyboard; hi-fi di 🔥 Playground & Design → Design Luma — Premium v4 (auto layout).
+STATUS · update Premium 04 Des 2026 — moodboard, storyboard dan hi-fi sudah sinkron
+01 / ANALISA REFERENSI
+Yang membuat mereka terasa premium.
+Referensi dari brief (4 storytelling + Agrumea) dan dari direktori Awwwards yang relevan dengan skincare. Detail visual per section ada di Moodboard Layout.
+HERO
+Agrumea Farm
+Pola gerak orbit: satu produk aktif diam, lainnya berputar; hover = rotasi ke label.
+Dipakai di: Hero (gerak) + Ritual (rotasi label)
+STORYTELLING
+Duyu Care
+Loader dengan angka progres, produk sticky + poin bernomor, daftar fungsi italic.
+Dipakai di: Opening + Ritual + How it feels
+STORYTELLING
+Polpharma
+Gelembung kaca bening, statement serif, close-up vial.
+Dipakai di: Manifesto + Drop to bottle
+STORYTELLING
+SweetTape
+Selector produk di samping, transisi panel ke hero.
+Dipakai di: Opening + Hero
+PRODUCT
+Dialed
+Headline besar, produk berputar saat scroll dengan latar berganti warna, varian + sticky buy card, ingredient list.
+Dipakai di: Hero + Ritual + How it feels
+SKINCARE
+Zeyra Glow
+Kulit & tekstur makro full-bleed, grid produk tenang.
+Dipakai di: How it feels + Build ritual + Closing
+SKINCARE
+True Kind
+Split reveal, tetes formula makro, split potret + kartu.
+Dipakai di: Drop to bottle + Made for you
+SKINCARE
+Clean Hugs
+Tangan beragam warna kulit, langkah pemakaian bernomor.
+Dipakai di: Made for you + Build ritual
+STORYTELLING
+Bright Biotech
+Scroll zoom bertahap: tanaman → daun → partikel → botol.
+Dipakai di: Drop to bottle
+WELLNESS
+Leandra Isler
+Headline terbelah + frame, still life hangat dengan film grain.
+Dipakai di: Manifesto + Made for you
+PRODUCT
+Otsuka /zeroz
+Produk di spotlight, framing tanda kurung, satu kalimat besar.
+Dipakai di: Closing (lineup spotlight)
+PATOKAN STANDARD
+Oriel
+Hero arch → 3 step → grid produk → values → footer. Batas bawah: Premium harus lebih bercerita.
+Bukan referensi desain — pembanding tier
+02 / KONSEP STORYTELLING
+Satu ritual pagi, satu scroll.
+CONCEPT · LIGHT, LAYERED INTO RITUAL
+Scroll = perjalanan cahaya: satu titik (opening) → halo produk (hero) → tetes (manifesto) → botol (drop to bottle) → empat langkah (ritual) → rasa di kulit → orang yang memakainya → set milik sendiri.
+Signature HALO (cakram cahaya warna chapter + cincin Champagne 1 px) muncul di opening, hero, dan ritual. Pola gerak boleh dari referensi, desain selalu Luma. Tidak ada klaim klinis: yang dijual rasa, tekstur dan kebiasaan.
+S00
+Hening
+Opening
+S01
+Pilih
+Hero
+S02
+Percaya
+Manifesto
+S03
+Pahami
+Drop → bottle
+S04
+Jalani
+Ritual
+S05
+Rasakan
+How it feels
+S06
+Kenali
+Made for you
+S07
+Susun
+Build ritual
+S08
+Mulai
+Closing
+03 / AUDIT SECTION STORYBOARD V2
+Mana yang tetap, digabung, dan baru.
+Prinsip: Premium = lebih banyak storytelling dari Standard, tapi hanya section yang berdampak dan jelas tujuannya.
+V2
+Section V2
+Keputusan
+Jadi
+Alasan
+—
+Opening (baru)
+BARU
+00
+Diminta di brief; desain halo reveal (titik → cincin → iris) yang menjadi halo hero.
+01
+Interactive Hero
+TETAP
+01
+Interaksi utama; desain baru Halo orbit — gerak orbit dari Agrumea, tampilan khas Luma.
+02
+The Luma Philosophy
+DIPECAH
+02 + 03
+Jadi Manifesto (glass drops) + From drop to bottle: cerita asal formula untuk tier Premium.
+03
+Cleanse
+DIGABUNG
+04
+Empat layout serupa terasa repetitif; jadi satu chapter pinned 4 produk (sticky + rotate).
+04
+Prep
+DIGABUNG
+04
+Sama seperti Cleanse; latar tint & halo berganti warna.
+05
+Treat
+DIGABUNG
+04
+Sama seperti Cleanse.
+06
+Moisturize
+DIGABUNG
+04
+Sama seperti Cleanse; chapter terakhir membawa ke How it feels.
+07
+Discover the Collection
+DI-UPGRADE
+07
+Grid produk (pola Standard) diganti Build your ritual: beli sebagai set.
+08
+Beauty in Your Own Way
+TETAP
+06
+Satu-satunya section manusia; menjaga sisi inklusif brand.
+09
+Your Ritual Starts Here
+TETAP
+08
+Lineup + CTA + footer jadi satu penutup.
+—
+How it feels (baru)
+BARU
+05
+Momen sensorial: 4 tekstur, 4 rasa; menggantikan Texture lab.
+DIBUANG DAN DIREDAM
+Tidak ada konten brand yang dibuang. Yang diganti: blob & teks melengkung di hero (terlalu mirip Agrumea) → halo + cincin orbit; panggung gelap di Ritual (terlalu mirip Otsuka) → tint + halo; Texture lab dilebur ke How it feels. Detail PDP, FAQ dan harga final tetap di luar landing page.
+04 / PERLU DIPUTUSKAN
+Hal yang perlu diputuskan.
+Hero orbit
+Sudah diputuskan 04 Des: gerak orbit Agrumea, desain Halo orbit Luma.
+Tinggal: jumlah produk orbit di mobile (usulan 1 tiap sisi).
+Ritual pinned
+Pinned 4 chapter dengan produk berputar di desktop?
+Usulan: pinned di desktop; mobile bertumpuk, rotate diganti swipe depan/belakang.
+Info saat hover
+Berapa info label yang muncul saat produk berputar?
+Usulan: 3 — key ingredients (Label V3), cara pakai, volume.
+Harga & bahan
+Harga set, bahan kunci dan kutipan pelanggan belum final.
+Usulan: isi dari Label V3 + data harga sebelum hi-fi dikunci.

@@ -7,7 +7,7 @@ Diperbarui: 2026-12-09
 - Gerbang: [x] G1 Brief & lingkup · [ ] G2 Arah · [ ] G3 Mockup section berat · [ ] G4 Fondasi · [ ] G5 Rilis pertama
 - Production: belum ada
 - Staging: belum ada
-- Fokus minggu ini: F2 Arah dari moodboard, storyboard (alur saja, D-028), dan style guide di Figma; preview 3D fase 1 selesai (D-027): https://luma-3d-preview.vercel.app
+- Fokus minggu ini: F2 Arah, 3 arah visual untuk G2 (D-029 s.d. D-031); Strategy lebih dulu, lalu Visual. Preview 3D fase 1 selesai (D-027): https://luma-3d-preview.vercel.app
 
 ## 1. Tujuan
 - Pembaca utama: calon klien (D-004)
@@ -17,13 +17,13 @@ Diperbarui: 2026-12-09
 ## 2. Produk, brand, audiens
 - Konsep: Luma, skincare: cleanser, toner, serum, moisturizer (D-003). Referensi produk: `design/references/LUMA-Developer-Handover-V7/` (D-011).
 - Audiens (asumsi atau hasil riset? sebutkan): belum ditetapkan; Strategy mengusulkan di F2 sebagai asumsi (D-010)
-- Karakter brand: mengacu Handover V7 (D-006, D-011). Nama pada logo: Luma Beauté. Font EB Garamond + Inter. Warna: Espresso Plum #3D272B, Warm Ivory #F8F1E7, Champagne #C5A083, Rose Clay #C77E73, Honey Amber #BA8242, Muted Plum #906074, Olive Sage #85876A.
+- Karakter brand: mengacu Handover V7 (D-006, D-011). Nama pada logo: Luma Beauté. Font website: Marcellus + Instrument Serif italic + Inter (D-030); label dan karton tetap EB Garamond + Inter. Warna: Espresso Plum #3D272B, Warm Ivory #F8F1E7, Champagne #C5A083, Rose Clay #C77E73, Honey Amber #BA8242, Muted Plum #906074, Olive Sage #85876A.
 - Status handover: edisi review; geometri fisik, UV final, dan scan QR belum divalidasi. Referensi sudut 045–315° adalah komposit 2D, bukan foto putar.
 - Produk: Purifying Gel Cleanser 120 mL · Hydrating Essence Toner 150 mL · Brightening Serum 30 mL · Barrier Repair Moisturizer 50 mL
 - Harga / paket (ilustratif?): harga ilustratif USD, berlabel (D-007); angka belum ditetapkan
 
 ## 3. Lingkup
-- Masuk lingkup: satu landing page, sekitar 5–7 section (D-005)
+- Masuk lingkup: satu landing page; alur Storyboard V4.2, layout dari Moodboard Layout V4, 10 section tanpa Intro dan Ritual Studio (D-029, D-032)
 - Di luar lingkup: checkout, CMS, akun, multi-bahasa (D-005)
 - Bahasa output website: English (D-005)
 - Perangkat target: desktop 1440 · mobile 390 (D-008)

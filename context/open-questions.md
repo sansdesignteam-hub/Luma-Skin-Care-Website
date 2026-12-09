@@ -12,8 +12,7 @@ Diperbarui: 2026-12-09
 | Q-7 | Cleanser (kedalaman 56,5 mm dengan pompa searah logo, D-013) tidak muat menghadap depan di karton (dalam ± 53,1 mm): ubah karton atau masukkan menyamping; jar Moisturizer (56,6 mm) longgar di karton (handover mengasumsikan 68 mm) | Pengguna + 3D | Penerimaan kemasan | terbuka; sementara memakai ukuran handover |
 | Q-8 | Figma diterima 2026-12-09 (file `Wy5a4VeehJjW1bcGawDBD6`: moodboard `10002:1553`, storyboard V4.2 `40007266:50`, style guide `64:5`). Belum diterima: prototipe HTML v3 dan Human Portrait Asset Kit V1 | Pengguna | F2 | sebagian terjawab |
 | Q-9 | Izin commit dokumen baru (± 160 MB, Git LFS) ke repo | Pengguna | Arsip referensi | terbuka; file masih untracked di main |
-| Q-10 | Storyboard berisi 12 section, sedangkan D-005 membatasi 5–7: gabung menjadi 7 atau ubah batas | Pengguna | G2 | terbuka |
-| Q-11 | Font judul: Marcellus + Instrument Serif (style guide Figma) atau EB Garamond (Brand Guidelines V5, D-006) | Pengguna | G2 | terbuka |
-| Q-12 | Bahan, persentase, dan klaim di storyboard tidak cocok dengan Label V4; testimoni rekaan | Pengguna + Strategy | G2 | terbuka |
-| Q-13 | Ritual Studio: before/after wajah sintetis bisa terbaca sebagai klaim hasil | Pengguna + Strategy | G2 | terbuka |
+| Q-13 | Ritual Studio: before/after wajah sintetis bisa terbaca sebagai klaim hasil | Pengguna + Strategy | Saat Ritual Studio dikerjakan | ditunda (D-032) |
 | Q-14 | Token Serum di Figma tertukar: `treat-highlight` harus #906074, `treat-reveal` #946D80, `treat-ink` #70465E (Guidelines V5 hal. 14 dan 21) | Pemilik Figma | G4 | terbuka |
+| Q-15 | Model di foto: semua berhijab (Moodboard Layout V4) atau beragam termasuk berhijab (Brand Guidelines V5 hal. 11) | Pengguna | Section Human moment, G3 | terbuka |
+| Q-16 | Karton Cleanser terbuka dua kali di storyboard (section 02 dan 03), sedangkan Layout V4 menetapkan satu kali unboxing | Strategy + Visual mengusulkan | G2 | terbuka |

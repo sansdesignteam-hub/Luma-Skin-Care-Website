@@ -1,0 +1,570 @@
+## Part heading
+Storyboard V4.2  ·  Luma Beauté  ·  premium tier  ·  08 Des  ·  sesuai HTML v3  ·
+Empat ritual, satu cerita, lalu coba di wajahmu.
+Alur AIDA yang jelas: Hero menarik perhatian, empat karton dan chapter membangun minat, Human moment dan Ritual Studio menumbuhkan keinginan, Collection menutup dengan aksi. Scroll sekitar 30% lebih pendek dari V4.1.
+
+## Part heading
+Perubahan dari V4.1
+Lebih pendek, lebih personal.
+01  Morning to night digabung ke Ritual Studio: wajah model, pagi/malam, tipe kulit, efek tiap langkah, before/after, CTA set.
+02  Pop-up produk diganti titik info di botol pada tiap chapter dan kartu Collection yang melebar di tempat.
+03  Pin dipendekkan sekitar 30%: ritual 270%, chapter 740%, Human moment 150%, outro 230%.
+04  Peran font: Marcellus untuk judul, Instrument Serif italic untuk aksen dan kutipan, Inter untuk teks. Latar lembut per produk di semua section.
+
+## Color & story spine
+Alur warna & cerita (12 section · AIDA)
+00 Intro
+Logomark reveal (nonaktif)
+01 Hero
+Ritual wheel → karton
+02–03 Boxes · About
+Garis gel → logo karton
+04 Cleanse
+Diagonal · gel · titik info
+05 Prep
+Horizontal · titik info
+06 Treat
+Macro/dark · titik info
+07 Moisturize
+Satu sumbu · krim
+08–09 Human · Studio
+Testimoni → coba di wajah
+10 Collection → Finale
+Kartu expand → karton
+11 Footer
+Karton melayang
+Objek yang dibawa antar section: empat botol yang sama. Karton dibuka sekali di Prologue dan ditutup sekali di Finale; ritual portal (gugus lingkaran bertulisan) hanya dipakai sekali untuk masuk ke Cleanse, antar chapter cukup wipe warna.
+
+## Section 00 — Intro
+Section 00  ·  Intro  ·  dinonaktifkan sementara di HTML v3
+Intro — logomark, a quiet signature
+Tujuan cerita
+Mulai dari identitas, bukan loading screen. Hanya logomark tiga kelopak (tanpa wordmark, tagline atau navigasi); cahaya menyapu dan mengungkap reliefnya. Pengganti logo 3D mekar di V2.
+Copy (draft, EN)
+Tanpa copy pembuka.
+3D & metode
+Path logomark diambil langsung dari Refined V2 SVG; extrude bevel tipis, Champagne satin, grazing light. Tidak di-redraw. Skip, reduced motion dan repeat visit langsung ke hero.
+State 1  ·  0–20%
+A glimmer
+Satu titik cahaya Champagne menyapu permukaan espresso.
+2D glow · tanpa copy
+State 2  ·  20–55%
+Sculptural reveal
+Logomark 3D berputar sedikit; relief tiap kelopak terbaca oleh grazing light.
+3D · logomark extrude (A) / sequence (B)
+State 3  ·  55–85%
+Signature lock
+Logomark frontal, hold singkat tanpa copy.
+3D frontal hold
+Cleanse · Cleanse · Cleanse
+Purifying Gel Cleanser
+Ritual
+About
+Explore
+State 4  ·  85–100%
+Into the ritual
+Logomark mengecil dan memudar; masthead dengan wordmark asli muncul terpisah di hero. Ivory muncul dari highlight, bukan hard cut.
+Crossfade ke hero · ease-out
+
+## Transisi 00 → 01
+TRANSISI
+00 → 01
+Intro → Hero (intro nonaktif di v3)
+YANG BERUBAH
+Di HTML v3 intro tetap disembunyikan; halaman langsung membuka Hero Cleanse.
+PRODUK
+Cleanser sudah di tengah disc saat halaman siap.
+DURASI / EASE
+Langsung; loading 3D tidak memblokir.
+FRAME AKHIR · SECTION 00
+Cleanse · Cleanse · Cleanse
+Purifying Gel Cleanser
+Ritual
+About
+Explore
+SAMBUNGAN · SCROLL 0 → 100% DI ANTARA DUA SECTION
+→  Langsung ke Hero
+Intro logo reveal disiapkan untuk diaktifkan lagi setelah aset final.
+FRAME AWAL · SECTION 01
+
+## Section 01 — Hero
+Section 01  ·  Hero  ·  pin ±75%  ·  Warm Ivory + disc warna per produk
+Hero — satu produk, satu warna, berganti saat scroll
+Tujuan cerita
+Empat produk bergantian di atas disc berwarna. Produk sebelumnya keluar layar dan tidak terlihat lagi. Hover: produk berputar dan mengikuti kursor (pola Palmo). Kata italic di judul ikut warna produk aktif.
+Copy (draft, EN)
+“Beauty in every ritual.” · “Skincare in four calm steps” · nama produk + ukuran · “Cleanse · one of four”
+3D & metode
+GLB per produk, disc + textPath berputar, scroll wheel berganti produk; warna aksen judul = produk aktif.
+State 1  ·  0–25%
+Cleanse
+Disc Rose Clay, cleanser berdiri di tengah. Judul italic berwarna rose.
+3D · GLB cleanser · disc textPath
+State 2  ·  25–50%
+Prep
+Produk sebelumnya keluar ke kiri; toner masuk dengan disc amber.
+Swap per scroll · warna aksen amber
+State 3  ·  50–75%
+Treat
+Serum masuk dengan disc mauve. Indikator kanan atas: Treat · three of four.
+Swap per scroll · warna aksen mauve
+State 4  ·  75–100%
+Lineup
+Keempat produk berjajar, lalu turun menuju karton masing-masing.
+Lineup → turun ke karton
+
+## Transisi 01 → 02
+TRANSISI
+01 → 02
+Lineup → karton
+YANG BERUBAH
+Disc menghilang; empat produk berjajar lalu turun masuk ke karton masing-masing.
+PRODUK
+Empat produk yang sama berpindah ke karton.
+DURASI / EASE
+Satu gerakan turun, tanpa jeda.
+FRAME AKHIR · SECTION 01
+SAMBUNGAN · SCROLL 0 → 100% DI ANTARA DUA SECTION
+→  Dari hero ke empat karton
+Produk hero turun menjadi isi karton; headline bertingkat muncul di atasnya.
+FRAME AWAL · SECTION 02
+
+## Section 02 — Four boxes
+Section 02  ·  Four boxes + ring portal  ·  bagian dari pin ±270%  ·  gradient per produk → ivory → Rose Clay
+Four boxes — satu garis gel, lalu masuk lewat lingkaran
+Tujuan cerita
+Produk turun masuk ke karton. Kolom vertikal zigzag: tiap karton terbuka saat sampai di tengah. Garis gel bergradien menyambungkan keempatnya, berhenti tepat di tengah layar, lalu ring tumbuh dari ujungnya dan zoom.
+Copy (draft, EN)
+“Four boxes. Four steps. One ritual.” → “Four boxes, in order.” · Cleanse clears the day · Prep gives water back · Treat one concern, one drop · Moisturize seals it in
+3D & metode
+Karton GLB buka flap + produk naik; SVG path gradient digambar ikut scroll; background gradient penuh ikut produk aktif; ring SVG textPath tumbuh lalu zoom.
+State 1  ·  0–15%
+Into the boxes
+Headline bertingkat. Keempat produk sudah masuk ke karton tertutup.
+3D · produk turun ke karton
+State 2  ·  15–35%
+Cleanse opens
+Karton Cleanse terbuka di tengah. Garis gel rose mulai tergambar dari kiri. Background rose lembut.
+SVG path draw · karton flap open
+State 3  ·  35–55%
+Prep → Treat
+Kolom naik; Prep terbuka, garis berganti amber lalu mauve. Background ikut warna produk.
+Zigzag vertikal · gradient penuh
+State 4  ·  55–70%
+Moisturize
+Karton terakhir terbuka; garis sage. Judul step besar di samping karton.
+Teks besar per step
+State 5  ·  70–80%
+Line to centre
+Karton keluar ke atas; garis berhenti tepat di tengah layar di atas ivory polos.
+Ujung garis = pusat ring
+State 6  ·  80–90%
+Ring grows
+Ring textPath empat produk tumbuh dari ujung garis; garis memudar.
+Ring SVG scale 0 → 1
+State 7  ·  90–100%
+Zoom into Rose Clay
+Zoom ke pusat Rose Clay; gradient yang sama menjadi latar About.
+Zoom + handoff warna ke Section 03
+
+## Transisi 02 → 03
+TRANSISI
+02 → 03
+Ring Rose Clay → About
+YANG BERUBAH
+Zoom ring berakhir di gradient Rose Clay yang sama dengan latar About; logomark mulai tergambar.
+PRODUK
+Karton Cleanse menjadi tokoh About.
+DURASI / EASE
+Zoom singkat; handoff warna identik.
+FRAME AKHIR · SECTION 02
+SAMBUNGAN · SCROLL 0 → 100% DI ANTARA DUA SECTION
+→  Dari lingkaran ke logo
+Pusat ring menjadi latar About; logo outline muncul tepat di tengah.
+FRAME AWAL · SECTION 03
+
+## Section 03 — About
+Section 03  ·  About Luma  ·  awal pin chapter (±148%)  ·  Rose Clay
+About — karton Cleanse sebagai cerita merek
+Tujuan cerita
+Logomark tergambar outline lalu terisi, menyatu dengan emboss di tutup karton (kamera dari atas, tepat di tengah). Karton turun ke posisi tertutup sambil berputar, kamera fokus ke emboss logo, lalu karton terbuka dan Cleanser naik menuju chapter pertama.
+Copy (draft, EN)
+“Where the ritual began.” · No added fragrance · pH 5.5, balanced · Rice water + green tea · “Purifying Gel Cleanser · 120 mL”
+3D & metode
+SVG path draw → fill → crossfade ke tutup 3D (lid selalu di sumbu tengah); orbit pills; buka flap + produk naik.
+State 1  ·  0–10%
+Logomark outline
+Logo tergambar seperti digambar tangan di atas gradient Rose Clay, lalu terisi warna emboss cleanse.
+SVG stroke draw → fill
+State 2  ·  10–25%
+Lid from above
+Tutup karton muncul pelan di bawah logo; emboss menumpuk tepat dengan logo.
+Crossfade ke tutup 3D
+State 3  ·  25–50%
+Where the ritual began
+Karton berdiri dan berputar pelan; pills klaim mengorbit; cerita singkat merek di kanan.
+Orbit pills · rotasi pelan
+State 4  ·  50–65%
+Pressed into the paper
+Kamera mendekat ke emboss “Luma” di sisi karton.
+Close-up emboss
+State 5  ·  65–80%
+Closed carton
+Karton kembali utuh di tengah, siap dibuka.
+Reset pose
+State 6  ·  80–100%
+Cleanser rises
+Flap terbuka, cleanser naik keluar dan jatuh ke chapter Cleanse.
+Flap open + rise → Section 04
+
+## Transisi 03 → 04
+TRANSISI
+03 → 04
+Karton terbuka → Cleanse
+YANG BERUBAH
+Cleanser naik keluar karton dan jatuh ke chapter Cleanse; karton pergi.
+PRODUK
+Cleanser yang sama melanjutkan pose.
+DURASI / EASE
+Rise + fall, tanpa cut.
+FRAME AKHIR · SECTION 03
+SAMBUNGAN · SCROLL 0 → 100% DI ANTARA DUA SECTION
+→  Dari karton ke chapter pertama
+Pose akhir About menjadi pose awal Cleanse.
+FRAME AWAL · SECTION 04
+
+## Section 04 — Cleanse
+Section 04  ·  Chapter 01  ·  Cleanse  ·  pin ±148%  ·  Rose Clay  ·  diagonal
+Cleanse — begin with clarity
+Tujuan cerita
+Cleanser masuk diagonal dari karton, lalu pita gel diagonal (shader, tajam di semua layar) dengan klaim pH 5.5, green tea, rice water.
+Copy (draft, EN)
+“Begin with clarity.” → “Clarity in every touch.” · Rice water · softens · Green tea · calms · pH 5.5 · balanced · Two pumps · sixty seconds · rinse
+3D & metode
+Rotasi produk halus (maks ±90°); gel band WebGL shader; titik info diproyeksikan dari posisi 3D botol; wipe warna ke Prep; titik info: hover = ajakan, klik = panel komposisi beranimasi (tutup lewat tombol, klik di luar, Esc, atau lanjut scroll).
+State 1  ·  0–25%
+Begin with clarity
+Headline besar kiri, cleanser miring di tengah, kata “clarity.” besar memudar di kanan bawah.
+3D masuk diagonal
+State 2  ·  25–50%
+Turn
+Cleanser berputar pelan memperlihatkan label depan.
+Rotasi ±90°
+State 3  ·  50–80%
+Gel band + komposisi
+Pita gel diagonal. Satu titik di botol; hover memunculkan label “What's inside”, klik membuka panel komposisi (rice water 5%, green tea 2%, glycerin 3%, pH 5.5), cara pakai dan Add to ritual.
+Klik → panel tumbuh dari titik
+State 4  ·  80–100%
+Into Prep
+Warna amber menyapu dari kanan; cleanser keluar.
+Wipe ke Section 05
+
+## Transisi 04 → 05
+TRANSISI
+04 → 05
+Wipe amber
+YANG BERUBAH
+Warna amber menyapu dari kanan; cleanser keluar, toner masuk.
+PRODUK
+Cleanser → Toner.
+DURASI / EASE
+Wipe ±10% scroll.
+FRAME AKHIR · SECTION 04
+SAMBUNGAN · SCROLL 0 → 100% DI ANTARA DUA SECTION
+→  Dari diagonal ke horizontal
+Arah diagonal Cleanse berganti menjadi bidang horizontal Prep.
+FRAME AWAL · SECTION 05
+
+## Section 05 — Prep
+Section 05  ·  Chapter 02  ·  Prep  ·  pin ±148%  ·  Honey Amber  ·  horizontal
+Prep — let hydration flow
+Tujuan cerita
+Toner rebah horizontal seperti dituang. Pita gel amber horizontal dengan teks raksasa “Let it flow” yang berjalan pelan. Tiga angka di bawah. Titik info di botol menggantikan pop-up produk.
+Copy (draft, EN)
+“Let hydration flow.” → “Let it flow.” · After cleansing · Water-light · Layers well · 72h · 3 weights of HA · Aloe
+3D & metode
+Produk rebah ke horizontal; gel band shader; marquee teks besar ikut scroll; titik info: hover = ajakan, klik = panel komposisi beranimasi (tutup lewat tombol, klik di luar, Esc, atau lanjut scroll).
+State 1  ·  0–25%
+Let hydration flow
+Headline tengah, toner rebah di bawahnya; tiga catatan cara pakai.
+3D rebah horizontal
+State 2  ·  25–50%
+Pour
+Toner bergeser dan miring seperti dituang.
+Rotasi pour
+State 3  ·  50–80%
+Let it flow + komposisi
+Pita gel amber dengan teks berjalan. Panel komposisi toner terbuka dari titik di botol: hyaluronic acid 1.5%, aloe 40%, panthenol 1%.
+Klik → panel komposisi · tutup lewat tombol minus, Esc, klik di luar atau scroll
+State 4  ·  80–100%
+Into Treat
+Serum close-up masuk dari atas, latar berganti mauve.
+Wipe ke Section 06
+
+## Transisi 05 → 06
+TRANSISI
+05 → 06
+Wipe mauve + makro
+YANG BERUBAH
+Latar berganti mauve; serum masuk sangat dekat dari atas.
+PRODUK
+Toner → Serum.
+DURASI / EASE
+Wipe + zoom makro.
+FRAME AKHIR · SECTION 05
+SAMBUNGAN · SCROLL 0 → 100% DI ANTARA DUA SECTION
+→  Dari aliran ke tetes
+Bidang amber menutup, kamera makro membuka Treat.
+FRAME AWAL · SECTION 06
+
+## Section 06 — Treat
+Section 06  ·  Chapter 03  ·  Treat  ·  pin ±148%  ·  Muted Plum  ·  macro / dark
+Treat — every drop matters
+Tujuan cerita
+Serum dimulai dari close-up makro, label terbaca jelas. Hotspot dropper. Lalu panggung gelap: satu tetes di dalam lingkaran foto.
+Copy (draft, EN)
+“Every drop matters.” · Glass dropper — measures three drops · “One drop. One moment.” · 5% Niacinamide · Licorice root · 3 drops a night
+3D & metode
+Kamera makro → mundur; panggung gelap + lingkaran tetes; tetes menjadi tutup jar Moisturize; titik info: hover = ajakan, klik = panel komposisi beranimasi (tutup lewat tombol, klik di luar, Esc, atau lanjut scroll).
+State 1  ·  0–25%
+Macro
+Botol serum sangat dekat, masuk dari atas.
+3D close-up
+State 2  ·  25–50%
+Every drop matters
+Headline tiga baris kiri (matters. mauve), botol besar kanan, hotspot dropper.
+Hotspot garis + label
+State 3  ·  50–80%
+One drop + komposisi
+Panggung gelap. Panel komposisi serum: niacinamide 5%, licorice root 1%, zinc PCA 0.5%.
+Klik → panel komposisi · tutup lewat tombol minus, Esc, klik di luar atau scroll
+State 4  ·  80–100%
+Drop → lid
+Lingkaran tetes menjadi tutup jar dilihat dari atas; wipe sage melingkar.
+Wipe lingkaran ke Section 07
+
+## Transisi 06 → 07
+TRANSISI
+06 → 07
+Tetes → tutup jar
+YANG BERUBAH
+Lingkaran tetes di panggung gelap menjadi tutup jar dilihat dari atas; wipe sage melingkar.
+PRODUK
+Serum → Moisturizer.
+DURASI / EASE
+Wipe lingkaran.
+FRAME AKHIR · SECTION 06
+SAMBUNGAN · SCROLL 0 → 100% DI ANTARA DUA SECTION
+→  Dari tetes ke tutup
+Bentuk bulat yang sama menyambungkan dua chapter.
+FRAME AWAL · SECTION 07
+
+## Section 07 — Moisturize
+Section 07  ·  Chapter 04  ·  Moisturize  ·  pin ±148%  ·  Olive Sage  ·  satu sumbu
+Moisturize — find comfort
+Tujuan cerita
+Masuk dari tutup jar dilihat dari atas (lanjutan lingkaran Treat), kamera turun miring ke jar. Jar diam di tengah; judul terbelah kiri-kanan (ref. 60fps watch); bahan di kanan atas, nama produk di kiri bawah. Lalu tutup terbuka: krim dari atas.
+Copy (draft, EN)
+“Find comfort.” · Ceramide NP · Shea butter · Squalane · Olive leaf · “Barrier Repair Moisturizer · 50 mL” · “Softness, revealed”
+3D & metode
+Rotasi kamera dari top view ke samping; cincin keluar dari pinggir tutup; garis progres di cincin luar; lid open → top view krim; titik info: hover = ajakan, klik = panel komposisi beranimasi (tutup lewat tombol, klik di luar, Esc, atau lanjut scroll).
+State 1  ·  0–15%
+Lid from above
+Tutup jar tembaga dengan emboss “Luma Beauté” di tengah lingkaran sage.
+Top view · emboss SVG
+State 2  ·  15–35%
+Tilt down
+Kamera miring turun; dua cincin keluar dari pinggir tutup.
+Rotasi rx 90 → 0
+State 3  ·  35–60%
+Find comfort
+Jar di tengah, “Find” dan “comfort.” besar mengapit; arc progres; bahan dan nama di sudut.
+Split headline
+State 4  ·  60–100%
+Softness + komposisi
+Krim dari atas dengan ring teks. Panel komposisi: ceramide NP 1%, shea 4%, squalane 3%, olive leaf.
+Klik → panel komposisi · tutup lewat tombol minus, Esc, klik di luar atau scroll
+
+## Transisi 07 → 08
+TRANSISI
+07 → 08
+Sage → Warm Ivory
+YANG BERUBAH
+Chapter terakhir menutup; parallax manusia dimulai di ivory.
+PRODUK
+Produk keluar; foto model mengambil alih.
+DURASI / EASE
+Fade + parallax.
+FRAME AKHIR · SECTION 07
+SAMBUNGAN · SCROLL 0 → 100% DI ANTARA DUA SECTION
+→  Dari produk ke manusia
+Setelah empat produk, cerita pindah ke orang yang memakainya.
+FRAME AWAL · SECTION 08
+
+## Section 08 — Human moment
+Section 08  ·  Human moment  ·  pin ±240% bersama Ritual Studio  ·  Warm Ivory  ·  parallax
+Human moment — model, testimoni, teks besar
+Tujuan cerita
+Baris teks raksasa dan foto model berhijab naik dengan kecepatan berbeda (ref. 60fps). Tiga testimoni singkat dan satu teks pembuka. Satu potret berhenti di tengah, membuka full-bleed, lalu menjadi jembatan ke Ritual Studio.
+Copy (draft, EN)
+“A moment for yourself, twice a day.” · “By the second week my skin felt calm again.” — Aisyah, 27 · “Five minutes I actually look forward to.” — Nadia, 29 · “I finished my first set and kept every carton.” — Raisa, 31
+3D & metode
+Parallax berlapis (speed 0.8–1.2); foto dummy dari moodboard; clip-path window → full bleed.
+State 1  ·  0–20%
+A moment for
+Teks pembuka kanan atas, “A moment” pudar, “for” menimpa foto pertama, testimoni Aisyah.
+Parallax · foto + quote
+State 2  ·  20–40%
+yourself.
+“yourself.” besar, foto gestur skincare, testimoni Nadia.
+Kecepatan berbeda per lapis
+State 3  ·  40–60%
+Portrait rises
+Potret model Ritual Studio naik ke tengah dengan wajah dibingkai di jendela; foto ketiga dan testimoni Raisa.
+Window naik
+State 4  ·  60–100%
+Full bleed → Studio model
+Potret membuka penuh layar, lalu berganti (crossfade) ke potret model Ritual Studio dari Asset Kit V1.
+Clip-path → full bleed · crossfade
+
+## Transisi 08 → 09
+TRANSISI
+08 → 09
+Full bleed → tirai Studio
+YANG BERUBAH
+Potret full-bleed berganti ke model Studio; “Now, try it on you.” muncul dengan tombol “Open the studio”, lalu potret terbelah seperti tirai.
+PRODUK
+Tidak ada produk 3D; wajah model mengambil alih.
+DURASI / EASE
+Satu pin dengan Human moment; tirai ±18% scroll.
+FRAME AKHIR · SECTION 08
+SAMBUNGAN · SCROLL 0 → 100% DI ANTARA DUA SECTION
+→  Dari cerita ke diri sendiri
+Potret orang lain terbuka menjadi wajah yang bisa dicoba sendiri.
+FRAME AWAL · SECTION 09
+
+## Section 09 — Ritual Studio
+Section 09  ·  Ritual Studio  ·  lanjutan pin Section 08  ·  dibuka seperti tirai  ·  langit pagi / malam
+Ritual Studio — coba ritual di wajah, pagi atau malam
+Tujuan cerita
+Tahap Desire (AIDA). Masuk dari potret full-bleed: “Now, try it on you.” dengan tombol bulat “Open the studio”. Klik tombol (atau terus scroll) membuka potret seperti tirai, terbelah di tengah ke atas dan ke bawah, memperlihatkan Studio. Di dalamnya: Morning/Night dengan ikon matahari dan bulan, tipe kulit, empat langkah dengan tekstur sensorik tiap produk, garis before/after, CTA set.
+Copy (draft, EN)
+“Now, try it on you.” · Open the studio · “Try the ritual on you.” · Morning / Night · Dry · Combination · Oily · Sensitive · Cleanse (Gel) · Prep (Essence) · Treat (Serum, night only) · Moisturize (Cream) · tips per tipe kulit · Play the ritual · Add this ritual
+3D & metode
+Tirai = dua belahan potret model Studio, translateY ±100% ikut scroll. Wajah: Human Portrait Asset Kit V1, tujuh state 1104×1380 yang sudah disejajarkan, ditumpuk dalam satu wrapper 4:5 dan hanya opacity yang dianimasikan; set malam ikut transisi langit. Gambar sintetis, bukan hasil klinis.
+State 1  ·  entry
+Now, try it on you
+Potret model Studio (portrait-studio-entry) dengan ajakan di sisi dinding dan tombol bulat “Open the studio”.
+Copy blur-in · CTA ring
+State 2  ·  tirai
+Curtain opens
+Potret terbelah di tengah: bagian atas naik, bagian bawah turun; Studio terlihat di baliknya.
+Dua belahan foto · scroll-driven
+State 3  ·  Morning
+Morning, step by step
+Langit pagi. Sisi After memakai foto state langkah terakhir (face-cleanse → face-prep → face-treat → face-moisturize), berganti dengan opacity saja; langkah selesai diberi centang.
+Asset Kit V1 · 4:5, opacity only
+State 4  ·  senja
+Day → dusk → night
+Pilih Night: langit berpindah pelan seperti dynamic wallpaper Apple, melewati senja jingga; matahari turun, bulan naik, bintang muncul, cahaya wajah ikut hangat.
+Gradien langit dianimasikan ±2.6 dtk
+State 5  ·  Night
+Night, oily skin
+Malam: face-base-night di sisi Before, face-final-night muncul bertahap di sisi After per langkah. Garis digeser untuk membandingkan. CTA “Add this ritual”.
+Before / after · CTA set
+
+## Transisi 09 → 10
+TRANSISI
+09 → 10
+Studio → Collection
+YANG BERUBAH
+Studio selesai; kartu Collection muncul di ivory.
+PRODUK
+Set dari Studio kembali sebagai empat kartu.
+DURASI / EASE
+Scroll normal.
+FRAME AKHIR · SECTION 09
+SAMBUNGAN · SCROLL 0 → 100% DI ANTARA DUA SECTION
+→  Dari mencoba ke memilih
+Setelah melihat hasil di wajah, pengguna melihat koleksi lengkap.
+FRAME AWAL · SECTION 10
+
+## Section 10 — Collection → Finale
+Section 10  ·  Collection → Finale  ·  pin ±230%
+Collection → Finale — four essentials, back into the ritual
+Tujuan cerita
+Empat kartu lengkung dengan produk 3D; hover mengganti latar dengan gel produknya dan memunculkan tombol bulat “See detail”. Klik kartu: kartu berbalik di tempat dan sisi belakangnya menampilkan komposisi produk. Lalu produk turun ke kemasan dan melayang ke footer.
+Copy (draft, EN)
+“Four essentials, one ritual.” · Gel Cleanser · Essence Toner · Brightening Serum · Barrier Moisturizer · Explore the ritual
+3D & metode
+Hover gel shader per kartu; kartu expand-in-place (lebar 620 / 180); produk 3D mengikuti lebar lengkung; produk turun ke karton; karton melayang ke footer.
+State 1  ·  0–30%
+Four essentials
+Judul + CTA bulat; empat kartu lengkung dengan produk.
+Kartu + hover gel
+State 2  ·  klik kartu
+Card flips to the formula
+Hover: tombol bulat “See detail” mengikuti kursor, di depan produk, warnanya mengikuti produk. Klik: kartu berbalik 3D dan produk hilang; sisi belakang berisi tekstur, komposisi dengan persentase, cara pakai, Add to ritual dan Read the chapter.
+Flip 3D · tanpa pop-up · tanpa tombol close: klik kartu lagi, Esc, klik di luar atau scroll
+State 3  ·  55–80%
+Into the boxes
+Produk masuk kembali ke karton yang terbuka.
+Produk → karton · gradient warna produk mulai muncul di finale · produk ikut karton, tutup rapat sebelum naik ke footer
+State 4  ·  80–100%
+Closed set
+Karton menutup dan mulai melayang ke footer.
+Lift ke footer
+
+## Transisi 10 → 11
+TRANSISI
+10 → 11
+Karton → footer
+YANG BERUBAH
+Karton tertutup melayang naik menjadi elemen footer; gradient menyamping muncul.
+PRODUK
+Empat karton yang sama.
+DURASI / EASE
+Lift ±15% scroll.
+FRAME AKHIR · SECTION 10
+SAMBUNGAN · SCROLL 0 → 100% DI ANTARA DUA SECTION
+→  Melayang ke footer
+Karton finale menjadi dekorasi footer.
+FRAME AWAL · SECTION 11
+
+## Section 11 — Footer
+Section 11  ·  Footer  ·  akhir pin outro  ·  gradient menyamping per produk
+Footer — a floating farewell
+Tujuan cerita
+Karton melayang di atas gradient menyamping rose → amber → mauve → sage. Email besar sebagai penutup; menu ringkas satu baris; kredit wajib.
+Copy (draft, EN)
+“Say hello” · hello@sansbrothers.com · Cleanse · Prep · Treat · Moisturize · About · ©Luma Beauté x SANS BROTHERS · Dribbble · Behance · Instagram · LinkedIn · Contra · disclaimer konsep
+3D & metode
+Karton 3D melayang pelan; newsletter dihapus; link sosial buka tab baru.
+State 1  ·  0–50%
+Floating set
+Empat karton melayang naik di atas gradient lembut.
+Lift + float
+State 2  ·  50–100%
+Footer
+Email besar di tengah, menu ringkas, disclaimer, bar kredit.
+Footer final
+
+## Catatan perubahan — V4.1 → V4.2
+Catatan revisi  ·  08 Des
+Apa yang berubah di V4.2?
+Bagian
+Storyboard V4.1
+Storyboard V4.2
+Morning to night
+Section terpisah: potret berganti malam dan garis waktu 07:00 → 21:30.
+Digabung ke Ritual Studio. Pagi/malam menjadi pilihan di Studio, lengkap dengan langit, cahaya wajah dan langkah yang sesuai.
+Detail produk
+Rencana pop-up saat produk diklik.
+Titik info menempel di botol saat produk diam, dan kartu Collection melebar di tempat. Cerita tidak terputus oleh pop-up.
+Desire sebelum aksi
+Belum ada bagian yang mengajak pengguna membayangkan hasilnya.
+Ritual Studio (seperti referensi coba lipstik): tipe kulit, efek tiap langkah di wajah, before/after, lalu CTA “Add this ritual”.
+Ritme scroll
+Total pin ±2020% (ritual 380, chapter 1060, editorial 260, outro 320).
+Total pin ±1390% (270, 740, 150, 230), sekitar 30% lebih pendek dengan koreografi yang sama.
+Checklist feedback meeting 8 Des: Sans PM — transisi pagi → malam halus seperti dynamic wallpaper ✓ (langit Studio lewat senja), font teks kanan disamakan ✓. Yus — visual cue matahari dan bulan ✓ (ikon + langit), tiga font konsisten per peran ✓. Tri — scroll lebih pendek ✓ (±30%), detail/komposisi produk dibuka dengan klik + animasi ✓ (panel komposisi di tiap chapter, kartu Collection melebar). Zaim — section yang tumpang tindih diganti ✓ (Morning to night → Ritual Studio). Ditunda: emboss, teks SVG, liquid (Zaim); video (belum diputuskan). Wajah Studio masih dummy AI.
