@@ -1,13 +1,13 @@
 # Brief: Luma
 
-Diperbarui: 2026-12-08
+Diperbarui: 2026-12-09
 
 ## Status (≤ 15 baris, diperbarui di setiap gerbang)
-- Fase: F2 Arah (ditunda, D-022)
+- Fase: F2 Arah (dilanjutkan, D-027)
 - Gerbang: [x] G1 Brief & lingkup · [ ] G2 Arah · [ ] G3 Mockup section berat · [ ] G4 Fondasi · [ ] G5 Rilis pertama
 - Production: belum ada
 - Staging: belum ada
-- Fokus minggu ini: D-023 sudah tayang di https://luma-3d-preview.vercel.app; berikutnya bukti Stage 3A dan QA checklist (D-025), lalu gerak cairan (D-024); pengembangan website ditunda (D-022)
+- Fokus minggu ini: F2 Arah dari moodboard, storyboard (alur saja, D-028), dan style guide di Figma; preview 3D fase 1 selesai (D-027): https://luma-3d-preview.vercel.app
 
 ## 1. Tujuan
 - Pembaca utama: calon klien (D-004)
