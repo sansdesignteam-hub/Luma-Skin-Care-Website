@@ -7,7 +7,7 @@ Diperbarui: 2026-12-09
 - Gerbang: [x] G1 Brief & lingkup · [ ] G2 Arah · [ ] G3 Mockup section berat · [ ] G4 Fondasi · [ ] G5 Rilis pertama
 - Production: belum ada
 - Staging: belum ada
-- Fokus minggu ini: F2 Arah, 3 arah visual untuk G2 (D-029 s.d. D-031); Strategy lebih dulu, lalu Visual. Preview 3D fase 1 selesai (D-027): https://luma-3d-preview.vercel.app
+- Fokus minggu ini: F2 putaran 2, gabungan arah B dan C dengan selera acuan pengguna (D-037); logo kaca 3D menunggu pilihan bahan (D-036)
 
 ## 1. Tujuan
 - Pembaca utama: calon klien (D-004)

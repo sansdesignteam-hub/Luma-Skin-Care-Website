@@ -15,4 +15,3 @@ Diperbarui: 2026-12-09
 | Q-13 | Ritual Studio: before/after wajah sintetis bisa terbaca sebagai klaim hasil | Pengguna + Strategy | Saat Ritual Studio dikerjakan | ditunda (D-032) |
 | Q-14 | Token Serum di Figma tertukar: `treat-highlight` harus #906074, `treat-reveal` #946D80, `treat-ink` #70465E (Guidelines V5 hal. 14 dan 21) | Pemilik Figma | G4 | terbuka |
 | Q-15 | Model di foto: semua berhijab (Moodboard Layout V4) atau beragam termasuk berhijab (Brand Guidelines V5 hal. 11) | Pengguna | Section Human moment, G3 | terbuka |
-| Q-16 | Karton Cleanser terbuka dua kali di storyboard (section 02 dan 03), sedangkan Layout V4 menetapkan satu kali unboxing | Strategy + Visual mengusulkan | G2 | terbuka |
