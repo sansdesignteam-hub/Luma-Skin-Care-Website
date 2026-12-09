@@ -7,7 +7,7 @@ Diperbarui: 2026-12-09
 - Gerbang: [x] G1 Brief & lingkup · [ ] G2 Arah · [ ] G3 Mockup section berat · [ ] G4 Fondasi · [ ] G5 Rilis pertama
 - Production: belum ada
 - Staging: belum ada
-- Fokus minggu ini: F2 putaran 2, gabungan arah B dan C dengan selera acuan pengguna (D-037); logo kaca 3D menunggu pilihan bahan (D-036)
+- Fokus minggu ini: F2 putaran 2, gabungan arah B dan C dengan selera acuan pengguna (D-037); logo kaca bening dipilih (D-041), video setelah G2
 
 ## 1. Tujuan
 - Pembaca utama: calon klien (D-004)
