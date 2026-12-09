@@ -39,7 +39,7 @@ node scripts/sheet.mjs <dir> <prefix-frame> <out.png>      # lembar kontak dari 
 
 ## Pilihan teknologi
 
-- **Vite + TypeScript tanpa framework UI.** Halaman ini satu dokumen dengan sedikit keadaan (produk aktif, Intro). Framework UI menambah JS awal tanpa memberi apa-apa di sini; anggaran JS awal 200 KB gzip lebih baik dipakai untuk 3D dan scroll di section berikutnya. Saat ini JS awal ± 35 KB gzip (GSAP ± 28 KB).
+- **Vite + TypeScript tanpa framework UI.** Halaman ini satu dokumen dengan sedikit keadaan (produk aktif, Intro). Framework UI menambah JS awal tanpa memberi apa-apa di sini; anggaran JS awal 200 KB gzip lebih baik dipakai untuk 3D dan scroll di section berikutnya. Saat ini JS awal ± 36 KB gzip (GSAP ± 28 KB).
 - **GSAP** (core) untuk semua gerak (D-034). ScrollTrigger belum dipakai karena Intro dan Hero tidak bergantung pada scroll; dipasang saat section berikutnya membutuhkannya.
 - **Markup awal dirender saat build.** `vite.config.ts` memanggil `src/markup/page.ts`, modul yang sama dengan yang dipakai browser saat berganti produk. HTML awal sudah berisi judul dan gambar Hero (kandidat LCP), jadi tidak menunggu JS.
 - **Glow Hero di Web Worker** (`src/hero/glow-paint.ts`): porting `design/f2/r3/assets/glow.js` dengan dither yang sama; medan dihitung pada grid kasar lalu diinterpolasi, sehingga tidak menambah Total Blocking Time.
@@ -71,23 +71,16 @@ Angka per produk ada di `src/hero/products.ts` (`desk`, `mob`).
 
 ## Mengganti aset sementara
 
-**Render Hero final (3D Designer, `design/3d/hero/manifest.json`).** Format manifest yang diharapkan per produk:
-
-```json
-{ "file": "serum", "width": 1400, "height": 2400, "widths": [700, 1400],
-  "foot": { "x": 700, "y": 2310 }, "productHeightPx": 2100, "heightMm": 120 }
-```
-
-`foot` = titik alas produk (x tengah badan, y alas) dan `productHeightPx` = tinggi produk, dalam piksel gambar sumber. Langkah:
-1. Tambah sumber dan lebar keluaran di `HERO` dalam `scripts/prepare-assets.mjs`, lalu `npm run assets`.
-2. Di `src/hero/products.ts`, ganti `render` produk itu dengan `fromManifest(entri)` dan setel `k` agar tinggi tampil sesuai (k = tinggi tampil yang diinginkan ÷ `productHeightPx`).
-3. Hapus catatan `temp` pada produk itu.
+**Render Hero (3D Designer, `design/3d/hero/` di worktree 3D, 3d@830b190).** Sudah terpasang untuk keempat produk. `npm run assets` menyalin `<produk>-desktop|mobile.{avif,webp}` ke `public/img/hero/<produk>-<lebar>.<ext>`, `<produk>-thumb.*` ke `public/img/thumb/`, dan `manifest.json` ke `src/generated/hero-manifest.json` (lokasi sumber bisa diganti dengan `LUMA_3D` atau `LUMA_HERO`). `src/hero/products.ts` membaca dari manifest:
+- `base_centre_px` (titik alas) dan `product_height_px` berkas desktop → penempatan botol; `ph` per produk = tinggi tampil dalam px desain, jadi resolusi render boleh berubah tanpa mengubah tata letak.
+- thumbnail dok: tinggi tampak (mm) = `product_height_px ÷ px_per_mm_at_axis`, dikali satu skala bersama (`THUMB_PX_PER_MM`) supaya keempatnya berskala fisik sama.
+Render baru dengan nama berkas yang sama cukup dipasang dengan `npm run assets`, lalu `npm run build`.
 
 **Video Intro.** Isi `VIDEO` di `src/intro/media.ts` (contoh ada di komentar). Taruh berkas di `public/video/`. Intro lalu memutar video sebagai ganti still, dengan progres muat, tombol lewati, dan penerbangan logo ke navbar yang sama. Frame akhir harus berlatar Warm Ivory polos di tepi; `mark` adalah posisi logomark di frame akhir.
 
 ## Aset dan sumber
 
 - Font: Marcellus, Instrument Serif italic, Inter (SIL OFL), dari `design/f2/assets/fonts`, di-subset Latin dasar + Latin-1 + tanda baca.
-- Render Cleanser dan Serum: `design/f2/r3/assets/*-low.webp`. Toner dan Moisturizer: `design/f2/assets/render/*-d55.webp` (sementara, kamera setinggi mata).
+- Render Hero dan thumbnail dok keempat produk: render final 3D Designer (D-045, 3d@830b190, kamera rendah elevasi −14°).
 - Logo kaca Intro: still bahan A dari `3d/reports/d036/stills/` (sementara, sampai video datang).
 - Gambar dikelola Git LFS (`.gitattributes`); aktifkan LFS di pengaturan project hosting saat deploy.
