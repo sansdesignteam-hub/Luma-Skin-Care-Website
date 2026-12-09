@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luma F2 putaran 3 · pembanding</title>
+<style>
+  :root { --bg: #F4EEE6; --ink: #2B1C1F; --dim: #6B5257; --line: #D9CCC2; --card: #FFFDF9; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.6 Inter, system-ui, sans-serif; padding: 40px 16px 80px; }
+  main { max-width: 1320px; margin: 0 auto; }
+  h1 { font: 400 34px/1.15 Marcellus, Georgia, serif; margin-bottom: 10px; text-wrap: balance; }
+  h2 { font: 400 24px/1.2 Marcellus, Georgia, serif; margin: 56px 0 6px; }
+  p { max-width: 76ch; color: var(--dim); }
+  p + p { margin-top: 8px; }
+  .g { display: grid; gap: 16px; margin-top: 18px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+  .mix { grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); align-items: start; }
+  figure { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px; min-width: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  figcaption { padding: 10px 4px 2px; font-size: 13.5px; color: var(--dim); }
+  figcaption b { color: var(--ink); font-weight: 600; }
+  a { color: #8A4A5E; }
+  .tag { display: inline-block; font-size: 12px; letter-spacing: .04em; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); margin-right: 6px; color: var(--ink); background: #fff; }
+  .tag.x { background: #F6E3C8; border-color: #E2C08C; }
+  table { border-collapse: collapse; margin-top: 16px; font-size: 14px; background: var(--card); width: 100%; max-width: 900px; }
+  .scroll { overflow-x: auto; }
+  th, td { text-align: left; padding: 8px 12px; border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th { font-weight: 600; }
+  @media (max-width: 720px) { .mix { grid-template-columns: 1fr; } .mix figure:last-child { max-width: 260px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>F2 putaran 3: Hero Malam diperhalus, versi terang, dan botol kamera rendah</h1>
+  <p>D-042. Dua frame terpilih dari putaran 2 adalah Hero Malam (Serum aktif) dan chapter Treat Siang. Halaman ini memuat enam frame baru Hero, pembanding dengan acuan Silea, bukti sebelum dan sesudah untuk cahaya, serta Treat Siang yang tidak diubah. Angka lengkap ada di <a href="../../../reports/d-042-vd/README.md">reports/d-042-vd/README.md</a>.</p>
+  <p>Luma adalah proyek konsep. Semua teks produk berasal dari Label V4 dan strategy-arah.md; tidak ada klaim, angka, atau testimoni.</p>
+
+  <h2>1. Hero Malam, cahaya baru</h2>
+  <p>Cincin ber-blur diganti cahaya yang dihitung per piksel dengan dither: lebar, tanpa tepi, tanpa banding. Botol dirender ulang dari model 3D kita dengan kamera dekat dari bawah (lihat bagian 3).</p>
+  <div class="g mix">
+    <figure><img src="frames/hero-malam-serum.png" alt="Hero Malam r3, Serum aktif, 1440 × 900"><figcaption><b>Malam · Serum aktif · 1440 × 900</b> · <a href="hero/desk.html?p=serum&t=malam">buka HTML</a></figcaption></figure>
+    <figure><img src="frames/hero-malam-serum-mobile.png" alt="Hero Malam r3, Serum aktif, mobile 390 × 844"><figcaption><b>Mobile 390 × 844</b> · <a href="hero/mobile.html?p=serum&t=malam">buka HTML</a></figcaption></figure>
+  </div>
+  <div class="g"><figure><img src="frames/hero-malam-cleanser.png" alt="Hero Malam r3, Cleanser aktif, 1440 × 900"><figcaption><b>Malam · Cleanser aktif · 1440 × 900</b> · <a href="hero/desk.html?p=cleanser&t=malam">buka HTML</a></figcaption></figure></div>
+
+  <h2>2. Hero versi terang</h2>
+  <p>Komposisi, tipografi, dan pemilih produk sama, di atas Warm Ivory. Elemen yang dibuang dari versi gelap: tautan navigasi, lensa tekstur, garis dan titik hotspot, serta daftar bahan. Yang tersisa: logo, Add to ritual, judul, satu paragraf dengan CTA, dan dok pemilih.</p>
+  <div class="g mix">
+    <figure><img src="frames/hero-terang-serum.png" alt="Hero terang r3, Serum aktif, 1440 × 900"><figcaption><b>Terang · Serum aktif · 1440 × 900</b> · <a href="hero/desk.html?p=serum&t=terang">buka HTML</a></figcaption></figure>
+    <figure><img src="frames/hero-terang-serum-mobile.png" alt="Hero terang r3, Serum aktif, mobile 390 × 844"><figcaption><b>Mobile 390 × 844</b> · <a href="hero/mobile.html?p=serum&t=terang">buka HTML</a></figcaption></figure>
+  </div>
+  <div class="g"><figure><img src="frames/hero-terang-cleanser.png" alt="Hero terang r3, Cleanser aktif, 1440 × 900"><figcaption><b>Terang · Cleanser aktif · 1440 × 900</b> · <a href="hero/desk.html?p=cleanser&t=terang">buka HTML</a></figcaption></figure></div>
+
+  <h2>3. Berdampingan dengan Silea</h2>
+  <p>Yang diambil dari Silea: cahaya lebar yang menyapu dari kiri bawah dengan lobus kedua di kanan, botol tegak yang dilihat dari dekat dan dari bawah sehingga bagian atas mengecil dan alasnya terpotong tepi bawah, serta botol yang sedikit diputar sehingga sisi bulatnya terbaca. Botol kita render dari model 3D sendiri, bukan gambar 2D yang dimiringkan.</p>
+  <div class="g g2">
+    <figure><img src="../../references/user/taste-2026-12-09/03-silea-dark-stage.png" alt="Acuan Silea dari pengguna"><figcaption><span class="tag">acuan</span><b>Silea</b> · kiriman pengguna, 736 × 414</figcaption></figure>
+    <figure><img src="frames/hero-malam-serum.png" alt="Hero Malam r3, Serum"><figcaption><span class="tag">r3</span><b>Malam · Serum</b> · kamera: FOV 46°, elevasi −14°, azimut 18°</figcaption></figure>
+    <figure><img src="frames/hero-malam-cleanser.png" alt="Hero Malam r3, Cleanser"><figcaption><span class="tag">r3</span><b>Malam · Cleanser</b> · kamera yang sama</figcaption></figure>
+    <figure><img src="frames/hero-terang-serum.png" alt="Hero terang r3, Serum"><figcaption><span class="tag">r3</span><b>Terang · Serum</b> · render yang sama</figcaption></figure>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Kamera</th><th>FOV tegak</th><th>Elevasi</th><th>Azimut</th><th>Jarak ke sasaran</th></tr>
+    <tr><td>Putaran 2, Serum</td><td>22°</td><td>+6° (dari atas)</td><td>0°</td><td>0,34</td></tr>
+    <tr><td>Putaran 3, Serum</td><td>46°</td><td>−14° (dari bawah)</td><td>18°</td><td>0,18</td></tr>
+    <tr><td>Putaran 2, Cleanser</td><td>22°</td><td>+2°</td><td>0°</td><td>0,45</td></tr>
+    <tr><td>Putaran 3, Cleanser</td><td>46°</td><td>−14°</td><td>18°</td><td>0,25</td></tr>
+  </table></div>
+
+  <h2>4. Tafsir lain kata "miring" (contoh, bukan arah yang dipakai)</h2>
+  <p>Jika yang dimaksud adalah botol condong di bidang layar, hasilnya seperti di bawah. Render dan kameranya sama; botol diputar 8° di layar, setara dengan kamera yang dimiringkan. Saya tidak memakainya karena botol di Silea berdiri tegak.</p>
+  <div class="g g2"><figure><img src="frames/contoh-tafsir-putar-layar.png" alt="Contoh tafsir lain: botol condong 8 derajat di bidang layar"><figcaption><span class="tag x">contoh tafsir</span><b>Condong 8° di bidang layar</b> · <a href="hero/desk.html?p=serum&t=malam&roll=-8">buka HTML</a></figcaption></figure></div>
+
+  <h2>5. Cahaya, sebelum dan sesudah</h2>
+  <p>Potongan kiri bawah 720 × 480 pada ukuran asli, dari frame 1440. Sebelum: busur terbaca sebagai cincin dengan tepi. Sesudah: satu peralihan lebar.</p>
+  <div class="g g2">
+    <figure><img src="frames/glow-sebelum-r2.png" alt="Potongan cahaya Hero Malam putaran 2"><figcaption><span class="tag">sebelum</span><b>Putaran 2</b> · perubahan luminans terbesar dalam 40 px: 61 tingkat</figcaption></figure>
+    <figure><img src="frames/glow-sesudah-r3.png" alt="Potongan cahaya Hero Malam putaran 3"><figcaption><span class="tag">sesudah</span><b>Putaran 3</b> · 30 tingkat dalam 40 px, lompatan antarpiksel paling besar 2</figcaption></figure>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Latar saja, Serum 1440</th><th>Lompatan antarpiksel terbesar</th><th>Pasangan piksel di atas 2 tingkat</th><th>Tepi 40 px (kolom / baris)</th></tr>
+    <tr><td>Putaran 2, 1x</td><td>56,8</td><td>490.405</td><td>59,9 / 61,1</td></tr>
+    <tr><td>Putaran 2, 2x</td><td>58,8</td><td>1.255.499</td><td>61,1 / 62,2</td></tr>
+    <tr><td>Putaran 3 Malam, 1x</td><td>2,0</td><td>0</td><td>29,9 / 15,5</td></tr>
+    <tr><td>Putaran 3 Malam, 2x</td><td>2,0</td><td>0</td><td>30,2 / 15,8</td></tr>
+    <tr><td>Putaran 3 Terang, 1x</td><td>1,9</td><td>0</td><td>5,5 / 4,3</td></tr>
+    <tr><td>Putaran 3 Terang, 2x</td><td>1,7</td><td>0</td><td>5,7 / 4,3</td></tr>
+  </table></div>
+
+  <h2>6. Chapter Treat Siang, terpilih dan tidak diubah</h2>
+  <p>Frame ini dari putaran 2 dan dibiarkan apa adanya sesuai D-042.</p>
+  <div class="g"><figure><img src="../r2/siang/treat.png" alt="Chapter Treat varian Siang dari putaran 2"><figcaption><span class="tag">terpilih</span><b>Treat · Siang · 1440 × 900</b> · <a href="../r2/siang/treat.html">buka HTML</a></figcaption></figure></div>
+</main>
+</body>
+</html>

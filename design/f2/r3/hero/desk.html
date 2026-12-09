@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luma F2 r3 · Hero 1440</title>
+<link rel="stylesheet" href="../../r2/assets/r2.css">
+<link rel="stylesheet" href="hero.css">
+</head>
+<body>
+<!-- Hero r3 (D-042). ?p=serum|cleanser  ?t=malam|terang  ?bg=1 (hanya cahaya latar, untuk pengukuran)  ?roll=-8 (contoh tafsir lain "miring").
+     Cahaya panggung digambar di kanvas (../assets/glow.js) dengan dither, bukan lagi cincin CSS yang dikaburkan. -->
+<div class="frame desk stage" id="f">
+  <canvas class="glowc" id="glow"></canvas>
+
+  <h1 id="h1" aria-label=""></h1>
+  <img class="r prod" id="prod" alt="">
+
+  <header class="nav">
+    <img class="logo" id="logo" alt="Luma Beauté">
+    <nav class="micro only-malam"><a>The ritual</a><a>Collection</a><a>About</a></nav>
+    <a class="pill sm glass" id="add"><span>Add to ritual</span><span class="dot"></span></a>
+  </header>
+
+  <div class="lead">
+    <p class="micro" id="stepLabel"></p>
+    <p class="sub" id="sub"></p>
+    <a class="pill solid" id="cta"><span></span><span class="dot"></span></a>
+  </div>
+
+  <svg class="lines only-malam" id="lines"></svg>
+  <span class="hot only-malam" id="hot"></span>
+  <figure class="lens only-malam" id="lens"><img alt=""></figure>
+  <div class="lensText only-malam">
+    <p class="micro" id="lensLabel"></p>
+    <ul id="keys"></ul>
+  </div>
+
+  <div class="dock glass" id="dock" role="tablist" aria-label="Choose a product"></div>
+</div>
+<script src="../../r2/assets/data.js"></script>
+<script src="../assets/glow.js"></script>
+<script src="hero.js"></script>
+<script>heroDesk();</script>
+</body>
+</html>
