@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luma F2 putaran 2 · pembanding Siang dan Malam</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  /* Halaman pembanding internal (D-037). Bisa dibuka langsung dari berkas, tanpa server. Bukan kode produksi. */
+  :root { --ivory: #F8F1E7; --ink: #3D272B; --ink2: #6B5357; --line: rgba(61,39,43,.16); --card: #FFFAF3; --night: #0B0607; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--ivory); color: var(--ink); font: 400 16px/1.55 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 0 32px; }
+  header.top { padding: 56px 0 28px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: end; }
+  h1 { font: 400 56px/1.02 'Marcellus', serif; letter-spacing: -.02em; }
+  h1 i, h2 i { font-family: 'Instrument Serif', serif; }
+  .top p { color: var(--ink2); max-width: 60ch; }
+  .micro { font: 500 12px/1.35 'Inter', sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--ink2); }
+  .bar { position: sticky; top: 0; z-index: 5; background: rgba(248,241,231,.92); backdrop-filter: blur(10px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; gap: 8px; height: 64px; }
+  .bar button { font: 500 14px/1 'Inter', sans-serif; height: 40px; padding: 0 18px; border-radius: 20px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+  .bar button[aria-pressed=true] { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+  .bar button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .bar .links { margin-left: auto; display: flex; gap: 20px; font-size: 14px; }
+  a { color: inherit; text-underline-offset: 3px; }
+  section { padding: 44px 0 12px; }
+  h2 { font: 400 34px/1.1 'Marcellus', serif; letter-spacing: -.01em; margin: 6px 0 20px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  body[data-show=siang] .pair, body[data-show=malam] .pair { grid-template-columns: 1fr; }
+  body[data-show=siang] .malam, body[data-show=malam] .siang { display: none; }
+  figure { background: var(--card); border-radius: 24px; padding: 12px 12px 0; }
+  figure.malam { background: #1b1114; color: var(--ivory); }
+  figure img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  figure.mob img { width: auto; max-width: 100%; height: 620px; margin: 0 auto; }
+  body[data-show=siang] figure.mob img, body[data-show=malam] figure.mob img { height: 844px; }
+  figcaption { display: flex; gap: 16px; align-items: center; padding: 12px 6px 14px; font-size: 14px; }
+  figcaption b { font: 400 18px/1 'Marcellus', serif; margin-right: auto; }
+  figure.malam figcaption a, figure.malam figcaption b { color: var(--ivory); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .note { background: var(--card); border-radius: 24px; padding: 28px 30px; }
+  .note.malam { background: #1b1114; color: var(--ivory); } .note.malam .micro, .note.malam dt { color: rgba(248,241,231,.8); }
+  .note h3 { font: 400 28px/1.1 'Marcellus', serif; margin: 8px 0 16px; }
+  dl { display: grid; grid-template-columns: 132px 1fr; gap: 0; font-size: 15px; }
+  dt, dd { padding: 11px 0; border-top: 1px solid var(--line); } .note.malam dt, .note.malam dd { border-color: rgba(248,241,231,.18); }
+  dt { font: 500 12px/1.6 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
+  .rec { background: var(--ink); color: var(--ivory); border-radius: 24px; padding: 32px 34px; margin-top: 20px; }
+  .rec .micro { color: rgba(248,241,231,.8); } .rec h3 { font: 400 30px/1.12 'Marcellus', serif; margin: 8px 0 12px; } .rec p { max-width: 86ch; } .rec p + p { margin-top: 10px; }
+  .band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .band a { display: block; background: var(--card); border-radius: 18px; padding: 8px 8px 12px; text-decoration: none; font-size: 13px; }
+  .band img { width: 100%; display: block; border-radius: 12px; margin-bottom: 10px; }
+  footer { padding: 40px 0 64px; color: var(--ink2); font-size: 14px; }
+  @media (max-width: 900px) { header.top, .pair, .cols, .band { grid-template-columns: 1fr; } h1 { font-size: 40px; } .bar .links { display: none; } dl { grid-template-columns: 1fr; } dt { padding-bottom: 0; } dd { border-top: 0; padding-top: 2px; } }
+</style>
+</head>
+<body data-show="both">
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="micro">Luma · F2 putaran 2 · D-037 · usulan, belum disetujui</p>
+      <h1>Gabungan B dan C,<br>dua <i>varian.</i></h1>
+    </div>
+    <p>Dua varian dari bedah selera acuan pengguna (UAAYU, Celesté, Kuawii, Silea). Keduanya memakai render 3D kita untuk produk, teks dari naskah Strategy arah B dan C, dan pemilih empat produk di Hero. Luma adalah konsep portofolio; isi ilustratif. Latar dan tekstur masih gambar AI (D-038).</p>
+  </header>
+</div>
+
+<div class="bar"><div class="wrap">
+  <button type="button" data-v="both" aria-pressed="true">Keduanya</button>
+  <button type="button" data-v="siang" aria-pressed="false">Siang</button>
+  <button type="button" data-v="malam" aria-pressed="false">Malam</button>
+  <nav class="links"><a href="selera.md">Bedah selera</a><a href="kritik.md">Kritik per putaran</a><a href="gerak.md">Catatan gerak</a><a href="teks-baru.md">Teks draf</a></nav>
+</div></div>
+
+<div class="wrap">
+  <section>
+    <p class="micro">Frame 1 dari 4 · 1440×900</p>
+    <h2>Hero, Cleanser aktif</h2>
+    <div class="pair">
+      <figure class="siang"><a href="siang/hero-cleanser.png"><img src="siang/hero-cleanser.png" width="1440" height="900" alt="Varian Siang, Hero dengan Cleanser aktif: panel blush, botol Cleanser besar di kanan panel, judul Start with the gel, empat chip pemilih, kartu tekstur gel, kartu How to use, kartu Next"></a>
+        <figcaption><b>Siang</b><a href="siang/hero.html?p=cleanser">Sumber HTML</a><a href="banding/siang-hero-cleanser--kuawii.jpg">Banding Kuawii</a></figcaption></figure>
+      <figure class="malam"><a href="malam/hero-cleanser.png"><img src="malam/hero-cleanser.png" width="1440" height="900" alt="Varian Malam, Hero dengan Cleanser aktif: panggung gelap, botol Cleanser membelah judul kapital START WITH THE GEL, cincin cahaya rose, lensa tekstur, dok pemilih"></a>
+        <figcaption><b>Malam</b><a href="malam/hero.html?p=cleanser">Sumber HTML</a><a href="banding/malam-hero-cleanser--silea.jpg">Banding Silea</a></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <p class="micro">Frame 2 dari 4 · 1440×900 · komposisi sama, data berganti</p>
+    <h2>Hero, Serum aktif</h2>
+    <div class="pair">
+      <figure class="siang"><a href="siang/hero-serum.png"><img src="siang/hero-serum.png" width="1440" height="900" alt="Varian Siang, Hero dengan Serum aktif: panel mauve, botol Serum, judul A dropper, a few drops, chip Serum aktif"></a>
+        <figcaption><b>Siang</b><a href="siang/hero.html?p=serum">Sumber HTML</a><a href="banding/siang-hero-serum--celeste.jpg">Banding Celesté</a></figcaption></figure>
+      <figure class="malam"><a href="malam/hero-serum.png"><img src="malam/hero-serum.png" width="1440" height="900" alt="Varian Malam, Hero dengan Serum aktif: cahaya plum, botol Serum membelah judul ONE DROP, HELD TO THE LIGHT, segmen Serum aktif di dok"></a>
+        <figcaption><b>Malam</b><a href="malam/hero.html?p=serum">Sumber HTML</a><a href="banding/malam-hero-serum--silea.jpg">Banding Silea</a></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <p class="micro">Frame 3 dari 4 · 390×844 · disusun ulang</p>
+    <h2>Hero mobile, Cleanser aktif</h2>
+    <div class="pair">
+      <figure class="siang mob"><a href="siang/hero-mobile.png"><img src="siang/hero-mobile.png" width="390" height="844" alt="Varian Siang mobile: panel produk dengan pemilih di dasarnya, tombol penuh, dua kartu mengintip di lipatan"></a>
+        <figcaption><b>Siang</b><a href="siang/hero-mobile.html?p=cleanser">Sumber HTML</a><a href="banding/siang-hero-mobile--celeste.jpg">Banding Celesté</a></figcaption></figure>
+      <figure class="malam mob"><a href="malam/hero-mobile.png"><img src="malam/hero-mobile.png" width="390" height="844" alt="Varian Malam mobile: judul empat baris di kiri, botol naik dari kanan, lensa tekstur, dok empat nomor, tombol penuh"></a>
+        <figcaption><b>Malam</b><a href="malam/hero-mobile.html?p=cleanser">Sumber HTML</a><a href="banding/malam-hero-mobile--silea.jpg">Banding Silea</a></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <p class="micro">Frame 4 dari 4 · 1440×900 · tekstur (B) dan kaca (C) menyatu</p>
+    <h2>Chapter Treat</h2>
+    <div class="pair">
+      <figure class="siang"><a href="siang/treat.png"><img src="siang/treat.png" width="1440" height="900" alt="Varian Siang, chapter Treat: botol Serum berdiri di depan tekstur serumnya, kartu rak empat produk pada skala sama, kartu tetes, daftar tiga bahan"></a>
+        <figcaption><b>Siang</b><a href="siang/treat.html">Sumber HTML</a></figcaption></figure>
+      <figure class="malam"><a href="malam/treat.png"><img src="malam/treat.png" width="1440" height="900" alt="Varian Malam, chapter Treat: botol Serum membelah judul THREE INGREDIENTS, ONE DROP, daftar tiga bahan bergaris, panel kaca berisi tetes serum"></a>
+        <figcaption><b>Malam</b><a href="malam/treat.html">Sumber HTML</a></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <p class="micro">Ringkasan per varian</p>
+    <h2>Apa bedanya</h2>
+    <div class="cols">
+      <div class="note siang">
+        <p class="micro">Acuan: UAAYU, Celesté, Kuawii</p>
+        <h3>Siang: bento terang</h3>
+        <dl>
+          <dt>Gagasan</dt><dd>Kanvas Warm Ivory dengan panel membulat. Satu warna produk per keadaan; garis putus menyeberang dari botol kaca (C) ke kartu teksturnya (B).</dd>
+          <dt>Judul</dt><dd>Marcellus huruf kecil 106–122 px, satu kata Instrument Serif italic.</dd>
+          <dt>Pemilih</dt><dd>Empat chip bernomor di dasar panel, yang aktif Espresso; kartu "Next" menunjukkan produk berikutnya.</dd>
+          <dt>Kuat</dt><dd>Paling dekat dengan tiga dari empat acuan; paling mudah dibaca; kartu memberi tempat bagi isi label (bahan, cara pakai).</dd>
+          <dt>Lemah</dt><dd>Lebih umum; bento adalah pola yang sedang ramai. Kurang imersif untuk Intro kaca.</dd>
+          <dt>Gerak</dt><dd>Warna panel melebur, botol turun dan naik dari tepi bawah, kartu berganti berurutan.</dd>
+        </dl>
+      </div>
+      <div class="note malam">
+        <p class="micro">Acuan: Silea</p>
+        <h3>Malam: panggung gelap</h3>
+        <dl>
+          <dt>Gagasan</dt><dd>Satu botol kaca (C) di panggung gelap, diterangi cincin cahaya berwarna produk; lensa makro memperlihatkan formulanya (B).</dd>
+          <dt>Judul</dt><dd>Marcellus kapital 130–184 px, dibelah botol di spasi kata; tiap kata tetap terbaca.</dd>
+          <dt>Pemilih</dt><dd>Dok kaca gelap di bawah: empat langkah, yang aktif melebar; panah kiri dan kanan.</dd>
+          <dt>Kuat</dt><dd>Paling khas dan paling imersif; menyambung langsung dengan Intro logo kaca (D-035); kaca dan warna produk tampil paling kuat.</dd>
+          <dt>Lemah</dt><dd>Botol belum diterangi panggungnya (render studio); cahaya blur besar belum diuji di HP; sebelas section gelap bisa melelahkan.</dd>
+          <dt>Gerak</dt><dd>Cahaya meredup dan berganti warna, botol tenggelam dan naik, judul masuk dari kiri dan kanan.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="rec">
+      <p class="micro">Rekomendasi Visual (usulan P-VD-4, bukan keputusan)</p>
+      <h3>Malam untuk Intro, Hero, dan chapter produk; Siang untuk section isi.</h3>
+      <p>Malam memberi kesan pertama yang paling kuat, paling dekat dengan acuan Silea, dan menyatu dengan Intro logo kaca. Siang lebih baik untuk section yang banyak isinya (Four boxes, Collection, Human moment) karena kartu memberi tempat bagi fakta label.</p>
+      <p>Jika pengguna ingin satu varian saja, saya memilih Malam. Syaratnya: render botol dengan cahaya belakang dari 3D Designer, dan uji biaya blur di HP sebelum G3.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="micro">Berdampingan dengan acuan, sama tinggi</p>
+    <h2>Banding</h2>
+    <div class="band">
+      <a href="banding/siang-hero-cleanser--kuawii.jpg"><img src="banding/siang-hero-cleanser--kuawii.jpg" alt="Siang Hero Cleanser di samping acuan Kuawii">Siang, Cleanser ↔ Kuawii</a>
+      <a href="banding/siang-hero-serum--celeste.jpg"><img src="banding/siang-hero-serum--celeste.jpg" alt="Siang Hero Serum di samping acuan Celesté">Siang, Serum ↔ Celesté</a>
+      <a href="banding/siang-hero-mobile--celeste.jpg"><img src="banding/siang-hero-mobile--celeste.jpg" alt="Siang mobile di samping acuan Celesté">Siang, mobile ↔ Celesté</a>
+      <a href="banding/malam-hero-cleanser--silea.jpg"><img src="banding/malam-hero-cleanser--silea.jpg" alt="Malam Hero Cleanser di samping acuan Silea">Malam, Cleanser ↔ Silea</a>
+      <a href="banding/malam-hero-serum--silea.jpg"><img src="banding/malam-hero-serum--silea.jpg" alt="Malam Hero Serum di samping acuan Silea">Malam, Serum ↔ Silea</a>
+      <a href="banding/malam-hero-mobile--silea.jpg"><img src="banding/malam-hero-mobile--silea.jpg" alt="Malam mobile di samping acuan Silea">Malam, mobile ↔ Silea</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Pembanding dengan UAAYU dibuat tetapi tidak disimpan di repo (screenshot Dribbble). Laporan lengkap: <code>reports/d037-vd/README.md</code>. Putaran 1: <a href="../index.html">design/f2/index.html</a>.</p>
+  </footer>
+</div>
+<script>
+  // Tombol filter varian. Pilihan diingat per tab bila penyimpanan tersedia; halaman tetap bekerja tanpanya.
+  const btns = [...document.querySelectorAll('.bar button')];
+  const set = v => { document.body.dataset.show = v; btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); try { sessionStorage.setItem('r2-show', v); } catch (e) {} };
+  btns.forEach(b => b.addEventListener('click', () => set(b.dataset.v)));
+  try { const v = sessionStorage.getItem('r2-show'); if (v) set(v); } catch (e) {}
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luma F2 r2 · Malam · Hero 1440</title>
+<link rel="stylesheet" href="../assets/r2.css">
+<link rel="stylesheet" href="malam.css">
+</head>
+<body>
+<!-- Varian Malam: panggung gelap, satu sumber cahaya berwarna produk, judul Marcellus kapital yang dibelah botol.
+     Buka dengan ?p=cleanser atau ?p=serum; komposisi sama, data berganti. -->
+<div class="frame desk stage" id="f">
+  <div class="glow"></div><div class="glow g2"></div><div class="grain"></div>
+
+  <h1 id="h1" aria-label=""></h1>
+  <img class="r prod" id="prod" alt="">
+
+  <header class="nav">
+    <img class="logo" src="../../assets/logo-ivory.svg" alt="Luma Beauté">
+    <nav class="micro"><a>The ritual</a><a>Collection</a><a>About</a></nav>
+    <a class="pill sm glass" id="add"><span>Add to ritual</span><span class="dot"></span></a>
+  </header>
+
+  <div class="lead">
+    <p class="micro" id="stepLabel"></p>
+    <p class="sub" id="sub"></p>
+    <a class="pill solid" id="cta"><span></span><span class="dot"></span></a>
+  </div>
+
+  <svg class="lines" id="lines"></svg>
+  <span class="hot" id="hot"></span>
+  <figure class="lens" id="lens"><img alt=""></figure>
+  <div class="lensText">
+    <p class="micro" id="lensLabel"></p>
+    <ul id="keys"></ul>
+  </div>
+
+  <div class="dock glass" id="dock" role="tablist" aria-label="Choose a product"></div>
+</div>
+<script src="../assets/data.js"></script>
+<script src="malam.js"></script>
+<script>heroDesk();</script>
+</body>
+</html>
