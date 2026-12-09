@@ -5,7 +5,7 @@ Keluaran: `design/f2/strategy-arah.md` (bagian 1 s.d. 4), `context/copy.md` (hea
 ## Yang dicek
 - **Label V4 vs brief (D-031):** keempat `*-360-V4-Editable.svg` dibaca. Bahan utama, cara pakai, dan penanda "Daily Ritual 01 s.d. 04 · Morning & Evening" sama dengan brief. Tidak ada beda bahan; tidak ada koreksi.
 - **Beda storyboard vs label (label menang, tidak dipakai):** Ritual Studio menulis serum "night only", label serum "Morning & Evening" dan menyebut sunscreen di siang hari; "Two pumps, sixty seconds", "72h", "pH 5.5", "rice water", "no added fragrance", "3 drops a night", dan semua persentase tidak ada di label; storyboard menyebut "Ceramide NP 1%", label hanya "Ceramide Complex".
-- **Urutan 10 section** dicocokkan dengan Storyboard V4.2 tanpa Intro dan Ritual Studio (D-032); tidak ada section digabung, dihapus, atau ditambah.
+- **Urutan 11 section** (Intro + 10, D-035) dicocokkan dengan Storyboard V4.2 tanpa Ritual Studio (D-032); tidak ada section digabung, dihapus, atau ditambah.
 - **Tekstur formula** keempat produk ada di `06-Formula-Texture` (satu gambar per produk; moisturizer dilihat langsung, berupa krim). Dasar pemilihan kata "cream" di Arah B.
 - **Jumlah kata:** headline Hero 4, 4, 6 (maks. 6); subteks 11, 17, 13 (maks. 18); dihitung dengan skrip.
 - **Pola copy:** tidak ada em dash, "bukan X, tapi Y", tiga kata sifat berderet, atau kata elevate/unlock/transform/journey/glow di copy usulan. Skill `antislop` dipakai hanya untuk aturan copy (tidak ada UI yang dibuat).
@@ -29,3 +29,20 @@ Keluaran: `design/f2/strategy-arah.md` (bagian 1 s.d. 4), `context/copy.md` (hea
 - Uji "pembaca asing" saya lakukan sendiri tanpa pembaca lain; B dan A hanya "lulus bersyarat".
 - Kalimat tugas satu baris di section Four boxes belum ditulis (copy penuh setelah G2); hanya disyaratkan berasal dari teks "About the Product" label.
 - Bahasa copy belum diuji dengan penutur asli bahasa Inggris.
+
+## Putaran 2 (review PM)
+Perubahan pada bagian 2 `strategy-arah.md`, `context/copy.md`, dan laporan ini:
+- **Headline A dan B tidak lagi kembar:** hanya A yang berbentuk daftar. B menjadi "Start with the gel."; daftar gel, essence, serum, cream pindah ke subteks.
+- **C diganti** dari "Pagi dan malam" ke **Kaca** ("Four colors, kept in glass."). Dasarnya terlihat pada master produk yang saya buka (Cleanser, Toner, Serum, Moisturizer): keempatnya kaca frosted berwarna dengan tutup rose-gold. "Pagi dan malam" pindah menjadi catatan untuk Ritual Studio di akhir `strategy-arah.md`.
+- **Treat:** tiap arah punya judul utama dan cadangan; instruksi datar pindah ke kalimat isi. A "Then, a few drops." / "The third step is a few drops."; B "One drop, held to the light." / "Three ingredients, one drop."; C "The smallest bottle on the shelf." / "A dropper, a few drops."
+- **Frame kunci Hero** ditambahkan per arah (A angka 01 sampai 04 dan urutan, B makro gel, C empat benda kaca berwarna).
+- **Rekomendasi tetap B**, dengan cadangan visual C dan cadangan copy A.
+- **Intro (D-035)** ditambahkan sebagai baris 0 peta alur, tanpa copy dan tanpa headline; alur menjadi 11 section.
+- Jumlah kata dihitung ulang: Hero 4, 4, 5 (maks. 6); subteks 11, 16, 17 (maks. 18). Tidak ada em dash.
+
+Belum terbukti (tambahan putaran 2):
+- Asal-usul gambar `06-Formula-Texture` (fotorealistis, kemungkinan AI) belum diperiksa; menentukan risiko arah B.
+- Headline C bergantung pada render yang memperlihatkan keempat warna kaca; fisik kemasan belum divalidasi (Q-5, Q-7).
+- Perilaku anchor CTA C ("See the four bottles", ke Collection) pada layout berpin.
+- Video Intro kaca terhadap anggaran performa; bahan logo di storyboard (Champagne satin) berbeda dari D-035 (kaca).
+- Judul Treat B utama lemah sebagai judul tunggal; lulus hanya sebagai pasangan dengan kalimat isi.
