@@ -3,11 +3,11 @@
 Diperbarui: 2026-12-09
 
 ## Status (≤ 15 baris, diperbarui di setiap gerbang)
-- Fase: F2 Arah (dilanjutkan, D-027)
-- Gerbang: [x] G1 Brief & lingkup · [ ] G2 Arah · [ ] G3 Mockup section berat · [ ] G4 Fondasi · [ ] G5 Rilis pertama
+- Fase: F5 Build Intro + Hero (D-045, tanpa G3); section lain masuk F3
+- Gerbang: [x] G1 Brief & lingkup · [x] G2 Arah (D-043) · [ ] G3 Mockup section berat · [ ] G4 Fondasi · [ ] G5 Rilis pertama
 - Production: belum ada
 - Staging: belum ada
-- Fokus minggu ini: F2 putaran 2, gabungan arah B dan C dengan selera acuan pengguna (D-037); logo kaca bening dipilih (D-041), video setelah G2
+- Fokus minggu ini: Developer membangun fondasi web, Intro, dan Hero; 3D menyiapkan video logo kaca dan render Hero; Strategy melengkapi copy Hero
 
 ## 1. Tujuan
 - Pembaca utama: calon klien (D-004)
