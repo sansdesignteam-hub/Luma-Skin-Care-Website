@@ -35,6 +35,15 @@ if (existsSync(path.join(HERO_DIR, 'manifest.json'))) {
   await writeFile(path.join(ROOT, 'src/generated/hero-manifest.json'), JSON.stringify(hm, null, 2) + '\n');
 } else console.warn('Manifest Hero tidak ditemukan di', HERO_DIR, '— lewati (pakai yang sudah ada di public/img).');
 
+// Video Intro (3d@7ee9157, design/3d/intro/video/): disalin apa adanya ke public/video/. Dipasang di src/intro/media.ts (VIDEO).
+const VIDEO_DIR = process.env.LUMA_INTRO_VIDEO || path.join(LUMA3D, 'design/3d/intro/video');
+if (existsSync(VIDEO_DIR)) {
+  await mkdir(path.join(ROOT, 'public/video'), { recursive: true });
+  for (const f of ['intro-desktop-av1.mp4', 'intro-desktop-h264.mp4', 'intro-mobile-av1.mp4', 'intro-mobile-h264.mp4',
+    'poster-desktop-first.avif', 'poster-mobile-first.avif'])
+    await copyFile(path.join(VIDEO_DIR, f), path.join(ROOT, 'public/video', f));
+} else console.warn('Video Intro tidak ditemukan di', VIDEO_DIR, '— lewati.');
+
 // Intro: potong ke logomark + ruang, samakan warna latar dengan token (Espresso #3D272B, Warm Ivory #F8F1E7).
 // Logomark di still espresso: bbox [391,314,1633,1689] dari 2000 px (diukur dari selisih terhadap warna latar).
 const CROP = { left: 250, top: 180, width: 1520, height: 1640 };

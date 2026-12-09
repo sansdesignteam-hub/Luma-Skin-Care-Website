@@ -1,150 +1,164 @@
 [
   {
     "run": "desktop-1",
-    "url": "http://localhost:4173/",
-    "perf": 99,
-    "a11y": 100,
-    "bp": 100,
-    "fcp_ms": 378.7512,
-    "lcp_ms": 434.75120000000004,
-    "tbt_ms": 20.5,
-    "cls": 0,
-    "si_ms": 1329.725036297285,
-    "lcp_element": null,
-    "long_tasks": [
-      {
-        "url": "http://localhost:4173/",
-        "duration": 91
-      }
-    ]
-  },
-  {
-    "run": "desktop-2",
-    "url": "http://localhost:4173/",
+    "url": "http://localhost:4174/",
     "perf": 100,
     "a11y": 100,
     "bp": 100,
-    "fcp_ms": 212.9216,
-    "lcp_ms": 372.9216,
+    "fcp_ms": 208.70100000000002,
+    "lcp_ms": 348.701,
     "tbt_ms": 0,
     "cls": 0,
-    "si_ms": 1023.6524762238428,
-    "lcp_element": null,
+    "si_ms": 1104.6103500013453,
+    "lcp_element": "<img src=\"http://localhost:4174/img/hero/serum-443.avif\" srcset=\"/img/hero/serum-443.webp ",
+    "video_requests": [
+      {
+        "url": "poster-desktop-first.avif",
+        "kb": 3
+      },
+      {
+        "url": "intro-desktop-av1.mp4",
+        "kb": 255
+      }
+    ],
+    "long_tasks": []
+  },
+  {
+    "run": "desktop-2",
+    "url": "http://localhost:4174/",
+    "perf": 99,
+    "a11y": 100,
+    "bp": 100,
+    "fcp_ms": 331.4285,
+    "lcp_ms": 372.9285,
+    "tbt_ms": 0,
+    "cls": 0,
+    "si_ms": 1336.7535922001246,
+    "lcp_element": "<img src=\"http://localhost:4174/img/hero/serum-443.avif\" srcset=\"/img/hero/serum-443.webp ",
+    "video_requests": [
+      {
+        "url": "poster-desktop-first.avif",
+        "kb": 3
+      },
+      {
+        "url": "intro-desktop-av1.mp4",
+        "kb": 255
+      }
+    ],
     "long_tasks": []
   },
   {
     "run": "desktop-3",
-    "url": "http://localhost:4173/",
-    "perf": 100,
+    "url": "http://localhost:4174/",
+    "perf": 99,
     "a11y": 100,
     "bp": 100,
-    "fcp_ms": 211.73860000000002,
-    "lcp_ms": 371.7386,
+    "fcp_ms": 304.7172,
+    "lcp_ms": 355.71719999999993,
     "tbt_ms": 0,
     "cls": 0,
-    "si_ms": 1025.0424545302992,
-    "lcp_element": null,
+    "si_ms": 1349.9885118624043,
+    "lcp_element": "<img src=\"http://localhost:4174/img/hero/serum-443.avif\" srcset=\"/img/hero/serum-443.webp ",
+    "video_requests": [
+      {
+        "url": "poster-desktop-first.avif",
+        "kb": 3
+      },
+      {
+        "url": "intro-desktop-av1.mp4",
+        "kb": 255
+      }
+    ],
     "long_tasks": []
   },
   {
     "run": "mobile-1",
-    "url": "http://localhost:4173/",
-    "perf": 94,
+    "url": "http://localhost:4174/",
+    "perf": 99,
     "a11y": 100,
     "bp": 100,
-    "fcp_ms": 766.96,
-    "lcp_ms": 1441.96,
-    "tbt_ms": 290,
+    "fcp_ms": 758.3961999999999,
+    "lcp_ms": 1358.3962,
+    "tbt_ms": 26,
     "cls": 0,
-    "si_ms": 2820.1807793592866,
-    "lcp_element": null,
+    "si_ms": 3260.8353335650186,
+    "lcp_element": "<img src=\"http://localhost:4174/img/hero/serum-443.avif\" srcset=\"/img/hero/serum-443.webp ",
+    "video_requests": [
+      {
+        "url": "poster-mobile-first.avif",
+        "kb": 3
+      },
+      {
+        "url": "intro-mobile-av1.mp4",
+        "kb": 251
+      }
+    ],
     "long_tasks": [
       {
         "url": "Unattributable",
-        "duration": 254
-      },
-      {
-        "url": "http://localhost:4173/assets/index-yjyHtUiB.js",
-        "duration": 164
+        "duration": 76
       },
       {
         "url": "Unattributable",
-        "duration": 67
+        "duration": 65
       },
       {
         "url": "Unattributable",
-        "duration": 67
-      },
-      {
-        "url": "http://localhost:4173/",
-        "duration": 66
-      },
-      {
-        "url": "http://localhost:4173/",
-        "duration": 62
+        "duration": 63
       }
     ]
   },
   {
     "run": "mobile-2",
-    "url": "http://localhost:4173/",
+    "url": "http://localhost:4174/",
     "perf": 100,
     "a11y": 100,
     "bp": 100,
-    "fcp_ms": 764.9087,
-    "lcp_ms": 1439.9087,
-    "tbt_ms": 34.04565000000002,
+    "fcp_ms": 761.9275,
+    "lcp_ms": 1361.9275,
+    "tbt_ms": 0,
     "cls": 0,
-    "si_ms": 2462.266174005414,
-    "lcp_element": null,
+    "si_ms": 2778.8423200000384,
+    "lcp_element": "<img src=\"http://localhost:4174/img/hero/serum-443.avif\" srcset=\"/img/hero/serum-443.webp ",
+    "video_requests": [
+      {
+        "url": "poster-mobile-first.avif",
+        "kb": 3
+      },
+      {
+        "url": "intro-mobile-av1.mp4",
+        "kb": 251
+      }
+    ],
     "long_tasks": [
       {
         "url": "Unattributable",
-        "duration": 120
-      },
-      {
-        "url": "http://localhost:4173/assets/index-yjyHtUiB.js",
-        "duration": 73
-      },
-      {
-        "url": "Unattributable",
-        "duration": 68
+        "duration": 105
       }
     ]
   },
   {
     "run": "mobile-3",
-    "url": "http://localhost:4173/",
+    "url": "http://localhost:4174/",
     "perf": 99,
     "a11y": 100,
     "bp": 100,
-    "fcp_ms": 765.0899,
-    "lcp_ms": 1440.0899,
-    "tbt_ms": 72,
+    "fcp_ms": 755.8774000000001,
+    "lcp_ms": 1355.8774,
+    "tbt_ms": 0,
     "cls": 0,
-    "si_ms": 2796.3815643997077,
-    "lcp_element": null,
-    "long_tasks": [
+    "si_ms": 3029.2476920003064,
+    "lcp_element": "<img src=\"http://localhost:4174/img/hero/serum-443.avif\" srcset=\"/img/hero/serum-443.webp ",
+    "video_requests": [
       {
-        "url": "Unattributable",
-        "duration": 108
+        "url": "poster-mobile-first.avif",
+        "kb": 3
       },
       {
-        "url": "Unattributable",
-        "duration": 101
-      },
-      {
-        "url": "Unattributable",
-        "duration": 90
-      },
-      {
-        "url": "http://localhost:4173/",
-        "duration": 78
-      },
-      {
-        "url": "http://localhost:4173/",
-        "duration": 57
+        "url": "intro-mobile-av1.mp4",
+        "kb": 251
       }
-    ]
+    ],
+    "long_tasks": []
   }
 ]

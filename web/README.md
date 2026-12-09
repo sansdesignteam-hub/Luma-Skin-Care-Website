@@ -27,6 +27,8 @@ scripts/lighthouse-median.sh "http://localhost:4173/?intro=0"  # Intro dilewati
 
 Butuh `npx lighthouse`, Chrome, dan `jq`. Skrip mencetak median 3 run untuk mobile dan desktop.
 
+Bila port 4173 sudah dipakai worktree lain, jalankan `npx vite preview --port 4174 --strictPort` dan ganti port di URL. Skrip `shots.mjs`, `keys.mjs`, dan `intro-video.mjs` membaca variabel `BASE` (mis. `BASE=http://localhost:4174/`).
+
 ## Bukti visual
 
 ```sh
@@ -54,7 +56,7 @@ src/markup/                markup HTML (logo, navbar, Hero, Intro, penanda secti
 src/hero/products.ts       data empat produk: copy, tata letak desktop/mobile, render, warna glow
 src/hero/hero.ts           pergantian produk (klik, panah, keyboard, geser) dan angka gerak (MOTION)
 src/hero/glow*.ts          cahaya panggung ber-dither (worker)
-src/intro/media.ts         titik pemasangan video Intro dan waktu koreografi (TIMING)
+src/intro/media.ts         video Intro (VIDEO, VIDEO_TIMING) dan waktu koreografi still (TIMING)
 src/intro/intro.ts         Intro: progres muat, lewati, terbang ke logo navbar
 src/styles/                token (style guide + koreksi Q-14), dasar, navbar, Hero, Intro
 public/fonts/              font subset (scripts/subset-fonts.sh, scripts/fallback-metrics.py)
@@ -76,11 +78,16 @@ Angka per produk ada di `src/hero/products.ts` (`desk`, `mob`).
 - thumbnail dok: tinggi tampak (mm) = `product_height_px ÷ px_per_mm_at_axis`, dikali satu skala bersama (`THUMB_PX_PER_MM`) supaya keempatnya berskala fisik sama.
 Render baru dengan nama berkas yang sama cukup dipasang dengan `npm run assets`, lalu `npm run build`.
 
-**Video Intro.** Isi `VIDEO` di `src/intro/media.ts` (contoh ada di komentar). Taruh berkas di `public/video/`. Intro lalu memutar video sebagai ganti still, dengan progres muat, tombol lewati, dan penerbangan logo ke navbar yang sama. Frame akhir harus berlatar Warm Ivory polos di tepi; `mark` adalah posisi logomark di frame akhir.
+**Video Intro (3D Designer, 3d@7ee9157, `design/3d/intro/video/`).** Sudah terpasang. `npm run assets` menyalin video dan poster frame pertama ke `public/video/`; konfigurasinya `VIDEO` dan `VIDEO_TIMING` di `src/intro/media.ts`.
+- Skrip sebaris di akhir `<body>` (dari `src/markup/page.ts`) membuat `<video>` hanya bila Intro aktif: versi HP (1080×1920) untuk layar potret, desktop (1920×1080) selain itu; AV1 lebih dulu, H.264 sebagai cadangan; poster frame pertama. Kunjungan ulang, `?intro=0`, dan reduced motion tidak mengunduh video.
+- `intro.ts` membaca waktu video: pada 1,3 dtk tombol lewati dan progres berganti gelap; pada 2,1 dtk (frame sudah diam) dan bila aset Hero siap, tepi frame di-mask ke sekitar logo (`mark`) lalu lapisan video mengecil ke logomark navbar.
+- Video tidak mulai dalam 1,6 dtk, macet 1,2 dtk, atau gagal dimuat: Intro dilewati dan Hero langsung tampil.
+- `VIDEO = null` mengembalikan koreografi still (cadangan, aset `public/img/intro/`).
+- Cek: `node scripts/intro-video.mjs` (sumber yang diputar, waktu, elemen LCP, unduhan saat Intro tidak tampil, cadangan H.264, video gagal).
 
 ## Aset dan sumber
 
 - Font: Marcellus, Instrument Serif italic, Inter (SIL OFL), dari `design/f2/assets/fonts`, di-subset Latin dasar + Latin-1 + tanda baca.
 - Render Hero dan thumbnail dok keempat produk: render final 3D Designer (D-045, 3d@830b190, kamera rendah elevasi −14°).
-- Logo kaca Intro: still bahan A dari `3d/reports/d036/stills/` (sementara, sampai video datang).
+- Logo kaca Intro: video 3D Designer (3d@7ee9157), 2,8 dtk, 30 fps. Still bahan A dari `3d/reports/d036/stills/` tetap ada sebagai cadangan.
 - Gambar dikelola Git LFS (`.gitattributes`); aktifkan LFS di pengaturan project hosting saat deploy.

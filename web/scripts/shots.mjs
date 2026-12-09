@@ -41,11 +41,12 @@ for (const vp of VPS) {
   if (!only || only === 'intro') {
     const p = await page(vp);
     await p.goto(BASE + '?intro=1', { waitUntil: 'domcontentloaded' });
-    await wait(450);
+    // waktu sejak domcontentloaded: video logo berputar (± 0,7 s), frame diam di Warm Ivory sebelum terbang (± 2,1 s), logo terbang (± 2,6 s)
+    await wait(700);
     await p.screenshot({ path: `${OUT}/intro-awal-${tag(vp)}.png` });
-    await wait(650);
+    await wait(1400);
     await p.screenshot({ path: `${OUT}/intro-tengah-${tag(vp)}.png` });
-    await wait(450);
+    await wait(500);
     await p.screenshot({ path: `${OUT}/intro-akhir-${tag(vp)}.png` });
     await p.close();
   }
@@ -67,7 +68,7 @@ for (const vp of VPS.filter(v => v.w === 1440 || v.w === 390)) {
   if (!only || only === 'frames') {
     const p = await page(vp);
     await p.goto('about:blank');
-    const stop = await screencast(p, `frames-intro-${tag(vp)}`, 3200);
+    const stop = await screencast(p, `frames-intro-${tag(vp)}`, 4200);
     await p.goto(BASE + '?intro=1', { waitUntil: 'domcontentloaded' });
     console.log('intro frames', tag(vp), await stop());
     await p.close();

@@ -1,0 +1,9 @@
+1440x900 ?intro=1  sumber=intro-desktop-av1.mp4  mulai=193ms  lit=1505ms  selesai=3665ms  LCP=IMG. serum-443.avif 116ms  unduhan video=poster-desktop-first.avif,intro-desktop-av1.mp4
+1280x800 ?intro=1  sumber=intro-desktop-av1.mp4  mulai=178ms  lit=1474ms  selesai=3623ms  LCP=IMG. serum-443.avif 136ms  unduhan video=poster-desktop-first.avif,intro-desktop-av1.mp4
+768x1024 ?intro=1  sumber=intro-mobile-av1.mp4  mulai=115ms  lit=1426ms  selesai=3531ms  LCP=IMG. serum-739.avif 84ms  unduhan video=poster-mobile-first.avif,intro-mobile-av1.mp4
+390x844 ?intro=1  sumber=intro-mobile-av1.mp4  mulai=129ms  lit=1429ms  selesai=3538ms  LCP=IMG. serum-443.avif 60ms  unduhan video=poster-mobile-first.avif,intro-mobile-av1.mp4
+375x667 ?intro=1  sumber=intro-mobile-av1.mp4  mulai=129ms  lit=1443ms  selesai=3537ms  LCP=IMG. serum-443.avif 56ms  unduhan video=poster-mobile-first.avif,intro-mobile-av1.mp4
+1440x900 ?intro=0  sumber=-  mulai=-ms  lit=-ms  selesai=16ms  LCP=IMG. serum-443.avif 36ms  unduhan video=tidak ada
+390x844  reduced  sumber=-  mulai=-ms  lit=-ms  selesai=16ms  LCP=IMG. serum-443.avif 88ms  unduhan video=tidak ada
+1440x900 ?intro=1 blokir /-av1\.mp4/  sumber=intro-desktop-h264.mp4  mulai=178ms  lit=1506ms  selesai=3668ms  LCP=IMG. serum-443.avif 88ms  unduhan video=poster-desktop-first.avif,intro-desktop-av1.mp4,intro-desktop-h264.mp4
+390x844 ?intro=1 blokir /\.mp4/  sumber=-  mulai=-ms  lit=-ms  selesai=305ms  LCP=IMG. serum-443.avif 76ms  unduhan video=poster-mobile-first.avif,intro-mobile-av1.mp4,intro-mobile-h264.mp4
