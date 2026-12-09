@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luma F2 r2 · Siang · Hero 390</title>
+<link rel="stylesheet" href="../assets/r2.css">
+<link rel="stylesheet" href="siang.css">
+</head>
+<body>
+<!-- Mobile disusun ulang: nav, panel produk dengan pemilih di dasarnya, teks dan CTA di bawah, dua kartu mengintip di lipatan. -->
+<div class="frame mob day" id="f">
+  <header class="mnav"><img src="../../assets/logo-espresso.svg" alt="Luma Beauté"><a class="round" aria-label="Menu"><svg viewBox="0 0 16 16"><path d="M2 5.5h12M2 10.5h12"/></svg></a></header>
+  <section class="panel hero">
+    <img class="bg" id="bg" alt="">
+    <h1 id="h1"></h1>
+    <p class="micro step" id="stepLabel"></p>
+    <p class="sub" id="sub"></p>
+    <img class="r prod" id="prod" alt="" style="margin:-68px 0 0 -12px">
+    <div class="msel" id="sel" role="tablist" aria-label="Choose a product"></div>
+  </section>
+  <div class="mlead">
+    <a class="pill dark" id="cta"><span></span><span class="dot"></span></a>
+  </div>
+  <figure class="tile t1" data-bleed><img id="texImg" alt=""><span class="tagline fglass" id="texTag"></span></figure>
+  <section class="tile t2" data-bleed><p class="micro"><span class="ix">(Label)</span>How to use</p><h3 id="howH"></h3></section>
+</div>
+<script src="../assets/data.js"></script>
+<script src="siang.js"></script>
+<script>heroMob();</script>
+</body>
+</html>

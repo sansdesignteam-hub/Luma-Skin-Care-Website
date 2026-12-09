@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luma F2 r2 · Siang · Hero 1440</title>
+<link rel="stylesheet" href="../assets/r2.css">
+<link rel="stylesheet" href="siang.css">
+</head>
+<body>
+<!-- Varian Siang: bento terang. Panel Hero berwarna produk aktif; garis putus menyeberang dari botol (kaca, C) ke kartu tekstur (B).
+     Buka dengan ?p=cleanser atau ?p=serum. -->
+<div class="frame desk day" id="f">
+  <section class="panel hero">
+    <img class="bg" id="bg" alt="">
+    <h1 id="h1"></h1>
+    <img class="r prod" id="prod" alt="" style="margin:-20px 0 0 -20px">
+    <img class="logo" src="../../assets/logo-espresso.svg" alt="Luma Beauté">
+    <div class="lead">
+      <p class="micro" id="stepLabel"></p>
+      <p class="sub" id="sub"></p>
+      <a class="pill dark" id="cta"><span></span><span class="dot"></span></a>
+    </div>
+    <div class="sel" id="sel" role="tablist" aria-label="Choose a product"></div>
+  </section>
+
+  <header class="topnav">
+    <a class="round" aria-label="Menu"><svg viewBox="0 0 16 16"><path d="M2 5.5h12M2 10.5h12"/></svg></a>
+    <a class="tag">The ritual</a><a class="tag">Collection</a><a class="tag">About</a>
+    <a class="pill sm dark" id="add"><span>Add to ritual</span><span class="dot"></span></a>
+  </header>
+
+  <figure class="card tex"><img id="texImg" alt="">
+    <span class="tagline fglass" id="texTag"></span>
+    <figcaption class="cap fglass" id="cap"></figcaption></figure>
+
+  <section class="card how">
+    <p class="micro"><span class="ix">(Label)</span>How to use</p>
+    <h3 id="howH"></h3>
+    <ol id="howList"></ol>
+  </section>
+
+  <a class="card next">
+    <p class="micro" id="nextLabel"></p>
+    <img id="nextImg" alt="">
+    <h3 id="nextName"></h3>
+    <span class="round" id="nextBtn"></span>
+  </a>
+
+  <svg class="lines" id="lines"></svg>
+  <span class="hot" id="hot"></span>
+</div>
+<script src="../assets/data.js"></script>
+<script src="siang.js"></script>
+<script>heroDesk();</script>
+</body>
+</html>

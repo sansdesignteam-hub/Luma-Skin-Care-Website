@@ -1,0 +1,235 @@
+
+== siang/hero.html?p=cleanser
+ok   p5 8.90 med 9.80 need 3 | 122px | Start with
+ok   p5 9.30 med 9.92 need 3 | 122px | the
+ok   p5 9.02 med 9.66 need 3 | 131.76px | gel.
+ok   p5 8.23 med 8.36 need 4.5 | 12px | (01)
+ok   p5 7.99 med 8.37 need 4.5 | 12px | Cleanse · 120 mL
+ok   p5 9.16 med 9.78 need 4.5 | 16px | Gel, essence, serum, cream. Four f
+ok   p5 12.29 med 12.29 need 4.5 | 15px | Meet the gel
+ok   p5 12.29 med 12.29 need 4.5 | 11px | (01)
+ok   p5 12.29 med 12.29 need 4.5 | 11px | Cleanse
+ok   p5 12.29 med 12.29 need 4.5 | 19px | Cleanser
+ok   p5 11.86 med 11.86 need 4.5 | 11px | (02)
+ok   p5 11.79 med 11.86 need 4.5 | 11px | Prep
+ok   p5 11.76 med 11.79 need 4.5 | 19px | Toner
+ok   p5 11.54 med 11.55 need 4.5 | 11px | (03)
+ok   p5 10.82 med 11.21 need 4.5 | 11px | Treat
+ok   p5 11.26 med 11.45 need 4.5 | 19px | Serum
+ok   p5 9.60 med 9.67 need 4.5 | 11px | (04)
+ok   p5 9.62 med 9.83 need 4.5 | 11px | Moisturize
+ok   p5 9.64 med 9.76 need 4.5 | 19px | Moisturizer
+ok   p5 10.55 med 10.55 need 4.5 | 14px | The ritual
+ok   p5 10.55 med 10.55 need 4.5 | 14px | Collection
+ok   p5 10.55 med 10.55 need 4.5 | 14px | About
+ok   p5 12.29 med 12.29 need 4.5 | 14px | Add to ritual
+ok   p5 9.71 med 9.78 need 4.5 | 12px | (Gel)
+ok   p5 9.88 med 9.95 need 4.5 | 12px | Close
+ok   p5 9.09 med 10.87 need 3 | 26px | A gentle daily gel cleanser.
+ok   p5 9.18 med 9.90 need 4.5 | 14px | Amino Acid Surfactants · Centella 
+ok   p5 10.43 med 10.43 need 4.5 | 12px | (Label)
+ok   p5 10.43 med 10.43 need 4.5 | 12px | How to use
+ok   p5 13.27 med 13.27 need 3 | 27px | On damp skin,
+ok   p5 13.27 med 13.27 need 3 | 27px | in
+ok   p5 13.27 med 13.27 need 3 | 29.7px | circles.
+ok   p5 10.43 med 10.43 need 4.5 | 12px | 01
+ok   p5 13.27 med 13.27 need 4.5 | 15px | Apply to damp skin
+ok   p5 10.43 med 10.43 need 4.5 | 12px | 02
+ok   p5 13.27 med 13.27 need 4.5 | 15px | Massage in circular motions
+ok   p5 10.43 med 10.43 need 4.5 | 12px | 03
+ok   p5 13.27 med 13.27 need 4.5 | 15px | Rinse thoroughly with water
+ok   p5 7.61 med 7.61 need 4.5 | 12px | Next
+ok   p5 7.61 med 7.61 need 4.5 | 12px | (02) Prep
+ok   p5 12.29 med 12.29 need 4.5 | 23px | Hydrating Essence Toner
+ok   p5 7.61 med 7.61 need 4.5 | 13px | 150 mL
+
+== siang/hero.html?p=serum
+ok   p5 8.09 med 9.71 need 3 | 106px | A dropper,
+ok   p5 9.45 med 10.26 need 3 | 106px | a few
+ok   p5 8.09 med 8.67 need 3 | 114.48px | drops.
+ok   p5 7.45 med 7.57 need 4.5 | 12px | (03)
+ok   p5 7.88 med 8.48 need 4.5 | 12px | Treat · 30 mL
+ok   p5 8.65 med 9.38 need 4.5 | 16px | Thirty milliliters of serum in plu
+ok   p5 12.29 med 12.29 need 4.5 | 15px | Meet the serum
+ok   p5 11.58 med 11.59 need 4.5 | 11px | (01)
+ok   p5 11.48 med 11.51 need 4.5 | 11px | Cleanse
+ok   p5 11.48 med 11.58 need 4.5 | 19px | Cleanser
+ok   p5 11.51 med 11.51 need 4.5 | 11px | (02)
+ok   p5 11.48 med 11.51 need 4.5 | 11px | Prep
+ok   p5 11.48 med 11.48 need 4.5 | 19px | Toner
+ok   p5 12.29 med 12.29 need 4.5 | 11px | (03)
+ok   p5 12.29 med 12.29 need 4.5 | 11px | Treat
+ok   p5 12.29 med 12.29 need 4.5 | 19px | Serum
+ok   p5 9.32 med 9.41 need 4.5 | 11px | (04)
+ok   p5 9.41 med 9.92 need 4.5 | 11px | Moisturize
+ok   p5 9.62 med 9.78 need 4.5 | 19px | Moisturizer
+ok   p5 10.35 med 10.35 need 4.5 | 14px | The ritual
+ok   p5 10.35 med 10.35 need 4.5 | 14px | Collection
+ok   p5 10.35 med 10.35 need 4.5 | 14px | About
+ok   p5 12.29 med 12.29 need 4.5 | 14px | Add to ritual
+ok   p5 9.93 med 10.03 need 4.5 | 12px | (Serum)
+ok   p5 9.28 med 9.56 need 4.5 | 12px | Close
+ok   p5 8.81 med 10.17 need 3 | 26px | A silky, lightweight serum.
+ok   p5 8.54 med 9.13 need 4.5 | 14px | Niacinamide · Alpha Arbutin · Lico
+ok   p5 10.43 med 10.43 need 4.5 | 12px | (Label)
+ok   p5 10.43 med 10.43 need 4.5 | 12px | How to use
+ok   p5 13.27 med 13.27 need 3 | 27px | After toner,
+ok   p5 13.27 med 13.27 need 3 | 27px | a few
+ok   p5 13.27 med 13.27 need 3 | 29.7px | drops.
+ok   p5 10.43 med 10.43 need 4.5 | 12px | 01
+ok   p5 13.27 med 13.27 need 4.5 | 15px | Two to three drops on clean skin
+ok   p5 10.43 med 10.43 need 4.5 | 12px | 02
+ok   p5 13.27 med 13.27 need 4.5 | 15px | Press onto the face and neck
+ok   p5 10.43 med 10.43 need 4.5 | 12px | 03
+ok   p5 13.27 med 13.27 need 4.5 | 15px | Follow with moisturizer
+ok   p5 7.61 med 7.61 need 4.5 | 12px | Next
+ok   p5 7.61 med 7.61 need 4.5 | 12px | (04) Moisturize
+ok   p5 6.69 med 12.29 need 4.5 | 23px | Barrier Repair Moisturizer
+ok   p5 7.61 med 7.61 need 4.5 | 13px | 50 mL
+
+== siang/hero-mobile.html?p=cleanser
+ok   p5 8.73 med 9.54 need 3 | 58px | Start with
+ok   p5 9.29 med 10.03 need 3 | 58px | the
+ok   p5 9.06 med 9.61 need 3 | 62.64px | gel.
+ok   p5 8.18 med 8.56 need 4.5 | 12px | (01)
+ok   p5 7.24 med 8.11 need 4.5 | 12px | Cleanse · 120 mL
+ok   p5 8.98 med 9.57 need 4.5 | 14px | Gel, essence, serum, cream. Four f
+ok   p5 12.29 med 12.29 need 4.5 | 17px | Cleanser
+ok   p5 12.29 med 12.29 need 4.5 | 15px | Meet the gel
+ok   p5 10.15 med 10.32 need 4.5 | 12px | (Gel)
+ok   p5 10.14 med 10.24 need 4.5 | 12px | Close
+ok   p5 10.43 med 10.43 need 4.5 | 12px | (Label)
+ok   p5 10.43 med 10.43 need 4.5 | 12px | How to use
+ok   p5 13.27 med 13.27 need 4.5 | 21px | On damp skin,
+ok   p5 13.27 med 13.27 need 4.5 | 21px | in
+ok   p5 13.27 med 13.27 need 4.5 | 23.1px | circles.
+
+== siang/treat.html
+ok   p5 9.77 med 9.77 need 4.5 | 12px | 01 Cleanse
+ok   p5 9.77 med 9.77 need 4.5 | 12px | 02 Prep
+ok   p5 12.29 med 12.29 need 4.5 | 12px | 03 Treat
+ok   p5 9.77 med 9.77 need 4.5 | 12px | 04 Moisturize
+ok   p5 12.29 med 12.29 need 4.5 | 14px | Add to ritual
+ok   p5 9.77 med 9.77 need 4.5 | 12px | (03)
+ok   p5 9.77 med 9.77 need 4.5 | 12px | Treat · Morning & evening
+ok   p5 12.29 med 12.29 need 3 | 72px | The smallest bottle on the
+ok   p5 12.29 med 12.29 need 3 | 77.76px | shelf.
+ok   p5 12.29 med 12.29 need 4.5 | 16px | Thirty milliliters of serum in plu
+ok   p5 9.77 med 9.77 need 4.5 | 12px | (Label)
+ok   p5 9.77 med 9.77 need 4.5 | 12px | Key ingredients
+ok   p5 9.77 med 9.77 need 4.5 | 12px | 01
+ok   p5 12.29 med 12.29 need 3 | 24px | Niacinamide
+ok   p5 9.77 med 9.77 need 4.5 | 12px | 02
+ok   p5 12.29 med 12.29 need 3 | 24px | Alpha Arbutin
+ok   p5 9.77 med 9.77 need 4.5 | 12px | 03
+ok   p5 12.29 med 12.29 need 3 | 24px | Licorice Root Extract
+ok   p5 9.65 med 9.91 need 4.5 | 12px | (Serum)
+ok   p5 8.65 med 9.08 need 4.5 | 12px | Silky, lightweight
+ok   p5 8.78 med 8.78 need 4.5 | 12px | (Four)
+ok   p5 8.78 med 8.78 need 4.5 | 12px | On the shelf, same scale
+ok   p5 8.78 med 8.78 need 4.5 | 12px | 120 mL
+ok   p5 8.78 med 8.78 need 4.5 | 12px | 150 mL
+ok   p5 12.29 med 12.29 need 4.5 | 12px | 30 mL
+ok   p5 8.78 med 8.78 need 4.5 | 12px | 50 mL
+ok   p5 7.68 med 11.00 need 4.5 | 22px | Two to three drops
+ok   p5 10.01 med 11.36 need 4.5 | 13px | On clean skin, after toner.
+
+== malam/hero.html?p=cleanser
+ok   p5 15.44 med 17.68 need 3 | 184px | Start
+ok   p5 15.43 med 17.68 need 3 | 184px | with
+ok   p5 12.30 med 15.33 need 3 | 184px | the
+ok   p5 12.31 med 15.43 need 3 | 184px | gel.
+ok   p5 13.02 med 13.04 need 4.5 | 12px | The ritual
+ok   p5 13.02 med 13.04 need 4.5 | 12px | Collection
+ok   p5 13.02 med 13.04 need 4.5 | 12px | About
+ok   p5 14.76 med 14.76 need 4.5 | 14px | Add to ritual
+ok   p5 8.93 med 9.69 need 4.5 | 12px | (01)
+ok   p5 10.70 med 11.59 need 4.5 | 12px | Cleanse
+ok   p5 5.71 med 11.83 need 4.5 | 15px | Gel, essence, serum, cream. Four f
+ok   p5 16.71 med 16.71 need 4.5 | 15px | Meet the gel
+ok   p5 12.08 med 12.71 need 4.5 | 12px | (Gel)
+ok   p5 13.15 med 13.92 need 4.5 | 12px | The gel, close
+ok   p5 9.30 med 9.85 need 4.5 | 14px | Amino Acid Surfactants
+ok   p5 8.81 med 9.31 need 4.5 | 14px | Centella Asiatica
+ok   p5 7.68 med 8.25 need 4.5 | 14px | Panthenol
+ok   p5 16.71 med 16.71 need 4.5 | 17px | Purifying Gel Cleanser
+ok   p5 16.71 med 16.71 need 4.5 | 12px | 01 · Cleanse · 120 mL
+ok   p5 7.65 med 7.75 need 4.5 | 12px | 02
+ok   p5 7.68 med 7.78 need 4.5 | 14px | Toner
+ok   p5 8.19 med 8.26 need 4.5 | 12px | 03
+ok   p5 7.73 med 8.01 need 4.5 | 14px | Serum
+ok   p5 9.66 med 9.86 need 4.5 | 12px | 04
+ok   p5 9.90 med 10.13 need 4.5 | 14px | Moisturizer
+
+== malam/hero.html?p=serum
+ok   p5 16.04 med 17.29 need 3 | 130px | One
+ok   p5 16.09 med 17.55 need 3 | 130px | drop,
+ok   p5 14.38 med 16.13 need 3 | 130px | held
+ok   p5 14.10 med 15.52 need 3 | 130px | to
+ok   p5 13.08 med 14.78 need 3 | 130px | the
+ok   p5 13.26 med 15.62 need 3 | 130px | light.
+ok   p5 13.02 med 13.04 need 4.5 | 12px | The ritual
+ok   p5 13.02 med 13.04 need 4.5 | 12px | Collection
+ok   p5 13.02 med 13.04 need 4.5 | 12px | About
+ok   p5 14.76 med 14.76 need 4.5 | 14px | Add to ritual
+ok   p5 9.70 med 10.43 need 4.5 | 12px | (03)
+ok   p5 11.24 med 11.76 need 4.5 | 12px | Treat
+ok   p5 6.60 med 12.45 need 4.5 | 15px | Niacinamide, alpha arbutin and lic
+ok   p5 16.71 med 16.71 need 4.5 | 15px | Meet the serum
+ok   p5 11.98 med 13.09 need 4.5 | 12px | (Serum)
+ok   p5 13.93 med 14.68 need 4.5 | 12px | The serum, close
+ok   p5 10.32 med 10.70 need 4.5 | 14px | Niacinamide
+ok   p5 9.78 med 10.17 need 4.5 | 14px | Alpha Arbutin
+ok   p5 8.94 med 9.50 need 4.5 | 14px | Licorice Root Extract
+ok   p5 7.53 med 7.84 need 4.5 | 12px | 01
+ok   p5 8.07 med 8.74 need 4.5 | 14px | Cleanser
+ok   p5 10.00 med 10.12 need 4.5 | 12px | 02
+ok   p5 9.45 med 9.86 need 4.5 | 14px | Toner
+ok   p5 16.71 med 16.71 need 4.5 | 17px | Brightening Serum
+ok   p5 16.71 med 16.71 need 4.5 | 12px | 03 · Treat · 30 mL
+ok   p5 10.47 med 10.59 need 4.5 | 12px | 04
+ok   p5 10.62 med 10.81 need 4.5 | 14px | Moisturizer
+
+== malam/hero-mobile.html?p=cleanser
+ok   p5 17.68 med 17.71 need 3 | 80px | Start
+ok   p5 17.36 med 17.71 need 3 | 80px | with
+ok   p5 15.70 med 17.37 need 3 | 80px | the
+ok   p5 13.60 med 15.70 need 3 | 80px | gel.
+ok   p5 11.18 med 11.63 need 4.5 | 12px | (01)
+ok   p5 9.54 med 10.39 need 4.5 | 12px | Cleanse
+ok   p5 8.01 med 10.57 need 4.5 | 14px | Gel, essence, serum, cream. Four f
+ok   p5 16.71 med 16.71 need 4.5 | 12px | 01
+ok   p5 16.71 med 16.71 need 4.5 | 16px | Cleanser
+ok   p5 8.29 med 8.66 need 4.5 | 12px | 02
+ok   p5 8.09 med 8.13 need 4.5 | 12px | 03
+ok   p5 8.11 med 8.22 need 4.5 | 12px | 04
+ok   p5 16.71 med 16.71 need 4.5 | 15px | Meet the gel
+
+== malam/treat.html
+ok   p5 15.89 med 17.16 need 3 | 104px | Three
+ok   p5 15.36 med 17.05 need 3 | 104px | ingredients,
+ok   p5 14.83 med 16.09 need 3 | 104px | One
+ok   p5 14.89 med 16.47 need 3 | 104px | drop.
+ok   p5 9.61 med 9.86 need 4.5 | 12px | (Serum)
+ok   p5 8.48 med 8.65 need 4.5 | 12px | Silky, lightweight
+ok   p5 12.96 med 13.00 need 4.5 | 12px | 01 Cleanse
+ok   p5 13.02 med 13.04 need 4.5 | 12px | 02 Prep
+ok   p5 14.76 med 14.76 need 4.5 | 12px | 03 Treat
+ok   p5 13.02 med 13.04 need 4.5 | 12px | 04 Moisturize
+ok   p5 13.80 med 13.80 need 4.5 | 14px | Add to ritual
+ok   p5 11.52 med 11.77 need 4.5 | 12px | (03)
+ok   p5 11.80 med 12.00 need 4.5 | 12px | Treat
+ok   p5 10.29 med 11.55 need 4.5 | 15px | Niacinamide, alpha arbutin and lic
+ok   p5 13.13 med 14.72 need 4.5 | 13px | Two to three drops
+ok   p5 15.57 med 15.73 need 4.5 | 13px | After toner
+ok   p5 10.52 med 12.84 need 4.5 | 13px | Morning & evening
+ok   p5 11.30 med 11.89 need 4.5 | 12px | Key ingredients
+ok   p5 10.71 med 10.90 need 4.5 | 12px | 01
+ok   p5 15.05 med 16.08 need 3 | 24px | Niacinamide
+ok   p5 10.37 med 10.70 need 4.5 | 12px | 02
+ok   p5 14.78 med 15.94 need 3 | 24px | Alpha Arbutin
+ok   p5 10.31 med 10.59 need 4.5 | 12px | 03
+ok   p5 14.82 med 16.47 need 3 | 24px | Licorice Root Extract
+ok   p5 9.86 med 11.08 need 4.5 | 14px | Brightening Serum, 30 mL. Follow w
+
+fails: 0
