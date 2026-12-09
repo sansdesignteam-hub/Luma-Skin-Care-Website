@@ -3,19 +3,20 @@ import { PRODUCTS, type ProductId } from './products';
 import type { GlowJob } from './glow-paint';
 
 export const DESKTOP_MQ = '(min-aspect-ratio: 6/5) and (min-width: 1000px)';
-const MAX_PX = 2_200_000; // batas piksel perangkat per kanvas; medan sangat halus, jadi DPR penuh tidak menambah mutu
+const MAX_PX = 1_300_000; // batas piksel perangkat per kanvas; medan sangat halus, jadi DPR penuh tidak menambah mutu
 
 export function createGlow(hero: HTMLElement) {
   const [a, b] = [...hero.querySelectorAll<HTMLCanvasElement>('canvas.glow')];
   const probe = hero.querySelector<HTMLElement>('.u-probe')!;
   const worker = new Worker(new URL('./glow.worker.ts', import.meta.url), { type: 'module' });
   let front = a, back = b, seq = 0, current: ProductId | null = null;
-  const waiting = new Map<number, (v: { px: Uint8ClampedArray; w: number; h: number }) => void>();
+  type Res = { w: number; h: number; px?: Uint8ClampedArray; bmp?: ImageBitmap };
+  const waiting = new Map<number, (v: Res) => void>();
   worker.onmessage = (e) => { const r = waiting.get(e.data.id); waiting.delete(e.data.id); r?.(e.data); };
 
   function job(p: ProductId): GlowJob {
     const W = hero.clientWidth, H = hero.clientHeight, desk = matchMedia(DESKTOP_MQ).matches;
-    const scale = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PX / (W * H)));
+    const scale = Math.max(1, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PX / (W * H))));
     const pr = PRODUCTS[p];
     return { id: ++seq, w: Math.round(W * scale), h: Math.round(H * scale), scale, u: probe.offsetWidth / 1000 || 1,
       format: desk ? 'desk' : 'mob', cx: desk ? pr.desk.cx : pr.mob.cx, deep: pr.glow.deep, hot: pr.glow.hot };
@@ -23,11 +24,10 @@ export function createGlow(hero: HTMLElement) {
 
   async function draw(canvas: HTMLCanvasElement, p: ProductId) {
     const j = job(p);
-    const res = await new Promise<{ px: Uint8ClampedArray; w: number; h: number }>(r => { waiting.set(j.id, r); worker.postMessage(j); });
-    if (j.id !== seq) return false; // sudah ada permintaan yang lebih baru
+    const res = await new Promise<Res>(r => { waiting.set(j.id, r); worker.postMessage(j); });
+    if (j.id !== seq) { res.bmp?.close(); return false; } // sudah ada permintaan yang lebih baru
     canvas.width = res.w; canvas.height = res.h;
-    const data = new ImageData(new Uint8ClampedArray(res.px.buffer as ArrayBuffer), res.w, res.h);
-    const bmp = await createImageBitmap(data);
+    const bmp = res.bmp ?? await createImageBitmap(new ImageData(new Uint8ClampedArray(res.px!.buffer as ArrayBuffer), res.w, res.h));
     const ctx = canvas.getContext('bitmaprenderer');
     if (ctx) ctx.transferFromImageBitmap(bmp); else canvas.getContext('2d')!.drawImage(bmp, 0, 0);
     return true;

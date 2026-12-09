@@ -7,6 +7,15 @@ import { initNav } from './nav';
 import { initHero } from './hero/hero';
 import { runIntro } from './intro/intro';
 
-initNav();
-const hero = initHero(document.querySelector<HTMLElement>('.hero')!);
-runIntro(hero);
+// Halaman sudah lengkap tanpa JS (markup dirender saat build). Inisialisasi dipecah menjadi beberapa tugas pendek
+// setelah paint pertama, supaya perhitungan style awal dan kerja JS tidak menumpuk menjadi satu tugas panjang (TBT).
+const nextTask = () => new Promise<void>(r => setTimeout(r, 0));
+const afterPaint = () => new Promise<void>(r => requestAnimationFrame(() => setTimeout(r, 0)));
+
+(async () => {
+  await afterPaint();
+  initNav();
+  const hero = initHero(document.querySelector<HTMLElement>('.hero')!);
+  await nextTask();
+  runIntro(hero);
+})();

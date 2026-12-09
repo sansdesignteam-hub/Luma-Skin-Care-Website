@@ -23,7 +23,7 @@ const hex = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const ss = (a: number, b: number, t: number) => { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
 const noise = (x: number, y: number) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296 - .5; };
 
-export function paintGlow(job: GlowJob): Uint8ClampedArray {
+export function paintGlow(job: GlowJob): Uint8ClampedArray<ArrayBuffer> {
   const { w, h, scale, u, format } = job, g = GEO[format];
   const base = hex(BASE), deep = hex(job.deep), hot = hex(job.hot);
   const [, by, brx, bry] = g.back, bx = job.cx;

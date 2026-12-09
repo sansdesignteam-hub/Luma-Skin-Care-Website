@@ -8,12 +8,12 @@ import { gsap } from 'gsap';
 import type { Hero } from '../hero/hero';
 import { TIMING, VIDEO, type IntroVideoSet } from './media';
 
-const SEEN_KEY = 'luma:intro-seen';
 
 export function runIntro(hero: Hero) {
   const root = document.documentElement;
   const intro = document.getElementById('intro');
-  const done = () => { hero.preloadOthers(); };
+  const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 1200));
+  const done = () => idle(hero.preloadOthers);
   if (!intro || !root.classList.contains('intro-on')) { intro?.remove(); done(); return; }
 
   const app = document.getElementById('app')!;
@@ -64,9 +64,10 @@ export function runIntro(hero: Hero) {
     const hadFocus = intro!.contains(document.activeElement);
     root.classList.remove('intro-on');
     app.inert = false;
-    try { localStorage.setItem(SEEN_KEY, '1'); } catch { /* penyimpanan diblokir: Intro tampil lagi lain kali */ }
+    document.cookie = 'luma_intro=1; max-age=31536000; path=/; SameSite=Lax';
     gsap.set([navMark, navWord], { clearProps: 'opacity' });
-    intro!.remove();
+    intro!.style.display = 'none';
+    setTimeout(() => intro!.remove(), 0);
     document.removeEventListener('keydown', onKey);
     if (hadFocus) document.getElementById('main')!.focus({ preventScroll: true });
     done();
