@@ -1,6 +1,6 @@
 # Arah pesan dan alur F2 (Strategy)
 
-Keputusan acuan: D-002, D-004, D-010, D-029 s.d. D-032. Status: **usulan**, belum disetujui pengguna (G2 belum lewat). Semua teks bercetak miring atau dalam tanda kutip berbahasa Inggris adalah copy website (draf); sisanya dokumen internal.
+Keputusan acuan: D-002, D-004, D-010, D-029 s.d. D-032. Status: **usulan**, belum disetujui pengguna (G2 belum lewat). Teks dalam tanda kutip berbahasa Inggris adalah copy website (draf); sisanya dokumen internal.
 
 Luma adalah konsep portofolio. Isi di bawah ini ilustratif sampai disetujui. Bahan dan cara pakai diambil dari Label V4 (sudah dicek ke keempat SVG, lihat `reports/d029-sd/README.md`); tidak ada angka, klaim hasil, testimoni, atau nama rekaan.
 
@@ -39,7 +39,7 @@ Ketiganya: alur 10 section yang sama, empat produk yang sama, warna dan font bra
 
 | | |
 | --- | --- |
-| Hero | **Headline:** "Gel, essence, serum, cream." (4 kata) · **Subteks:** "Four formulas, each with its own texture. Take them one at a time, starting with the gel." (16 kata) · **CTA:** "See the gel up close" (ke chapter Cleanse) |
+| Hero | **Headline:** "Gel, essence, serum, cream." (4 kata) · **Subteks:** "Four formulas, each with its own texture. Take them one at a time, starting with the gel." (17 kata) · **CTA:** "See the gel up close" (ke chapter Cleanse) |
 | Treat | **Judul:** "Three ingredients, one drop." · **Isi:** "Niacinamide, alpha arbutin and licorice root extract in a silky serum, two to three drops at a time." |
 | Nada, cocok | "A clear gel, pumped into the palm." · "The toner is a thin essence you press in with your hands." · "The moisturizer is a soft cream in a jar." |
 | Nada, ditolak | "Silky-smooth, ultra-luxurious hydration." · "Feel the science." · "Melts into your skin like a dream." |
