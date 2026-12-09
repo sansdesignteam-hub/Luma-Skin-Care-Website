@@ -1,0 +1,96 @@
+
+SEBELUM r2 malam serum 1440 (dengan grain) · 1x (1440×900)
+  lompatan maks 56.80 · pasangan piksel > 2 tingkat: 490405 dari 2589660 · sebaran |dL| 0/1/2/≥3: 841610 / 1000237 / 404760 / 343053
+  tepi 40 px: kolom 59.9, baris 61.1
+  kolom x=202 (atas→bawah, 13 titik): 9 9 9 9 9 10 11 16 33 76 170 126 160
+  baris y=864 (kiri→kanan, 13 titik): 158 157 134 167 130 95 83 83 92 116 114 9 9
+
+SEBELUM r2 malam serum 1440 (dengan grain) · 2x (2880×1800)
+  lompatan maks 58.79 · pasangan piksel > 2 tingkat: 1255499 dari 10363320 · sebaran |dL| 0/1/2/≥3: 3927856 / 4120236 / 1518097 / 797131
+  tepi 40 px: kolom 61.1, baris 62.2
+  kolom x=202 (atas→bawah, 13 titik): 9 9 9 9 9 10 11 16 33 77 172 125 161
+  baris y=864 (kiri→kanan, 13 titik): 157 156 134 166 130 94 82 82 91 116 114 9 9
+
+SEBELUM r2 malam serum 1440 (tanpa grain) · 1x (1440×900)
+  lompatan maks 55.93 · pasangan piksel > 2 tingkat: 9266 dari 2589660 · sebaran |dL| 0/1/2/≥3: 1896745 / 643293 / 43483 / 6139
+  tepi 40 px: kolom 61.0, baris 56.3
+  kolom x=202 (atas→bawah, 13 titik): 7 7 7 7 7 7 8 12 27 69 166 120 156
+  baris y=864 (kiri→kanan, 13 titik): 153 152 129 162 124 88 76 76 85 110 108 7 7
+
+SEBELUM r2 malam serum 1440 (tanpa grain) · 2x (2880×1800)
+  lompatan maks 55.29 · pasangan piksel > 2 tingkat: 11183 dari 10363320 · sebaran |dL| 0/1/2/≥3: 7984207 / 2319115 / 51180 / 8818
+  tepi 40 px: kolom 61.6, baris 56.6
+  kolom x=202 (atas→bawah, 13 titik): 7 7 7 7 7 7 8 12 28 70 166 121 156
+  baris y=864 (kiri→kanan, 13 titik): 153 152 129 162 124 88 76 76 85 109 108 7 7
+
+SESUDAH r3 malam serum 1440 · 1x (1440×900)
+  lompatan maks 2.00 · pasangan piksel > 2 tingkat: 0 dari 2589660 · sebaran |dL| 0/1/2/≥3: 1690409 / 894991 / 4260 / 0
+  tepi 40 px: kolom 29.9, baris 15.5
+  kolom x=202 (atas→bawah, 13 titik): 9 9 9 10 11 12 15 28 52 89 141 177 183
+  baris y=864 (kiri→kanan, 13 titik): 211 200 174 134 93 67 47 34 26 20 18 18 21
+
+SESUDAH r3 malam serum 1440 · 2x (2880×1800)
+  lompatan maks 2.00 · pasangan piksel > 2 tingkat: 0 dari 10363320 · sebaran |dL| 0/1/2/≥3: 6884426 / 3476821 / 2073 / 0
+  tepi 40 px: kolom 30.2, baris 15.8
+  kolom x=202 (atas→bawah, 13 titik): 8 9 9 10 11 12 16 28 53 89 142 178 183
+  baris y=864 (kiri→kanan, 13 titik): 211 201 174 134 93 67 47 34 26 21 18 18 21
+
+SESUDAH r3 malam cleanser 1440 · 1x (1440×900)
+  lompatan maks 2.00 · pasangan piksel > 2 tingkat: 0 dari 2589660 · sebaran |dL| 0/1/2/≥3: 1679679 / 905412 / 4569 / 0
+  tepi 40 px: kolom 30.6, baris 15.4
+  kolom x=202 (atas→bawah, 13 titik): 9 9 10 11 12 13 18 32 63 109 161 190 194
+  baris y=864 (kiri→kanan, 13 titik): 216 207 187 155 114 82 57 41 30 24 20 21 24
+
+SESUDAH r3 malam cleanser 1440 · 2x (2880×1800)
+  lompatan maks 2.00 · pasangan piksel > 2 tingkat: 0 dari 10363320 · sebaran |dL| 0/1/2/≥3: 6851828 / 3509155 / 2337 / 0
+  tepi 40 px: kolom 30.7, baris 15.5
+  kolom x=202 (atas→bawah, 13 titik): 9 9 10 10 11 13 18 32 64 109 161 190 194
+  baris y=864 (kiri→kanan, 13 titik): 216 208 187 155 114 82 57 41 30 24 20 21 25
+
+SESUDAH r3 terang serum 1440 · 1x (1440×900)
+  lompatan maks 1.93 · pasangan piksel > 2 tingkat: 0 dari 2589660 · sebaran |dL| 0/1/2/≥3: 1722176 / 867412 / 72 / 0
+  tepi 40 px: kolom 5.5, baris 4.3
+  kolom x=202 (atas→bawah, 13 titik): 243 243 243 244 244 244 243 241 235 227 218 215 214
+  baris y=864 (kiri→kanan, 13 titik): 209 211 216 225 237 244 248 248 247 245 242 240 239
+
+SESUDAH r3 terang serum 1440 · 2x (2880×1800)
+  lompatan maks 1.72 · pasangan piksel > 2 tingkat: 0 dari 10363320 · sebaran |dL| 0/1/2/≥3: 6898318 / 3464957 / 45 / 0
+  tepi 40 px: kolom 5.7, baris 4.3
+  kolom x=202 (atas→bawah, 13 titik): 242 243 243 243 244 244 243 241 235 226 218 215 214
+  baris y=864 (kiri→kanan, 13 titik): 209 212 216 226 236 244 248 248 247 245 243 240 239
+
+SESUDAH r3 terang cleanser 1440 · 1x (1440×900)
+  lompatan maks 1.79 · pasangan piksel > 2 tingkat: 0 dari 2589660 · sebaran |dL| 0/1/2/≥3: 1722362 / 867234 / 64 / 0
+  tepi 40 px: kolom 5.5, baris 4.5
+  kolom x=202 (atas→bawah, 13 titik): 243 243 243 244 244 244 243 241 235 227 219 216 214
+  baris y=864 (kiri→kanan, 13 titik): 210 212 217 226 237 244 248 248 247 245 242 240 239
+
+SESUDAH r3 terang cleanser 1440 · 2x (2880×1800)
+  lompatan maks 1.79 · pasangan piksel > 2 tingkat: 0 dari 10363320 · sebaran |dL| 0/1/2/≥3: 6897134 / 3466140 / 46 / 0
+  tepi 40 px: kolom 5.8, baris 4.4
+  kolom x=202 (atas→bawah, 13 titik): 242 243 243 243 244 244 243 241 236 226 218 216 214
+  baris y=864 (kiri→kanan, 13 titik): 210 212 217 226 237 244 248 248 247 245 243 241 239
+
+SESUDAH r3 malam serum 390 · 1x (390×844)
+  lompatan maks 2.00 · pasangan piksel > 2 tingkat: 0 dari 657086 · sebaran |dL| 0/1/2/≥3: 414295 / 240904 / 1887 / 0
+  tepi 40 px: kolom 9.6, baris 22.4
+  kolom x=55 (atas→bawah, 13 titik): 7 8 8 9 11 12 14 18 25 36 52 67 76
+  baris y=810 (kiri→kanan, 13 titik): 65 69 74 83 95 111 127 142 157 173 184 190 193
+
+SESUDAH r3 malam serum 390 · 2x (780×1688)
+  lompatan maks 2.00 · pasangan piksel > 2 tingkat: 0 dari 2630812 · sebaran |dL| 0/1/2/≥3: 1724916 / 904938 / 958 / 0
+  tepi 40 px: kolom 9.8, baris 22.9
+  kolom x=55 (atas→bawah, 13 titik): 7 8 8 9 11 12 14 18 25 37 52 67 76
+  baris y=810 (kiri→kanan, 13 titik): 65 69 75 83 94 111 127 141 157 172 184 191 193
+
+SESUDAH r3 terang serum 390 · 1x (390×844)
+  lompatan maks 1.79 · pasangan piksel > 2 tingkat: 0 dari 657086 · sebaran |dL| 0/1/2/≥3: 436667 / 220404 / 15 / 0
+  tepi 40 px: kolom 3.0, baris 3.1
+  kolom x=55 (atas→bawah, 13 titik): 242 242 243 243 244 244 245 245 244 242 239 234 231
+  baris y=810 (kiri→kanan, 13 titik): 231 232 232 233 234 235 236 237 238 238 238 236 234
+
+SESUDAH r3 terang serum 390 · 2x (780×1688)
+  lompatan maks 1.72 · pasangan piksel > 2 tingkat: 0 dari 2630812 · sebaran |dL| 0/1/2/≥3: 1753076 / 877731 / 5 / 0
+  tepi 40 px: kolom 3.1, baris 3.3
+  kolom x=55 (atas→bawah, 13 titik): 242 242 243 243 244 244 245 245 244 242 239 234 230
+  baris y=810 (kiri→kanan, 13 titik): 231 232 232 233 234 235 236 237 238 238 238 236 233

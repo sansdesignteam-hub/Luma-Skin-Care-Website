@@ -1,0 +1,62 @@
+/* Hero r3 (D-042). Dua tema di atas komposisi yang sama: .t-malam (panggung gelap) dan .t-terang (Warm Ivory, lebih sedikit elemen).
+   Cahaya latar ada di kanvas .glowc; tidak ada lagi cincin ber-blur, mask, atau lapisan grain. */
+.stage { --ink: #F8F1E7; --ink-2: rgba(248,241,231,.88); --line: rgba(248,241,231,.24); --paper: #1a0f12; --halo: rgba(178,112,143,.5); background: #0B0607; color: var(--ink); }
+.stage[data-p=cleanser] { --halo: rgba(224,144,126,.5); }
+.stage.t-terang { --ink: #3D272B; --ink-2: rgba(61,39,43,.9); --line: rgba(61,39,43,.2); --paper: #F8F1E7; background: #F8F1E7; }
+.glowc { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bgonly > :not(.glowc) { display: none !important; }
+
+.nav { position: absolute; left: 56px; right: 56px; top: 30px; height: 56px; display: flex; align-items: center; }
+.nav .logo { height: 46px; display: block; }
+.nav nav { margin-left: auto; display: flex; gap: 34px; margin-right: 34px; color: var(--ink-2); }
+.nav .pill { margin-left: auto; } .nav nav + .pill { margin-left: 0; }
+.glass { background: rgba(248,241,231,.09); border: 1px solid var(--line); backdrop-filter: blur(22px) saturate(1.2); -webkit-backdrop-filter: blur(22px) saturate(1.2); color: var(--ink); }
+.t-terang .glass { background: rgba(255,255,255,.5); }
+.glass .dot { background: var(--ink); color: var(--paper); }
+.pill.solid { background: var(--ink); color: var(--paper); } .pill.solid .dot { background: var(--paper); color: var(--ink); }
+
+h1 { position: absolute; left: 0; right: 0; text-transform: uppercase; letter-spacing: -.012em; line-height: .93; color: var(--ink); }
+h1 .row { display: grid; align-items: baseline; white-space: nowrap; }
+h1 .row > :first-child { text-align: right; } h1 .row > :last-child { text-align: left; }
+
+/* botol: tidak ada piksel render yang diubah; kesan diterangi panggung datang dari cahaya di belakangnya (kanvas) dan halo ini */
+.prod { filter: drop-shadow(0 0 44px var(--halo)); }
+.t-terang .prod { filter: drop-shadow(0 26px 40px rgba(110,64,80,.2)); }
+.t-terang[data-p=cleanser] .prod { filter: drop-shadow(0 26px 40px rgba(140,74,58,.2)); }
+
+.lead { position: absolute; left: 56px; top: 482px; width: 300px; }
+.lead .micro, .mlead .micro { color: var(--ink-2); margin-bottom: 14px; }
+.sub { font: 400 15px/1.6 var(--sans); color: var(--ink-2); margin-bottom: 26px; }
+
+.lens { position: absolute; border-radius: 50%; overflow: hidden; border: 1px solid rgba(248,241,231,.42); box-shadow: 0 0 0 7px rgba(248,241,231,.07); }
+.lens img { position: absolute; max-width: none; }
+.lensText { position: absolute; text-align: right; }
+.lensText .micro { margin-bottom: 10px; }
+.lensText li { font: 400 14px/1.7 var(--sans); color: var(--ink-2); }
+svg.lines, .hot { color: rgba(248,241,231,.85); }
+
+.dock, .mdock { background: rgba(16,8,11,.64); }
+.t-terang .dock, .t-terang .mdock { background: rgba(255,255,255,.62); }
+.dock { position: absolute; left: 50%; transform: translateX(-50%); bottom: 24px; height: 80px; border-radius: 40px; padding: 7px; display: flex; gap: 4px; align-items: stretch; }
+.dock .seg { white-space: nowrap; display: flex; align-items: center; gap: 12px; padding: 0 22px 0 16px; border-radius: 33px; color: var(--ink-2); }
+.dock .seg .th { flex: none; }
+.dock .seg .ix { font: 500 12px/1 var(--sans); letter-spacing: .08em; font-feature-settings: 'tnum'; }
+.dock .seg .nm { font: 500 14px/1.2 var(--sans); }
+.dock .seg small { display: block; font: 400 12px/1.3 var(--sans); margin-top: 2px; }
+.dock .seg.on { background: var(--ink); color: var(--paper); padding-right: 26px; }
+.dock .seg.on .nm { font-family: var(--serif); font-size: 17px; }
+.dock .arrows { display: flex; gap: 4px; align-items: center; padding: 0 2px 0 8px; }
+.dock .round { border: 1px solid var(--line); color: var(--ink); width: 48px; height: 48px; }
+
+/* ---------- mobile 390 ---------- */
+.mnav { left: 20px; right: 20px; top: 16px; height: 48px; } .mnav .logo { height: 38px; }
+h1.mh { left: 20px; right: auto; top: 92px; font-size: 80px; line-height: .92; }
+h1.mh span { display: block; }
+.mlead { position: absolute; left: 20px; top: 428px; width: 168px; }
+.mlead .micro { margin-bottom: 10px; }
+.mlead .sub { font-size: 14px; line-height: 1.5; margin: 0; }
+.mdock { position: absolute; left: 20px; right: 20px; bottom: 88px; height: 56px; border-radius: 28px; padding: 5px; display: flex; gap: 4px; }
+.mdock .seg { flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 23px; font: 500 12px/1 var(--sans); letter-spacing: .08em; color: var(--ink-2); font-feature-settings: 'tnum'; }
+.mdock .seg.on { flex: 2.6; background: var(--ink); color: var(--paper); gap: 8px; letter-spacing: 0; font: 400 16px/1 var(--serif); }
+.mdock .seg.on small { font: 500 12px/1 var(--sans); letter-spacing: .08em; }
+.mcta { position: absolute; left: 20px; right: 20px; bottom: 20px; justify-content: space-between; }

@@ -1,0 +1,130 @@
+
+== hero/desk.html?p=serum&t=malam
+ok   p5 16.51 med 16.87 need 3 | 130px | One
+ok   p5 16.55 med 17.03 need 3 | 130px | drop,
+ok   p5 16.23 med 16.73 need 3 | 130px | held
+ok   p5 16.18 med 16.56 need 3 | 130px | to
+ok   p5 16.17 med 16.56 need 3 | 130px | the
+ok   p5 16.23 med 16.91 need 3 | 130px | light.
+ok   p5 13.40 med 13.47 need 4.5 | 12px | The ritual
+ok   p5 13.50 med 13.57 need 4.5 | 12px | Collection
+ok   p5 13.63 med 13.65 need 4.5 | 12px | About
+ok   p5 14.80 med 14.92 need 4.5 | 14px | Add to ritual
+ok   p5 9.00 med 9.63 need 4.5 | 12px | (03)
+ok   p5 10.42 med 11.13 need 4.5 | 12px | Treat
+ok   p5 6.19 med 10.84 need 4.5 | 15px | Niacinamide, alpha arbutin and lic
+ok   p5 16.71 med 16.71 need 4.5 | 15px | Meet the serum
+ok   p5 14.70 med 15.89 need 4.5 | 12px | (Serum)
+ok   p5 16.56 med 16.87 need 4.5 | 12px | The serum, close
+ok   p5 13.03 med 13.19 need 4.5 | 14px | Niacinamide
+ok   p5 13.02 med 13.11 need 4.5 | 14px | Alpha Arbutin
+ok   p5 12.84 med 13.02 need 4.5 | 14px | Licorice Root Extract
+ok   p5 9.00 med 9.24 need 4.5 | 12px | 01
+ok   p5 9.54 med 10.03 need 4.5 | 14px | Cleanser
+ok   p5 10.71 med 10.84 need 4.5 | 12px | 02
+ok   p5 9.05 med 9.52 need 4.5 | 14px | Toner
+ok   p5 16.71 med 16.71 need 4.5 | 17px | Brightening Serum
+ok   p5 16.71 med 16.71 need 4.5 | 12px | 03 · Treat · 30 mL
+ok   p5 11.04 med 11.72 need 4.5 | 12px | 04
+ok   p5 12.71 med 13.14 need 4.5 | 14px | Moisturizer
+
+== hero/desk.html?p=cleanser&t=malam
+ok   p5 16.23 med 17.18 need 3 | 184px | Start
+ok   p5 16.19 med 17.14 need 3 | 184px | with
+ok   p5 15.75 med 16.56 need 3 | 184px | the
+ok   p5 15.85 med 16.73 need 3 | 184px | gel.
+ok   p5 13.31 med 13.34 need 4.5 | 12px | The ritual
+ok   p5 13.42 med 13.51 need 4.5 | 12px | Collection
+ok   p5 13.57 med 13.64 need 4.5 | 12px | About
+ok   p5 14.76 med 14.77 need 4.5 | 14px | Add to ritual
+ok   p5 7.65 med 8.42 need 4.5 | 12px | (01)
+ok   p5 9.40 med 10.50 need 4.5 | 12px | Cleanse
+ok   p5 4.70 med 9.45 need 4.5 | 15px | Gel, essence, serum, cream. Four f
+ok   p5 16.71 med 16.71 need 4.5 | 15px | Meet the gel
+ok   p5 15.55 med 15.90 need 4.5 | 12px | (Gel)
+ok   p5 16.29 med 16.56 need 4.5 | 12px | The gel, close
+ok   p5 12.32 med 12.82 need 4.5 | 14px | Amino Acid Surfactants
+ok   p5 12.69 med 12.91 need 4.5 | 14px | Centella Asiatica
+ok   p5 12.81 med 12.93 need 4.5 | 14px | Panthenol
+ok   p5 16.71 med 16.71 need 4.5 | 17px | Purifying Gel Cleanser
+ok   p5 16.71 med 16.71 need 4.5 | 12px | 01 · Cleanse · 120 mL
+ok   p5 8.20 med 8.27 need 4.5 | 12px | 02
+ok   p5 8.20 med 8.27 need 4.5 | 14px | Toner
+ok   p5 8.84 med 8.91 need 4.5 | 12px | 03
+ok   p5 8.48 med 8.82 need 4.5 | 14px | Serum
+ok   p5 10.57 med 11.26 need 4.5 | 12px | 04
+ok   p5 12.39 med 12.96 need 4.5 | 14px | Moisturizer
+
+== hero/mobile.html?p=serum&t=malam
+ok   p5 17.70 med 17.81 need 3 | 64px | One
+ok   p5 17.46 med 17.70 need 3 | 64px | drop,
+ok   p5 17.16 med 17.46 need 3 | 64px | held to
+ok   p5 17.31 med 17.46 need 3 | 64px | the
+ok   p5 16.56 med 17.20 need 3 | 64px | light.
+ok   p5 13.30 med 13.33 need 4.5 | 12px | (03)
+ok   p5 13.22 med 13.30 need 4.5 | 12px | Treat
+ok   p5 11.89 med 12.91 need 4.5 | 14px | Niacinamide, alpha arbutin and lic
+ok   p5 11.84 med 11.88 need 4.5 | 12px | 01
+ok   p5 11.12 med 11.28 need 4.5 | 12px | 02
+ok   p5 16.71 med 16.71 need 4.5 | 12px | 03
+ok   p5 16.71 med 16.71 need 4.5 | 16px | Serum
+ok   p5 9.61 med 9.68 need 4.5 | 12px | 04
+ok   p5 16.71 med 16.71 need 4.5 | 15px | Meet the serum
+
+== hero/desk.html?p=serum&t=terang
+ok   p5 12.80 med 13.01 need 3 | 130px | One
+ok   p5 12.70 med 12.92 need 3 | 130px | drop,
+ok   p5 12.80 med 13.12 need 3 | 130px | held
+ok   p5 13.01 med 13.22 need 3 | 130px | to
+ok   p5 12.92 med 13.13 need 3 | 130px | the
+ok   p5 12.60 med 13.00 need 3 | 130px | light.
+ok   p5 13.04 med 13.12 need 4.5 | 14px | Add to ritual
+ok   p5 8.55 med 8.64 need 4.5 | 12px | (03)
+ok   p5 8.76 med 8.92 need 4.5 | 12px | Treat
+ok   p5 8.15 med 8.93 need 4.5 | 15px | Niacinamide, alpha arbutin and lic
+ok   p5 12.29 med 12.29 need 4.5 | 15px | Meet the serum
+ok   p5 9.35 med 9.40 need 4.5 | 12px | 01
+ok   p5 9.45 med 9.52 need 4.5 | 14px | Cleanser
+ok   p5 9.31 med 9.48 need 4.5 | 12px | 02
+ok   p5 7.43 med 8.19 need 4.5 | 14px | Toner
+ok   p5 12.29 med 12.29 need 4.5 | 17px | Brightening Serum
+ok   p5 12.29 med 12.29 need 4.5 | 12px | 03 · Treat · 30 mL
+ok   p5 8.99 med 9.24 need 4.5 | 12px | 04
+ok   p5 9.72 med 9.84 need 4.5 | 14px | Moisturizer
+
+== hero/desk.html?p=cleanser&t=terang
+ok   p5 12.39 med 12.71 need 3 | 184px | Start
+ok   p5 12.42 med 12.72 need 3 | 184px | with
+ok   p5 12.60 med 12.92 need 3 | 184px | the
+ok   p5 12.60 med 12.92 need 3 | 184px | gel.
+ok   p5 13.04 med 13.12 need 4.5 | 14px | Add to ritual
+ok   p5 8.58 med 8.65 need 4.5 | 12px | (01)
+ok   p5 8.81 med 8.93 need 4.5 | 12px | Cleanse
+ok   p5 8.17 med 8.88 need 4.5 | 15px | Gel, essence, serum, cream. Four f
+ok   p5 12.29 med 12.29 need 4.5 | 15px | Meet the gel
+ok   p5 12.29 med 12.29 need 4.5 | 17px | Purifying Gel Cleanser
+ok   p5 12.29 med 12.29 need 4.5 | 12px | 01 · Cleanse · 120 mL
+ok   p5 7.14 med 7.23 need 4.5 | 12px | 02
+ok   p5 7.14 med 7.17 need 4.5 | 14px | Toner
+ok   p5 6.79 med 6.79 need 4.5 | 12px | 03
+ok   p5 6.76 med 6.83 need 4.5 | 14px | Serum
+ok   p5 8.97 med 9.25 need 4.5 | 12px | 04
+ok   p5 9.71 med 9.84 need 4.5 | 14px | Moisturizer
+
+== hero/mobile.html?p=serum&t=terang
+ok   p5 12.30 med 12.41 need 3 | 64px | One
+ok   p5 12.39 med 12.50 need 3 | 64px | drop,
+ok   p5 12.41 med 12.61 need 3 | 64px | held to
+ok   p5 12.42 med 12.59 need 3 | 64px | the
+ok   p5 12.50 med 12.80 need 3 | 64px | light.
+ok   p5 9.32 med 9.33 need 4.5 | 12px | (03)
+ok   p5 9.38 med 9.45 need 4.5 | 12px | Treat
+ok   p5 9.33 med 9.52 need 4.5 | 14px | Niacinamide, alpha arbutin and lic
+ok   p5 9.62 med 9.62 need 4.5 | 12px | 01
+ok   p5 9.67 med 9.67 need 4.5 | 12px | 02
+ok   p5 12.29 med 12.29 need 4.5 | 12px | 03
+ok   p5 12.29 med 12.29 need 4.5 | 16px | Serum
+ok   p5 6.41 med 6.47 need 4.5 | 12px | 04
+ok   p5 12.29 med 12.29 need 4.5 | 15px | Meet the serum
+
+fails: 0

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luma F2 r3 · Hero 390</title>
+<link rel="stylesheet" href="../../r2/assets/r2.css">
+<link rel="stylesheet" href="hero.css">
+</head>
+<body>
+<!-- Mobile r3: judul empat baris di kiri, botol kamera-rendah naik dari kanan bawah. ?p= ?t= ?bg= seperti desk.html. -->
+<div class="frame mob stage" id="f">
+  <canvas class="glowc" id="glow"></canvas>
+  <h1 class="mh" id="h1"></h1>
+  <img class="r prod" id="prod" alt="">
+  <header class="nav mnav">
+    <img class="logo" id="logo" alt="Luma Beauté">
+    <a class="round glass" aria-label="Menu" style="margin-left:auto"><svg viewBox="0 0 16 16"><path d="M2 5.5h12M2 10.5h12"/></svg></a>
+  </header>
+  <div class="mlead">
+    <p class="micro" id="stepLabel"></p>
+    <p class="sub" id="sub"></p>
+  </div>
+  <svg class="lines only-malam" id="lines"></svg>
+  <span class="hot only-malam" id="hot"></span>
+  <figure class="lens only-malam" id="lens"><img alt=""></figure>
+  <div class="mdock glass" id="dock" role="tablist" aria-label="Choose a product"></div>
+  <a class="pill solid mcta" id="cta"><span></span><span class="dot"></span></a>
+</div>
+<script src="../../r2/assets/data.js"></script>
+<script src="../assets/glow.js"></script>
+<script src="hero.js"></script>
+<script>heroMob();</script>
+</body>
+</html>
