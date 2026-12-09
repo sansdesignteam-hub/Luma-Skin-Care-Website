@@ -1,0 +1,71 @@
+{
+  "hero": {
+    "serum": {
+      "w": 607,
+      "h": 1618,
+      "widths": [
+        400,
+        607
+      ]
+    },
+    "cleanser": {
+      "w": 623,
+      "h": 1802,
+      "widths": [
+        400,
+        623
+      ]
+    },
+    "toner": {
+      "w": 1100,
+      "h": 1530,
+      "widths": [
+        480,
+        800,
+        1100
+      ]
+    },
+    "moisturizer": {
+      "w": 1217,
+      "h": 638,
+      "widths": [
+        600,
+        900,
+        1217
+      ]
+    }
+  },
+  "thumb": {
+    "cleanser": {
+      "w": 35,
+      "h": 112
+    },
+    "toner": {
+      "w": 36,
+      "h": 112
+    },
+    "serum": {
+      "w": 35,
+      "h": 112
+    },
+    "moisturizer": {
+      "w": 111,
+      "h": 112
+    }
+  },
+  "intro": {
+    "w": 1520,
+    "h": 1640,
+    "widths": [
+      480,
+      760
+    ],
+    "mark": [
+      0.0928,
+      0.0817,
+      0.9099,
+      0.9201
+    ],
+    "source": "reports/d036/stills/A-{espresso,ivory}.png (3d worktree, bahan A)"
+  }
+}
