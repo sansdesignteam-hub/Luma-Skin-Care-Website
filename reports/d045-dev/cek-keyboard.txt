@@ -1,0 +1,19 @@
+LULUS  Intro: Tab pertama ke tombol Skip intro  · button.intro-skip "Skip intro"
+LULUS  Intro: Enter pada Skip intro menutup Intro  · 245 ms
+LULUS  Intro: fokus pindah ke konten utama  · main "One drop, held to the li"
+LULUS  Intro: Esc melewati Intro
+      urutan Tab: a.logo[Luma Beauté, back to top] "" → a.micro "The ritual" → a.micro "Collection" → a.micro "About" → a.pill "Add to ritual" → a.pill "Meet the serum" → button.seg[Brightening Serum] "03SerumBrightening Serum"
+LULUS  Dok: tab produk aktif terjangkau dengan Tab  · button.seg[Brightening Serum] "03SerumBrightening Serum"
+LULUS  Dok: ArrowRight memilih produk berikutnya dan memindah fokus  · {"sel":"moisturizer","focus":"moisturizer","h1":"Finish with the cream."}
+LULUS  Dok: Home ke produk pertama
+LULUS  Dok: Tab berikutnya ke tombol panah  · button.round[Previous product] ""
+LULUS  Dok: tombol Previous berputar ke produk terakhir
+LULUS  Fokus terlihat (outline)  · solid
+LULUS  Hero: ArrowRight tanpa fokus berganti produk
+LULUS  Hero: dua tekanan cepat berakhir di produk yang benar tanpa botol tertinggal  · {"sel":"toner","shown":"toner","pics":1}
+LULUS  HP: geser ke kiri berganti ke produk berikutnya
+LULUS  Menu: terbuka dan aria-expanded=true  · a "The ritual"
+LULUS  Menu: Esc menutup dan fokus kembali ke tombol menu
+LULUS  prefers-reduced-motion: Intro tidak tampil
+LULUS  Kunjungan pertama dengan Intro, kunjungan ulang langsung ke Hero  · pertama true, ulang false
+17/17 lulus

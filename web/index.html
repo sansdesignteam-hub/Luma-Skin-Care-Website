@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luma Beauté · Skincare in four steps (design concept)</title>
+<meta name="description" content="Luma Beauté is a design exploration: a cleanser, toner, serum and moisturizer, one texture at a time. Not a real shop.">
+<meta name="theme-color" content="#F8F1E7">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Intro (D-045): tampil pada kunjungan pertama saja (cookie luma_intro, 1 tahun; lebih murah dibaca daripada localStorage di jalur render). Dilewati untuk prefers-reduced-motion dan kunjungan ulang.
+   ?intro=1 memaksa Intro, ?intro=0 melewatinya (untuk pengujian). Diputuskan sebelum render pertama agar tidak berkedip. */
+(function () {
+  var d = document.documentElement, q = location.search, seen = /(?:^|; )luma_intro=1/.test(document.cookie);
+  var force = /[?&]intro=1/.test(q), off = /[?&]intro=0/.test(q);
+  var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (force || (!off && !rm && !seen)) d.classList.add('intro-on');
+})();
+</script>
+<!--head-->
+</head>
+<body>
+<!--app-->
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

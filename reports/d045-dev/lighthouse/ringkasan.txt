@@ -1,0 +1,7 @@
+mobile: runs [94,99,100] · median Perf 99 · A11y 100 · BP 100 · LCP 1.44 s · TBT 72 ms · CLS 0
+desktop: runs [99,100,100] · median Perf 100 · A11y 100 · BP 100 · LCP 0.37 s · TBT 0 ms · CLS 0
+JSON mentah: /var/folders/wt/6sdr3psj6m9fd7_rztsq4b5r0000gn/T/tmp.a6hkRnJqXK
+===SKIP
+mobile: runs [86,97,100] · median Perf 97 · A11y 100 · BP 100 · LCP 1.55 s · TBT 192 ms · CLS 0
+desktop: runs [100,100,100] · median Perf 100 · A11y 100 · BP 100 · LCP 0.39 s · TBT 17 ms · CLS 0
+JSON mentah: /var/folders/wt/6sdr3psj6m9fd7_rztsq4b5r0000gn/T/tmp.MnnwoBr5GG

@@ -1,0 +1,61 @@
+// Cahaya panggung Hero terang (D-042), porting dari design/f2/r3/assets/glow.js.
+// Medan cahaya halus (kurva Gauss lebar) dihitung pada grid kasar lalu diinterpolasi bilinear per piksel;
+// pembulatan ke 8 bit memakai dither ±0,5 tingkat yang sama di ketiga kanal, jadi tidak ada banding dan tidak ada tepi.
+// Berjalan di Web Worker (glow.worker.ts) supaya tidak menambah Total Blocking Time.
+
+export interface GlowJob {
+  id: number; w: number; h: number;      // ukuran kanvas dalam piksel perangkat
+  scale: number;                          // piksel perangkat per px CSS
+  u: number;                              // px CSS per piksel desain (sama dengan --u di CSS)
+  format: 'desk' | 'mob';
+  cx: number;                             // x tengah botol dalam piksel desain (cahaya belakang mengikuti botol)
+  deep: string; hot: string;
+}
+
+const BASE = '#F8F1E7';
+// Geometri dalam piksel desain (sama dengan glow.js r3). Elips = batas panggung; lobes = arah cahaya (sudut, kekuatan, lebar).
+const GEO = {
+  desk: { W: 1440, H: 900, cx: 770, cy: 200, rx: 1150, ry: 800, sin: .20, lobes: [[2.36, 1.0, .5], [.15, .7, .42]], wmin: .05, back: [720, 560, 300, 380] },
+  mob: { W: 390, H: 844, cx: 150, cy: 250, rx: 420, ry: 640, sin: .34, lobes: [[.95, .9, .6], [2.6, .35, .5]], wmin: .05, back: [292, 600, 170, 260] },
+} as const;
+
+const hex = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const ss = (a: number, b: number, t: number) => { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
+const noise = (x: number, y: number) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296 - .5; };
+
+export function paintGlow(job: GlowJob): Uint8ClampedArray<ArrayBuffer> {
+  const { w, h, scale, u, format } = job, g = GEO[format];
+  const base = hex(BASE), deep = hex(job.deep), hot = hex(job.hot);
+  const [, by, brx, bry] = g.back, bx = job.cx;
+  const W = w / scale, H = h / scale; // ukuran CSS
+  // px CSS → piksel desain. Desktop: tengah horizontal, bawah. Mobile: kanan, bawah.
+  const toX = format === 'desk' ? (x: number) => g.W / 2 + (x - W / 2) / u : (x: number) => g.W - (W - x) / u;
+  const toY = (y: number) => g.H - (H - y) / u;
+
+  // Medan (s1, s2) pada grid kasar setiap STEP piksel perangkat
+  const STEP = 8, gw = Math.ceil(w / STEP) + 2, gh = Math.ceil(h / STEP) + 2;
+  const f1 = new Float32Array(gw * gh), f2 = new Float32Array(gw * gh);
+  for (let gj = 0; gj < gh; gj++) for (let gi = 0; gi < gw; gi++) {
+    const x = toX(gi * STEP / scale), y = toY(gj * STEP / scale);
+    const dx = (x - g.cx) / g.rx, dy = (y - g.cy) / g.ry, e = Math.hypot(dx, dy), th = Math.atan2(dy, dx);
+    let wt: number = g.wmin;
+    for (const [a, k, s] of g.lobes) { const d = Math.atan2(Math.sin(th - a), Math.cos(th - a)); wt += k * Math.exp(-d * d / (2 * s * s)); }
+    const uu = e - 1, t = wt * (uu < 0 ? Math.exp(-uu * uu / (2 * g.sin * g.sin)) : 1);
+    const qx = (x - bx) / brx, qy = (y - by) / bry, b = Math.exp(-(qx * qx + qy * qy) / 2);
+    f1[gj * gw + gi] = ss(0, .9, t) * .9; f2[gj * gw + gi] = Math.min(1, .9 * b);
+  }
+
+  const px = new Uint8ClampedArray(w * h * 4);
+  for (let j = 0; j < h; j++) {
+    const gy = j / STEP, j0 = gy | 0, ty = gy - j0;
+    for (let i = 0; i < w; i++) {
+      const gx = i / STEP, i0 = gx | 0, tx = gx - i0, k0 = j0 * gw + i0, k1 = k0 + gw;
+      const s1 = (f1[k0] * (1 - tx) + f1[k0 + 1] * tx) * (1 - ty) + (f1[k1] * (1 - tx) + f1[k1 + 1] * tx) * ty;
+      const s2 = (f2[k0] * (1 - tx) + f2[k0 + 1] * tx) * (1 - ty) + (f2[k1] * (1 - tx) + f2[k1 + 1] * tx) * ty;
+      const n = noise(i, j), k = (j * w + i) * 4;
+      for (let c = 0; c < 3; c++) { const v = base[c] + (deep[c] - base[c]) * s1; px[k + c] = Math.round(v + (hot[c] - v) * s2 + n); }
+      px[k + 3] = 255;
+    }
+  }
+  return px;
+}

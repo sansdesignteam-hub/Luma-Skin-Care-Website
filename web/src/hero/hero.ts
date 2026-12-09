@@ -1,0 +1,189 @@
+// Hero berganti produk (D-043, D-045). Pemicu: klik dok, panah dok, tombol panah keyboard, geser di HP. Tidak otomatis.
+// Gerak (keputusan kecil, dari gerak.md varian Siang/Malam; semua angka di MOTION):
+//   penanda dok bergeser → botol lama turun keluar + pudar, kata judul lama naik keluar dari maskernya per baris
+//   → cahaya lebur ke warna produk baru → botol baru naik → kata judul baru naik masuk per baris → teks pengantar lebur.
+import { gsap } from 'gsap';
+import { ORDER, PRODUCTS, type ProductId } from './products';
+import { headline, productPicture, leadInner, ctaInner } from '../markup/hero';
+import { createGlow, DESKTOP_MQ } from './glow';
+
+export const MOTION = {
+  indicator: { duration: .5, ease: 'power3.inOut' },
+  out: { bottleY: 14, duration: .38, ease: 'power2.in', words: { yPercent: -115, duration: .34, stagger: .04, ease: 'power2.in' } },
+  in: { bottleY: 12, duration: .7, ease: 'power3.out', words: { duration: .62, stagger: .06, ease: 'power3.out' }, overlap: .12 },
+  lead: { duration: .28 },
+  reduced: { duration: .15 },
+  queuedTimeScale: 1.6,
+};
+
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export function initHero(hero: HTMLElement) {
+  const panel = hero.querySelector<HTMLElement>('.hero-panel')!;
+  const bottles = hero.querySelector<HTMLElement>('.bottles')!;
+  const dockEl = hero.querySelector<HTMLElement>('.dock')!;
+  const ind = dockEl.querySelector<HTMLElement>('.dock-ind')!;
+  const tabs = [...hero.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  const leadT = hero.querySelector<HTMLElement>('.lead-t')!;
+  const cta = hero.querySelector<HTMLAnchorElement>('.cta')!;
+  const glow = createGlow(hero);
+  const desk = matchMedia(DESKTOP_MQ);
+
+  let current = hero.dataset.p as ProductId;
+  let selected = current;   // pilihan terakhir pengguna (bisa mendahului animasi)
+  let busy = false;
+
+  // ---- dok ----
+  function placeIndicator(animate: boolean) {
+    if (!desk.matches) return;
+    const t = tabs.find(t => t.dataset.p === selected)!;
+    const x = t.offsetLeft + (t.parentElement as HTMLElement).offsetLeft, w = t.offsetWidth;
+    if (animate && !reduced()) gsap.to(ind, { x, width: w, ...MOTION.indicator, overwrite: true });
+    else gsap.set(ind, { x, width: w });
+  }
+  dockEl.classList.add('has-ind');
+  placeIndicator(false);
+  desk.addEventListener('change', () => placeIndicator(false));
+  window.addEventListener('resize', () => placeIndicator(false));
+  document.fonts?.ready.then(() => placeIndicator(false));
+
+  function select(id: ProductId, focus = false) {
+    selected = id;
+    tabs.forEach(t => { const on = t.dataset.p === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    if (focus) tabs.find(t => t.dataset.p === id)!.focus();
+    placeIndicator(true);
+    panel.setAttribute('aria-labelledby', `tab-${id}`);
+    if (!busy) run();
+  }
+  const step = (d: number, focus = false) => select(ORDER[(ORDER.indexOf(selected) + d + ORDER.length) % ORDER.length], focus);
+
+  tabs.forEach(t => t.addEventListener('click', () => select(t.dataset.p as ProductId)));
+  dockEl.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(b => b.addEventListener('click', () => step(+b.dataset.step!)));
+  dockEl.querySelector('[role=tablist]')!.addEventListener('keydown', (e) => {
+    const k = (e as KeyboardEvent).key;
+    if (k === 'ArrowRight' || k === 'ArrowDown') step(1, true);
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') step(-1, true);
+    else if (k === 'Home') select(ORDER[0], true);
+    else if (k === 'End') select(ORDER[ORDER.length - 1], true);
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  });
+
+  // panah kiri/kanan di mana pun selama Hero terlihat dan fokus tidak di kontrol lain
+  let inView = true;
+  new IntersectionObserver(([en]) => { inView = en.intersectionRatio > .5; }, { threshold: [0, .5, 1] }).observe(hero);
+  document.addEventListener('keydown', (e) => {
+    if (!inView || e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || document.documentElement.classList.contains('intro-on')) return;
+    const a = document.activeElement;
+    if (a && a !== document.body && a.id !== 'main' && !hero.contains(a)) return;
+    if (a && hero.contains(a) && a.matches('a, button:not([role=tab])')) return;
+    if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
+  });
+
+  // geser horizontal di HP
+  let sx = 0, sy = 0, st = 0, track = false;
+  hero.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; track = true; sx = e.clientX; sy = e.clientY; st = e.timeStamp; }, { passive: true });
+  hero.addEventListener('pointerup', (e) => {
+    if (!track) return; track = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5 && e.timeStamp - st < 800) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  hero.addEventListener('pointercancel', () => { track = false; });
+  hero.style.touchAction = 'pan-y';
+
+  // ---- pergantian ----
+  const words = (root: Element) => [...root.querySelectorAll<HTMLElement>(desk.matches ? '.rows.desk .w' : '.rows.mob .w')];
+  const timeline = (tl: gsap.core.Timeline) => new Promise<void>(r => tl.eventCallback('onComplete', () => r()));
+
+  async function run(queued = false) {
+    if (busy || selected === current) return;
+    busy = true;
+    const id = selected, p = PRODUCTS[id];
+    const oldPic = bottles.querySelector<HTMLElement>('.prod:not(.leaving)')!;
+    const oldH1 = hero.querySelector<HTMLElement>('.h1')!;
+
+    // gambar baru (dimuat sejak idle, lihat preloadOthers)
+    const tmp = document.createElement('div'); tmp.innerHTML = productPicture(p, false);
+    const newPic = tmp.firstElementChild as HTMLElement, newImg = newPic.querySelector('img')!;
+    gsap.set(newPic, { autoAlpha: 0 });
+    bottles.append(newPic);
+    const decoded = Promise.race([newImg.decode().catch(() => {}), new Promise(r => setTimeout(r, 1200))]);
+    const glowDone = glow.show(id);
+    oldPic.classList.add('leaving');
+    hero.dataset.p = id;
+
+    const rm = reduced(), ts = queued ? MOTION.queuedTimeScale : 1;
+    const out = gsap.timeline({ defaults: { overwrite: 'auto' } }).timeScale(ts);
+    if (rm) {
+      out.to([oldPic, oldH1, leadT, cta], { autoAlpha: 0, duration: MOTION.reduced.duration });
+    } else {
+      out.to(oldPic, { yPercent: MOTION.out.bottleY, autoAlpha: 0, duration: MOTION.out.duration, ease: MOTION.out.ease }, 0)
+        .to(words(oldH1), { ...MOTION.out.words }, 0)
+        .to([leadT, cta], { autoAlpha: 0, y: -6, duration: MOTION.lead.duration, ease: 'power1.in' }, 0);
+    }
+    await Promise.all([timeline(out), decoded]);
+
+    // isi baru
+    const h = document.createElement('div'); h.innerHTML = headline(p);
+    const newH1 = h.firstElementChild as HTMLElement;
+    oldH1.replaceWith(newH1);
+    oldPic.remove();
+    leadT.innerHTML = leadInner(p);
+    cta.innerHTML = ctaInner(p); cta.href = p.chapter;
+    current = id;
+
+    const tin = gsap.timeline().timeScale(ts);
+    if (rm) {
+      gsap.set(newH1, { autoAlpha: 0 });
+      tin.to([newPic, newH1, leadT, cta], { autoAlpha: 1, y: 0, duration: MOTION.reduced.duration });
+    } else {
+      const w = words(newH1);
+      gsap.set(w, { yPercent: 115 });
+      gsap.set(newPic, { yPercent: MOTION.in.bottleY });
+      tin.to(newPic, { yPercent: 0, autoAlpha: 1, duration: MOTION.in.duration, ease: MOTION.in.ease }, 0)
+        .to(w, { yPercent: 0, ...MOTION.in.words }, MOTION.in.overlap)
+        .to([leadT, cta], { autoAlpha: 1, y: 0, duration: MOTION.lead.duration * 1.4, ease: 'power2.out', stagger: .06 }, .28);
+    }
+    await Promise.all([timeline(tin), glowDone]);
+    gsap.set([newPic, leadT, cta], { clearProps: 'transform,opacity,visibility' });
+    busy = false;
+    if (selected !== current) run(true);
+  }
+
+  // muat render produk lain saat idle, supaya berganti terasa langsung
+  function preloadOthers() {
+    ORDER.filter(id => id !== current).forEach(id => {
+      const t = document.createElement('div'); t.innerHTML = productPicture(PRODUCTS[id], false);
+      const img = t.querySelector('img')!; img.decode?.().catch(() => {});
+    });
+  }
+
+  const glowReady = glow.show(current);
+  return {
+    glowReady,
+    preloadOthers,
+    /** gerak masuk Hero setelah Intro (dipanggil intro.ts). Hanya transform dan opacity elemen non-LCP. */
+    enterFrom() {
+      const w = words(hero.querySelector('.h1')!);
+      gsap.set(w, { y: 26 });
+      gsap.set(bottles.querySelector('.prod'), { yPercent: 5 });
+      gsap.set([leadT, cta, dockEl], { autoAlpha: 0, y: 14 });
+      // dok desktop memakai transform -50% untuk pemusatan; jaga xPercent
+      if (desk.matches) gsap.set(dockEl, { xPercent: -50, x: 0 });
+    },
+    /** Intro dilewati: langsung ke keadaan akhir. */
+    enterSkip() {
+      gsap.set([...words(hero.querySelector('.h1')!), bottles.querySelector('.prod'), leadT, cta, dockEl], { clearProps: 'transform,opacity,visibility' });
+      placeIndicator(false);
+    },
+    enter(tl: gsap.core.Timeline, at: number) {
+      const w = words(hero.querySelector('.h1')!);
+      tl.to(bottles.querySelector('.prod'), { yPercent: 0, duration: 1.1, ease: 'power3.out' }, at)
+        .to(w, { y: 0, duration: 1, ease: 'power3.out', stagger: .05 }, at + .05)
+        .to([leadT, cta], { autoAlpha: 1, y: 0, duration: .7, ease: 'power2.out', stagger: .06 }, at + .3)
+        .to(dockEl, { autoAlpha: 1, y: 0, duration: .7, ease: 'power2.out' }, at + .4)
+        .add(() => { gsap.set([...w, bottles.querySelector('.prod'), leadT, cta, dockEl], { clearProps: 'transform,opacity,visibility' }); placeIndicator(false); });
+    },
+  };
+}
+export type Hero = ReturnType<typeof initHero>;

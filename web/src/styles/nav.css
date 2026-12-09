@@ -1,0 +1,29 @@
+/* Navbar (D-043): logo, The ritual, Collection, About, pil "Add to ritual" (D-040). Mobile: tombol menu. */
+.nav { position: absolute; z-index: 20; top: 16px; left: 20px; right: 20px; height: 48px; display: flex; align-items: center; gap: 34px; }
+.logo { display: block; color: var(--ink); border-radius: 6px; }
+.logo-svg { height: 38px; width: auto; fill: currentColor; overflow: visible; }
+.links, .nav .add { display: none; }
+.menu-btn { margin-left: auto; }
+.menu-btn:hover, .menu-close:hover { background: rgba(255, 255, 255, .8); }
+.links a { color: var(--ink-2); padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s var(--ease-out); }
+.links a:hover { background-size: 100% 1px; }
+.nav .add:hover { background: rgba(255, 255, 255, .78); }
+
+@media (min-aspect-ratio: 6/5) and (min-width: 1000px) {
+  .nav { top: 30px; left: var(--pad); right: var(--pad); height: 56px; }
+  .logo-svg { height: 46px; }
+  .links { display: flex; gap: 34px; margin-left: auto; }
+  .nav .add { display: inline-flex; }
+  .menu-btn { display: none; }
+}
+:root { --pad: 20px; }
+@media (min-aspect-ratio: 6/5) and (min-width: 1000px) { :root { --pad: max(24px, min(calc(56 * 100vw / 1440), calc(56 * 100svh / 900))); } }
+
+/* Menu mobile */
+.menu { position: fixed; inset: 0; z-index: 60; background: rgba(61, 39, 43, .18); display: flex; justify-content: flex-end; align-items: flex-start; padding: 12px; }
+.menu[hidden] { display: none; }
+.menu-card { position: relative; width: min(100%, 360px); border-radius: var(--r-card); padding: 72px 24px 24px; display: grid; gap: 28px; background: rgba(252, 250, 247, .94); }
+.menu-close { position: absolute; top: 12px; right: 12px; border: 1px solid var(--line); }
+.menu-card nav { display: grid; gap: 6px; }
+.menu-card nav a { font: 400 36px/1.15 var(--serif); text-transform: uppercase; letter-spacing: -.01em; padding: 4px 0; }
+.menu-card .pill { justify-content: space-between; }

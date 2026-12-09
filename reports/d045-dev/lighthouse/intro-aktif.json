@@ -1,0 +1,150 @@
+[
+  {
+    "run": "desktop-1",
+    "url": "http://localhost:4173/",
+    "perf": 99,
+    "a11y": 100,
+    "bp": 100,
+    "fcp_ms": 378.7512,
+    "lcp_ms": 434.75120000000004,
+    "tbt_ms": 20.5,
+    "cls": 0,
+    "si_ms": 1329.725036297285,
+    "lcp_element": null,
+    "long_tasks": [
+      {
+        "url": "http://localhost:4173/",
+        "duration": 91
+      }
+    ]
+  },
+  {
+    "run": "desktop-2",
+    "url": "http://localhost:4173/",
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "fcp_ms": 212.9216,
+    "lcp_ms": 372.9216,
+    "tbt_ms": 0,
+    "cls": 0,
+    "si_ms": 1023.6524762238428,
+    "lcp_element": null,
+    "long_tasks": []
+  },
+  {
+    "run": "desktop-3",
+    "url": "http://localhost:4173/",
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "fcp_ms": 211.73860000000002,
+    "lcp_ms": 371.7386,
+    "tbt_ms": 0,
+    "cls": 0,
+    "si_ms": 1025.0424545302992,
+    "lcp_element": null,
+    "long_tasks": []
+  },
+  {
+    "run": "mobile-1",
+    "url": "http://localhost:4173/",
+    "perf": 94,
+    "a11y": 100,
+    "bp": 100,
+    "fcp_ms": 766.96,
+    "lcp_ms": 1441.96,
+    "tbt_ms": 290,
+    "cls": 0,
+    "si_ms": 2820.1807793592866,
+    "lcp_element": null,
+    "long_tasks": [
+      {
+        "url": "Unattributable",
+        "duration": 254
+      },
+      {
+        "url": "http://localhost:4173/assets/index-yjyHtUiB.js",
+        "duration": 164
+      },
+      {
+        "url": "Unattributable",
+        "duration": 67
+      },
+      {
+        "url": "Unattributable",
+        "duration": 67
+      },
+      {
+        "url": "http://localhost:4173/",
+        "duration": 66
+      },
+      {
+        "url": "http://localhost:4173/",
+        "duration": 62
+      }
+    ]
+  },
+  {
+    "run": "mobile-2",
+    "url": "http://localhost:4173/",
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "fcp_ms": 764.9087,
+    "lcp_ms": 1439.9087,
+    "tbt_ms": 34.04565000000002,
+    "cls": 0,
+    "si_ms": 2462.266174005414,
+    "lcp_element": null,
+    "long_tasks": [
+      {
+        "url": "Unattributable",
+        "duration": 120
+      },
+      {
+        "url": "http://localhost:4173/assets/index-yjyHtUiB.js",
+        "duration": 73
+      },
+      {
+        "url": "Unattributable",
+        "duration": 68
+      }
+    ]
+  },
+  {
+    "run": "mobile-3",
+    "url": "http://localhost:4173/",
+    "perf": 99,
+    "a11y": 100,
+    "bp": 100,
+    "fcp_ms": 765.0899,
+    "lcp_ms": 1440.0899,
+    "tbt_ms": 72,
+    "cls": 0,
+    "si_ms": 2796.3815643997077,
+    "lcp_element": null,
+    "long_tasks": [
+      {
+        "url": "Unattributable",
+        "duration": 108
+      },
+      {
+        "url": "Unattributable",
+        "duration": 101
+      },
+      {
+        "url": "Unattributable",
+        "duration": 90
+      },
+      {
+        "url": "http://localhost:4173/",
+        "duration": 78
+      },
+      {
+        "url": "http://localhost:4173/",
+        "duration": 57
+      }
+    ]
+  }
+]

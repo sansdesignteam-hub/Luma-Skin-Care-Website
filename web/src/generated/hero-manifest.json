@@ -1,0 +1,707 @@
+{
+  "decision": "D-045",
+  "note": "Concept portfolio renders (D-002). Pixel positions have their origin at the top left of each file. Positions as fractions of the file size are the same for every variant of a product.",
+  "camera": {
+    "elevation_deg": -14,
+    "azimuth_deg": 18,
+    "fov_vertical_deg": 46
+  },
+  "products": {
+    "cleanser": {
+      "name": "Purifying Gel Cleanser 120 mL / LM-CL-120",
+      "height_mm": 144.5,
+      "width_mm": 46.08,
+      "camera": {
+        "target_height_m": 0.085,
+        "distance_m": 0.25,
+        "source": "kamera.json (cleanser-low)"
+      },
+      "fractions": {
+        "base_centre": [
+          0.5,
+          0.95415
+        ],
+        "top_centre": [
+          0.5,
+          0.10236
+        ],
+        "product_box": [
+          0.0874,
+          0.03153,
+          0.91267,
+          0.96843
+        ]
+      },
+      "files": {
+        "master": {
+          "file": "master/cleanser.png",
+          "px": [
+            688,
+            1921
+          ],
+          "bytes": 953147,
+          "base_centre_px": [
+            344,
+            1832.92
+          ],
+          "product_box_px": [
+            60.13,
+            60.56,
+            627.92,
+            1860.35
+          ],
+          "product_height_px": 1799.79,
+          "px_per_mm_at_axis": 11.3269
+        },
+        "desktop-avif": {
+          "file": "cleanser-desktop.avif",
+          "px": [
+            688,
+            1921
+          ],
+          "bytes": 68210,
+          "quality": 92,
+          "base_centre_px": [
+            344,
+            1832.92
+          ],
+          "product_box_px": [
+            60.13,
+            60.56,
+            627.92,
+            1860.35
+          ],
+          "product_height_px": 1799.79,
+          "px_per_mm_at_axis": 11.3269
+        },
+        "desktop-webp": {
+          "file": "cleanser-desktop.webp",
+          "px": [
+            688,
+            1921
+          ],
+          "bytes": 63370,
+          "quality": 92,
+          "base_centre_px": [
+            344,
+            1832.92
+          ],
+          "product_box_px": [
+            60.13,
+            60.56,
+            627.92,
+            1860.35
+          ],
+          "product_height_px": 1799.79,
+          "px_per_mm_at_axis": 11.3269
+        },
+        "mobile-avif": {
+          "file": "cleanser-mobile.avif",
+          "px": [
+            413,
+            1153
+          ],
+          "bytes": 38975,
+          "quality": 92,
+          "base_centre_px": [
+            206.5,
+            1100.13
+          ],
+          "product_box_px": [
+            36.1,
+            36.35,
+            376.93,
+            1116.6
+          ],
+          "product_height_px": 1080.25,
+          "px_per_mm_at_axis": 6.7985
+        },
+        "mobile-webp": {
+          "file": "cleanser-mobile.webp",
+          "px": [
+            413,
+            1153
+          ],
+          "bytes": 34336,
+          "quality": 92,
+          "base_centre_px": [
+            206.5,
+            1100.13
+          ],
+          "product_box_px": [
+            36.1,
+            36.35,
+            376.93,
+            1116.6
+          ],
+          "product_height_px": 1080.25,
+          "px_per_mm_at_axis": 6.7985
+        },
+        "thumb-avif": {
+          "file": "cleanser-thumb.avif",
+          "px": [
+            92,
+            256
+          ],
+          "bytes": 7708,
+          "quality": 92,
+          "base_centre_px": [
+            46,
+            244.26
+          ],
+          "product_box_px": [
+            8.04,
+            8.07,
+            83.97,
+            247.92
+          ],
+          "product_height_px": 239.85,
+          "px_per_mm_at_axis": 1.5095
+        },
+        "thumb-webp": {
+          "file": "cleanser-thumb.webp",
+          "px": [
+            92,
+            256
+          ],
+          "bytes": 5530,
+          "quality": 92,
+          "base_centre_px": [
+            46,
+            244.26
+          ],
+          "product_box_px": [
+            8.04,
+            8.07,
+            83.97,
+            247.92
+          ],
+          "product_height_px": 239.85,
+          "px_per_mm_at_axis": 1.5095
+        }
+      }
+    },
+    "toner": {
+      "name": "Hydrating Essence Toner 150 mL / LM-TN-150",
+      "height_mm": 146.75,
+      "width_mm": 48.88,
+      "camera": {
+        "target_height_m": 0.085,
+        "distance_m": 0.254,
+        "source": "set here: 58% of height, 1.73 x height"
+      },
+      "fractions": {
+        "base_centre": [
+          0.5,
+          0.95273
+        ],
+        "top_centre": [
+          0.5,
+          0.07702
+        ],
+        "product_box": [
+          0.08276,
+          0.0313,
+          0.91733,
+          0.96826
+        ]
+      },
+      "files": {
+        "master": {
+          "file": "master/toner.png",
+          "px": [
+            733,
+            1921
+          ],
+          "bytes": 1133021,
+          "base_centre_px": [
+            366.5,
+            1830.19
+          ],
+          "product_box_px": [
+            60.66,
+            60.12,
+            672.4,
+            1860.03
+          ],
+          "product_height_px": 1799.91,
+          "px_per_mm_at_axis": 11.4964
+        },
+        "desktop-avif": {
+          "file": "toner-desktop.avif",
+          "px": [
+            733,
+            1921
+          ],
+          "bytes": 83694,
+          "quality": 92,
+          "base_centre_px": [
+            366.5,
+            1830.19
+          ],
+          "product_box_px": [
+            60.66,
+            60.12,
+            672.4,
+            1860.03
+          ],
+          "product_height_px": 1799.91,
+          "px_per_mm_at_axis": 11.4964
+        },
+        "desktop-webp": {
+          "file": "toner-desktop.webp",
+          "px": [
+            733,
+            1921
+          ],
+          "bytes": 67436,
+          "quality": 92,
+          "base_centre_px": [
+            366.5,
+            1830.19
+          ],
+          "product_box_px": [
+            60.66,
+            60.12,
+            672.4,
+            1860.03
+          ],
+          "product_height_px": 1799.91,
+          "px_per_mm_at_axis": 11.4964
+        },
+        "mobile-avif": {
+          "file": "toner-mobile.avif",
+          "px": [
+            440,
+            1153
+          ],
+          "bytes": 39037,
+          "quality": 92,
+          "base_centre_px": [
+            220,
+            1098.5
+          ],
+          "product_box_px": [
+            36.41,
+            36.08,
+            403.62,
+            1116.41
+          ],
+          "product_height_px": 1080.32,
+          "px_per_mm_at_axis": 6.9002
+        },
+        "mobile-webp": {
+          "file": "toner-mobile.webp",
+          "px": [
+            440,
+            1153
+          ],
+          "bytes": 34934,
+          "quality": 92,
+          "base_centre_px": [
+            220,
+            1098.5
+          ],
+          "product_box_px": [
+            36.41,
+            36.08,
+            403.62,
+            1116.41
+          ],
+          "product_height_px": 1080.32,
+          "px_per_mm_at_axis": 6.9002
+        },
+        "thumb-avif": {
+          "file": "toner-thumb.avif",
+          "px": [
+            98,
+            256
+          ],
+          "bytes": 6820,
+          "quality": 92,
+          "base_centre_px": [
+            49,
+            243.9
+          ],
+          "product_box_px": [
+            8.11,
+            8.01,
+            89.9,
+            247.87
+          ],
+          "product_height_px": 239.86,
+          "px_per_mm_at_axis": 1.5321
+        },
+        "thumb-webp": {
+          "file": "toner-thumb.webp",
+          "px": [
+            98,
+            256
+          ],
+          "bytes": 5828,
+          "quality": 92,
+          "base_centre_px": [
+            49,
+            243.9
+          ],
+          "product_box_px": [
+            8.11,
+            8.01,
+            89.9,
+            247.87
+          ],
+          "product_height_px": 239.86,
+          "px_per_mm_at_axis": 1.5321
+        }
+      }
+    },
+    "serum": {
+      "name": "Brightening Serum 30 mL / LM-SR-030",
+      "height_mm": 100.72,
+      "width_mm": 32.38,
+      "camera": {
+        "target_height_m": 0.058,
+        "distance_m": 0.18,
+        "source": "kamera.json (serum-low)"
+      },
+      "fractions": {
+        "base_centre": [
+          0.5,
+          0.95546
+        ],
+        "top_centre": [
+          0.5,
+          0.03695
+        ],
+        "product_box": [
+          0.0825,
+          0.0315,
+          0.91755,
+          0.96849
+        ]
+      },
+      "files": {
+        "master": {
+          "file": "master/serum.png",
+          "px": [
+            739,
+            1921
+          ],
+          "bytes": 1049949,
+          "base_centre_px": [
+            369.5,
+            1835.43
+          ],
+          "product_box_px": [
+            60.97,
+            60.52,
+            678.07,
+            1860.46
+          ],
+          "product_height_px": 1799.94,
+          "px_per_mm_at_axis": 17.6035
+        },
+        "desktop-avif": {
+          "file": "serum-desktop.avif",
+          "px": [
+            739,
+            1921
+          ],
+          "bytes": 76409,
+          "quality": 92,
+          "base_centre_px": [
+            369.5,
+            1835.43
+          ],
+          "product_box_px": [
+            60.97,
+            60.52,
+            678.07,
+            1860.46
+          ],
+          "product_height_px": 1799.94,
+          "px_per_mm_at_axis": 17.6035
+        },
+        "desktop-webp": {
+          "file": "serum-desktop.webp",
+          "px": [
+            739,
+            1921
+          ],
+          "bytes": 66130,
+          "quality": 92,
+          "base_centre_px": [
+            369.5,
+            1835.43
+          ],
+          "product_box_px": [
+            60.97,
+            60.52,
+            678.07,
+            1860.46
+          ],
+          "product_height_px": 1799.94,
+          "px_per_mm_at_axis": 17.6035
+        },
+        "mobile-avif": {
+          "file": "serum-mobile.avif",
+          "px": [
+            443,
+            1153
+          ],
+          "bytes": 38838,
+          "quality": 92,
+          "base_centre_px": [
+            221.5,
+            1101.64
+          ],
+          "product_box_px": [
+            36.55,
+            36.32,
+            406.47,
+            1116.66
+          ],
+          "product_height_px": 1080.34,
+          "px_per_mm_at_axis": 10.5658
+        },
+        "mobile-webp": {
+          "file": "serum-mobile.webp",
+          "px": [
+            443,
+            1153
+          ],
+          "bytes": 34504,
+          "quality": 92,
+          "base_centre_px": [
+            221.5,
+            1101.64
+          ],
+          "product_box_px": [
+            36.55,
+            36.32,
+            406.47,
+            1116.66
+          ],
+          "product_height_px": 1080.34,
+          "px_per_mm_at_axis": 10.5658
+        },
+        "thumb-avif": {
+          "file": "serum-thumb.avif",
+          "px": [
+            99,
+            256
+          ],
+          "bytes": 7291,
+          "quality": 92,
+          "base_centre_px": [
+            49.5,
+            244.6
+          ],
+          "product_box_px": [
+            8.17,
+            8.07,
+            90.84,
+            247.93
+          ],
+          "product_height_px": 239.87,
+          "px_per_mm_at_axis": 2.3459
+        },
+        "thumb-webp": {
+          "file": "serum-thumb.webp",
+          "px": [
+            99,
+            256
+          ],
+          "bytes": 5788,
+          "quality": 92,
+          "base_centre_px": [
+            49.5,
+            244.6
+          ],
+          "product_box_px": [
+            8.17,
+            8.07,
+            90.84,
+            247.93
+          ],
+          "product_height_px": 239.87,
+          "px_per_mm_at_axis": 2.3459
+        }
+      }
+    },
+    "moisturizer": {
+      "name": "Barrier Repair Moisturizer 50 mL / LM-MO-050",
+      "height_mm": 48.81,
+      "width_mm": 56.58,
+      "camera": {
+        "target_height_m": 0.0245,
+        "distance_m": 0.14,
+        "source": "set here: 50% of height, 1.73 x mean(2 x width, height)"
+      },
+      "fractions": {
+        "base_centre": [
+          0.5,
+          0.94466
+        ],
+        "top_centre": [
+          0.5,
+          0.22189
+        ],
+        "product_box": [
+          0.03235,
+          0.03149,
+          0.96765,
+          0.96846
+        ]
+      },
+      "files": {
+        "master": {
+          "file": "master/moisturizer.png",
+          "px": [
+            1877,
+            1921
+          ],
+          "bytes": 3247663,
+          "base_centre_px": [
+            938.5,
+            1814.69
+          ],
+          "product_box_px": [
+            60.72,
+            60.5,
+            1816.28,
+            1860.42
+          ],
+          "product_height_px": 1799.92,
+          "px_per_mm_at_axis": 29.2546
+        },
+        "desktop-avif": {
+          "file": "moisturizer-desktop.avif",
+          "px": [
+            1877,
+            1921
+          ],
+          "bytes": 202090,
+          "quality": 88,
+          "base_centre_px": [
+            938.5,
+            1814.69
+          ],
+          "product_box_px": [
+            60.72,
+            60.5,
+            1816.28,
+            1860.42
+          ],
+          "product_height_px": 1799.92,
+          "px_per_mm_at_axis": 29.2546
+        },
+        "desktop-webp": {
+          "file": "moisturizer-desktop.webp",
+          "px": [
+            1877,
+            1921
+          ],
+          "bytes": 189950,
+          "quality": 88,
+          "base_centre_px": [
+            938.5,
+            1814.69
+          ],
+          "product_box_px": [
+            60.72,
+            60.5,
+            1816.28,
+            1860.42
+          ],
+          "product_height_px": 1799.92,
+          "px_per_mm_at_axis": 29.2546
+        },
+        "mobile-avif": {
+          "file": "moisturizer-mobile.avif",
+          "px": [
+            1126,
+            1153
+          ],
+          "bytes": 165910,
+          "quality": 92,
+          "base_centre_px": [
+            563,
+            1089.19
+          ],
+          "product_box_px": [
+            36.43,
+            36.31,
+            1089.57,
+            1116.64
+          ],
+          "product_height_px": 1080.33,
+          "px_per_mm_at_axis": 17.5589
+        },
+        "mobile-webp": {
+          "file": "moisturizer-mobile.webp",
+          "px": [
+            1126,
+            1153
+          ],
+          "bytes": 121326,
+          "quality": 92,
+          "base_centre_px": [
+            563,
+            1089.19
+          ],
+          "product_box_px": [
+            36.43,
+            36.31,
+            1089.57,
+            1116.64
+          ],
+          "product_height_px": 1080.33,
+          "px_per_mm_at_axis": 17.5589
+        },
+        "thumb-avif": {
+          "file": "moisturizer-thumb.avif",
+          "px": [
+            250,
+            256
+          ],
+          "bytes": 10056,
+          "quality": 88,
+          "base_centre_px": [
+            125,
+            241.83
+          ],
+          "product_box_px": [
+            8.09,
+            8.06,
+            241.91,
+            247.93
+          ],
+          "product_height_px": 239.86,
+          "px_per_mm_at_axis": 3.8986
+        },
+        "thumb-webp": {
+          "file": "moisturizer-thumb.webp",
+          "px": [
+            250,
+            256
+          ],
+          "bytes": 10190,
+          "quality": 92,
+          "base_centre_px": [
+            125,
+            241.83
+          ],
+          "product_box_px": [
+            8.09,
+            8.06,
+            241.91,
+            247.93
+          ],
+          "product_height_px": 239.86,
+          "px_per_mm_at_axis": 3.8986
+        }
+      }
+    }
+  }
+}

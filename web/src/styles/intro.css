@@ -1,0 +1,38 @@
+/* Intro (D-044): espresso → Warm Ivory, logomark kaca bening (D-041), progres muat yang jujur, bisa dilewati. */
+.intro { display: none; position: fixed; inset: 0; z-index: 100; overflow: hidden; }
+html.intro-on .intro { display: block; }
+.intro-bg { position: absolute; inset: 0; background: var(--espresso); overflow: hidden; }
+/* Warm Ivory mekar dari sorot cahaya di logo (storyboard: "Ivory muncul dari highlight, bukan hard cut"). Hanya transform. */
+.intro-bloom { position: absolute; left: 50%; top: 50%; width: 300vmax; height: 300vmax; margin: -150vmax 0 0 -150vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--ivory) 0 64%, rgba(248, 241, 231, .0) 100%); transform: scale(0); will-change: transform; }
+
+.intro-logo { position: absolute; left: 50%; top: 50%; width: clamp(220px, 44vmin, 460px); transform: translate(-50%, -50%); will-change: transform; }
+.intro-media { position: relative; aspect-ratio: 1520 / 1640; overflow: hidden; }
+.intro-media .g, .intro-media video { position: absolute; inset: 0; }
+.intro-media img, .intro-media video { width: 100%; height: 100%; object-fit: cover;
+  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); }
+/* sapuan cahaya membuka logo (acuan Bright Biotech): --m 100 → 0 */
+.g-espresso { --m: 100; -webkit-mask-image: linear-gradient(105deg, #000 40%, transparent 60%); mask-image: linear-gradient(105deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-position: calc(var(--m) * 1%) 0; mask-position: calc(var(--m) * 1%) 0; }
+.g-ivory { opacity: 0; }
+.glint { position: absolute; left: -30%; top: -20%; width: 60%; height: 140%; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgba(232, 212, 196, .4), rgba(197, 160, 131, 0)); mix-blend-mode: screen; transform: rotate(18deg); }
+
+/* progres muat (acuan Duyu) dan garis tipis (acuan True Kind) */
+.intro-load { position: absolute; left: 50%; bottom: max(32px, 6svh); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; color: var(--champagne); }
+.intro-load .bar { position: relative; width: 120px; height: 1px; background: rgba(197, 160, 131, .28); overflow: hidden; }
+.intro-load .bar i { position: absolute; inset: 0; background: var(--champagne); transform: scaleX(0); transform-origin: 0 50%; }
+.intro-load .num { font: 500 11px/1 var(--sans); letter-spacing: .12em; font-feature-settings: 'tnum'; min-width: 3ch; }
+
+.intro-skip { position: absolute; right: max(16px, 3vw); bottom: max(20px, 5svh); min-height: 44px; padding: 0 18px; border-radius: 22px;
+  font: 500 12px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--ivory); border: 1px solid rgba(248, 241, 231, .32);
+  transition: color .4s, border-color .4s, background-color .2s; }
+.intro-skip:hover { background: rgba(248, 241, 231, .1); }
+.intro-skip:focus-visible { outline-color: var(--champagne); }
+.intro.lit .intro-skip { color: var(--espresso); border-color: rgba(61, 39, 43, .28); }
+.intro.lit .intro-skip:focus-visible { outline-color: var(--espresso); }
+
+/* Selama Intro: logomark navbar disembunyikan sampai logo kaca mendarat */
+html.intro-on .nav .logo-mark, html.intro-on .nav .logo-word { opacity: 0; }
+/* HP: tombol lewati ke kanan atas supaya tidak bertabrakan dengan garis progres */
+@media (max-width: 599px) { .intro-skip { bottom: auto; top: max(16px, env(safe-area-inset-top)); right: 16px; } }
