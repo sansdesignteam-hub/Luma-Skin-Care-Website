@@ -23,7 +23,7 @@ Diperbarui: 2026-12-09
 - Harga / paket (ilustratif?): harga ilustratif USD, berlabel (D-007); angka belum ditetapkan
 
 ## 3. Lingkup
-- Masuk lingkup: satu landing page; alur Storyboard V4.2, layout dari Moodboard Layout V4, 10 section tanpa Intro dan Ritual Studio (D-029, D-032)
+- Masuk lingkup: satu landing page; alur Storyboard V4.2, layout dari Moodboard Layout V4, 11 section termasuk Intro video dengan logo kaca 3D, tanpa Ritual Studio (D-029, D-032, D-035)
 - Di luar lingkup: checkout, CMS, akun, multi-bahasa (D-005)
 - Bahasa output website: English (D-005)
 - Perangkat target: desktop 1440 · mobile 390 (D-008)
