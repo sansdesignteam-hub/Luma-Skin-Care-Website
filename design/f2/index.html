@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luma F2 · Tiga arah</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  :root { --ivory: #F8F1E7; --espresso: #3D272B; --muted: #5E4A4D; --line: #D9CBB8; --champagne: #C5A083; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--ivory); color: var(--espresso); font: 400 15px/1.55 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1680px; margin: 0 auto; padding: 40px 32px 96px; }
+  header { display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: 32px; align-items: end; border-bottom: 1px solid var(--line); padding-bottom: 28px; }
+  h1 { font: 400 44px/1.05 'Marcellus', serif; }
+  header p { color: var(--muted); }
+  nav.view { display: flex; gap: 8px; margin: 28px 0 20px; flex-wrap: wrap; }
+  nav.view button { font: 500 14px/1 'Inter', sans-serif; padding: 10px 14px; border: 1px solid var(--espresso); background: transparent; color: var(--espresso); border-radius: 2px; cursor: pointer; }
+  nav.view button[aria-pressed="true"] { background: var(--espresso); color: var(--ivory); }
+  .row { margin-top: 36px; }
+  .row h2 { font: 600 13px/1 'Inter', sans-serif; letter-spacing: .04em; color: var(--muted); margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .grid.mob { grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: start; gap: 40px; }
+  figure a { display: block; border: 1px solid var(--line); background: #fff; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  figcaption b { color: var(--espresso); font-weight: 600; }
+  .dir { margin-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-top: 1px solid var(--line); padding-top: 28px; }
+  .dir article h3 { font: 400 30px/1.1 'Marcellus', serif; margin-bottom: 6px; }
+  .dir article .idea { color: var(--muted); margin-bottom: 16px; }
+  .dir dl { display: grid; gap: 12px; }
+  .dir dt { font: 600 12px/1.3 'Inter', sans-serif; letter-spacing: .04em; color: var(--muted); }
+  .dir dd { font-size: 14px; }
+  .note { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; max-width: 900px; }
+  @media (max-width: 900px) { header, .grid, .dir { grid-template-columns: 1fr; } .grid.mob { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Luma F2: tiga arah desain</h1>
+    </div>
+    <p>Pembanding G2 (D-029). Tiap arah: Hero 1440×900, Hero mobile 390×844, chapter Treat (Serum) 1440×900. Teks dari <code>strategy-arah.md</code>; produk adalah render dari model 3D kita. Klik gambar untuk ukuran penuh. Proyek konsep portofolio, bukan klien nyata (D-002).</p>
+  </header>
+
+  <nav class="view" aria-label="Tampilan">
+    <button type="button" data-show="all" aria-pressed="true">Semua arah</button>
+    <button type="button" data-show="a" aria-pressed="false">A Urutan</button>
+    <button type="button" data-show="b" aria-pressed="false">B Tekstur</button>
+    <button type="button" data-show="c" aria-pressed="false">C Kaca</button>
+  </nav>
+
+  <section class="row">
+    <h2>Hero desktop · 1440×900</h2>
+    <div class="grid">
+      <figure data-d="a"><a href="arah-a/hero.png"><img src="arah-a/hero.png" width="1440" height="900" alt="Arah A, Hero desktop"></a><figcaption><b>A Urutan</b><span>angka dan urutan</span></figcaption></figure>
+      <figure data-d="b"><a href="arah-b/hero.png"><img src="arah-b/hero.png" width="1440" height="900" alt="Arah B, Hero desktop"></a><figcaption><b>B Tekstur</b><span>makro formula</span></figcaption></figure>
+      <figure data-d="c"><a href="arah-c/hero.png"><img src="arah-c/hero.png" width="1440" height="900" alt="Arah C, Hero desktop"></a><figcaption><b>C Kaca</b><span>kaca dan warna</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>Hero mobile · 390×844</h2>
+    <div class="grid mob">
+      <figure data-d="a"><a href="arah-a/hero-mobile.png"><img src="arah-a/hero-mobile.png" width="390" height="844" alt="Arah A, Hero mobile"></a><figcaption><b>A Urutan</b></figcaption></figure>
+      <figure data-d="b"><a href="arah-b/hero-mobile.png"><img src="arah-b/hero-mobile.png" width="390" height="844" alt="Arah B, Hero mobile"></a><figcaption><b>B Tekstur</b></figcaption></figure>
+      <figure data-d="c"><a href="arah-c/hero-mobile.png"><img src="arah-c/hero-mobile.png" width="390" height="844" alt="Arah C, Hero mobile"></a><figcaption><b>C Kaca</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>Chapter Treat (Serum) · 1440×900</h2>
+    <div class="grid">
+      <figure data-d="a"><a href="arah-a/treat.png"><img src="arah-a/treat.png" width="1440" height="900" alt="Arah A, Treat"></a><figcaption><b>A Urutan</b><span>"Then, a few drops."</span></figcaption></figure>
+      <figure data-d="b"><a href="arah-b/treat.png"><img src="arah-b/treat.png" width="1440" height="900" alt="Arah B, Treat"></a><figcaption><b>B Tekstur</b><span>"One drop, held to the light."</span></figcaption></figure>
+      <figure data-d="c"><a href="arah-c/treat.png"><img src="arah-c/treat.png" width="1440" height="900" alt="Arah C, Treat"></a><figcaption><b>C Kaca</b><span>"The smallest bottle on the shelf."</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="dir" aria-label="Ringkasan per arah">
+    <article data-d="a">
+      <h3>A Urutan</h3>
+      <p class="idea">Nilai Luma ada pada urutan. Angka dibaca lebih dulu, lalu produk.</p>
+      <dl>
+        <dt>Referensi V4</dt><dd>Palmo: kanvas krem, produk sebagai titik warna, angka sebagai satu-satunya aksen. SweetTape: satu blok warna per chapter (latar Treat). Duyu (dari teks moodboard, tidak dibuka): indeks 01–04 dengan serif besar dan Inter kecil.</dd>
+        <dt>Aturan komposisi</dt><dd>Grid empat kolom setara, satu kolom per langkah. Angka, produk, dan kata judul rata kiri di kolomnya. Semua produk di satu skala fisik dan satu garis dasar Champagne. Di chapter, grid yang sama tetap ada: serum tetap di kolom 03 di bawah angkanya; penanda langkah di atas.</dd>
+        <dt>Bahan / tekstur</dt><dd>Warm Ivory polos dan Palette B Treat (#EFE3EB). Tidak ada gambar AI. Satu-satunya cahaya adalah render studio produk.</dd>
+        <dt>Gerak</dt><dd>Saat scroll, angka tetap di tempat dan keempat produk naik ke kolomnya satu per satu dari 01 ke 04, lalu barisan turun ke karton; cukup transform dan opacity.</dd>
+      </dl>
+    </article>
+    <article data-d="b">
+      <h3>B Tekstur</h3>
+      <p class="idea">Wujud formula lebih dulu; kemasan hanya masuk dari tepi layar.</p>
+      <dl>
+        <dt>Referensi V4</dt><dd>Zeyra Glow: makro bahan mengisi layar, teks kecil. True Kind: makro formula dengan judul serif. Dialed: produk naik dari tepi bawah di depan judul besar.</dd>
+        <dt>Aturan komposisi</dt><dd>Satu formula per layar, full-bleed. Judul besar di bidang polos gambar, tidak pernah di atas gelembung. Botol terpotong tepi bawah, tidak pernah berdiri utuh di tengah. Treat: latar plum gelap, satu tetes.</dd>
+        <dt>Bahan / tekstur</dt><dd>Gel: tekstur Cleanser dari Handover V7 (gambar ChatGPT gpt-image menurut metadata C2PA), di-upscale 2× Magnific. Tetes: gpt-image-bridge, di-upscale 2× Magnific, kilau bintang diredam.</dd>
+        <dt>Gerak</dt><dd>Makro gel membesar pelan (sekitar 1,0 ke 1,06) sementara botol naik dari tepi bawah mengikuti scroll; satu gambar AVIF, tanpa video di Hero.</dd>
+      </dl>
+    </article>
+    <article data-d="c">
+      <h3>C Kaca</h3>
+      <p class="idea">Empat benda kaca berwarna di satu permukaan; teks kecil, benda yang bicara.</p>
+      <dl>
+        <dt>Referensi V4</dt><dd>Agrumea: satu bidang warna yang senada dengan produk aktif di belakangnya (set plum di Treat). Zeyra Glow: produk di satu warna latar dengan satu kalimat tenang. Polpharma dan Duyu (dari teks moodboard, tidak dibuka): cahaya samping dan bayangan jendela.</dd>
+        <dt>Aturan komposisi</dt><dd>Still life asimetris: dua baris kedalaman, benda depan hanya berdiri di celah sehingga label tidak tertutup. Cahaya dari kiri dan bayangan jatuh ke kanan. Teks di sisi teduh. Treat: serum tajam di depan, tiga produk lain kabur di belakang supaya "terkecil" terlihat.</dd>
+        <dt>Bahan / tekstur</dt><dd>Set dinding dan meja plester Ivory dan plum dengan bayangan jendela, dibuat dengan gpt-image-bridge dan di-upscale 2× Magnific. Bayangan jatuh dibuat dari siluet render, bukan digambar ulang.</dd>
+        <dt>Gerak</dt><dd>Bayangan jendela bergeser pelan melintasi set saat scroll sementara keempat benda diam; kanvas 3D bisa menggantikan foto diam setelah LCP.</dd>
+      </dl>
+    </article>
+  </section>
+
+  <p class="note">Laporan, rekomendasi, daftar aset dan prompt, hasil cek kontras, dan hal yang belum terbukti: <code>reports/d029-vd/README.md</code>. Sumber tiap frame ada di <code>arah-*/[frame].html</code>; render produk di <code>assets/render/</code>.</p>
+</div>
+<script>
+  const btns = document.querySelectorAll('nav.view button');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const d = b.dataset.show;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('[data-d]').forEach((el) => { el.hidden = d !== 'all' && el.dataset.d !== d; });
+  }));
+</script>
+</body>
+</html>

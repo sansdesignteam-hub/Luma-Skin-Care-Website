@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luma F2 · Arah C Kaca · Hero 390</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+  /* Mobile C: benda lebih dulu (atas), teks di bawah. Dua baris kedalaman; benda depan hanya berdiri di celah, label tidak tertutup. */
+  .frame { background: #E9DCCB; }
+  .set { position: absolute; left: var(--sx); top: var(--sy); width: var(--sw); max-width: none; filter: saturate(.72) brightness(1.04); }
+  .logo { left: 20px; top: 20px; height: 38px; }
+  h1 { position: absolute; left: 20px; top: 608px; width: 330px; font-size: 42px; line-height: 1.04; letter-spacing: -.01em; color: var(--espresso); }
+  .sub { position: absolute; left: 20px; top: 706px; width: 320px; font: 400 15px/1.5 var(--sans); color: var(--espresso); }
+  .cta { position: absolute; left: 20px; right: 20px; top: 780px; height: 50px; justify-content: center; color: var(--espresso); }
+  img.sh { position: absolute; filter: brightness(0) blur(8px); opacity: .2; transform-origin: 50% 100%; transform: scaleY(.2) skewX(-52deg); max-width: none; }
+</style>
+</head>
+<body>
+<div class="frame mob" style="--sx:-120px; --sy:-150px; --sw:1500px">
+  <img class="set" src="assets/set-ivory.webp" alt="">
+  <div id="g"></div>
+  <img class="logo" src="../assets/logo-espresso.svg" alt="Luma Beauté">
+  <h1>Four colors, kept in glass.</h1>
+  <p class="sub">Frosted glass, a label for each step, a carton for each bottle. Store away from direct sunlight.</p>
+  <a class="btn btn-ivory cta" href="#">See the four bottles</a>
+</div>
+<script src="../assets/place.js"></script>
+<script>
+  const items = [
+    { r: 'toner-d55', alt: 'Hydrating Essence Toner', base: 436, left: 24, k: 0.25 },
+    { r: 'cleanser-d55', alt: 'Purifying Gel Cleanser', base: 440, left: 246, k: 0.25 },
+    { r: 'serum-d55', alt: 'Brightening Serum', base: 572, left: 150, k: 0.27 },
+    { r: 'moisturizer-d55', alt: 'Barrier Repair Moisturizer', base: 586, left: 222, k: 0.27 },
+  ];
+  const g = document.getElementById('g');
+  for (const it of items) {
+    const sh = new Image(); sh.className = 'sh'; sh.dataset.r = it.r; sh.src = `../assets/render/${it.r}.webp`; sh.alt = '';
+    const im = new Image(); im.className = 'r'; im.dataset.r = it.r; im.src = sh.src; im.alt = it.alt;
+    g.append(sh); place(sh, it); g.append(im); place(im, it);
+  }
+</script>
+</body>
+</html>

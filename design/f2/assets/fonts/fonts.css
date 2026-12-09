@@ -1,0 +1,4 @@
+/* Google Fonts (SIL OFL), subset latin, disalin lokal agar prototipe F2 terbuka tanpa server. */
+@font-face { font-family: 'Marcellus'; font-style: normal; font-weight: 400; font-display: block; src: url('Marcellus-400.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: block; src: url('InstrumentSerif-400i.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: block; src: url('Inter-var.woff2') format('woff2'); }

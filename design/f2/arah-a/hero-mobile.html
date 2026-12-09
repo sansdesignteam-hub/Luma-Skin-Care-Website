@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luma F2 · Arah A Urutan · Hero 390</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+  /* Mobile A: judul menjadi daftar bernomor yang dibaca dari atas; produk menjadi satu baris di bawahnya. */
+  .logo { left: 20px; top: 20px; height: 38px; }
+  h1 { position: absolute; left: 20px; top: 96px; font-size: 46px; line-height: 1; letter-spacing: -.01em; }
+  h1 span { display: grid; grid-template-columns: 44px auto; align-items: baseline; height: 60px; }
+  h1 i { font: 600 13px/1 var(--sans); font-style: normal; letter-spacing: .04em; color: var(--espresso); transform: translateY(-14px); }
+  .rule { position: absolute; left: 20px; right: 20px; top: 624px; height: 1px; background: var(--champagne); }
+  .sub { position: absolute; left: 20px; top: 650px; width: 340px; font: 400 16px/1.5 var(--sans); }
+  .cta { position: absolute; left: 20px; right: 20px; top: 756px; justify-content: center; height: 52px; }
+</style>
+</head>
+<body>
+<div class="frame mob">
+  <img class="logo" src="../assets/logo-espresso.svg" alt="Luma Beauté">
+  <h1><span><i aria-hidden="true">01</i>Cleanse,</span> <span><i aria-hidden="true">02</i>prep,</span> <span><i aria-hidden="true">03</i>treat,</span> <span><i aria-hidden="true">04</i>moisturize.</span></h1>
+
+  <img class="r" data-r="cleanser-d55" src="../assets/render/cleanser-d55.webp" alt="Purifying Gel Cleanser">
+  <img class="r" data-r="toner-d55" src="../assets/render/toner-d55.webp" alt="Hydrating Essence Toner">
+  <img class="r" data-r="serum-d55" src="../assets/render/serum-d55.webp" alt="Brightening Serum">
+  <img class="r" data-r="moisturizer-d55" src="../assets/render/moisturizer-d55.webp" alt="Barrier Repair Moisturizer">
+  <div class="rule"></div>
+
+  <p class="sub">Cleanser, toner, serum, moisturizer.<br>One job each, in a fixed order.</p>
+  <a class="btn btn-dark cta" href="#">Open the four boxes</a>
+</div>
+<script src="../assets/place.js"></script>
+<script>
+  // satu skala untuk keempat produk; jarak antar produk sama
+  const k = 0.185, base = 624, gap = 10;
+  let x = 22;
+  document.querySelectorAll('img.r').forEach((img) => { const b = place(img, { k, base, left: x }); x += b.width + gap; });
+</script>
+</body>
+</html>

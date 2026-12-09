@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luma F2 · Arah C Kaca · Hero 1440</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+  /* Arah C: empat benda kaca di satu permukaan, cahaya jendela dari kiri. Teks kecil; benda yang bicara. */
+  .frame { background: #E9DCCB; }
+  .set { position: absolute; left: var(--sx); top: var(--sy); width: var(--sw); max-width: none; filter: saturate(.72) brightness(1.04); }
+  .logo { left: 72px; top: 36px; height: 46px; }
+  h1 { position: absolute; left: 1040px; top: 586px; font-size: 46px; line-height: 1.04; letter-spacing: -.01em; color: var(--espresso); width: 340px; }
+  .sub { position: absolute; left: 1040px; top: 700px; width: 330px; font: 400 16px/1.5 var(--sans); color: var(--espresso); }
+  .cta { position: absolute; left: 1040px; top: 800px; color: var(--espresso); }
+  /* bayangan jatuh di meja, dibuat dari siluet render (bukan menggambar ulang produk) */
+  img.sh { position: absolute; filter: brightness(0) blur(11px); opacity: .2; transform-origin: 50% 100%; transform: scaleY(.2) skewX(-52deg); max-width: none; }
+</style>
+</head>
+<body>
+<div class="frame desk" style="--sx:-40px; --sy:-40px; --sw:1520px">
+  <img class="set" src="assets/set-ivory.webp" alt="">
+  <div id="g"></div>
+  <img class="logo" src="../assets/logo-espresso.svg" alt="Luma Beauté">
+  <h1>Four colors, kept in glass.</h1>
+  <p class="sub">Frosted glass, a label for each step, a carton for each bottle. Store away from direct sunlight.</p>
+  <a class="btn btn-ivory cta" href="#">See the four bottles</a>
+</div>
+<script src="../assets/place.js"></script>
+<script>
+  // urutan gambar = urutan kedalaman (belakang dulu)
+  const k = 0.40, items = [
+    { r: 'toner-d55', alt: 'Hydrating Essence Toner', base: 720, left: 150, s: 0.985 },
+    { r: 'cleanser-d55', alt: 'Purifying Gel Cleanser', base: 730, left: 520, s: 1 },
+    { r: 'serum-d55', alt: 'Brightening Serum', base: 802, left: 350, s: 1.05 },
+    { r: 'moisturizer-d55', alt: 'Barrier Repair Moisturizer', base: 814, left: 735, s: 1.06 },
+  ];
+  const g = document.getElementById('g');
+  for (const it of items) {
+    const sh = new Image(); sh.className = 'sh'; sh.dataset.r = it.r; sh.src = `../assets/render/${it.r}.webp`; sh.alt = '';
+    const im = new Image(); im.className = 'r'; im.dataset.r = it.r; im.src = sh.src; im.alt = it.alt;
+    g.append(sh); place(sh, { k: k * it.s, base: it.base, left: it.left });
+    g.append(im); place(im, { k: k * it.s, base: it.base, left: it.left });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luma F2 · Arah B Tekstur · Treat 1440</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+  /* Treat B: makro gelap, satu tetes. Botol hanya masuk dari tepi bawah, seperti di Hero. */
+  .frame { background: #3A2530; color: var(--ivory); }
+  .tex { position: absolute; left: var(--tx); top: var(--ty); width: var(--tw); height: auto; max-width: none; }
+  .eyebrow { position: absolute; left: 820px; top: 196px; font: 600 14px/1 var(--sans); letter-spacing: .04em; color: #E9D9DF; }
+  h2 { position: absolute; left: 816px; top: 230px; width: 560px; font-size: 80px; line-height: 1; letter-spacing: -.015em; }
+  .body { position: absolute; left: 820px; top: 430px; width: 440px; font: 400 18px/1.55 var(--sans); color: #F1E6E2; }
+</style>
+</head>
+<body>
+<div class="frame desk" style="--tx:-260px; --ty:-120px; --tw:1720px">
+  <img class="tex" src="assets/drop.webp" alt="">
+  <p class="eyebrow">Treat</p>
+  <h2>One drop, held to the light.</h2>
+  <p class="body">Niacinamide, alpha arbutin and licorice root extract in a silky serum, two to three drops at a time.</p>
+  <img class="r" data-r="serum-big" src="../assets/render/serum-big.webp" alt="Brightening Serum">
+</div>
+<script src="../assets/place.js"></script>
+<script>place(document.querySelector('img.r'), { k: 0.30, base: 1075, right: 1376 });</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* F2 prototipe frame: token bersama tiga arah. Bukan kode produksi. */
+@import url('fonts/fonts.css');
+:root {
+  --ivory: #F8F1E7; --espresso: #3D272B; --muted: #523D3F; --champagne: #C5A083;
+  --rose: #C77E73; --amber: #BA8242; --plum: #906074; --sage: #85876A;
+  /* Treat (Serum), V5 Palette B; Q-14: highlight #906074, reveal #946D80, ink #70465E */
+  --treat-surface: #EFE3EB; --treat-reveal: #946D80; --treat-ink: #70465E;
+  --serif: 'Marcellus', serif; --accent: 'Instrument Serif', serif; --sans: 'Inter', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #2a2a2a; }
+body { font-family: var(--sans); color: var(--espresso); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.frame { position: relative; overflow: hidden; background: var(--ivory); }
+.frame.desk { width: 1440px; height: 900px; }
+.frame.mob { width: 390px; height: 844px; }
+.abs { position: absolute; }
+img.r { position: absolute; display: block; max-width: none; user-select: none; }
+.logo { position: absolute; display: block; }
+h1, h2 { font-family: var(--serif); font-weight: 400; }
+.btn { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; font: 600 15px/1 var(--sans); letter-spacing: .01em; text-decoration: none; border-radius: 2px; }
+.btn-dark { background: var(--espresso); color: var(--ivory); }
+.btn-line { border: 1px solid currentColor; }
+.btn-ivory { background: var(--ivory); color: var(--espresso); border: 1px solid var(--espresso); }
