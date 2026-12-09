@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luma F2 · Arah C Kaca · Treat 1440</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+  /* Treat C: serum di depan dalam cahaya jendela; tiga botol lain mundur ke bayangan agar ukuran terkecilnya terbaca. */
+  .frame { background: #6E4A5C; color: var(--ivory); }
+  .set { position: absolute; left: var(--sx); top: var(--sy); width: var(--sw); max-width: none; }
+  .back { filter: blur(5px) brightness(.66); }
+  .eyebrow { position: absolute; left: 964px; top: 150px; font: 600 14px/1 var(--sans); letter-spacing: .04em; color: #F1E6E2; }
+  h2 { position: absolute; left: 962px; top: 182px; width: 450px; font-size: 48px; line-height: 1.06; letter-spacing: -.01em; }
+  .body { position: absolute; left: 964px; top: 304px; width: 350px; font: 400 16px/1.55 var(--sans); color: #F8F1E7; }
+  img.sh { position: absolute; filter: brightness(0) blur(11px); opacity: .28; transform-origin: 50% 100%; transform: scaleY(.2) skewX(-52deg); max-width: none; }
+</style>
+</head>
+<body>
+<div class="frame desk" style="--sx:-60px; --sy:-70px; --sw:1560px">
+  <img class="set" src="assets/set-plum.webp" alt="">
+  <div id="g"></div>
+  <p class="eyebrow">Treat</p>
+  <h2>The smallest bottle on the shelf.</h2>
+  <p class="body">Thirty milliliters of serum in plum glass, with a dropper for two to three drops after toner.</p>
+</div>
+<script src="../assets/place.js"></script>
+<script>
+  // belakang ke depan; tiga produk lain kabur dan redup (efek lensa dan bayangan, warna produk tidak diubah di sumber)
+  const items = [
+    { r: 'toner-d55', alt: '', base: 618, left: 560, k: 0.33, back: true },
+    { r: 'cleanser-d55', alt: '', base: 622, left: 742, k: 0.33, back: true },
+    { r: 'moisturizer-d55', alt: '', base: 630, left: 300, k: 0.33, back: true },
+    { r: 'serum-d55', alt: 'Brightening Serum, 30 mL', base: 812, left: 380, k: 0.56 },
+  ];
+  const g = document.getElementById('g');
+  for (const it of items) {
+    const src = `../assets/render/${it.r}.webp`;
+    if (!it.back) { const sh = new Image(); sh.className = 'sh'; sh.dataset.r = it.r; sh.src = src; sh.alt = ''; g.append(sh); place(sh, it); }
+    const im = new Image(); im.className = 'r' + (it.back ? ' back' : ''); im.dataset.r = it.r; im.src = src; im.alt = it.alt;
+    if (it.back) im.setAttribute('aria-hidden', 'true');
+    g.append(im); place(im, it);
+  }
+</script>
+</body>
+</html>

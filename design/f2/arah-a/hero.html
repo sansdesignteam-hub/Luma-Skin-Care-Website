@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luma F2 · Arah A Urutan · Hero 1440</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+  /* Arah A: urutan memikul pesan. Empat kolom setara = empat langkah; angka dibaca lebih dulu. */
+  .frame { --m: 72px; --col: calc((1440px - 2 * var(--m)) / 4); }
+  .logo { left: var(--m); top: 36px; height: 46px; }
+  .rule { position: absolute; left: var(--m); right: var(--m); height: 1px; background: var(--champagne); }
+    .num { position: absolute; top: 104px; font: 400 116px/1 var(--serif); letter-spacing: -.02em; color: var(--espresso); }
+  h1 { position: absolute; left: var(--m); top: 688px; width: calc(1440px - 2 * var(--m)); font-size: 58px; line-height: 1; letter-spacing: -.01em; display: grid; grid-template-columns: repeat(4, var(--col)); }
+  h1 span { display: block; padding-left: 24px; }
+  .sub { position: absolute; left: calc(var(--m) + 24px); top: 800px; width: 520px; font: 400 17px/1.55 var(--sans); color: var(--espresso); }
+  .cta { position: absolute; left: calc(var(--m) + 3 * var(--col) + 24px); top: 796px; }
+</style>
+</head>
+<body>
+<div class="frame desk" id="f">
+  <img class="logo" src="../assets/logo-espresso.svg" alt="Luma Beauté">
+
+
+  <div class="num" style="left:96px">01</div>
+  <div class="num" style="left:420px">02</div>
+  <div class="num" style="left:744px">03</div>
+  <div class="num" style="left:1068px">04</div>
+
+  <img class="r" data-r="cleanser-d55" src="../assets/render/cleanser-d55.webp" alt="Purifying Gel Cleanser">
+  <img class="r" data-r="toner-d55" src="../assets/render/toner-d55.webp" alt="Hydrating Essence Toner">
+  <img class="r" data-r="serum-d55" src="../assets/render/serum-d55.webp" alt="Brightening Serum">
+  <img class="r" data-r="moisturizer-d55" src="../assets/render/moisturizer-d55.webp" alt="Barrier Repair Moisturizer">
+
+  <div class="rule" style="top:664px"></div>
+
+  <h1><span>Cleanse,</span> <span>prep,</span> <span>treat,</span> <span>moisturize.</span></h1>
+  <p class="sub">Cleanser, toner, serum, moisturizer.<br>One job each, in a fixed order.</p>
+  <a class="btn btn-dark cta" href="#">Open the four boxes</a>
+</div>
+<script src="../assets/place.js"></script>
+<script>
+  const k = 0.30, base = 664;
+  const cols = [96, 420, 744, 1068];
+  document.querySelectorAll('img.r').forEach((img, i) => place(img, { k, base, left: cols[i] }));
+</script>
+</body>
+</html>

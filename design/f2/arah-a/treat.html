@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luma F2 · Arah A Urutan · Treat 1440</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+  /* Treat A: grid empat kolom dari Hero tetap ada; serum tetap di kolom 03 di bawah angkanya. Satu warna chapter: Palette B Treat. */
+  .frame { background: var(--treat-surface); color: var(--espresso); }
+  .steps { position: absolute; left: 72px; right: 72px; top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--champagne); }
+  .steps li { list-style: none; padding: 14px 0 0 24px; font: 500 14px/1 var(--sans); color: #5E4A52; position: relative; }
+  .steps li b { font-weight: 600; margin-right: 10px; }
+  .steps li.on { color: var(--treat-ink); }
+  .steps li.on::before { content: ''; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--treat-ink); }
+  .num { position: absolute; left: 744px; top: 104px; font: 400 116px/1 var(--serif); letter-spacing: -.02em; color: var(--treat-ink); }
+  h2 { position: absolute; left: 96px; top: 150px; font-size: 72px; line-height: 1.02; letter-spacing: -.01em; color: var(--treat-ink); }
+  .body { position: absolute; left: 96px; top: 258px; width: 430px; font: 400 19px/1.55 var(--sans); }
+  .ing { position: absolute; left: 96px; top: 651px; width: 430px; }
+  .ing li { list-style: none; border-top: 1px solid var(--champagne); padding: 13px 0 14px; font: 500 15px/1 var(--sans); }
+  .rule { position: absolute; left: 72px; right: 72px; top: 780px; height: 1px; background: var(--champagne); }
+</style>
+</head>
+<body>
+<div class="frame desk">
+  <ol class="steps">
+    <li><b>01</b>Cleanse</li><li><b>02</b>Prep</li><li class="on" aria-current="step"><b>03</b>Treat</li><li><b>04</b>Moisturize</li>
+  </ol>
+  <div class="num" aria-hidden="true">03</div>
+  <h2>Then, a few drops.</h2>
+  <p class="body">On clean skin after toner, two to three drops; moisturizer comes next.</p>
+  <ul class="ing" aria-label="Ingredients"><li>Niacinamide</li><li>Alpha Arbutin</li><li>Licorice Root Extract</li></ul>
+  <div class="rule"></div>
+  <img class="r" data-r="serum-d35" src="../assets/render/serum-d35.webp" alt="Brightening Serum, 30 mL">
+</div>
+<script src="../assets/place.js"></script>
+<script>place(document.querySelector('img.r'), { k: 0.36, base: 780, left: 768 });</script>
+</body>
+</html>

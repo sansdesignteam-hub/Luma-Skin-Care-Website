@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luma F2 · Arah B Tekstur · Hero 390</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+  /* Mobile B: teks di bidang polos atas, gel mengisi separuh bawah, botol naik dari tepi bawah kanan. */
+  .frame { background: #C98A7E; }
+  .tex { position: absolute; left: var(--tx); top: var(--ty); width: var(--tw); height: auto; max-width: none; filter: brightness(1.07); }
+  .logo { left: 20px; top: 20px; height: 38px; }
+  h1 { position: absolute; left: 18px; top: 92px; font-size: 64px; line-height: .98; letter-spacing: -.02em; color: var(--espresso); }
+  .sub { position: absolute; left: 20px; top: 236px; width: 330px; font: 400 16px/1.5 var(--sans); color: var(--espresso); }
+  .cta { position: absolute; left: 20px; top: 330px; height: 52px; }
+</style>
+</head>
+<body>
+<div class="frame mob" style="--tx:-300px; --ty:0px; --tw:1250px">
+  <img class="tex" src="assets/gel.webp" alt="">
+  <img class="r" data-r="cleanser-big" src="../assets/render/cleanser-big.webp" alt="Purifying Gel Cleanser">
+  <img class="logo" src="../assets/logo-espresso.svg" alt="Luma Beauté">
+  <h1>Start with<br>the gel.</h1>
+  <p class="sub">Gel, essence, serum, cream. Four formulas, one at a time, close enough to see the texture.</p>
+  <a class="btn btn-dark cta" href="#">Meet the gel</a>
+</div>
+<script src="../assets/place.js"></script>
+<script>place(document.querySelector('img.r'), { k: 0.215, base: 930, right: 372 });</script>
+</body>
+</html>
