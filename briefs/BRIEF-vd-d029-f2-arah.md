@@ -4,7 +4,7 @@
 | --- | --- |
 | Keputusan | **D-028, D-029, D-030, D-031, D-032, D-034** (`context/decisions.md`) |
 | Model | Claude Opus 5.5, effort high. Alasan: komposisi visual berat yang menentukan arah seluruh website |
-| Commit dasar | `main` terbaru setelah hasil Strategy masuk (branch `visual` disamakan PM sebelum mulai) |
+| Commit dasar | `main` terbaru (berisi hasil Strategy D-029) |
 | Branch kerja | `visual` (worktree peran) |
 | Acuan layout | Moodboard Layout V4: teks di `design/references/figma-2026-12-09/`, gambar di `/Users/zaimmaulana/Orca/projects/Luma/.share/figma-2026-12-09/`, Figma `Wy5a4VeehJjW1bcGawDBD6` node `40007196:50` (baca saja) |
 | Acuan pesan | `design/f2/strategy-arah.md` (Strategy) |
@@ -24,7 +24,7 @@ Tiga arah desain yang jelas berbeda dan bisa dipilih pengguna di G2. Pengguna su
 Teks melingkar sebagai hiasan, gradien pastel di semua layar, kartu berbentuk lengkung, pil klaim mengorbit, kata raksasa pudar di latar, tombol bulat gelap berpanah, kartu putih melayang menutupi produk, satu kata italic di setiap judul, grid kartu seragam. Layout V4 memakai ring portal di section 02; itu satu-satunya tempat lingkaran bertulisan boleh muncul dan tidak termasuk frame F2 ini.
 
 ## Di luar lingkup
-Semua section lain, animasi, kode produksi di `web/`, Ritual Studio, foto model, menulis ke file Figma tim.
+Intro (logo kaca dibuat 3D Designer, D-036), semua section lain, animasi, kode produksi di `web/`, Ritual Studio, foto model, menulis ke file Figma tim.
 
 ## 1. Baca referensinya di situs asli
 Buka situs referensi Hero dan empat chapter di Layout V4 (Agrumea, Dialed, SweetTape, Palmo, True Kind, Zeyra Glow). Per situs, catat satu hal konkret yang dipinjam (proporsi, posisi produk terhadap judul, cara warna berganti) dan satu yang tidak. Pinjam struktur, bukan aset atau identitasnya. Screenshot situs tidak di-commit. Situs yang gagal dibuka ditulis apa adanya.
