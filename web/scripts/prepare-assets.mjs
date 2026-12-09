@@ -1,34 +1,20 @@
-// Menyiapkan aset gambar Intro dan Hero dari sumber desain ke web/public/img (AVIF + WebP, beberapa lebar).
+// Menyiapkan aset gambar Intro dan Hero ke web/public/img.
 // Pakai: npm run assets   (sumber di luar web/ hanya dibaca; hasil di-commit supaya build tidak bergantung pada sumber)
-// Geometri render (bbox produk tanpa bayangan lantai) dicatat di src/hero/products.ts, dalam piksel sumber.
-// Saat render final 3D datang (design/3d/hero/manifest.json), tambah entri di HERO dan perbarui products.ts.
+// Hero dan thumbnail dok: render final 3D Designer (3d@830b190, design/3d/hero/) disalin apa adanya (sudah AVIF/WebP),
+// manifest.json disalin ke src/generated/hero-manifest.json dan dibaca src/hero/products.ts (titik alas, tinggi produk).
 import sharp from 'sharp';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const REPO = path.resolve(ROOT, '..');
 const OUT = path.join(ROOT, 'public/img');
+const LUMA3D = process.env.LUMA_3D || '/Users/zaimmaulana/orca/workspaces/Luma/3d';
+const HERO_DIR = process.env.LUMA_HERO || path.join(LUMA3D, 'design/3d/hero');
 // Still logo kaca bahan A (D-041) dari worktree 3D, dipakai sementara sampai video Intro datang.
-const STILLS = process.env.LUMA_STILLS || '/Users/zaimmaulana/orca/workspaces/Luma/3d/reports/d036/stills';
+const STILLS = process.env.LUMA_STILLS || path.join(LUMA3D, 'reports/d036/stills');
 
-const HERO = [
-  // name, sumber, lebar keluaran (tidak pernah memperbesar)
-  ['serum', 'design/f2/r3/assets/serum-low.webp', [400, 607]],
-  ['cleanser', 'design/f2/r3/assets/cleanser-low.webp', [400, 623]],
-  ['toner', 'design/f2/assets/render/toner-d55.webp', [480, 800, 1100]],
-  ['moisturizer', 'design/f2/assets/render/moisturizer-d55.webp', [600, 900, 1217]],
-];
-// Thumbnail dok: dipotong ke bbox produk, tinggi 112 px (56 px CSS pada DPR 2).
-const THUMB = {
-  cleanser: ['design/f2/assets/render/cleanser-d55.webp', [194, 40, 625, 1433]],
-  toner: ['design/f2/assets/render/toner-d55.webp', [209, 40, 668, 1461]],
-  serum: ['design/f2/assets/render/serum-d55.webp', [158, 40, 459, 1001]],
-  moisturizer: ['design/f2/assets/render/moisturizer-d55.webp', [254, 40, 779, 568]],
-};
-
-const manifest = { hero: {}, thumb: {}, intro: {} };
+const manifest = { intro: {} };
 const enc = async (img, file) => {
   await img.clone().avif({ quality: 58, effort: 6 }).toFile(file + '.avif');
   await img.clone().webp({ quality: 82, alphaQuality: 90, effort: 6 }).toFile(file + '.webp');
@@ -38,19 +24,16 @@ await mkdir(path.join(OUT, 'hero'), { recursive: true });
 await mkdir(path.join(OUT, 'thumb'), { recursive: true });
 await mkdir(path.join(OUT, 'intro'), { recursive: true });
 
-for (const [name, src, widths] of HERO) {
-  const file = path.join(REPO, src), meta = await sharp(file).metadata();
-  const ws = widths.filter(w => w <= meta.width);
-  for (const w of ws) await enc(sharp(file).resize({ width: w }), path.join(OUT, 'hero', `${name}-${w}`));
-  manifest.hero[name] = { w: meta.width, h: meta.height, widths: ws };
-}
-
-for (const [name, [src, [x0, y0, x1, y1]]] of Object.entries(THUMB)) {
-  const img = sharp(path.join(REPO, src)).extract({ left: x0, top: y0, width: x1 - x0, height: y1 - y0 }).resize({ height: 112 });
-  const { info } = await img.clone().webp().toBuffer({ resolveWithObject: true });
-  await enc(img, path.join(OUT, 'thumb', name));
-  manifest.thumb[name] = { w: info.width, h: info.height };
-}
+// Hero: <produk>-desktop|mobile → hero/<produk>-<lebar px>.{avif,webp}; thumbnail → thumb/<produk>.{avif,webp}
+if (existsSync(path.join(HERO_DIR, 'manifest.json'))) {
+  const hm = JSON.parse(await readFile(path.join(HERO_DIR, 'manifest.json'), 'utf8'));
+  for (const [name, prod] of Object.entries(hm.products)) {
+    for (const v of ['desktop', 'mobile']) for (const ext of ['avif', 'webp'])
+      await copyFile(path.join(HERO_DIR, `${name}-${v}.${ext}`), path.join(OUT, 'hero', `${name}-${prod.files[`${v}-${ext}`].px[0]}.${ext}`));
+    for (const ext of ['avif', 'webp']) await copyFile(path.join(HERO_DIR, `${name}-thumb.${ext}`), path.join(OUT, 'thumb', `${name}.${ext}`));
+  }
+  await writeFile(path.join(ROOT, 'src/generated/hero-manifest.json'), JSON.stringify(hm, null, 2) + '\n');
+} else console.warn('Manifest Hero tidak ditemukan di', HERO_DIR, '— lewati (pakai yang sudah ada di public/img).');
 
 // Intro: potong ke logomark + ruang, samakan warna latar dengan token (Espresso #3D272B, Warm Ivory #F8F1E7).
 // Logomark di still espresso: bbox [391,314,1633,1689] dari 2000 px (diukur dari selisih terhadap warna latar).

@@ -62,8 +62,8 @@
   .dock { left: 50%; right: auto; bottom: 24px; transform: translateX(-50%); height: 80px; border-radius: 40px; padding: 7px; gap: 4px; align-items: stretch; }
   .tabs { flex: none; }
   .seg { flex: none; gap: 12px; padding: 0 22px 0 16px; border-radius: 33px; justify-content: flex-start; font: 500 12px/1 var(--sans); letter-spacing: .08em; transition: background-color .3s, color .3s; }
-  .seg .th { display: block; position: relative; flex: none; height: 56px; width: calc(var(--th) * .34px + 2px); }
-  .seg .th img { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); height: calc(var(--th) * 1px); width: auto; max-width: none; }
+  .seg .th { display: block; position: relative; flex: none; height: 56px; width: calc(var(--tw) * 1px); }
+  .seg .th img { position: absolute; bottom: calc(var(--tb) * 1px); left: 50%; transform: translateX(-50%); height: calc(var(--ti) * 1px); width: auto; max-width: none; }
   .seg .nm { display: inline; font: 500 14px/1.2 var(--sans); letter-spacing: 0; }
   .seg[aria-selected=true] { padding-right: 26px; }
   .seg[aria-selected=true] .ix, .seg[aria-selected=true] .nm { display: none; }

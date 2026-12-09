@@ -15,10 +15,11 @@ const r2 = (v: number) => Math.round(v * 100) / 100;
 
 /** Lebar desain render (px) dan offset: desktop dari tengah 720 dan dari bawah 900; mobile dari kanan 390 dan dari bawah 844. */
 export function placement(p: Product) {
-  const { w, foot } = p.render, d = p.desk, m = p.mob;
+  const { w, foot, height } = p.render, d = p.desk, m = p.mob;
+  const dk = d.ph / height, mk = m.ph / height; // skala render: tinggi tampil ÷ tinggi produk di berkas
   return {
-    dw: r2(w * d.k), dx: r2(d.cx - 720 - foot[0] * d.k), dy: r2(d.base - foot[1] * d.k - 900),
-    mw: r2(w * m.k), mx: r2(m.cx - 390 - foot[0] * m.k), my: r2(m.base - foot[1] * m.k - 844),
+    dw: r2(w * dk), dx: r2(d.cx - 720 - foot[0] * dk), dy: r2(d.base - foot[1] * dk - 900),
+    mw: r2(w * mk), mx: r2(m.cx - 390 - foot[0] * mk), my: r2(m.base - foot[1] * mk - 844),
   };
 }
 
@@ -52,7 +53,7 @@ export const ctaInner = (p: Product) => `<span class="cta-t">${esc(p.cta)}</span
 
 function tab(p: Product, on: boolean) {
   return `<button class="seg" type="button" role="tab" id="tab-${p.id}" data-p="${p.id}" aria-selected="${on}" aria-controls="hero-panel" tabindex="${on ? 0 : -1}" aria-label="${esc(p.name)}">`
-    + `<span class="th" style="--th:${p.thumbH}" aria-hidden="true"><picture><source type="image/avif" srcset="/img/thumb/${p.id}.avif"><img src="/img/thumb/${p.id}.webp" alt="" loading="lazy" decoding="async"></picture></span>`
+    + `<span class="th" style="--ti:${p.thumb.ih};--tb:${p.thumb.ib};--tw:${p.thumb.bw}" aria-hidden="true"><picture><source type="image/avif" srcset="/img/thumb/${p.id}.avif"><img src="/img/thumb/${p.id}.webp" alt="" loading="lazy" decoding="async"></picture></span>`
     + `<span class="ix" aria-hidden="true">${p.n}</span><span class="nm" aria-hidden="true">${esc(p.short)}</span>`
     + `<span class="full" aria-hidden="true"><span class="fn">${esc(p.name)}</span><small>${p.n} · ${esc(p.step)} · ${p.size}</small></span>`
     + `</button>`;
