@@ -1,0 +1,80 @@
+// Markup Hero. Dipakai dua kali: saat build (vite.config.ts menyuntikkan Hero produk default ke index.html,
+// supaya teks dan gambar LCP sudah ada di HTML tanpa menunggu JS) dan saat berganti produk di browser.
+import { ORDER, PRODUCTS, type Product, type ProductId } from '../hero/products';
+
+export const ICON = {
+  arrow: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>',
+  next: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
+  prev: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4"/></svg>',
+  menu: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 5.5h12M2 10.5h12"/></svg>',
+  close: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>',
+};
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const r2 = (v: number) => Math.round(v * 100) / 100;
+
+/** Lebar desain render (px) dan offset: desktop dari tengah 720 dan dari bawah 900; mobile dari kanan 390 dan dari bawah 844. */
+export function placement(p: Product) {
+  const { w, foot } = p.render, d = p.desk, m = p.mob;
+  return {
+    dw: r2(w * d.k), dx: r2(d.cx - 720 - foot[0] * d.k), dy: r2(d.base - foot[1] * d.k - 900),
+    mw: r2(w * m.k), mx: r2(m.cx - 390 - foot[0] * m.k), my: r2(m.base - foot[1] * m.k - 844),
+  };
+}
+
+const srcset = (p: Product, ext: string) => p.render.widths.map(w => `/img/hero/${p.render.file}-${w}.${ext} ${w}w`).join(', ');
+/** sizes kira-kira dari skala tata letak (--u ≤ 100vw/1440 desktop, ≤ 100vw/390 mobile) */
+export const sizes = (p: Product) => { const q = placement(p); return `(min-aspect-ratio: 6/5) and (min-width: 1000px) ${Math.ceil(q.dw / 14.4)}vw, ${Math.ceil(q.mw / 3.9)}vw`; };
+
+export function productPicture(p: Product, priority: boolean) {
+  const q = placement(p), last = p.render.widths[p.render.widths.length - 1];
+  const style = `--dw:${q.dw};--dx:${q.dx};--dy:${q.dy};--mw:${q.mw};--mx:${q.mx};--my:${q.my}`;
+  return `<picture class="prod" data-p="${p.id}" style="${style}">`
+    + `<source type="image/avif" srcset="${srcset(p, 'avif')}" sizes="${sizes(p)}">`
+    + `<img src="/img/hero/${p.render.file}-${last}.webp" srcset="${srcset(p, 'webp')}" sizes="${sizes(p)}" width="${p.render.w}" height="${p.render.h}" alt="${esc(p.name)}, ${p.size}"${priority ? ' fetchpriority="high"' : ' decoding="async"'}>`
+    + `</picture>`;
+}
+
+/** Judul: teks utuh untuk pembaca layar, baris visual desktop (kiri | kanan) dan mobile disembunyikan dari pembaca layar. */
+export function headline(p: Product) {
+  const d = p.desk;
+  const desk = d.rows.map((r, i) => `<span class="row" style="--g:${d.gaps[i]}"><span class="cell l"><span class="w">${esc(r[0])}</span></span><span></span><span class="cell r"><span class="w">${esc(r[1])}</span></span></span>`).join('');
+  const mob = p.mob.rows.map(w => `<span class="cell"><span class="w">${esc(w)}</span></span>`).join('');
+  return `<h1 class="h1" id="hero-title" data-p="${p.id}" style="--fs:${d.fs};--top:${d.top};--cx:${d.cx};--mfs:${p.mob.fs}">`
+    + `<span class="sr">${esc(p.headline)}</span>`
+    + `<span class="rows desk" aria-hidden="true">${desk}</span><span class="rows mob" aria-hidden="true">${mob}</span></h1>`;
+}
+
+export const leadInner = (p: Product) =>
+  `<p class="micro step"><span class="ix">(${p.n})</span>${esc(p.step)}</p><p class="sub">${esc(p.sub)}</p>`;
+
+export const ctaInner = (p: Product) => `<span class="cta-t">${esc(p.cta)}</span><span class="dot">${ICON.arrow}</span>`;
+
+function tab(p: Product, on: boolean) {
+  return `<button class="seg" type="button" role="tab" id="tab-${p.id}" data-p="${p.id}" aria-selected="${on}" aria-controls="hero-panel" tabindex="${on ? 0 : -1}" aria-label="${esc(p.name)}">`
+    + `<span class="th" style="--th:${p.thumbH}" aria-hidden="true"><picture><source type="image/avif" srcset="/img/thumb/${p.id}.avif"><img src="/img/thumb/${p.id}.webp" alt="" loading="lazy" decoding="async"></picture></span>`
+    + `<span class="ix" aria-hidden="true">${p.n}</span><span class="nm" aria-hidden="true">${esc(p.short)}</span>`
+    + `<span class="full" aria-hidden="true"><span class="fn">${esc(p.name)}</span><small>${p.n} · ${esc(p.step)} · ${p.size}</small></span>`
+    + `</button>`;
+}
+
+export function dock(active: ProductId) {
+  return `<div class="dock glass">`
+    + `<span class="dock-ind" aria-hidden="true"></span>`
+    + `<div class="tabs" role="tablist" aria-label="Choose a product">${ORDER.map(id => tab(PRODUCTS[id], id === active)).join('')}</div>`
+    + `<span class="arrows"><button class="round" type="button" data-step="-1" aria-label="Previous product">${ICON.prev}</button><button class="round" type="button" data-step="1" aria-label="Next product">${ICON.next}</button></span>`
+    + `</div>`;
+}
+
+export function hero(active: ProductId) {
+  const p = PRODUCTS[active];
+  return `<section class="hero" id="top" data-p="${p.id}" aria-labelledby="hero-title">`
+    + `<canvas class="glow" aria-hidden="true"></canvas><canvas class="glow" aria-hidden="true"></canvas><i class="u-probe" aria-hidden="true"></i>`
+    + `<div class="hero-panel" id="hero-panel" role="tabpanel" aria-labelledby="tab-${p.id}">`
+    + headline(p)
+    + `<div class="bottles">${productPicture(p, true)}</div>`
+    + `<div class="lead"><div class="lead-t">${leadInner(p)}</div><a class="pill solid cta" href="${p.chapter}">${ctaInner(p)}</a></div>`
+    + `</div>`
+    + dock(active)
+    + `</section>`;
+}
