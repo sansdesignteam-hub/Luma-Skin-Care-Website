@@ -45,7 +45,12 @@ export function runIntro(hero: Hero) {
   const total = tasks.reduce((s, [w]) => s + w, 0);
   let loaded = 0;
   const shown = { v: 0 };
-  const render = () => { bar.style.transform = `scaleX(${shown.v})`; num.textContent = String(Math.round(shown.v * 100)).padStart(3, '0'); };
+  let lastNum = '';
+  const render = () => {
+    bar.style.transform = `scaleX(${shown.v})`;
+    const t = String(Math.round(shown.v * 100)).padStart(3, '0');
+    if (t !== lastNum) { num.textContent = t; lastNum = t; } // ubah teks hanya bila angkanya berubah (hindari layout per frame)
+  };
   let ready = false, onReady: () => void = () => {};
   const readyP = new Promise<void>(r => { onReady = r; });
   const markReady = () => { if (!ready) { ready = true; onReady(); } };
