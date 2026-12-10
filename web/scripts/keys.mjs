@@ -78,8 +78,8 @@ async function page(w = 1440, h = 900, opts = {}) {
 }
 { // 3b. Navbar desktop (D-052): urutan Tab kiri ke kanan, menu desktop membuka panel yang sama
   const p = await page(); await p.goto(BASE + '?intro=0', { waitUntil: 'networkidle0' }); await wait(300);
-  const ord = []; for (let i = 0; i < 6; i++) { await p.keyboard.press('Tab'); ord.push(await desc(p)); }
-  check('Navbar desktop: urutan Tab The ritual → Collection → About → logo → Add to ritual → menu', /The ritual/.test(ord[0]) && /Collection/.test(ord[1]) && /About/.test(ord[2]) && /a\.logo/.test(ord[3]) && /Add to ritual/.test(ord[4]) && /Open menu/.test(ord[5]), ord.join(' → '));
+  const ord = []; for (let i = 0; i < 7; i++) { await p.keyboard.press('Tab'); ord.push(await desc(p)); }
+  check('Navbar desktop: urutan Tab The ritual → Collection → About → logo → Add to ritual → mode gelap → menu', /The ritual/.test(ord[0]) && /Collection/.test(ord[1]) && /About/.test(ord[2]) && /a\.logo/.test(ord[3]) && /Add to ritual/.test(ord[4]) && /theme-btn/.test(ord[5]) && /Open menu/.test(ord[6]), ord.join(' → '));
   await p.keyboard.press('Enter'); await wait(200);
   const inside = []; for (let i = 0; i < 7; i++) { await p.keyboard.press('Tab'); inside.push(await p.evaluate(() => document.getElementById('menu').contains(document.activeElement))); }
   await p.keyboard.press('Escape'); await wait(600);

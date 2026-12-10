@@ -1,0 +1,83 @@
+LULUS  1440x900 light cleanser: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  1440x900 light cleanser: detail terbuka (hover) tanpa tabrakan, tertutup lagi
+LULUS  1440x900 light cleanser: kontras label CTA 9.65:1
+LULUS  1440x900 light cleanser: kontras teks detail 9.51:1
+LULUS  1440x900 light toner: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  1440x900 light toner: detail terbuka (hover) tanpa tabrakan, tertutup lagi
+LULUS  1440x900 light toner: kontras label CTA 10.42:1
+LULUS  1440x900 light toner: kontras teks detail 9.12:1
+LULUS  1440x900 light serum: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  1440x900 light serum: detail terbuka (hover) tanpa tabrakan, tertutup lagi
+LULUS  1440x900 light serum: kontras label CTA 9.55:1
+LULUS  1440x900 light serum: kontras teks detail 9.46:1
+LULUS  1440x900 light moisturizer: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  1440x900 light moisturizer: detail terbuka (hover) tanpa tabrakan, tertutup lagi
+LULUS  1440x900 light moisturizer: kontras label CTA 10.60:1
+LULUS  1440x900 light moisturizer: kontras teks detail 8.88:1
+LULUS  1440x900 light: console bersih
+LULUS  1440x900 dark cleanser: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  1440x900 dark cleanser: detail terbuka (hover) tanpa tabrakan, tertutup lagi
+LULUS  1440x900 dark cleanser: kontras label CTA 6.79:1
+LULUS  1440x900 dark cleanser: kontras teks detail 9.85:1
+LULUS  1440x900 dark toner: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  1440x900 dark toner: detail terbuka (hover) tanpa tabrakan, tertutup lagi
+LULUS  1440x900 dark toner: kontras label CTA 6.51:1
+LULUS  1440x900 dark toner: kontras teks detail 7.20:1
+LULUS  1440x900 dark serum: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  1440x900 dark serum: detail terbuka (hover) tanpa tabrakan, tertutup lagi
+LULUS  1440x900 dark serum: kontras label CTA 7.25:1
+LULUS  1440x900 dark serum: kontras teks detail 8.82:1
+LULUS  1440x900 dark moisturizer: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  1440x900 dark moisturizer: detail terbuka (hover) tanpa tabrakan, tertutup lagi
+LULUS  1440x900 dark moisturizer: kontras label CTA 6.87:1
+LULUS  1440x900 dark moisturizer: kontras teks detail 8.05:1
+LULUS  1440x900 dark: console bersih
+LULUS  390x844 light cleanser: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  390x844 light cleanser: detail terbuka (ketuk) tanpa tabrakan, tertutup lagi
+LULUS  390x844 light cleanser: kontras label CTA 11.19:1
+LULUS  390x844 light cleanser: kontras teks detail 9.32:1
+LULUS  390x844 light toner: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  390x844 light toner: detail terbuka (ketuk) tanpa tabrakan, tertutup lagi
+LULUS  390x844 light toner: kontras label CTA 11.52:1
+LULUS  390x844 light toner: kontras teks detail 9.32:1
+LULUS  390x844 light serum: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  390x844 light serum: detail terbuka (ketuk) tanpa tabrakan, tertutup lagi
+LULUS  390x844 light serum: kontras label CTA 11.18:1
+LULUS  390x844 light serum: kontras teks detail 9.33:1
+LULUS  390x844 light moisturizer: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  390x844 light moisturizer: detail terbuka (ketuk) tanpa tabrakan, tertutup lagi
+LULUS  390x844 light moisturizer: kontras label CTA 11.07:1
+LULUS  390x844 light moisturizer: kontras teks detail 9.43:1
+LULUS  390x844 light: console bersih
+LULUS  390x844 dark cleanser: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  390x844 dark cleanser: detail terbuka (ketuk) tanpa tabrakan, tertutup lagi
+LULUS  390x844 dark cleanser: kontras label CTA 10.06:1
+LULUS  390x844 dark cleanser: kontras teks detail 9.62:1
+LULUS  390x844 dark toner: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  390x844 dark toner: detail terbuka (ketuk) tanpa tabrakan, tertutup lagi
+LULUS  390x844 dark toner: kontras label CTA 8.61:1
+LULUS  390x844 dark toner: kontras teks detail 9.24:1
+LULUS  390x844 dark serum: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  390x844 dark serum: detail terbuka (ketuk) tanpa tabrakan, tertutup lagi
+LULUS  390x844 dark serum: kontras label CTA 9.72:1
+LULUS  390x844 dark serum: kontras teks detail 9.80:1
+LULUS  390x844 dark moisturizer: tombol "+" di dalam layar, di atas produk, tanpa tabrakan
+LULUS  390x844 dark moisturizer: detail terbuka (ketuk) tanpa tabrakan, tertutup lagi
+LULUS  390x844 dark moisturizer: kontras label CTA 8.09:1
+LULUS  390x844 dark moisturizer: kontras teks detail 9.66:1
+LULUS  390x844 dark: console bersih
+LULUS  1440x900 sakelar tema: default terang, klik → gelap (aria-pressed true, localStorage), transisi bertahap (latar di 250 ms rgb(64, 56, 56))
+LULUS  1440x900 muat ulang: gelap sudah terpasang saat DOMContentLoaded (latar rgb(19, 10, 13)), tanpa kedip terang
+LULUS  1440x900 keyboard "+": Tab mencapai tombol ("The serum, close: texture and key ingredients"), fokus membuka (aria-expanded), Esc menutup dan fokus tetap, Enter membuka, Enter lagi menutup
+LULUS  1440x900 8 hover keluar-masuk cepat: keadaan akhir konsisten (aria-expanded false, detail tersembunyi)
+LULUS  1440x900 ganti produk saat detail terbuka: detail ditutup dulu, tombol dan isi mengikuti produk baru ("The cream, close: texture and key ingredients")
+LULUS  1440x900 reduced motion: detail hanya fade (opacity 0.54 di 70 ms), Esc menutup
+LULUS  1440x900 interaksi: console bersih
+LULUS  390x844 sakelar tema: default terang, klik → gelap (aria-pressed true, localStorage), transisi bertahap (latar di 250 ms rgb(72, 64, 64))
+LULUS  390x844 muat ulang: gelap sudah terpasang saat DOMContentLoaded (latar rgb(19, 10, 13)), tanpa kedip terang
+LULUS  390x844 keyboard "+": Tab mencapai tombol ("The serum, close: texture and key ingredients"), fokus membuka (aria-expanded), Esc menutup dan fokus tetap, Enter membuka, Enter lagi menutup
+LULUS  390x844 7 ketuk cepat: keadaan akhir konsisten (aria-expanded true, detail terbuka penuh)
+LULUS  390x844 ganti produk saat detail terbuka: detail ditutup dulu, tombol dan isi mengikuti produk baru ("The cream, close: texture and key ingredients")
+LULUS  390x844 reduced motion: detail hanya fade (opacity 0.58 di 70 ms), Esc menutup
+LULUS  390x844 interaksi: console bersih
+82/82 lulus
