@@ -31,14 +31,18 @@
 .prod img { width: 100%; height: auto; user-select: none; -webkit-user-drag: none; filter: var(--prod-shadow); }
 :root:not([data-theme=dark]) .hero[data-p=cleanser] { --prod-shadow: drop-shadow(0 26px 40px rgba(140, 74, 58, .2)); }
 
-/* Teks pengantar + CTA */
-.lead { position: static; }
-.lead-t { position: relative; z-index: 3; width: min(42vw, 340px); margin-top: calc(24 * var(--u)); }
+/* Panel langkah (D-061): dibuka tombol "+" kiri (lead.ts). HP: kartu kaca di atas tombol; desktop: teks di margin kiri
+   tanpa kartu, dihubungkan garis ke tombol (.lead-line, setinggi 56 px sebagai jembatan hover). */
+.lead { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.lead[hidden] { display: none; }
+.lead-box { position: absolute; pointer-events: auto; padding: 18px; border-radius: var(--r-card); will-change: transform, opacity;
+  background: var(--card-bg); box-shadow: inset 0 0 0 1px var(--glass-edge), 0 18px 40px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); }
+.lead-line { display: none; }
 .lead .micro { color: var(--ink-2); margin-bottom: 10px; }
-.sub { font: 400 14px/1.5 var(--sans); color: var(--ink-2); }
+.sub { font: 400 14px/1.5 var(--sans); color: var(--ink-2); margin-bottom: 14px; }
 /* CTA kaca (D-058, acuan Silea): label teks di samping lingkaran kaca bening (blur latar, tepi terang tipis, sorot lembut), panah ↗.
    Varian .only (flags.ts / ?cta=circle): hanya lingkaran, label tetap untuk pembaca layar. Warna kaca dari token tema (tokens.css). */
-.cta { position: absolute; z-index: 4; left: 20px; bottom: 20px; }
 .gcta { display: inline-flex; align-items: center; gap: 14px; color: var(--ink); font: 500 15px/1 var(--sans); white-space: nowrap; -webkit-tap-highlight-color: transparent; }
 .gcta .cta-t { padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease-out); }
 .gcta:hover .cta-t { background-size: 100% 1px; }
@@ -54,15 +58,23 @@
 .gcta:focus-visible { outline: none; }
 .gcta:focus-visible .gdot { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* Tombol "+" detail (D-058, acuan 03): kaca seperti CTA, di tepi kanan produk (products.ts hot); HP dijepit ke dalam layar.
-   Terbuka: + berputar menjadi ×. Detail (acuan 04): garis penunjuk, lensa tekstur bulat, label dan tiga bahan (detail.ts). */
+/* Tombol "+" (D-058, D-061): titik bercahaya berisi "+" dengan halo yang berdenyut lembut (acuan 04 Maren), target 44 px.
+   Kiri (.hot-lead) membuka langkah + CTA, kanan (.hot-lens) membuka detail lensa. Terbuka: + berputar menjadi ×.
+   Denyut hanya transform dan opacity; diam saat prefers-reduced-motion. HP dijepit ke dalam layar. */
 .hot { position: absolute; z-index: 4; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; display: grid; place-items: center;
-  left: min(calc(100% + (var(--mhx) - 390) * var(--u)), calc(100% - 42px)); top: calc(100% - var(--dock-y) + (var(--mhy) - 700) * var(--u));
-  color: var(--ink); background: var(--glass-bg); -webkit-tap-highlight-color: transparent;
-  box-shadow: inset 0 0 0 1px var(--glass-edge), inset 0 1px 1px var(--glass-top), 0 8px 22px var(--glass-shadow);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); }
-.hot svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; transition: transform .45s var(--ease-out); }
+  left: min(calc(100% + (var(--mhx) - 390) * var(--u)), calc(100% - 30px)); top: calc(100% - var(--dock-y) + (var(--mhy) - 700) * var(--u));
+  color: #3D272B; -webkit-tap-highlight-color: transparent; }
+.hot > span { grid-area: 1 / 1; border-radius: 50%; }
+.halo { width: 40px; height: 40px; background: var(--halo-bg); box-shadow: inset 0 0 0 1px var(--halo-edge), 0 0 18px var(--halo-glow);
+  animation: halo 2.6s ease-in-out infinite; }
+.hot-lens .halo { animation-delay: -1.3s; }
+@keyframes halo { 0%, 100% { transform: scale(.86); opacity: .65; } 50% { transform: scale(1.18); opacity: 1; } }
+.core { position: relative; width: 22px; height: 22px; display: grid; place-items: center; background: #FFFAF2;
+  box-shadow: 0 0 10px 2px rgba(255, 244, 228, .85), 0 1px 6px rgba(61, 39, 43, .3); transition: transform .35s var(--ease-out); }
+.hot:hover .core, .hot:focus-visible .core { transform: scale(1.12); }
+.hot svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; transition: transform .45s var(--ease-out); }
 .hot[aria-expanded=true] svg { transform: rotate(45deg); }
+.hot[aria-expanded=true] .halo { animation-play-state: paused; }
 .hot:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .detail { position: absolute; inset: 0; z-index: 5; pointer-events: none; color: var(--ink); }
 .detail[hidden] { display: none; }
@@ -124,11 +136,14 @@
   .prod { width: calc(var(--dw) * var(--u)); left: calc(50% + var(--dx) * var(--u)); top: calc(100% + var(--dy) * var(--u)); }
   .ring { --rs: 1200; left: 50%; top: calc(100% + (560 - 900) * var(--u)); }
 
-  .lead { position: absolute; z-index: 3; left: var(--pad); top: calc(100% - 418 * var(--u)); width: 300px; }
-  .lead-t { width: auto; margin: 0; }
+  .lead-box { left: var(--pad); top: calc(100% - 418 * var(--u)); width: 300px; padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* peredup lembut di belakang teks: di mode gelap cahaya pojok kiri bawah (D-061) tidak menurunkan kontras; ikut pudar dengan panel */
+  .lead-box::before { content: ''; position: absolute; z-index: -1; inset: -70px -90px; pointer-events: none;
+    background: radial-gradient(closest-side, var(--lead-scrim), color-mix(in srgb, var(--lead-scrim) 80%, transparent) 45%, color-mix(in srgb, var(--lead-scrim) 38%, transparent) 72%, transparent); }
+  .lead-line { display: block; position: absolute; height: 56px; margin-top: -28px; pointer-events: auto; transform-origin: 100% 50%; }
+  .lead-line::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--ink); opacity: .6; }
   .lead .micro { margin-bottom: 14px; }
   .sub { font-size: 15px; line-height: 1.6; margin-bottom: 26px; }
-  .cta { position: static; }
   .hot { left: calc(50% + (var(--hx) - 720) * var(--u)); top: calc(100% + (var(--hy) - 900) * var(--u)); }
   .detail-t .micro { margin-bottom: 12px; white-space: nowrap; }
   .detail-t .micro .ix { display: inline; margin: 0 .7em 0 0; }
@@ -148,4 +163,4 @@
 
 /* Botol dan judul saat berganti (hero.ts) */
 .prod.leaving { z-index: 1; }
-@media (prefers-reduced-motion: reduce) { .seg, .seg .mt, .dock-arrow::before, .glow, .gdot svg, .gcta .cta-t, .hot svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .seg, .seg .mt, .dock-arrow::before, .glow, .gdot svg, .gcta .cta-t, .hot svg, .core { transition: none; } .halo { animation: none; } }

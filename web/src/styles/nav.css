@@ -37,7 +37,9 @@ html[data-theme=dark] .theme-btn .sun { display: block; }
 /* Menu (HP dan desktop): panel sederhana di kanan; Esc, tombol tutup, klik di luar, atau memilih tautan menutupnya; fokus terjebak.
    Buka/tutup (D-057, nav.ts): latar meredup (.menu-dim, opacity), panel tumbuh dari ikon menu (clip-path pada .menu-sheet),
    isi masuk berurutan (transform dan opacity). Bayangan di .menu-card lewat drop-shadow supaya mengikuti bentuk yang dipotong. */
-.menu { position: fixed; inset: 0; z-index: 60; display: flex; justify-content: flex-end; align-items: flex-start; padding: 12px; }
+.menu { position: fixed; inset: 0; z-index: 60; display: flex; justify-content: flex-end; align-items: flex-start; padding: 12px;
+  color: var(--ink); /* D-061: panel ikut tema; tanpa ini teks mewarisi tinta terang-mode dari body */ }
+.menu :focus-visible { outline-color: var(--ink); }
 .menu[hidden] { display: none; }
 .menu-dim { position: absolute; inset: 0; background: var(--dim); }
 .menu-card { position: relative; width: min(100%, 360px); filter: drop-shadow(0 24px 30px var(--menu-shadow)); }
@@ -46,4 +48,5 @@ html[data-theme=dark] .theme-btn .sun { display: block; }
 .menu-close:hover { background: var(--wash-2); }
 .menu-card nav { display: grid; gap: 6px; }
 .menu-card nav a { font: 400 36px/1.15 var(--serif); text-transform: uppercase; letter-spacing: -.01em; padding: 4px 0; }
-.menu-card .pill { justify-content: space-between; }
+/* D-061: CTA menu = CTA kaca Hero (hero.css .gcta) */
+.menu-cta { justify-self: start; }

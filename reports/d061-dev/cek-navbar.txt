@@ -1,0 +1,42 @@
+LULUS  1440x900 logo di tengah halaman: pusat 720.0, tengah layar 720
+LULUS  1440x900 margin navbar = grid Hero (56.0 px): tepi kiri 56, tepi kanan ikon 1384 (lebar 1440)
+LULUS  1440x900 isi navbar: tiga tautan, Add to ritual, logo, menu (The ritual, Collection, About, Add to ritual)
+LULUS  1440x900 jarak bawah navbar (70) ke tinta judul ≥ 64: cleanser 97.5 · toner 111 · serum 100.5 · moisturizer 96.5
+LULUS  1440x900 konten Hero di dalam layar, judul tidak menabrak dok, produk ≥ 12 px di bawah logo (puncak produk: cleanser 96.3 · toner 123.6 · serum 99.4 · moisturizer 474.7; bawah logo 70), tanpa gulir samping
+LULUS  1440x900 kontras teks navbar (persentil 5, keempat produk) terendah 12.29:1 · cleanser 12.29 · toner 12.29 · serum 12.29 · moisturizer 12.29
+LULUS  1440x900 target sentuh tombol menu 44×44
+LULUS  1440x900 menu: terbuka (aria-expanded true), fokus di dalam dan terjebak saat Tab 8×, Esc menutup dan fokus kembali ke tombol menu
+LULUS  1280x800 logo di tengah halaman: pusat 640.0, tengah layar 640
+LULUS  1280x800 margin navbar = grid Hero (49.8 px): tepi kiri 49.8, tepi kanan ikon 1230.2 (lebar 1280)
+LULUS  1280x800 isi navbar: tiga tautan, Add to ritual, logo, menu (The ritual, Collection, About, Add to ritual)
+LULUS  1280x800 jarak bawah navbar (70) ke tinta judul ≥ 64: cleanser 78 · toner 91.5 · serum 81.5 · moisturizer 76.5
+LULUS  1280x800 konten Hero di dalam layar, judul tidak menabrak dok, produk ≥ 12 px di bawah logo (puncak produk: cleanser 85.6 · toner 109.9 · serum 88.3 · moisturizer 422; bawah logo 70), tanpa gulir samping
+LULUS  1280x800 kontras teks navbar (persentil 5, keempat produk) terendah 12.29:1 · cleanser 12.29 · toner 12.29 · serum 12.29 · moisturizer 12.29
+LULUS  1280x800 target sentuh tombol menu 44×44
+LULUS  1280x800 menu: terbuka (aria-expanded true), fokus di dalam dan terjebak saat Tab 8×, Esc menutup dan fokus kembali ke tombol menu
+LULUS  768x1024 logo di kiri sejajar margin teks Hero: tepi kiri logo 20, --pad 20
+LULUS  768x1024 margin navbar = grid Hero (20.0 px): tepi kiri –, tepi kanan ikon 748 (lebar 768)
+LULUS  768x1024 isi navbar: logo dan menu saja (tanpa tautan)
+LULUS  768x1024 jarak bawah navbar (52) ke tinta judul ≥ 40: cleanser 68.5 · toner 67.5 · serum 67 · moisturizer 67.5
+LULUS  768x1024 konten Hero di dalam layar, judul tidak menabrak dok, produk ≥ 12 px di bawah logo (puncak produk: cleanser 445.5 · toner 495.8 · serum 448.4 · moisturizer 664.4; bawah logo 52), tanpa gulir samping
+LULUS  768x1024 kontras teks navbar (persentil 5, keempat produk) terendah 12.09:1 · cleanser 12.1 · toner 12.09 · serum 12.11 · moisturizer 12.18
+LULUS  768x1024 target sentuh tombol menu 44×44
+LULUS  768x1024 menu: terbuka (aria-expanded true), fokus di dalam dan terjebak saat Tab 8×, Esc menutup dan fokus kembali ke tombol menu
+LULUS  390x844 logo di kiri sejajar margin teks Hero: tepi kiri logo 20, --pad 20
+LULUS  390x844 margin navbar = grid Hero (20.0 px): tepi kiri –, tepi kanan ikon 370 (lebar 390)
+LULUS  390x844 isi navbar: logo dan menu saja (tanpa tautan)
+LULUS  390x844 jarak bawah navbar (52) ke tinta judul ≥ 40: cleanser 47 · toner 46.5 · serum 45.5 · moisturizer 46
+LULUS  390x844 konten Hero di dalam layar, judul tidak menabrak dok, produk ≥ 12 px di bawah logo (puncak produk: cleanser 341.9 · toner 383.4 · serum 344.3 · moisturizer 522.3; bawah logo 52), tanpa gulir samping
+LULUS  390x844 kontras teks navbar (persentil 5, keempat produk) terendah 12.29:1 · cleanser 12.29 · toner 12.29 · serum 12.29 · moisturizer 12.29
+LULUS  390x844 target sentuh tombol menu 44×44
+LULUS  390x844 menu: terbuka (aria-expanded true), fokus di dalam dan terjebak saat Tab 8×, Esc menutup dan fokus kembali ke tombol menu
+LULUS  375x667 logo di kiri sejajar margin teks Hero: tepi kiri logo 20, --pad 20
+LULUS  375x667 margin navbar = grid Hero (20.0 px): tepi kiri –, tepi kanan ikon 355 (lebar 375)
+LULUS  375x667 isi navbar: logo dan menu saja (tanpa tautan)
+LULUS  375x667 jarak bawah navbar (52) ke tinta judul ≥ 40: cleanser 46 · toner 45 · serum 44 · moisturizer 44.5
+LULUS  375x667 konten Hero di dalam layar, judul tidak menabrak dok, produk ≥ 12 px di bawah logo (puncak produk: cleanser 240 · toner 272.8 · serum 241.9 · moisturizer 382.6; bawah logo 52), tanpa gulir samping
+LULUS  375x667 kontras teks navbar (persentil 5, keempat produk) terendah 12.29:1 · cleanser 12.29 · toner 12.29 · serum 12.29 · moisturizer 12.29
+LULUS  375x667 target sentuh tombol menu 44×44
+LULUS  375x667 menu: terbuka (aria-expanded true), fokus di dalam dan terjebak saat Tab 8×, Esc menutup dan fokus kembali ke tombol menu
+LULUS  console bersih
+41/41 lulus
