@@ -40,6 +40,7 @@ node scripts/sheet.mjs <dir> <prefix-frame> <out.png>      # lembar kontak dari 
 node scripts/intro-frames.mjs ../reports/d046-dev/frames   # Intro D-046: frame per tahap + durasi tiap tahap (--net=slow4g, --vp=...)
 node scripts/frames-sheet.mjs <dir> <prefix> <out.png>     # lembar kontak frame bernama (opsional --ref=acuan.jpg,...)
 node scripts/intro-cases.mjs                               # Intro: kunjungan ulang, reduced motion, ?intro=0, aset gagal, elemen LCP
+node scripts/intro-seams.mjs                               # Intro: sambungan klip di browser (frame kosong, pose, playbackRate)
 ```
 
 `shots.mjs` memakai Chrome terpasang lewat `puppeteer-core` (variabel `CHROME` untuk path lain) dan mencatat error/warning console ke `console.json`.
@@ -84,22 +85,24 @@ Angka per produk ada di `src/hero/products.ts` (`desk`, `mob`).
 - thumbnail dok: tinggi tampak (mm) = `product_height_px ÷ px_per_mm_at_axis`, dikali satu skala bersama (`THUMB_PX_PER_MM`) supaya keempatnya berskala fisik sama.
 Render baru dengan nama berkas yang sama cukup dipasang dengan `npm run assets`, lalu `npm run build`.
 
-**Klip logo Intro (3D Designer, BRIEF-3d-d046).** Terpasang: klip Putar (loop) 16:9 dari 3d@97b8be6 (`public/video/loop-desktop-*`, 3,0 dtk, 30 fps, pose depan di frame 0). Klip Masuk, Keluar, dan Putar 9:16 menyusul. Sementara itu:
-- tanpa klip Masuk, seluruh lapisan video (latar #3D272B) naik dari bawah layar lewat animasi CSS (`.intro.clips.rise`) sambil loop berputar. Lapisan baru naik (`.lift`) setelah frame pertama loop tersaji di bawah layar, dan video tidak memakai poster: tanpa itu video yang menutup layar menjadi elemen LCP di jaringan lambat (diukur di Slow 4G), padahal LCP harus gambar Serum;
-- tanpa klip Keluar, setelah 100 % loop dipercepat (`loopRush`, 3×) dan lapisan video naik keluar layar (`TIMING.logoOut`);
-- tanpa klip 9:16, layar potret memakai klip 16:9 dengan `object-fit: cover` (logo tetap di tengah, tampil lebih besar).
+**Klip logo Intro (3D Designer, BRIEF-3d-d046).** Terpasang: klip final dari 3d@8f7e104 (`public/video/<enter|loop|exit>-<desktop|mobile>-<av1|h264>.mp4`, 30 fps): Masuk 1,5 dtk, Putar 3,0 dtk (berulang), Keluar 0,8 dtk; 16:9 untuk layar lanskap, 9:16 untuk potret. Pose sambungan = pose depan.
+- Urutan: Masuk berputar sejak HTML diurai → Putar selama loading → setelah 100 % Putar dipercepat 3× (`loopRush`, 12 → 36°/dtk) sampai melingkar ke frame 0 → Keluar (awalnya 36°/dtk). Klip Keluar disiapkan tepat di belakang Putar dengan frame 0 sudah tersaji, jadi pergantiannya di frame yang sama.
+- LCP: video tanpa poster, dan lapisan video menunggu di bawah layar sampai frame pertama klip pertama tersaji (`.lift`); tanpa itu video penuh layar menjadi elemen LCP di jaringan lambat (diukur di Slow 4G). Frame 0 klip Masuk polos, jadi penempatannya tidak terlihat.
+- Unduhan berurutan: Masuk dulu, Putar setelah Masuk `canplaythrough`, Keluar setelah Putar (skrip sebaris), supaya di jaringan lambat klip pertama tidak berbagi bandwidth.
+- Bila klip Keluar belum cukup termuat saat Intro berlanjut (maxLoad 6 dtk di jaringan lambat), lapisan video naik keluar layar sambil Putar berputar cepat. Tanpa klip Masuk (`.rise`) lapisan naik dari bawah layar lewat CSS.
+- Cek sambungan di browser: `node scripts/intro-seams.mjs` (frame kosong, frame klip di tiap sambungan, playbackRate terukur, piksel screencast).
 
 Bila `CLIPS = null`, Intro memakai still logo kaca bahan A (D-041, `public/img/intro/glass-espresso-*`) yang digerakkan transform.
 
 Memasang atau mengganti klip:
 1. `npm run assets` menyalin semua `.mp4` dan `.avif` dari `<worktree 3d>/design/3d/intro/clips/` (atau `LUMA_INTRO_CLIPS=<folder>`) ke `public/video/`. Ambil dari commit 3D, bukan berkas yang belum di-commit.
-2. Di `src/intro/media.ts` isi `CLIPS`: per orientasi `loop` (wajib), `enter` dan `exit` (opsional), lewat `clip(nama, durasi, kbAv1, kbH264)`; `kb` = ukuran berkas untuk bobot progres. Tanpa poster (lihat LCP di atas). `exitFromFront: true`: klip Keluar mulai dari pose depan, jadi `intro.ts` mempercepat loop dengan `loopRush` sampai frame 0 lalu menyambung ke Keluar.
+2. Di `src/intro/media.ts` isi `CLIPS`: per orientasi `loop` (wajib), `enter` dan `exit` (opsional), lewat `clip(nama, durasi, kbAv1, kbH264)`; `kb` = ukuran berkas untuk bobot progres. Tanpa poster (lihat LCP di atas). Klip yang hanya diganti berkasnya (nama dan durasi sama) cukup disalin ulang dan angka KB diperbarui. `exitFromFront: true`: klip Keluar mulai dari pose depan, jadi `intro.ts` mempercepat loop dengan `loopRush` sampai frame 0 lalu menyambung ke Keluar.
 3. `npm run build`. Skrip sebaris (`page.ts`) membuat `<video>` hanya untuk klip yang ada dan hanya bila Intro aktif; `intro.ts` menyambungnya (masuk → loop selama loading → keluar). Klip berikutnya baru ditampilkan setelah frame pertamanya tersaji (`requestVideoFrameCallback`), jadi sambungan tidak berkedip.
-4. Klip pertama tidak mulai dalam 1,6 dtk, klip macet 1,2 dtk, atau gagal dimuat: Intro dilewati dan Hero langsung tampil.
+4. Klip pertama tidak mulai dalam 1,6 dtk, klip macet 1,2 dtk, klip berikutnya tidak punya frame dalam 1,8 dtk, atau gagal dimuat: Intro dilewati dan Hero langsung tampil.
 
 ## Aset dan sumber
 
 - Font: Marcellus, Instrument Serif italic, Inter (SIL OFL), dari `design/f2/assets/fonts`, di-subset Latin dasar + Latin-1 + tanda baca.
 - Render Hero dan thumbnail dok keempat produk: render final 3D Designer (D-045, 3d@830b190, kamera rendah elevasi −14°).
-- Logo kaca Intro: klip Putar 16:9 dari 3d@97b8be6 (D-046); cadangan bila `CLIPS = null`: still bahan A dari `3d/reports/d036/stills/` (D-041). Video D-045 tidak dipakai lagi dan dihapus dari `public/` (tetap ada di riwayat git).
+- Logo kaca Intro: klip Masuk, Putar, Keluar 16:9 dan 9:16 dari 3d@8f7e104 (D-046); cadangan bila `CLIPS = null`: still bahan A dari `3d/reports/d036/stills/` (D-041). Video D-045 tidak dipakai lagi dan dihapus dari `public/` (tetap ada di riwayat git).
 - Gambar dikelola Git LFS (`.gitattributes`); aktifkan LFS di pengaturan project hosting saat deploy.

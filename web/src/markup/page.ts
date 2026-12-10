@@ -57,7 +57,7 @@ function intro() {
     const sz = 'calc(min(30svh, 56vw) * 1.106)'; // lebar gambar = tinggi logomark ÷ 0,838 × 1520/1640
     media = `<picture><source type="image/avif" data-srcset="${set('avif')}" sizes="${sz}"><img data-srcset="${set('webp')}" sizes="${sz}" width="${I.w}" height="${I.h}" alt=""></picture>`;
   }
-  // .rise: belum ada klip masuk, jadi lapisan video naik dari bawah lewat animasi CSS
+  // .rise: tanpa klip Masuk lapisan video naik dari bawah lewat animasi CSS (cadangan bila CLIPS tidak punya enter)
   return `<div class="intro${CLIPS ? ' clips' + (CLIPS.landscape.enter ? '' : ' rise') : ''}" id="intro">`
     + half('l') + half('r')
     + `<span class="intro-line" aria-hidden="true"></span>`
@@ -77,20 +77,27 @@ function introScript() {
   const failsafe = `setTimeout(function(){if(!window.__introRun){document.documentElement.classList.remove('intro-on');I(false)}},12000);`;
   if (!CLIPS) return failsafe + `document.querySelectorAll('#intro [data-srcset]').forEach(function(e){e.srcset=e.dataset.srcset});`;
   const sets = { landscape: CLIPS.landscape, portrait: CLIPS.portrait ?? CLIPS.landscape };
-  // hanya klip yang ada; tanpa klip masuk, loop yang berputar sejak HTML diurai.
+  // Hanya klip yang ada. Klip pertama (Masuk, atau Putar bila tanpa Masuk) berputar sejak HTML diurai.
   // LCP harus tetap gambar Serum. Video yang menutup layar (poster maupun frame pertamanya) menjadi elemen LCP bila
-  // frame pertamanya tersaji saat video terlihat (diukur: Slow 4G, 375×667 dan 1440×900). Jadi: tanpa poster, dan pada
-  // .rise lapisan video tetap di bawah layar sampai frame pertama loop tersaji (requestVideoFrameCallback, cadangan
-  // playing); Chrome mencatat LCP video pada paint pertama itu, saat luas terlihatnya 0. Baru setelah itu .lift: naik.
+  // frame pertamanya tersaji saat video terlihat (diukur: Slow 4G, 375×667 dan 1440×900). Jadi: tanpa poster, dan lapisan
+  // video tetap di bawah layar sampai frame pertama klip pertama tersaji (requestVideoFrameCallback, cadangan playing);
+  // Chrome mencatat LCP video pada paint pertama itu, saat luas terlihatnya 0. Baru setelah itu .lift (frame 0 Masuk polos).
+  // Unduhan berurutan (Masuk → Putar → Keluar): klip berikutnya baru diberi sumber setelah klip sebelumnya canplaythrough
+  // (cadangan 2,5 dtk setelah canplay), supaya di jaringan lambat klip pertama tidak berbagi bandwidth. Klip berikutnya
+  // "dipancing" (play lalu pause di frame 0) supaya iOS benar-benar mengunduh.
   const slim = Object.fromEntries(Object.entries(sets).map(([k, v]) => [k, (['enter', 'loop', 'exit'] as const).filter(c => v[c]).map(c => ({
     c, s: v[c]!.sources.map(({ src, type }) => ({ src, type })), a: c === 'enter' || (c === 'loop' && !v.enter) }))]));
   return failsafe
     + `var V=${JSON.stringify(slim)},k=matchMedia('(orientation: portrait)').matches?'portrait':'landscape',M=document.querySelector('#intro .intro-media');`
-    + `M.dataset.k=k;V[k].forEach(function(C){var v=document.createElement('video');`
+    + `M.dataset.k=k;var R=M.closest('.intro'),Q=[];V[k].forEach(function(C){var v=document.createElement('video');`
     + `v.muted=v.playsInline=true;v.autoplay=C.a;v.loop=C.c==='loop';v.preload='auto';`
-    + `v.setAttribute('muted','');v.setAttribute('playsinline','');v.dataset.c=C.c;if(C.a){v.className='on';v.dataset.go='1';if(C.c==='loop'){var R=M.closest('.intro'),L=function(){if(!R.classList.contains('lift')){R.classList.add('lift');R.dispatchEvent(new Event('lift'))}};if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(function(){requestAnimationFrame(L)});else v.addEventListener('playing',function(){setTimeout(L,100)},{once:true})}}`
-    + `C.s.forEach(function(x){var e=document.createElement('source');e.src=x.src;e.type=x.type;v.appendChild(e)});`
-    + `v.lastChild.addEventListener('error',function(){v.dataset.fail='1'});M.appendChild(v)});`;
+    + `v.setAttribute('muted','');v.setAttribute('playsinline','');v.dataset.c=C.c;if(C.a){v.className='on';v.dataset.go='1';var L=function(){if(!R.classList.contains('lift')){R.classList.add('lift');R.dispatchEvent(new Event('lift'))}};if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(function(){requestAnimationFrame(L)});else v.addEventListener('playing',function(){setTimeout(L,100)},{once:true})}`
+    + `M.appendChild(v);Q.push([v,C.s])});`
+    + `function S(i){var q=Q[i];if(!q)return;var v=q[0],d=0,n=function(){if(!d){d=1;S(i+1)}};`
+    + `q[1].forEach(function(x){var e=document.createElement('source');e.src=x.src;e.type=x.type;v.appendChild(e)});`
+    + `v.lastChild.addEventListener('error',function(){v.dataset.fail='1';n()});`
+    + `v.addEventListener('canplaythrough',n,{once:true});v.addEventListener('canplay',function(){setTimeout(n,2500)},{once:true});`
+    + `if(i){var p=v.play();p&&p.then(function(){if(!v.dataset.go){v.pause();v.currentTime=0}}).catch(function(){})}}S(0);`;
 }
 
 export function body() {

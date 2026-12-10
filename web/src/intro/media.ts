@@ -35,19 +35,30 @@ export interface IntroClips {
 //   },
 //   portrait: { ... 1080×1920 ... },
 // };
-// Klip dari 3D Designer (3d@97b8be6, design/3d/intro/clips/, data di clips.json). Latar AV1 tepat #3D272B; H.264 bisa meleset
-// satu tingkat, jadi video menutup seluruh layar. Masuk dan Keluar menyusul; klip HP akan dirender ulang dengan logo lebih besar
-// (cukup ganti berkas dan angka kb di sini).
+// Klip final dari 3D Designer (3d@8f7e104, design/3d/intro/clips/, data di clips.json), 30 fps. Latar AV1 tepat #3D272B;
+// H.264 bisa meleset satu tingkat, jadi video menutup seluruh layar. Pose sambungan = pose depan: Masuk berakhir di sana
+// (12°/dtk), Putar mulai dan melingkar di sana, Keluar mulai di sana (36°/dtk = Putar dengan playbackRate 3).
+// Menukar klip: salin berkas baru (`npm run assets`), lalu ganti durasi dan ukuran KB (AV1, H.264) di baris clip() di bawah.
+// Klip Masuk dan Putar 9:16 mungkin diganti lagi (banding); cukup ganti berkasnya bila nama dan durasi sama.
 const av1 = 'video/mp4; codecs="av01.0.08M.10"', h264 = 'video/mp4; codecs="avc1.640033"';
 const clip = (name: string, duration: number, kbAv1: number, kbH264: number): Clip => ({
   sources: [{ src: `/video/${name}-av1.mp4`, type: av1, kb: kbAv1 }, { src: `/video/${name}-h264.mp4`, type: h264, kb: kbH264 }],
   duration,
 });
 export const CLIPS: IntroClips | null = {
-  landscape: { loop: clip('loop-desktop', 3, 315, 734), width: 1920, height: 1080 },
-  // 9:16 menyusul (logo 40 % lebar frame). Sampai tiba, layar potret memakai klip 16:9 (object-fit: cover, logo tetap di tengah).
-  // portrait: { loop: clip('loop-mobile', 3, KB_AV1, KB_H264), width: 1080, height: 1920 },
-  exitFromFront: true,   // Masuk berakhir dan Keluar mulai di pose depan (frame 0 loop)
+  landscape: {
+    enter: clip('enter-desktop', 1.5, 545, 449),
+    loop: clip('loop-desktop', 3, 760, 734),
+    exit: clip('exit-desktop', .8, 134, 263),
+    width: 1920, height: 1080,
+  },
+  portrait: { // 9:16, logo 40 % lebar frame
+    enter: clip('enter-mobile', 1.5, 196, 152),
+    loop: clip('loop-mobile', 3, 514, 472),
+    exit: clip('exit-mobile', .8, 87, 224),
+    width: 1080, height: 1920,
+  },
+  exitFromFront: true,   // Keluar mulai di pose depan: intro.ts menunggu loop melingkar ke frame 0
   loopRush: 3,           // setelah 100 %: loop dipercepat 3× sampai pose depan (12 → 36°/dtk); awal klip Keluar berputar 36°/dtk
 };
 
