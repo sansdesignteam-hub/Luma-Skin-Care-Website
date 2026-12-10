@@ -11,13 +11,14 @@ export interface GlowJob {
   cx: number;                             // x tengah botol dalam piksel desain (cahaya belakang mengikuti botol)
   deep: string; hot: string;
   base: string;                           // warna latar (terang #F8F1E7, gelap D-058)
-  corner?: boolean;                       // D-061: cahaya merah muda ke putih dari pojok kiri bawah (mode gelap)
+  corner?: { mid: string; core: string }; // D-061, D-062: cahaya pojok kiri bawah di mode gelap, warna per produk
 }
 
 const hex = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-// D-061 (acuan 02): dua kurva Gauss bertumpuk yang berpusat di pojok kiri bawah, merah muda lebar lalu inti hampir putih.
+// D-061 (acuan 02): dua kurva Gauss bertumpuk yang berpusat di pojok kiri bawah, warna produk lebar lalu inti hampir putih
+// (D-062: warna dari products.ts, glowDark.corner).
 // Ikut dilukis di kanvas (dengan dither yang sama), jadi tidak ada banding. rx, ry dalam piksel desain.
-const CORNER = { rose: hex('#C888A6'), white: hex('#F8E9F0'), desk: { rose: [470, 390], white: [270, 210] }, mob: { rose: [270, 300], white: [150, 170] } } as const;
+const CORNER = { desk: { mid: [470, 390], core: [270, 210] }, mob: { mid: [270, 300], core: [150, 170] } } as const;
 
 export const BASE_LIGHT = '#F8F1E7', BASE_DARK = '#130A0D';
 // Geometri dalam piksel desain (sama dengan glow.js r3). Elips = batas panggung; lobes = arah cahaya (sudut, kekuatan, lebar).
@@ -42,6 +43,7 @@ export function paintGlow(job: GlowJob): Uint8ClampedArray<ArrayBuffer> {
   const STEP = 8, gw = Math.ceil(w / STEP) + 2, gh = Math.ceil(h / STEP) + 2;
   const f1 = new Float32Array(gw * gh), f2 = new Float32Array(gw * gh), f3 = new Float32Array(gw * gh), f4 = new Float32Array(gw * gh);
   const C = CORNER[format];
+  const mid = job.corner ? hex(job.corner.mid) : base, core = job.corner ? hex(job.corner.core) : base;
   for (let gj = 0; gj < gh; gj++) for (let gi = 0; gi < gw; gi++) {
     const x = toX(gi * STEP / scale), y = toY(gj * STEP / scale);
     const dx = (x - g.cx) / g.rx, dy = (y - g.cy) / g.ry, e = Math.hypot(dx, dy), th = Math.atan2(dy, dx);
@@ -54,7 +56,7 @@ export function paintGlow(job: GlowJob): Uint8ClampedArray<ArrayBuffer> {
       // jarak dari pojok kiri bawah layar (bukan kanvas desain), dalam piksel desain
       const px0 = gi * STEP / scale / u, py0 = (H - gj * STEP / scale) / u;
       const g2 = ([rx, ry]: readonly number[]) => Math.exp(-1.7 * ((px0 / rx) ** 2 + (py0 / ry) ** 2));
-      f3[gj * gw + gi] = .95 * g2(C.rose); f4[gj * gw + gi] = .96 * g2(C.white);
+      f3[gj * gw + gi] = .95 * g2(C.mid); f4[gj * gw + gi] = .96 * g2(C.core);
     }
   }
 
@@ -70,7 +72,7 @@ export function paintGlow(job: GlowJob): Uint8ClampedArray<ArrayBuffer> {
       const n = noise(i, j), k = (j * w + i) * 4;
       for (let c = 0; c < 3; c++) {
         let v = base[c] + (deep[c] - base[c]) * s1; v += (hot[c] - v) * s2;
-        v += (CORNER.rose[c] - v) * s3; v += (CORNER.white[c] - v) * s4;
+        v += (mid[c] - v) * s3; v += (core[c] - v) * s4;
         px[k + c] = Math.round(v + n);
       }
       px[k + 3] = 255;
