@@ -85,7 +85,7 @@ Angka per produk ada di `src/hero/products.ts` (`desk`, `mob`).
 Render baru dengan nama berkas yang sama cukup dipasang dengan `npm run assets`, lalu `npm run build`.
 
 **Klip logo Intro (3D Designer, BRIEF-3d-d046).** Terpasang: klip Putar (loop) 16:9 dari 3d@97b8be6 (`public/video/loop-desktop-*`, 3,0 dtk, 30 fps, pose depan di frame 0). Klip Masuk, Keluar, dan Putar 9:16 menyusul. Sementara itu:
-- tanpa klip Masuk, seluruh lapisan video (latar #3D272B) naik dari bawah layar lewat animasi CSS (`.intro.clips.rise`) sambil loop berputar;
+- tanpa klip Masuk, seluruh lapisan video (latar #3D272B) naik dari bawah layar lewat animasi CSS (`.intro.clips.rise`) sambil loop berputar. Lapisan baru naik (`.lift`) setelah frame pertama loop tersaji di bawah layar, dan video tidak memakai poster: tanpa itu video yang menutup layar menjadi elemen LCP di jaringan lambat (diukur di Slow 4G), padahal LCP harus gambar Serum;
 - tanpa klip Keluar, setelah 100 % loop dipercepat (`loopRush`, 3×) dan lapisan video naik keluar layar (`TIMING.logoOut`);
 - tanpa klip 9:16, layar potret memakai klip 16:9 dengan `object-fit: cover` (logo tetap di tengah, tampil lebih besar).
 
@@ -93,7 +93,7 @@ Bila `CLIPS = null`, Intro memakai still logo kaca bahan A (D-041, `public/img/i
 
 Memasang atau mengganti klip:
 1. `npm run assets` menyalin semua `.mp4` dan `.avif` dari `<worktree 3d>/design/3d/intro/clips/` (atau `LUMA_INTRO_CLIPS=<folder>`) ke `public/video/`. Ambil dari commit 3D, bukan berkas yang belum di-commit.
-2. Di `src/intro/media.ts` isi `CLIPS`: per orientasi `loop` (wajib), `enter` dan `exit` (opsional), lewat `clip(nama, durasi, kbAv1, kbH264)`; `kb` = ukuran berkas untuk bobot progres. `exitFromFront: true`: klip Keluar mulai dari pose depan, jadi `intro.ts` mempercepat loop dengan `loopRush` sampai frame 0 lalu menyambung ke Keluar.
+2. Di `src/intro/media.ts` isi `CLIPS`: per orientasi `loop` (wajib), `enter` dan `exit` (opsional), lewat `clip(nama, durasi, kbAv1, kbH264)`; `kb` = ukuran berkas untuk bobot progres. Tanpa poster (lihat LCP di atas). `exitFromFront: true`: klip Keluar mulai dari pose depan, jadi `intro.ts` mempercepat loop dengan `loopRush` sampai frame 0 lalu menyambung ke Keluar.
 3. `npm run build`. Skrip sebaris (`page.ts`) membuat `<video>` hanya untuk klip yang ada dan hanya bila Intro aktif; `intro.ts` menyambungnya (masuk → loop selama loading → keluar). Klip berikutnya baru ditampilkan setelah frame pertamanya tersaji (`requestVideoFrameCallback`), jadi sambungan tidak berkedip.
 4. Klip pertama tidak mulai dalam 1,6 dtk, klip macet 1,2 dtk, atau gagal dimuat: Intro dilewati dan Hero langsung tampil.
 

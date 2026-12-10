@@ -255,7 +255,7 @@ export function runIntro(hero: Hero) {
       loop!.classList.add('on'); active = loop;
       if (loop!.paused) loop!.play()?.catch(() => skip());
       // lapisan baru naik setelah frame pertama loop tersaji (.lift dari skrip sebaris, lihat page.ts); tunggu naiknya selesai
-      const settled = () => { if (finished) return; handOver([logo], { yPercent: 0 }); settle(); };
+      const settled = () => { if (finished) return; handOver([logo], { y: 0, yPercent: 0 }); settle(); }; // y eksplisit: GSAP membaca translateY(100%) CSS sebagai y px
       const afterLift = () => requestAnimationFrame(() => {
         const anims = typeof logo.getAnimations === 'function' ? logo.getAnimations() : [];
         if (anims.length) Promise.all(anims.map(a => a.finished)).then(settled, settled);
