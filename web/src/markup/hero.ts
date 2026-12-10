@@ -8,6 +8,7 @@ export const ICON = {
   next: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
   prev: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4"/></svg>',
   close: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>',
+  plus: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v11M2.5 8h11"/></svg>',
 };
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -76,6 +77,20 @@ export function dock(active: ProductId) {
     + `</div>`;
 }
 
+/** Tombol "+" detail (D-058): posisi dari products.ts (hot), nama aksesibel = label lensa. */
+export const hotStyle = (p: Product) => `--hx:${p.hot.desk[0]};--hy:${p.hot.desk[1]};--mhx:${p.hot.mob[0]};--mhy:${p.hot.mob[1]}`;
+const hotLabel = (p: Product) => `${p.lens}: texture and key ingredients`;
+export const hotAttrs = (p: Product) => ({ style: hotStyle(p), label: hotLabel(p) });
+function hotButton(p: Product) {
+  return `<button class="hot" type="button" aria-expanded="false" aria-controls="hero-detail" aria-label="${esc(hotLabel(p))}" style="${hotStyle(p)}">${ICON.plus}</button>`;
+}
+/** Isi detail (D-058, acuan 04): lensa bulat tekstur, label lensa, tiga bahan. Garis penunjuk dan posisi dihitung detail.ts saat dibuka. */
+export function detailInner(p: Product) {
+  return `<div class="lens"><picture><source type="image/avif" data-srcset="/img/tex/${p.id}-240.avif 240w, /img/tex/${p.id}-440.avif 440w">`
+    + `<img data-src="/img/tex/${p.id}-440.webp" data-srcset="/img/tex/${p.id}-240.webp 240w, /img/tex/${p.id}-440.webp 440w" sizes="(min-aspect-ratio: 6/5) and (min-width: 1000px) 210px, 100px" alt="Close-up of the ${esc(p.formula.toLowerCase())} texture" decoding="async"></picture></div>`
+    + `<div class="detail-t"><p class="micro"><span class="ix">(${esc(p.formula)})</span>${esc(p.lens)}</p><ul>${p.keys.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>`;
+}
+
 export function hero(active: ProductId) {
   const p = PRODUCTS[active];
   return `<section class="hero" id="top" data-p="${p.id}" aria-labelledby="hero-title">`
@@ -84,6 +99,8 @@ export function hero(active: ProductId) {
     + headline(p)
     + `<div class="bottles">${productPicture(p, true)}</div>`
     + `<div class="lead"><div class="lead-t">${leadInner(p)}</div><a class="cta gcta${CTA_VARIANT === 'circle' ? ' only' : ''}" href="${p.chapter}">${ctaInner(p)}</a></div>`
+    + hotButton(p)
+    + `<div class="detail" id="hero-detail" role="group" aria-label="${esc(p.lens)}" hidden><svg class="detail-line" aria-hidden="true"><path/></svg>${detailInner(p)}</div>`
     + `</div>`
     + dock(active)
     + `</section>`;
