@@ -163,7 +163,7 @@ export function runIntro(hero: Hero) {
       () => gsap.set(words, { y: 0, yPercent: 115 }),
       () => gsap.set(line, { scaleY: 0, autoAlpha: 1 }),
       () => gsap.set([panL, panR], { yPercent: 0 }),
-      () => gsap.set(skipBtn, { autoAlpha: 1 }),
+      () => gsap.set(skipBtn, { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0% round 22px)' }),
     ];
     const next = () => { const f = warm.shift(); if (f && !leaving) { f(); idle(next); } };
     idle(next);
@@ -213,7 +213,10 @@ export function runIntro(hero: Hero) {
       logo.style.visibility = 'hidden';
       Object.values(vids).forEach(v => v?.pause());
     }, tLine)
-      .to(skipBtn, { autoAlpha: 0, duration: .2 }, tLine - .15)  // tombol ada di garis tengah: keluar sebelum garis tergambar
+      // tombol ada di garis tengah: keluar sebelum garis tergambar. Disapu clip-path, bukan opacity: teks setengah transparan
+      // gagal color-contrast bila audit aksesibilitas (Lighthouse) kebetulan berjalan di tengah fade.
+      .to(skipBtn, { clipPath: 'inset(0% 0% 100% 0% round 22px)', duration: .2, ease: 'power2.in' }, tLine - .15)
+      .set(skipBtn, { autoAlpha: 0 }, tLine + .05)
       .to(line, { scaleY: 1, duration: T.line, ease: 'power2.inOut' }, tLine);
     const tOpen = tLine + T.line + .05;
     tl.add(() => { mark('open'); if (theme && themeIvory) theme.content = themeIvory; }, tOpen)
