@@ -4,7 +4,7 @@
 // (requestVideoFrameCallback: mediaTime × 30 fps). Dari situ:
 //  - frame kosong: ada display frame setelah lapisan tampil yang video teratasnya belum pernah menyajikan frame;
 //  - pose di sambungan: frame klip terakhir sebelum dan pertama sesudah ganti klip (Masuk 44 → Putar 0, Putar 89/0 → Keluar 0);
-//  - playbackRate: kemiringan mediaTime Putar terhadap waktu setelah 100 % (harus ± 3);
+//  - playbackRate: kemiringan mediaTime Putar terhadap waktu setelah 100 % (harus ± 3, di HP ± 3,75: klip 1,25×, D-056);
 //  - piksel: screencast CDP; di sekitar tiap sambungan kotak logo di tengah layar harus berisi logo (bukan latar polos).
 import puppeteer from 'puppeteer-core';
 import sharp from 'sharp';

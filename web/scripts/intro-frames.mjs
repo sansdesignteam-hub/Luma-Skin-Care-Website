@@ -33,9 +33,11 @@ for (const vp of VPS) {
   });
   const tNav = Date.now();
   await p.goto(BASE + '?intro=1', { waitUntil: 'domcontentloaded' });
+  // HP memakai waktu Intro yang lebih rapat (D-056, TIMING_PHONE): jeda screenshot ikut dipendekkan
+  const K = vp.w < 600 || vp.h < 500 ? .6 : 1;
   const at = async (key, off, name) => {
     await p.waitForFunction(k => window.__intro && window.__intro[k] != null, { timeout: 20000, polling: 16 }, key).catch(() => {});
-    if (off) await wait(off);
+    if (off) await wait(off * K);
     if (shots) await p.screenshot({ path: `${OUT}/${tag}-${name}.png` });
   };
   if (shots) {
@@ -64,6 +66,13 @@ for (const vp of VPS) {
   report.push(row);
   const d = (a, z) => (m[a] != null && m[z] != null ? ((m[z] - m[a]) / 1000).toFixed(2) + ' s' : '-');
   console.log(`${tag} ${row.net}  JS mulai (dari navigasi)=${m.jsStart != null ? (m.jsStart / 1000).toFixed(2) + ' s' : '-'}  loading (0→p100)=${m.p100 != null ? (m.p100 / 1000).toFixed(2) + ' s' : 'maxLoad ' + (m.maxLoad / 1000).toFixed(2) + ' s'}  aset termuat=${m.loaded != null ? (m.loaded / 1000).toFixed(2) + ' s' : '-'}  keluar+wordmark (leave→line)=${d('leave', 'line')}  garis (line→open)=${d('line', 'open')}  membuka (open→done)=${d('open', 'done')}  total sejak JS=${m.done != null ? (m.done / 1000).toFixed(2) + ' s' : '-'}  total sejak navigasi=${m.done != null ? ((m.done + m.jsStart) / 1000).toFixed(2) + ' s' : '-'}  LCP=${r.lcp?.el} ${r.lcp?.url} ${r.lcp?.t} ms  console=${logs.length ? logs.join(' | ') : 'bersih'}`);
+  // tahap rinci (dtk): tiap tahap dari tanda sebelumnya; "sejak navigasi" = tanda + jsStart
+  const seq = [['logoIn', 'logo naik'], ['p100', 'loading sampai 100'], ['leave', 'tahan 100'], ['clipExit', 'putar cepat ke pose depan'],
+    ['word', 'logo keluar'], ['line', 'wordmark'], ['open', 'garis'], ['done', 'membuka']];
+  let prev = -(m.jsStart ?? 0);
+  const parts = seq.filter(([k]) => m[k] != null).map(([k, n]) => { const s = `${n} ${((m[k] - prev) / 1000).toFixed(2)}`; prev = m[k]; return s; });
+  console.log(`  tahap ${tag}: ${parts.join(' · ')}`);
+  row.tahap = parts;
   await ctx.close();
 }
 await writeFile(`${OUT}/../durasi${net ? '-' + net : ''}.json`, JSON.stringify(report, null, 2));

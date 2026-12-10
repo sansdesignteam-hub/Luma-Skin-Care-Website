@@ -1,0 +1,36 @@
+[
+  {
+    "vp": "390x844",
+    "net": "slow4g",
+    "marks": {
+      "jsStart": 1942,
+      "clipStart": 264,
+      "logoIn": 1928,
+      "loaded": 4137,
+      "p100": 4463,
+      "leave": 4514,
+      "rush": 4514,
+      "clipExit": 5129,
+      "word": 5514,
+      "line": 6130,
+      "open": 6513,
+      "done": 7482
+    },
+    "lcp": {
+      "t": 1976,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": [],
+    "tahap": [
+      "logo naik 3.87",
+      "loading sampai 100 2.54",
+      "tahan 100 0.05",
+      "putar cepat ke pose depan 0.61",
+      "logo keluar 0.39",
+      "wordmark 0.62",
+      "garis 0.38",
+      "membuka 0.97"
+    ]
+  }
+]

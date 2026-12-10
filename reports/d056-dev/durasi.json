@@ -1,0 +1,70 @@
+[
+  {
+    "vp": "390x844",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 43,
+      "clipStart": 90,
+      "loaded": 234,
+      "logoIn": 1325,
+      "p100": 1441,
+      "leave": 1491,
+      "rush": 1491,
+      "clipExit": 2241,
+      "word": 2641,
+      "line": 3241,
+      "open": 3641,
+      "done": 4593
+    },
+    "lcp": {
+      "t": 104,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": [],
+    "tahap": [
+      "logo naik 1.37",
+      "loading sampai 100 0.12",
+      "tahan 100 0.05",
+      "putar cepat ke pose depan 0.75",
+      "logo keluar 0.40",
+      "wordmark 0.60",
+      "garis 0.40",
+      "membuka 0.95"
+    ]
+  },
+  {
+    "vp": "375x667",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 105,
+      "clipStart": 28,
+      "loaded": 90,
+      "logoIn": 1259,
+      "p100": 1393,
+      "leave": 1460,
+      "rush": 1461,
+      "clipExit": 2192,
+      "word": 2577,
+      "line": 3194,
+      "open": 3593,
+      "done": 4546
+    },
+    "lcp": {
+      "t": 136,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": [],
+    "tahap": [
+      "logo naik 1.36",
+      "loading sampai 100 0.13",
+      "tahan 100 0.07",
+      "putar cepat ke pose depan 0.73",
+      "logo keluar 0.39",
+      "wordmark 0.62",
+      "garis 0.40",
+      "membuka 0.95"
+    ]
+  }
+]

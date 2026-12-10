@@ -10,12 +10,14 @@
 // kunjungan ulang tidak pernah melihat Intro (index.html). Hero tidak menunggu Intro: gambar Serum tetap LCP (fetchpriority=high).
 import { gsap } from 'gsap';
 import type { Hero } from '../hero/hero';
-import { CLIPS, INERT_SEL, TIMING as T, type ClipSet } from './media';
+import { CLIPS, INERT_SEL, PHONE_MQ, TIMING, TIMING_PHONE, type ClipSet } from './media';
 
 declare global { interface Window { __introRun?: boolean; __intro?: Record<string, number> } }
 
 export function runIntro(hero: Hero) {
   window.__introRun = true;
+  // HP: waktu lebih rapat (D-056); skrip sebaris page.ts sudah memutar klip dengan T.clipRate sejak HTML diurai
+  const T = matchMedia(PHONE_MQ).matches ? { ...TIMING, ...TIMING_PHONE } : TIMING;
   const root = document.documentElement;
   const intro = document.getElementById('intro');
   const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 1200));
@@ -187,7 +189,7 @@ export function runIntro(hero: Hero) {
     const tl = gsap.timeline({ onComplete: () => { setTimeout(finish, 0); } }); // tugas baru: tidak menumpuk dengan clearProps Hero di frame terakhir
     tweens.push(tl);
     let logoOut = T.logoOut;
-    if (exitClip) logoOut = clipSet!.exit!.duration;
+    if (exitClip) logoOut = clipSet!.exit!.duration / T.clipRate;
     else if (useClips) {
       // belum ada klip keluar: seluruh lapisan video naik keluar layar, loop tetap berputar cepat
       tl.to(logo, { yPercent: -100, duration: logoOut, ease: 'power3.in' }, 0);
@@ -197,7 +199,7 @@ export function runIntro(hero: Hero) {
         .to(media, { rotationY: '+=140', duration: logoOut, ease: 'power2.in' }, 0);
     }
     if (cornerLines[0].style.animation !== 'none') handOver(cornerLines, { y: 0, yPercent: 0 });
-    tl.to(cornerLines, { yPercent: -110, duration: .5, ease: 'power2.in', stagger: .04 }, .05);
+    tl.to(cornerLines, { yPercent: -110, duration: T.cornersOut, ease: 'power2.in', stagger: .04 }, .05);
     const tw = Math.max(.35, logoOut * .6);                  // wordmark mulai saat logo sudah melewati tengah atas
     tl.add(() => mark('word'), tw)
       .fromTo(words, { y: 0, yPercent: 115 }, { yPercent: 0, duration: T.wordIn, ease: 'power3.out' }, tw);
@@ -215,7 +217,7 @@ export function runIntro(hero: Hero) {
       .to(line, { autoAlpha: 0, duration: .35, ease: 'power1.in' }, tOpen + .1)
       .to(panR, { yPercent: -100, duration: T.openR, ease: 'power2.inOut' }, tOpen)
       .to(panL, { yPercent: -100, duration: T.openL, ease: 'power3.inOut' }, tOpen + T.openLDelay);
-    hero.enter(tl, tOpen + .25);
+    hero.enter(tl, tOpen + T.heroAt, T.heroK);
   }
 
   // ---- klip video: masuk → putar (loop) → keluar ----
@@ -251,6 +253,8 @@ export function runIntro(hero: Hero) {
   function clipEnter() {
     // Sumber dan "pancingan" unduh iOS (play lalu pause) untuk klip berikutnya diatur skrip sebaris secara berurutan (page.ts).
     const { enter, loop } = vids;
+    // kecepatan dasar klip (juga diset skrip sebaris; diulang di sini bila pemuatan sumber mengembalikannya ke 1)
+    Object.values(vids).forEach(v => { if (v) v.defaultPlaybackRate = v.playbackRate = T.clipRate; });
     gsap.ticker.add(clipTick);
     if (!hasEnter || !enter) {
       // tanpa klip masuk: loop sudah berputar sejak HTML diurai, lapisan video naik dari bawah lewat animasi CSS (.rise)
@@ -278,7 +282,7 @@ export function runIntro(hero: Hero) {
     onExit = then;
     const loop = vids.loop!;
     // setelah 100 %: loop dipercepat; klip keluar dimulai dari pose depan dengan kecepatan putar yang sama
-    loop.playbackRate = CLIPS!.loopRush ?? 3;
+    loop.playbackRate = (CLIPS!.loopRush ?? 3) * T.clipRate;
     mark('rush');
     // Tanpa klip Keluar, atau klip Keluar belum cukup termuat (maxLoad di jaringan lambat): lapisan video naik keluar layar
     // sambil loop berputar cepat, daripada menunggu unduhan dengan loop berputar 3×.
@@ -295,6 +299,7 @@ export function runIntro(hero: Hero) {
     if (exiting) return; exiting = true;
     mark('clipExit');
     const exit = vids.exit!, loop = vids.loop!;
+    exit.playbackRate = T.clipRate;
     if (active === loop && exit.classList.contains('next') && exit.readyState >= 2 && !exit.seeking) {
       exit.dataset.go = '1';
       exit.play()?.catch(() => skip());
