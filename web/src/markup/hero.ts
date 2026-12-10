@@ -91,10 +91,23 @@ export function detailInner(p: Product) {
     + `<div class="detail-t"><p class="micro"><span class="ix">(${esc(p.formula)})</span>${esc(p.lens)}</p><ul>${p.keys.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>`;
 }
 
+/** Pola lingkar (D-060, acuan 06 Silea dan 07 Osmo): tiga cincin garis pendek (tick) di belakang judul dan produk.
+ *  Tiap cincin satu <circle> dengan stroke tebal = panjang tick dan dasharray (pathLength = jumlah tick), jadi markup kecil.
+ *  Berputar saat digulir (ring.ts, ScrollTrigger scrub); warna dari token --ring (terang dan gelap). */
+export const RINGS = [
+  { r: 580, len: 18, n: 180, o: 1 },
+  { r: 506, len: 10, n: 144, o: .75 },
+  { r: 442, len: 6, n: 108, o: .5 },
+];
+export const ring = () => `<svg class="ring" viewBox="-600 -600 1200 1200" aria-hidden="true" focusable="false">`
+  + RINGS.map(c => `<circle r="${c.r}" pathLength="${c.n}" stroke-width="${c.len}" stroke-dasharray=".085 .915" opacity="${c.o}"/>`).join('')
+  + `</svg>`;
+
 export function hero(active: ProductId) {
   const p = PRODUCTS[active];
   return `<section class="hero" id="top" data-p="${p.id}" aria-labelledby="hero-title">`
     + `<canvas class="glow" aria-hidden="true"></canvas><canvas class="glow" aria-hidden="true"></canvas><i class="u-probe" aria-hidden="true"></i>`
+    + ring()
     + `<div class="hero-panel" id="hero-panel" role="tabpanel" aria-labelledby="tab-${p.id}">`
     + headline(p)
     + `<div class="bottles">${productPicture(p, true)}</div>`

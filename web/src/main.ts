@@ -6,6 +6,7 @@ import './styles/intro.css';
 import { initNav } from './nav';
 import { initTheme } from './theme';
 import { initHero } from './hero/hero';
+import { initRing } from './hero/ring';
 import { runIntro } from './intro/intro';
 
 // Halaman sudah lengkap tanpa JS (markup dirender saat build). Inisialisasi dipecah menjadi beberapa tugas pendek
@@ -18,6 +19,7 @@ const afterPaint = () => new Promise<void>(r => requestAnimationFrame(() => setT
   initNav();
   const hero = initHero(document.querySelector<HTMLElement>('.hero')!);
   initTheme(() => hero.retheme());
+  initRing(document.querySelector<HTMLElement>('.hero')!);
   await nextTask();
   runIntro(hero);
 })();

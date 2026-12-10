@@ -45,6 +45,7 @@
   --dock-bg: rgba(252, 250, 247, .74); --dock-line: rgba(61, 39, 43, .12); --menu-shadow: rgba(61, 39, 43, .14);
   --prod-shadow: drop-shadow(0 26px 40px rgba(110, 64, 80, .2));
   --lens-edge: rgba(61, 39, 43, .22); --lens-ring: rgba(61, 39, 43, .05);
+  --ring: rgba(61, 39, 43, .1); /* D-060: pola lingkar, sangat halus */
 
   --r-chip: 16px; --r-card: 24px; --r-panel: 32px; --r-round: 999px;
   --ease-out: cubic-bezier(.22, 1, .36, 1);
@@ -60,6 +61,7 @@ html[data-theme=dark] :is(.hero, .nav, .menu) {
   --glass-bg: rgba(248, 241, 231, .08); --glass-edge: rgba(248, 241, 231, .34); --glass-top: rgba(255, 255, 255, .42);
   --glass-shadow: rgba(0, 0, 0, .35); --glass-sheen: rgba(255, 255, 255, .3);
   --lens-edge: rgba(248, 241, 231, .42); --lens-ring: rgba(248, 241, 231, .07);
+  --ring: rgba(248, 241, 231, .09);
   --prod-shadow: drop-shadow(0 0 46px color-mix(in srgb, var(--pglow, #B2708F) 42%, transparent));
 }
 html[data-theme=dark] .hero[data-p=cleanser] { --pglow: #E0907E; }

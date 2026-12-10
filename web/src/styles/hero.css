@@ -6,6 +6,13 @@
 .u-probe { position: absolute; width: calc(1000 * var(--u)); height: 0; visibility: hidden; pointer-events: none; }
 .glow { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s ease; }
 .glow.on { opacity: 1; }
+/* Pola lingkar (D-060): cincin tick di belakang judul dan produk, berpusat di belakang produk. Satu SVG yang hanya diputar
+   (transform: rotate, ring.ts); lapisan sendiri (will-change), jadi berputar tanpa melukis ulang. --rs = diameter (px desain).
+   HP: pusat di belakang botol (x 300 dari kiri 390, setinggi badan botol, diukur dari tepi atas dok seperti produk). */
+.ring { position: absolute; z-index: 1; /* = kanvas glow aktif (glow.ts); judul (z 1, sesudahnya di DOM) dan botol (z 2) tetap di depan */ --rs: 820; width: calc(var(--rs) * var(--u)); height: calc(var(--rs) * var(--u));
+  left: calc(100% + (300 - 390) * var(--u)); top: calc(100% - var(--dock-y) + (590 - 700) * var(--u));
+  margin: calc(var(--rs) * var(--u) / -2) 0 0 calc(var(--rs) * var(--u) / -2);
+  fill: none; stroke: var(--ring); overflow: visible; pointer-events: none; will-change: transform; }
 /* D-052: judul paling sedikit 92 px dari atas (tinta ± 99, jadi ≥ 40 px di bawah navbar 52) juga saat --u < 1 (375×667) */
 .hero-panel { position: absolute; inset: 0; padding: max(calc(92 * var(--u)), 92px) 20px 0; }
 
@@ -115,6 +122,7 @@
   .row.one { display: block; text-align: center; transform: translateX(calc((var(--cx) - 720) * var(--u))); }
 
   .prod { width: calc(var(--dw) * var(--u)); left: calc(50% + var(--dx) * var(--u)); top: calc(100% + var(--dy) * var(--u)); }
+  .ring { --rs: 1200; left: 50%; top: calc(100% + (560 - 900) * var(--u)); }
 
   .lead { position: absolute; z-index: 3; left: var(--pad); top: calc(100% - 418 * var(--u)); width: 300px; }
   .lead-t { width: auto; margin: 0; }
