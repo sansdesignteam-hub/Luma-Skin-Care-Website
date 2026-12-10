@@ -6,6 +6,7 @@
 // prefers-reduced-motion: fade singkat seluruh lapisan saja.
 // Isi tidak pernah visibility: hidden (opacity saja), jadi fokus bisa langsung dipindah ke tautan pertama saat buka.
 import { gsap } from 'gsap';
+import { followSheen } from './cta';
 
 export const MENU_MOTION = {
   dim: .45,          // latar meredup
@@ -28,7 +29,8 @@ export function initNav() {
   const dim = menu.querySelector<HTMLElement>('.menu-dim')!;
   const closeBtn = menu.querySelector<HTMLButtonElement>('.menu-close')!;
   const links = [...sheet.querySelectorAll<HTMLElement>('nav a')];
-  const cta = sheet.querySelector<HTMLElement>('.pill')!;
+  const cta = sheet.querySelector<HTMLElement>('.menu-cta')!;
+  followSheen(cta);
   const main = document.getElementById('app')!.querySelector('main')!;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const focusables = () => [...card.querySelectorAll<HTMLElement>('a, button')];

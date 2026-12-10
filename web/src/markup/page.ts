@@ -1,7 +1,7 @@
 // Markup halaman yang disuntikkan ke index.html saat build (lihat vite.config.ts).
 // Urutan 11 section (D-035, D-029, D-032): 00 Intro, 01 Hero, lalu sembilan penanda kosong untuk F3.
 import { DEFAULT_PRODUCT } from '../hero/products';
-import { hero, ICON } from './hero';
+import { hero, ctaInner, ICON } from './hero';
 import { logoSvg, wordSvg } from './logo';
 import assets from '../generated/assets.json';
 import { CLIPS, INERT_SEL, PHONE_MQ, TIMING_PHONE } from '../intro/media';
@@ -38,7 +38,7 @@ function nav() {
     + `<div class="menu" id="menu" hidden><div class="menu-dim"></div><div class="menu-card" role="dialog" aria-modal="true" aria-label="Menu"><div class="menu-sheet">`
     + `<button class="round menu-close" type="button" aria-label="Close menu">${ICON.close}</button>`
     + `<nav aria-label="Menu links">${LINKS.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}</nav>`
-    + `<a class="pill solid" href="#collection"><span>Add to ritual</span><span class="dot">${ICON.arrow}</span></a>`
+    + `<a class="gcta menu-cta" href="#collection">${ctaInner({ cta: 'Add to ritual' })}</a>`
     + `</div></div></div>`;
 }
 /** Sakelar tema (D-058): bulan dan matahari bergaris tipis, 20 px; CSS menampilkan salah satunya menurut data-theme (tanpa kedip) */

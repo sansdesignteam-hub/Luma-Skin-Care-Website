@@ -54,7 +54,7 @@ export const leadInner = (p: Product) =>
   `<p class="micro step"><span class="ix">(${p.n})</span>${esc(p.step)}</p><p class="sub">${esc(p.sub)}</p>`;
 
 /** CTA kaca (D-058, acuan Silea): label teks + lingkaran kaca bening dengan panah ↗ (sorot di .gsheen bergerak saat hover). */
-export const ctaInner = (p: Product) => `<span class="cta-t">${esc(p.cta)}</span><span class="gdot" aria-hidden="true"><span class="gsheen"></span>${ICON.arrow}</span>`;
+export const ctaInner = (p: Pick<Product, 'cta'>) => `<span class="cta-t">${esc(p.cta)}</span><span class="gdot" aria-hidden="true"><span class="gsheen"></span>${ICON.arrow}</span>`;
 
 /** Dok pemilih produk (D-051): alternatif B dari Visual (D-050), dengan perubahan pengguna. Kapsul tab berisi empat tab; tiap tab
  *  punya cakram ivory dengan thumbnail di tengahnya (desktop juga nama dan "01 · Cleanse"). Panah adalah dua tombol bulat terpisah
