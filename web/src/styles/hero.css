@@ -28,17 +28,34 @@
 .sub { font: 400 14px/1.5 var(--sans); color: var(--ink-2); }
 .cta { position: absolute; z-index: 4; left: 20px; right: 20px; bottom: 20px; justify-content: space-between; }
 
-/* Dok pemilih produk, mobile */
-.dock { position: absolute; z-index: 4; left: 20px; right: 20px; bottom: 88px; height: 56px; border-radius: 28px; padding: 5px; display: flex; background: rgba(255, 255, 255, .62); }
-.tabs { display: flex; flex: 1; gap: 4px; }
-.seg { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 23px; color: var(--ink-2); white-space: nowrap;
-  font: 500 12px/1 var(--sans); letter-spacing: .08em; font-feature-settings: 'tnum'; transition: flex-grow .45s var(--ease-out), background-color .3s, color .3s; }
-.seg .th, .seg .full, .seg .nm { display: none; }
-.seg[aria-selected=true] { flex-grow: 2.6; background: var(--ink); color: var(--paper); }
-.seg[aria-selected=true] .nm { display: inline; font: 400 16px/1 var(--serif); letter-spacing: 0; }
-.seg:hover:not([aria-selected=true]) { background: rgba(61, 39, 43, .06); }
-.seg:focus-visible { outline-offset: 2px; }
-.arrows, .dock-ind { display: none; }
+/* Dok pemilih produk (D-051): alternatif B Visual (D-050) dengan perubahan pengguna. Satu sistem:
+   kapsul tab setinggi --dh dengan padding --dp, tab bulat --tab = --dh − 2·--dp, cakram --disc di tengah tab,
+   dua tombol panah bulat setinggi kapsul (--dh), celah --gap antarpanah dan ke kapsul. HP: 56 / 6 / 44 / 38 / 8 (muat 4 cakram +
+   2 panah di 375 px dengan target sentuh 44). Desktop: 76 / 6 / 64 / 48 / 8. Kaca dan garis sama untuk kapsul dan panah. */
+.dock { --dh: 56px; --dp: 6px; --tab: calc(var(--dh) - 2 * var(--dp)); --disc: 38px; --k: .7917; --gap: 8px;
+  position: absolute; z-index: 4; left: 0; right: 0; bottom: 88px; margin-inline: auto; width: min(calc(100% - 40px), 350px); display: flex; gap: var(--gap); color: var(--ink); }
+.dock-glass { background: rgba(252, 250, 247, .74); box-shadow: inset 0 0 0 1px rgba(61, 39, 43, .12);
+  -webkit-backdrop-filter: blur(24px) saturate(1.15); backdrop-filter: blur(24px) saturate(1.15); }
+.dock-tabs { position: relative; flex: 1; min-width: 0; height: var(--dh); padding: var(--dp); border-radius: calc(var(--dh) / 2); }
+.tabs { position: relative; z-index: 1; display: flex; justify-content: space-between; height: 100%; }
+.seg { flex: none; display: flex; align-items: center; justify-content: center; width: var(--tab); height: var(--tab); border-radius: calc(var(--tab) / 2);
+  color: var(--ink); transition: background-color .2s, color .3s; -webkit-tap-highlight-color: transparent; }
+.seg:hover:not([aria-selected=true]) { background: rgba(255, 255, 255, .72); }
+.seg[aria-selected=true] { background: var(--ink); color: #F8F1E7; cursor: default; }
+.dock.has-ind .seg[aria-selected=true] { background: transparent; }
+.dock-ind { display: none; position: absolute; z-index: 0; left: 0; top: var(--dp); width: var(--tab); height: var(--tab); border-radius: calc(var(--tab) / 2); background: var(--ink); }
+.dock.has-ind .dock-ind { display: block; }
+.disc { position: relative; flex: none; width: var(--disc); height: var(--disc); border-radius: 50%; background: #F8F1E7; box-shadow: inset 0 0 0 1px rgba(61, 39, 43, .06); }
+/* titik tengah kotak produk (--cx, --cy dari products.ts) tepat di tengah cakram */
+.disc img { position: absolute; max-width: none; height: auto; width: calc(var(--iw) * var(--k) * 1px);
+  left: calc(50% - var(--cx) * var(--k) * 1px); top: calc(50% - var(--cy) * var(--k) * 1px); user-select: none; -webkit-user-drag: none; }
+.tx { display: none; }
+.dock-arrow { position: relative; flex: none; display: grid; place-items: center; width: var(--dh); height: var(--dh); border-radius: 50%; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+/* hover sama dengan tab: lingkaran --tab di dalam padding --dp */
+.dock-arrow::before { content: ''; position: absolute; inset: var(--dp); border-radius: 50%; transition: background-color .2s; }
+.dock-arrow:hover::before { background: rgba(255, 255, 255, .72); }
+.dock-arrow svg { position: relative; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.dock button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* ---------- Desktop ---------- */
 @media (min-aspect-ratio: 6/5) and (min-width: 1000px) {
@@ -59,27 +76,17 @@
   .sub { font-size: 15px; line-height: 1.6; margin-bottom: 26px; }
   .cta { position: static; }
 
-  .dock { left: 50%; right: auto; bottom: 24px; transform: translateX(-50%); height: 80px; border-radius: 40px; padding: 7px; gap: 4px; align-items: stretch; }
-  .tabs { flex: none; }
-  .seg { flex: none; gap: 12px; padding: 0 22px 0 16px; border-radius: 33px; justify-content: flex-start; font: 500 12px/1 var(--sans); letter-spacing: .08em; transition: background-color .3s, color .3s; }
-  .seg .th { display: block; position: relative; flex: none; height: 56px; width: calc(var(--tw) * 1px); }
-  .seg .th img { position: absolute; bottom: calc(var(--tb) * 1px); left: 50%; transform: translateX(-50%); height: calc(var(--ti) * 1px); width: auto; max-width: none; }
-  .seg .nm { display: inline; font: 500 14px/1.2 var(--sans); letter-spacing: 0; }
-  .seg[aria-selected=true] { padding-right: 26px; }
-  .seg[aria-selected=true] .ix, .seg[aria-selected=true] .nm { display: none; }
-  .seg[aria-selected=true] .full { display: block; text-align: left; }
-  .full .fn { display: block; font: 400 17px/1.2 var(--serif); letter-spacing: 0; }
-  .full small { display: block; font: 400 12px/1.3 var(--sans); letter-spacing: 0; margin-top: 3px; opacity: .86; }
-  .arrows { display: flex; gap: 4px; align-items: center; padding: 0 2px 0 8px; }
-  .arrows .round { border: 1px solid var(--line); color: var(--ink); width: 48px; height: 48px; }
-  .arrows .round:hover { background: rgba(255, 255, 255, .9); }
-
-  /* Penanda aktif yang bergeser (dipasang JS). Tanpa JS, segmen aktif memakai latarnya sendiri. */
-  .dock.has-ind .seg[aria-selected=true] { background: transparent; }
-  .dock.has-ind .dock-ind { display: block; position: absolute; top: 7px; bottom: 7px; left: 0; border-radius: 33px; background: var(--ink); width: 10px; transform-origin: 0 50%; }
-  .dock .tabs { position: relative; z-index: 1; }
+  .dock { --dh: 76px; --disc: 48px; --k: 1; bottom: 24px; width: max-content; }
+  .dock-tabs { flex: none; }
+  .tabs { justify-content: flex-start; gap: 2px; }
+  .seg { width: 188px; justify-content: flex-start; gap: 12px; padding: 0 18px 0 8px; text-align: left; }
+  .tx { display: grid; gap: 5px; white-space: nowrap; }
+  .tx .nm { font: 400 17px/1 var(--serif); }
+  .tx .mt { font: 400 12px/1 var(--sans); color: #523D3F; transition: color .3s; }
+  .tx .ix { font-feature-settings: 'tnum'; }
+  .seg[aria-selected=true] .mt { color: rgba(248, 241, 231, .74); }
 }
 
 /* Botol dan judul saat berganti (hero.ts) */
 .prod.leaving { z-index: 1; }
-@media (prefers-reduced-motion: reduce) { .seg, .glow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .seg, .seg .mt, .dock-arrow::before, .glow { transition: none; } }

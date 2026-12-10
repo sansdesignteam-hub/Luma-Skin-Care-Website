@@ -1,0 +1,62 @@
+LULUS  1440x900 lebar dok sama untuk keempat produk (938)
+LULUS  1440x900 dok muat di layar tanpa gulir samping (x 251 … 1189 dari 1440)
+LULUS  1440x900 panah bulat setinggi kapsul: kapsul 76, panah 76×76, 76×76
+LULUS  1440x900 jarak kapsul → panah 8 = antarpanah 8
+LULUS  1440x900 kaca dan garis panah sama dengan kapsul (rgba(252, 250, 247, 0.74), rgba(61, 39, 43, 0.12) 0px 0px 0px 1px inset, blur(24px) saturate(1.15))
+LULUS  1440x900 target sentuh terkecil 64 px (tab 188×64, panah 76)
+LULUS  1440x900 celah antartab 2 / 2 / 2
+LULUS  1440x900 tengah kotak produk di tengah cakram, selisih terbesar 0.01 px (x, y) · cleanser [-0.01, -0.01] · toner [-0.01, 0] · serum [-0.01, -0.01] · moisturizer [-0.01, -0.01]
+LULUS  1440x900 keempat thumbnail termuat
+LULUS  1440x900 teks tab tidak meluap
+LULUS  1440x900 penanda aktif menutup tab terpilih di keempat produk
+LULUS  1440x900 Tab dari tab aktif → Previous → Next, fokus terlihat (outline solid)
+LULUS  1280x800 lebar dok sama untuk keempat produk (938)
+LULUS  1280x800 dok muat di layar tanpa gulir samping (x 171 … 1109 dari 1280)
+LULUS  1280x800 panah bulat setinggi kapsul: kapsul 76, panah 76×76, 76×76
+LULUS  1280x800 jarak kapsul → panah 8 = antarpanah 8
+LULUS  1280x800 kaca dan garis panah sama dengan kapsul (rgba(252, 250, 247, 0.74), rgba(61, 39, 43, 0.12) 0px 0px 0px 1px inset, blur(24px) saturate(1.15))
+LULUS  1280x800 target sentuh terkecil 64 px (tab 188×64, panah 76)
+LULUS  1280x800 celah antartab 2 / 2 / 2
+LULUS  1280x800 tengah kotak produk di tengah cakram, selisih terbesar 0.01 px (x, y) · cleanser [-0.01, -0.01] · toner [-0.01, 0] · serum [-0.01, -0.01] · moisturizer [-0.01, -0.01]
+LULUS  1280x800 keempat thumbnail termuat
+LULUS  1280x800 teks tab tidak meluap
+LULUS  1280x800 penanda aktif menutup tab terpilih di keempat produk
+LULUS  1280x800 Tab dari tab aktif → Previous → Next, fokus terlihat (outline solid)
+LULUS  768x1024 lebar dok sama untuk keempat produk (350)
+LULUS  768x1024 dok muat di layar tanpa gulir samping (x 209 … 559 dari 768)
+LULUS  768x1024 panah bulat setinggi kapsul: kapsul 56, panah 56×56, 56×56
+LULUS  768x1024 jarak kapsul → panah 8 = antarpanah 8
+LULUS  768x1024 kaca dan garis panah sama dengan kapsul (rgba(252, 250, 247, 0.74), rgba(61, 39, 43, 0.12) 0px 0px 0px 1px inset, blur(24px) saturate(1.15))
+LULUS  768x1024 target sentuh terkecil 44 px (tab 44×44, panah 56)
+LULUS  768x1024 celah antartab 11.33 / 11.34 / 11.33
+LULUS  768x1024 tengah kotak produk di tengah cakram, selisih terbesar 0.01 px (x, y) · cleanser [-0.01, -0.01] · toner [0, 0] · serum [-0.01, -0.01] · moisturizer [0, -0.01]
+LULUS  768x1024 keempat thumbnail termuat
+LULUS  768x1024 teks tab tidak meluap
+LULUS  768x1024 penanda aktif menutup tab terpilih di keempat produk
+LULUS  768x1024 Tab dari tab aktif → Previous → Next, fokus terlihat (outline solid)
+LULUS  390x844 lebar dok sama untuk keempat produk (350)
+LULUS  390x844 dok muat di layar tanpa gulir samping (x 20 … 370 dari 390)
+LULUS  390x844 panah bulat setinggi kapsul: kapsul 56, panah 56×56, 56×56
+LULUS  390x844 jarak kapsul → panah 8 = antarpanah 8
+LULUS  390x844 kaca dan garis panah sama dengan kapsul (rgba(252, 250, 247, 0.74), rgba(61, 39, 43, 0.12) 0px 0px 0px 1px inset, blur(24px) saturate(1.15))
+LULUS  390x844 target sentuh terkecil 44 px (tab 44×44, panah 56)
+LULUS  390x844 celah antartab 11.33 / 11.34 / 11.33
+LULUS  390x844 tengah kotak produk di tengah cakram, selisih terbesar 0.01 px (x, y) · cleanser [-0.01, -0.01] · toner [0, 0] · serum [-0.01, -0.01] · moisturizer [0, -0.01]
+LULUS  390x844 keempat thumbnail termuat
+LULUS  390x844 teks tab tidak meluap
+LULUS  390x844 penanda aktif menutup tab terpilih di keempat produk
+LULUS  390x844 Tab dari tab aktif → Previous → Next, fokus terlihat (outline solid)
+LULUS  375x667 lebar dok sama untuk keempat produk (335)
+LULUS  375x667 dok muat di layar tanpa gulir samping (x 20 … 355 dari 375)
+LULUS  375x667 panah bulat setinggi kapsul: kapsul 56, panah 56×56, 56×56
+LULUS  375x667 jarak kapsul → panah 8 = antarpanah 8
+LULUS  375x667 kaca dan garis panah sama dengan kapsul (rgba(252, 250, 247, 0.74), rgba(61, 39, 43, 0.12) 0px 0px 0px 1px inset, blur(24px) saturate(1.15))
+LULUS  375x667 target sentuh terkecil 44 px (tab 44×44, panah 56)
+LULUS  375x667 celah antartab 6.33 / 6.34 / 6.33
+LULUS  375x667 tengah kotak produk di tengah cakram, selisih terbesar 0.01 px (x, y) · cleanser [-0.01, -0.01] · toner [0, 0] · serum [-0.01, -0.01] · moisturizer [0, -0.01]
+LULUS  375x667 keempat thumbnail termuat
+LULUS  375x667 teks tab tidak meluap
+LULUS  375x667 penanda aktif menutup tab terpilih di keempat produk
+LULUS  375x667 Tab dari tab aktif → Previous → Next, fokus terlihat (outline solid)
+LULUS  console bersih
+61/61 lulus

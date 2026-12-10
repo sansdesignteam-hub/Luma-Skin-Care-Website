@@ -9,8 +9,9 @@ export const DEFAULT_PRODUCT: ProductId = 'serum'; // D-043: Hero terpilih memak
 /** Render produk. `foot` = titik alas produk (x tengah badan, y alas) dan `height` = tinggi kotak produk, keduanya dalam piksel
  *  berkas terbesar (`w`×`h`). `widths` = lebar berkas yang tersedia (hero/<file>-<lebar>.avif|webp). Diisi dari manifest 3D. */
 export interface Render { file: string; w: number; h: number; widths: number[]; foot: [number, number]; height: number }
-/** Thumbnail dok (berkas apa adanya dari 3D, dengan ruang di sekeliling produk): tinggi gambar, geser bawah, dan lebar kotak, px CSS. */
-export interface Thumb { ih: number; ib: number; bw: number }
+/** Thumbnail di cakram dok (D-051), px CSS pada cakram desktop 48: lebar gambar dan titik tengah kotak produk di dalam gambar.
+ *  CSS menaruh titik tengah itu tepat di tengah cakram, lalu mengalikan semuanya dengan --k untuk cakram yang lebih kecil. */
+export interface Thumb { iw: number; cx: number; cy: number }
 
 export interface Product {
   id: ProductId; n: string; step: string; name: string; short: string; size: string; formula: string;
@@ -36,15 +37,18 @@ export function fromManifest(id: ProductId): Render {
   return { file: id, w: d.px[0], h: d.px[1], widths: [f['mobile-webp'].px[0], d.px[0]], foot: [d.base_centre_px[0], d.base_centre_px[1]], height: d.product_height_px };
 }
 
-/** Thumbnail dok dengan skala fisik yang sama untuk keempatnya: tinggi tampak (mm, termasuk perspektif kamera rendah) × THUMB_PX_PER_MM.
- *  Cleanser (158,9 mm tampak) menjadi ± 54 px, seperti versi sebelumnya. Alas produk duduk 4 px di atas tepi bawah kotak. */
-const THUMB_PX_PER_MM = 0.34;
+/** Ukuran thumbnail dok (D-051). Botol: kotak produk setinggi THUMB_BOX. Produk yang tidak ramping (jar Moisturizer) tidak disamakan
+ *  tingginya, tetapi bobot optiknya: bobot = luas piksel produk × kontras luminans terhadap cakram, diukur oleh scripts/thumb-weight.mjs
+ *  pada tinggi kotak 36. Bobot berbanding dengan kuadrat skala, jadi tinggi = THUMB_BOX × √(rata-rata bobot botol ÷ bobot produk). */
+const THUMB_BOX = 36;
+const WEIGHT: Record<ProductId, number> = { cleanser: 198, toner: 211, serum: 237, moisturizer: 720 };
+const BOTTLE_WEIGHT = (WEIGHT.cleanser + WEIGHT.toner + WEIGHT.serum) / 3;
 function thumb(id: ProductId): Thumb {
-  const t = M[id].files['thumb-webp'], d = M[id].files['desktop-webp'];
-  const ph = d.product_height_px / d.px_per_mm_at_axis * THUMB_PX_PER_MM; // tinggi produk, px CSS
-  const ih = ph * t.px[1] / t.product_height_px, s = ih / t.px[1];
-  const r = (v: number) => Math.round(v * 10) / 10;
-  return { ih: r(ih), ib: r(4 - (t.px[1] - t.product_box_px[3]) * s), bw: r((t.product_box_px[2] - t.product_box_px[0]) * s + 2) };
+  const t = M[id].files['thumb-webp'], [x0, y0, x1, y1] = t.product_box_px;
+  const slim = (x1 - x0) / (y1 - y0) < .6;
+  const h = slim ? THUMB_BOX : THUMB_BOX * Math.sqrt(BOTTLE_WEIGHT / WEIGHT[id]);
+  const s = h / (y1 - y0), r = (v: number) => Math.round(v * 100) / 100;
+  return { iw: r(t.px[0] * s), cx: r((x0 + x1) / 2 * s), cy: r((y0 + y1) / 2 * s) };
 }
 
 export const PRODUCTS: Record<ProductId, Product> = {

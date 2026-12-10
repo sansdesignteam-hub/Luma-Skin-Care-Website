@@ -35,11 +35,11 @@ export function initHero(hero: HTMLElement) {
 
   // ---- dok ----
   function placeIndicator(animate: boolean) {
-    if (!desk.matches) return;
     const t = tabs.find(t => t.dataset.p === selected)!;
-    const x = t.offsetLeft + (t.parentElement as HTMLElement).offsetLeft, w = t.offsetWidth;
-    if (animate && !reduced()) gsap.to(ind, { x, width: w, ...MOTION.indicator, overwrite: true });
-    else gsap.set(ind, { x, width: w });
+    // posisi dari getBoundingClientRect: di HP celah antartab pecahan piksel (space-between); autoRound mati supaya tidak bergeser 0,3 px
+    const x = t.getBoundingClientRect().left - ind.parentElement!.getBoundingClientRect().left, w = t.offsetWidth;
+    if (animate && !reduced()) gsap.to(ind, { x, width: w, ...MOTION.indicator, overwrite: true, autoRound: false });
+    else gsap.set(ind, { x, width: w, autoRound: false });
   }
   dockEl.classList.add('has-ind');
   placeIndicator(false);
@@ -168,8 +168,6 @@ export function initHero(hero: HTMLElement) {
       gsap.set(w, { y: 26 });
       gsap.set(bottles.querySelector('.prod'), { yPercent: 5 });
       gsap.set([leadT, cta, dockEl], { autoAlpha: 0, y: 14 });
-      // dok desktop memakai transform -50% untuk pemusatan; jaga xPercent
-      if (desk.matches) gsap.set(dockEl, { xPercent: -50, x: 0 });
     },
     /** Intro dilewati: langsung ke keadaan akhir. */
     enterSkip() {
