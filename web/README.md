@@ -14,7 +14,7 @@ npm run preview    # sajikan dist/ di http://localhost:4173
 
 Parameter URL untuk pengujian:
 - `?intro=1` memaksa Intro tampil, `?intro=0` melewatinya.
-- Tanpa parameter, Intro tampil sekali per browser (cookie `luma_intro`, 1 tahun) dan tidak pernah tampil bila `prefers-reduced-motion: reduce`.
+- Tanpa parameter, Intro tampil setiap kali halaman dimuat (D-066) dan tidak pernah tampil bila `prefers-reduced-motion: reduce`.
 
 ## Lighthouse (build lokal)
 
@@ -39,7 +39,7 @@ node scripts/shots.mjs ../reports/d045-dev/shots          # semua viewport: Hero
 node scripts/sheet.mjs <dir> <prefix-frame> <out.png>      # lembar kontak dari urutan frame
 node scripts/intro-frames.mjs ../reports/d046-dev/frames   # Intro D-046: frame per tahap + durasi tiap tahap (--net=slow4g, --vp=...)
 node scripts/frames-sheet.mjs <dir> <prefix> <out.png>     # lembar kontak frame bernama (opsional --ref=acuan.jpg,...)
-node scripts/intro-cases.mjs                               # Intro: kunjungan ulang, reduced motion, ?intro=0, aset gagal, elemen LCP
+node scripts/intro-cases.mjs                               # Intro: muat dua kali, reduced motion, ?intro=0, aset gagal, elemen LCP
 node scripts/intro-seams.mjs                               # Intro: sambungan klip di browser (frame kosong, pose, playbackRate)
 ```
 

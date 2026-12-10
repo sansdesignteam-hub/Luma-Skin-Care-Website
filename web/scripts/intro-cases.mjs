@@ -8,7 +8,6 @@ async function run(label, w, h, q, opts = {}) {
   const ctx = await b.createBrowserContext(), p = await ctx.newPage(), mobile = w < 900;
   await p.setViewport({ width: w, height: h, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 2 : 1 });
   if (opts.reduced) await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-  if (opts.cookie) await p.setCookie({ name: 'luma_intro', value: '1', url: BASE });
   const reqs = [], logs = [];
   p.on('console', m => { if (['error', 'warning'].includes(m.type())) logs.push(m.text()); });
   p.on('pageerror', e => logs.push(String(e)));
@@ -21,6 +20,7 @@ async function run(label, w, h, q, opts = {}) {
     document.addEventListener('DOMContentLoaded', () => { const i = document.getElementById('intro'); window.__shown = !!i && getComputedStyle(i).display !== 'none'; window.__foc = i ? i.querySelectorAll('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"]), video[controls]').length : 0; });
   });
   await p.goto(BASE + q, { waitUntil: 'domcontentloaded' });
+  if (opts.reload) { await p.waitForFunction(() => !document.getElementById('intro'), { timeout: 15000 }); reqs.length = 0; await p.reload({ waitUntil: 'domcontentloaded' }); }
   await wait(opts.wait ?? 8000);
   const r = await p.evaluate(() => ({ shown: window.__shown, gone: (i => !i || getComputedStyle(i).display === 'none')(document.getElementById('intro')), on: document.documentElement.classList.contains('intro-on'), m: window.__intro, lcp: window.__lcp.at(-1), inert: [...document.querySelectorAll('#app, #app > *, #main > *')].some(e => e.inert), foc: window.__foc }));
   console.log(`${label.padEnd(44)} ${w}x${h}  Intro tampil=${r.shown ? 'ya' : 'tidak'}  selesai=${!r.on && r.gone && !r.inert ? 'ya' : 'TIDAK'}  fokus di Intro=${r.foc ?? '-'}  tahap=${JSON.stringify(r.m ?? {})}  LCP=${r.lcp?.el} ${r.lcp?.url} ${r.lcp?.t} ms  unduhan Intro=${reqs.length ? [...new Set(reqs)].join(',') : 'tidak ada'}  console=${logs.length ? logs.join(' | ') : 'bersih'}`);
@@ -28,8 +28,8 @@ async function run(label, w, h, q, opts = {}) {
 }
 await run('Intro aktif (?intro=1)', 1440, 900, '?intro=1');
 await run('Intro aktif (?intro=1)', 390, 844, '?intro=1');
-await run('Kunjungan pertama (tanpa parameter)', 390, 844, '');
-await run('Kunjungan ulang (cookie luma_intro)', 390, 844, '', { cookie: true, wait: 2500 });
+await run('Muat pertama (tanpa parameter)', 390, 844, '');
+await run('Muat kedua berturut-turut (D-066)', 390, 844, '', { reload: true });
 await run('prefers-reduced-motion', 390, 844, '', { reduced: true, wait: 2500 });
 await run('Dilewati (?intro=0)', 1440, 900, '?intro=0', { wait: 2500 });
 await run('Aset logo Intro gagal dimuat', 1440, 900, '?intro=1', { block: /\/img\/intro\/|\/video\// });
