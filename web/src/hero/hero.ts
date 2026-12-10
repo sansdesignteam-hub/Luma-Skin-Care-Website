@@ -184,6 +184,8 @@ export function initHero(hero: HTMLElement) {
   return {
     glowReady,
     preloadOthers,
+    /** tema berganti (D-058): cahaya Hero dilukis ulang untuk tema baru */
+    retheme: () => glow.retheme(),
     /** gerak masuk Hero setelah Intro (dipanggil intro.ts). Hanya transform dan opacity elemen non-LCP. */
     enterFrom() {
       const w = words(hero.querySelector('.h1')!);

@@ -10,6 +10,10 @@
 <link rel="preload" href="/fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>
+/* Tema (D-058): pilihan pengguna dari localStorage, default terang. Dipasang sebelum paint supaya tidak berkedip saat muat ulang. */
+(function () {
+  try { if (localStorage.getItem('luma-theme') === 'dark') { document.documentElement.dataset.theme = 'dark'; var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#130A0D'; } } catch (e) {}
+})();
 /* Intro (D-045, D-046): tampil pada kunjungan pertama saja (cookie luma_intro, 1 tahun; lebih murah dibaca daripada localStorage di jalur render). Dilewati untuk prefers-reduced-motion dan kunjungan ulang.
    ?intro=1 memaksa Intro, ?intro=0 melewatinya (untuk pengujian). Diputuskan sebelum render pertama agar tidak berkedip. */
 (function () {

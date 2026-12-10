@@ -26,6 +26,8 @@ export interface Product {
   thumb: Thumb;
   /** warna cahaya panggung terang (glow.ts) */
   glow: { deep: string; hot: string };
+  /** warna cahaya panggung mode gelap (D-058, acuan Hero Malam F2 r2): latar Espresso hampir hitam, glow warna produk */
+  glowDark: { deep: string; hot: string };
 }
 
 type Entry = { px: number[]; base_centre_px: number[]; product_box_px: number[]; product_height_px: number; px_per_mm_at_axis: number };
@@ -62,6 +64,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     mob: { rows: ['Start', 'with', 'the', 'gel.'], fs: 80, cx: 296, ph: 516, base: 850 },
     render: fromManifest('cleanser'), thumb: thumb('cleanser'),
     glow: { deep: '#F0C4B6', hot: '#FFFFFF' },
+    glowDark: { deep: '#9A5446', hot: '#5A2E26' },
   },
   toner: {
     id: 'toner', n: '02', step: 'Prep', name: 'Hydrating Essence Toner', short: 'Toner', size: '150 mL', formula: 'Essence',
@@ -72,6 +75,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     mob: { rows: ['Pour', 'a little,', 'press', 'it in.'], fs: 70, cx: 300, ph: 505, base: 880 },
     render: fromManifest('toner'), thumb: thumb('toner'),
     glow: { deep: '#F0D2A6', hot: '#FFFFFF' },
+    glowDark: { deep: '#93622F', hot: '#56391C' },
   },
   serum: {
     id: 'serum', n: '03', step: 'Treat', name: 'Brightening Serum', short: 'Serum', size: '30 mL', formula: 'Serum',
@@ -81,6 +85,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     mob: { rows: ['One', 'drop,', 'held to', 'the', 'light.'], fs: 64, cx: 296, ph: 523, base: 860 },
     render: fromManifest('serum'), thumb: thumb('serum'),
     glow: { deep: '#E6C3D2', hot: '#FFFFFF' },
+    glowDark: { deep: '#8E4E69', hot: '#5A2F42' },
   },
   moisturizer: {
     id: 'moisturizer', n: '04', step: 'Moisturize', name: 'Barrier Repair Moisturizer', short: 'Moisturizer', size: '50 mL', formula: 'Cream',
@@ -91,5 +96,6 @@ export const PRODUCTS: Record<ProductId, Product> = {
     mob: { rows: ['Finish', 'with', 'the', 'cream.'], fs: 78, cx: 262, ph: 248, base: 836 },
     render: fromManifest('moisturizer'), thumb: thumb('moisturizer'),
     glow: { deep: '#DCDDBE', hot: '#FFFFFF' },
+    glowDark: { deep: '#666A40', hot: '#3C3E27' },
   },
 };

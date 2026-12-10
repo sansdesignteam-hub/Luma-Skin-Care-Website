@@ -39,6 +39,32 @@
   --glass-bg: rgba(255, 255, 255, .42); --glass-edge: rgba(61, 39, 43, .16); --glass-top: rgba(255, 255, 255, .95);
   --glass-shadow: rgba(61, 39, 43, .12); --glass-sheen: rgba(255, 255, 255, .9);
 
+  /* Permukaan yang berganti dengan tema (D-058). Terang di sini; gelap di bawah. */
+  --hero-bg: var(--ivory); --ink-inv: #F8F1E7; --ink-3: #523D3F; --ink-inv-2: rgba(248, 241, 231, .74);
+  --wash: rgba(255, 255, 255, .72); --wash-2: rgba(61, 39, 43, .06); --dim: rgba(61, 39, 43, .2); --solid-hover: var(--neutral-800);
+  --dock-bg: rgba(252, 250, 247, .74); --dock-line: rgba(61, 39, 43, .12); --menu-shadow: rgba(61, 39, 43, .14);
+  --prod-shadow: drop-shadow(0 26px 40px rgba(110, 64, 80, .2));
+
   --r-chip: 16px; --r-card: 24px; --r-panel: 32px; --r-round: 999px;
   --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
+
+/* Mode gelap (D-058, acuan Hero Malam F2 r2): hanya Hero, navbar, dok, CTA, dan panel menu; Intro dan bagian lain tetap.
+   Dipasang sebelum paint oleh skrip di <head> (index.html) dari localStorage, default terang. */
+html[data-theme=dark] :is(.hero, .nav, .menu) {
+  --ink: #F8F1E7; --ink-2: rgba(248, 241, 231, .86); --line: rgba(248, 241, 231, .26); --paper: #22151A;
+  --hero-bg: #130A0D; --ink-inv: #1A0F12; --ink-3: rgba(248, 241, 231, .72); --ink-inv-2: rgba(26, 15, 18, .72);
+  --wash: rgba(248, 241, 231, .1); --wash-2: rgba(248, 241, 231, .1); --dim: rgba(8, 4, 5, .55); --solid-hover: #FFFFFF;
+  --dock-bg: rgba(16, 8, 11, .58); --dock-line: rgba(248, 241, 231, .16); --menu-shadow: rgba(0, 0, 0, .5);
+  --glass-bg: rgba(248, 241, 231, .08); --glass-edge: rgba(248, 241, 231, .34); --glass-top: rgba(255, 255, 255, .42);
+  --glass-shadow: rgba(0, 0, 0, .35); --glass-sheen: rgba(255, 255, 255, .3);
+  --prod-shadow: drop-shadow(0 0 46px color-mix(in srgb, var(--pglow, #B2708F) 42%, transparent));
+}
+html[data-theme=dark] .hero[data-p=cleanser] { --pglow: #E0907E; }
+html[data-theme=dark] .hero[data-p=toner] { --pglow: #D0975A; }
+html[data-theme=dark] .hero[data-p=moisturizer] { --pglow: #A2A578; }
+/* Perpindahan tema halus: hanya selama .theme-anim (theme.ts), supaya muat halaman dan gerak lain tidak ikut bertransisi */
+html.theme-anim :is(.hero, .nav, .menu), html.theme-anim :is(.hero, .nav, .menu) *:not(canvas) {
+  transition: color .5s ease, background-color .5s ease, border-color .5s ease, box-shadow .5s ease, fill .5s ease, stroke .5s ease, filter .5s ease !important;
+}
+html.theme-anim .glow { transition: opacity .5s ease; }

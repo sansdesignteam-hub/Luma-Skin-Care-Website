@@ -1,6 +1,6 @@
 // Dua kanvas bertumpuk: produk baru dilukis di kanvas belakang (di worker), lalu dilebur silang.
 import { PRODUCTS, type ProductId } from './products';
-import type { GlowJob } from './glow-paint';
+import { BASE_DARK, BASE_LIGHT, type GlowJob } from './glow-paint';
 
 export const DESKTOP_MQ = '(min-aspect-ratio: 6/5) and (min-width: 1000px)';
 const MAX_PX = 1_300_000; // batas piksel perangkat per kanvas; medan sangat halus, jadi DPR penuh tidak menambah mutu
@@ -17,9 +17,9 @@ export function createGlow(hero: HTMLElement) {
   function job(p: ProductId): GlowJob {
     const W = hero.clientWidth, H = hero.clientHeight, desk = matchMedia(DESKTOP_MQ).matches;
     const scale = Math.max(1, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PX / (W * H))));
-    const pr = PRODUCTS[p];
-    return { id: ++seq, w: Math.round(W * scale), h: Math.round(H * scale), scale, u: probe.offsetWidth / 1000 || 1,
-      format: desk ? 'desk' : 'mob', cx: desk ? pr.desk.cx : pr.mob.cx, deep: pr.glow.deep, hot: pr.glow.hot };
+    const pr = PRODUCTS[p], dark = document.documentElement.dataset.theme === 'dark', c = dark ? pr.glowDark : pr.glow;
+    return { base: dark ? BASE_DARK : BASE_LIGHT, id: ++seq, w: Math.round(W * scale), h: Math.round(H * scale), scale, u: probe.offsetWidth / 1000 || 1,
+      format: desk ? 'desk' : 'mob', cx: desk ? pr.desk.cx : pr.mob.cx, deep: c.deep, hot: c.hot };
   }
 
   async function draw(canvas: HTMLCanvasElement, p: ProductId) {
@@ -52,5 +52,7 @@ export function createGlow(hero: HTMLElement) {
     clearTimeout(t); t = window.setTimeout(() => current && show(current), 200);
   });
 
-  return { show };
+  /** tema berganti (D-058): lukis ulang produk yang sama dan lebur silang */
+  const retheme = () => current ? show(current) : Promise.resolve();
+  return { show, retheme };
 }

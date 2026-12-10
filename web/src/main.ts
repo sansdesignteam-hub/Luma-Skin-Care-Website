@@ -4,6 +4,7 @@ import './styles/nav.css';
 import './styles/hero.css';
 import './styles/intro.css';
 import { initNav } from './nav';
+import { initTheme } from './theme';
 import { initHero } from './hero/hero';
 import { runIntro } from './intro/intro';
 
@@ -16,6 +17,7 @@ const afterPaint = () => new Promise<void>(r => requestAnimationFrame(() => setT
   await afterPaint();
   initNav();
   const hero = initHero(document.querySelector<HTMLElement>('.hero')!);
+  initTheme(() => hero.retheme());
   await nextTask();
   runIntro(hero);
 })();

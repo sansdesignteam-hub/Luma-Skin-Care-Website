@@ -24,7 +24,7 @@ main:focus { outline: none; }
 .pill svg, .round svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .pill.sm { height: 44px; padding: 0 5px 0 18px; gap: 12px; font-size: 14px; } .pill.sm .dot { width: 34px; height: 34px; } .pill.sm svg { width: 13px; height: 13px; }
 .pill.solid { background: var(--ink); color: var(--paper); } .pill.solid .dot { background: var(--paper); color: var(--ink); }
-.pill.solid:hover { background: var(--neutral-800); }
+.pill.solid:hover { background: var(--solid-hover); }
 .round { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; transition: background-color .2s; }
 .glass { background: rgba(255, 255, 255, .5); border: 1px solid var(--line); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); color: var(--ink); }
 .glass .dot { background: var(--ink); color: var(--paper); }
