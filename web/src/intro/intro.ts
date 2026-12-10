@@ -6,8 +6,8 @@
 // 2. Setelah 100 %: logo naik cepat keluar layar, teks sudut naik keluar dari maskernya, wordmark besar naik masuk di tengah.
 // 3. Membuka: garis tipis tergambar dari atas membelah layar dan wordmark; belahan kanan mulai naik lebih dulu dan pelan,
 //    belahan kiri menyusul lebih cepat dan menyalip (acuan True Kind 04 → 05). Hero masuk di bawahnya; akhir gerak = Hero normal.
-// Esc melewati kapan saja (tanpa tombol, D-049: Intro tidak berisi elemen yang bisa difokus). Klip macet atau gagal → Intro dilewati. prefers-reduced-motion dan
-// kunjungan ulang tidak pernah melihat Intro (index.html). Hero tidak menunggu Intro: gambar Serum tetap LCP (fetchpriority=high).
+// Esc melewati kapan saja (tanpa tombol, D-049: Intro tidak berisi elemen yang bisa difokus). Klip macet atau gagal → Intro dilewati. Intro tampil setiap kali halaman
+// dimuat (D-066); hanya prefers-reduced-motion yang tidak melihatnya (index.html). Hero tidak menunggu Intro: gambar Serum tetap LCP (fetchpriority=high).
 import { gsap } from 'gsap';
 import type { Hero } from '../hero/hero';
 import { CLIPS, INERT_SEL, PHONE_MQ, TIMING, TIMING_PHONE, type ClipSet } from './media';
@@ -110,7 +110,6 @@ export function runIntro(hero: Hero) {
     intro!.style.display = 'none';
     root.classList.remove('intro-on');
     if (theme && themeIvory) theme.content = themeIvory;
-    document.cookie = 'luma_intro=1; max-age=31536000; path=/; SameSite=Lax';
     document.removeEventListener('keydown', onKey);
     setTimeout(() => {
       document.querySelectorAll<HTMLElement>(INERT_SEL).forEach(e => { e.inert = false; });

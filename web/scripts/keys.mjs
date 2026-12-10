@@ -1,4 +1,4 @@
-// Cek keyboard, gerak dikurangi, kunjungan ulang, dan menu mobile. Butuh `npm run preview`.
+// Cek keyboard, gerak dikurangi, muat ulang, dan menu mobile. Butuh `npm run preview`.
 // Pakai: node scripts/keys.mjs [out-dir]   → mencetak hasil per cek, menyimpan screenshot fokus.
 import puppeteer from 'puppeteer-core';
 import { mkdir } from 'node:fs/promises';
@@ -98,13 +98,14 @@ async function page(w = 1440, h = 900, opts = {}) {
   const p = await page(1440, 900, { reduced: true }); await p.goto(BASE, { waitUntil: 'domcontentloaded' });
   check('prefers-reduced-motion: Intro tidak tampil', await p.evaluate(() => !document.documentElement.classList.contains('intro-on')));
 }
-{ // 8. Kunjungan ulang: tanpa Intro
+{ // 8. D-066: Intro tampil setiap kali halaman dimuat, tanpa menyimpan penanda
   const p = await page(); await p.goto(BASE, { waitUntil: 'domcontentloaded' });
-  const first = await p.evaluate(() => document.documentElement.classList.contains('intro-on'));
-  await p.waitForFunction(() => !document.documentElement.classList.contains('intro-on'), { timeout: 8000 }).catch(() => {});
+  const on = () => p.evaluate(() => document.documentElement.classList.contains('intro-on'));
+  const first = await on();
+  await p.waitForFunction(() => !document.getElementById('intro'), { timeout: 15000 }).catch(() => {});
   await p.reload({ waitUntil: 'domcontentloaded' });
-  const second = await p.evaluate(() => document.documentElement.classList.contains('intro-on'));
-  check('Kunjungan pertama dengan Intro, kunjungan ulang langsung ke Hero', first && !second, `pertama ${first}, ulang ${second}`);
+  const second = await on(), cookie = await p.evaluate(() => document.cookie);
+  check('Intro tampil pada muat pertama dan muat kedua berturut-turut, tanpa cookie', first && second && !cookie, `pertama ${first}, kedua ${second}, cookie "${cookie}"`);
 }
 await b.close();
 console.log(`${results.filter(r => r.ok).length}/${results.length} lulus`);

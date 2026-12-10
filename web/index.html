@@ -14,13 +14,13 @@
 (function () {
   try { if (localStorage.getItem('luma-theme') === 'dark') { document.documentElement.dataset.theme = 'dark'; var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#130A0D'; } } catch (e) {}
 })();
-/* Intro (D-045, D-046): tampil pada kunjungan pertama saja (cookie luma_intro, 1 tahun; lebih murah dibaca daripada localStorage di jalur render). Dilewati untuk prefers-reduced-motion dan kunjungan ulang.
+/* Intro (D-045, D-046, D-066): tampil setiap kali halaman dimuat. Dilewati hanya untuk prefers-reduced-motion.
    ?intro=1 memaksa Intro, ?intro=0 melewatinya (untuk pengujian). Diputuskan sebelum render pertama agar tidak berkedip. */
 (function () {
-  var d = document.documentElement, q = location.search, seen = /(?:^|; )luma_intro=1/.test(document.cookie);
+  var d = document.documentElement, q = location.search;
   var force = /[?&]intro=1/.test(q), off = /[?&]intro=0/.test(q);
   var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (force || (!off && !rm && !seen)) {
+  if (force || (!off && !rm)) {
     d.classList.add('intro-on');
     /* angka persentase Intro memakai Instrument Serif italic: dimuat dini hanya bila Intro tampil */
     var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = '';

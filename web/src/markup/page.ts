@@ -58,8 +58,8 @@ function placeholders() {
 }
 
 // Intro (D-046): dua belahan Espresso (masing-masing membawa separuh wordmark besar), garis pembelah, logo 3D, empat sudut.
-// Logo 3D: klip video (CLIPS di media.ts) dibuat skrip sebaris di akhir body hanya bila Intro aktif, jadi kunjungan ulang dan
-// reduced motion tidak mengunduh apa pun. Tanpa klip: still logo kaca, gambar dimuat lewat data-srcset oleh skrip yang sama.
+// Logo 3D: klip video (CLIPS di media.ts) dibuat skrip sebaris di akhir body hanya bila Intro aktif, jadi reduced motion
+// tidak mengunduh apa pun. Tanpa klip: still logo kaca, gambar dimuat lewat data-srcset oleh skrip yang sama.
 function intro() {
   const half = (side: string) => `<div class="ip ip-${side}" aria-hidden="true"><div class="iw"><div class="iw-in">${wordSvg('iw-svg')}</div></div></div>`;
   let i = 0; // urutan masuk sudut (--i): kiri atas, kanan atas, kiri bawah, kanan bawah
