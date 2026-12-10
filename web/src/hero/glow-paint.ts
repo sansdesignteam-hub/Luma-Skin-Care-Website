@@ -10,9 +10,10 @@ export interface GlowJob {
   format: 'desk' | 'mob';
   cx: number;                             // x tengah botol dalam piksel desain (cahaya belakang mengikuti botol)
   deep: string; hot: string;
+  base: string;                           // warna latar (terang #F8F1E7, gelap D-058)
 }
 
-const BASE = '#F8F1E7';
+export const BASE_LIGHT = '#F8F1E7', BASE_DARK = '#130A0D';
 // Geometri dalam piksel desain (sama dengan glow.js r3). Elips = batas panggung; lobes = arah cahaya (sudut, kekuatan, lebar).
 const GEO = {
   desk: { W: 1440, H: 900, cx: 770, cy: 200, rx: 1150, ry: 800, sin: .20, lobes: [[2.36, 1.0, .5], [.15, .7, .42]], wmin: .05, back: [720, 560, 300, 380] },
@@ -25,7 +26,7 @@ const noise = (x: number, y: number) => { let n = Math.imul(x, 374761393) + Math
 
 export function paintGlow(job: GlowJob): Uint8ClampedArray<ArrayBuffer> {
   const { w, h, scale, u, format } = job, g = GEO[format];
-  const base = hex(BASE), deep = hex(job.deep), hot = hex(job.hot);
+  const base = hex(job.base), deep = hex(job.deep), hot = hex(job.hot);
   const [, by, brx, bry] = g.back, bx = job.cx;
   const W = w / scale, H = h / scale; // ukuran CSS
   // px CSS → piksel desain. Desktop: tengah horizontal, bawah. Mobile: kanan, bawah.

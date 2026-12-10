@@ -1,0 +1,26 @@
+LULUS  1440x900 light: cincin berputar mengikuti gulir (0 → 28.8° di 40 % Hero → 0° saat kembali ke atas)
+LULUS  1440x900 light: hanya transform yang berubah (left 720px, top 560px, lebar 1200px tetap)
+LULUS  1440x900 light: pusat cincin (720, 560) di belakang produk (tengah x 720)
+LULUS  1440x900 light: console bersih
+LULUS  1440x900 dark: cincin berputar mengikuti gulir (0 → 28.8° di 40 % Hero → 0° saat kembali ke atas)
+LULUS  1440x900 dark: hanya transform yang berubah (left 720px, top 560px, lebar 1200px tetap)
+LULUS  1440x900 dark: pusat cincin (720, 560) di belakang produk (tengah x 720)
+LULUS  1440x900 dark: console bersih
+LULUS  390x844 light: cincin berputar mengikuti gulir (0 → 28.83° di 40 % Hero → 0° saat kembali ke atas)
+LULUS  390x844 light: hanya transform yang berubah (left 300px, top 590px, lebar 820px tetap)
+LULUS  390x844 light: pusat cincin (300, 590) di belakang produk (tengah x 296)
+LULUS  390x844 light: console bersih
+LULUS  390x844 dark: cincin berputar mengikuti gulir (0 → 28.83° di 40 % Hero → 0° saat kembali ke atas)
+LULUS  390x844 dark: hanya transform yang berubah (left 300px, top 590px, lebar 820px tetap)
+LULUS  390x844 dark: pusat cincin (300, 590) di belakang produk (tengah x 296)
+LULUS  390x844 dark: console bersih
+LULUS  375x667 light: cincin berputar mengikuti gulir (0 → 28.82° di 40 % Hero → 0° saat kembali ke atas)
+LULUS  375x667 light: hanya transform yang berubah (left 303.859px, top 436.062px, lebar 648.031px tetap)
+LULUS  375x667 light: pusat cincin (304, 436) di belakang produk (tengah x 301)
+LULUS  375x667 light: console bersih
+LULUS  375x667 dark: cincin berputar mengikuti gulir (0 → 28.82° di 40 % Hero → 0° saat kembali ke atas)
+LULUS  375x667 dark: hanya transform yang berubah (left 303.859px, top 436.062px, lebar 648.031px tetap)
+LULUS  375x667 dark: pusat cincin (304, 436) di belakang produk (tengah x 301)
+LULUS  375x667 dark: console bersih
+LULUS  reduced motion: cincin diam saat digulir (0°)
+25/25 lulus

@@ -1,12 +1,14 @@
 // Markup Hero. Dipakai dua kali: saat build (vite.config.ts menyuntikkan Hero produk default ke index.html,
 // supaya teks dan gambar LCP sudah ada di HTML tanpa menunggu JS) dan saat berganti produk di browser.
 import { ORDER, PRODUCTS, type Product, type ProductId } from '../hero/products';
+import { CTA_VARIANT } from '../flags';
 
 export const ICON = {
   arrow: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>',
   next: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
   prev: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4"/></svg>',
   close: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>',
+  plus: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v11M2.5 8h11"/></svg>',
 };
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -51,7 +53,8 @@ export function headline(p: Product) {
 export const leadInner = (p: Product) =>
   `<p class="micro step"><span class="ix">(${p.n})</span>${esc(p.step)}</p><p class="sub">${esc(p.sub)}</p>`;
 
-export const ctaInner = (p: Product) => `<span class="cta-t">${esc(p.cta)}</span><span class="dot">${ICON.arrow}</span>`;
+/** CTA kaca (D-058, acuan Silea): label teks + lingkaran kaca bening dengan panah ↗ (sorot di .gsheen bergerak saat hover). */
+export const ctaInner = (p: Product) => `<span class="cta-t">${esc(p.cta)}</span><span class="gdot" aria-hidden="true"><span class="gsheen"></span>${ICON.arrow}</span>`;
 
 /** Dok pemilih produk (D-051): alternatif B dari Visual (D-050), dengan perubahan pengguna. Kapsul tab berisi empat tab; tiap tab
  *  punya cakram ivory dengan thumbnail di tengahnya (desktop juga nama dan "01 · Cleanse"). Panah adalah dua tombol bulat terpisah
@@ -74,14 +77,43 @@ export function dock(active: ProductId) {
     + `</div>`;
 }
 
+/** Tombol "+" detail (D-058): posisi dari products.ts (hot), nama aksesibel = label lensa. */
+export const hotStyle = (p: Product) => `--hx:${p.hot.desk[0]};--hy:${p.hot.desk[1]};--mhx:${p.hot.mob[0]};--mhy:${p.hot.mob[1]}`;
+const hotLabel = (p: Product) => `${p.lens}: texture and key ingredients`;
+export const hotAttrs = (p: Product) => ({ style: hotStyle(p), label: hotLabel(p) });
+function hotButton(p: Product) {
+  return `<button class="hot" type="button" aria-expanded="false" aria-controls="hero-detail" aria-label="${esc(hotLabel(p))}" style="${hotStyle(p)}">${ICON.plus}</button>`;
+}
+/** Isi detail (D-058, acuan 04): lensa bulat tekstur, label lensa, tiga bahan. Garis penunjuk dan posisi dihitung detail.ts saat dibuka. */
+export function detailInner(p: Product) {
+  return `<div class="lens"><picture><source type="image/avif" data-srcset="/img/tex/${p.id}-240.avif 240w, /img/tex/${p.id}-440.avif 440w">`
+    + `<img data-src="/img/tex/${p.id}-440.webp" data-srcset="/img/tex/${p.id}-240.webp 240w, /img/tex/${p.id}-440.webp 440w" sizes="(min-aspect-ratio: 6/5) and (min-width: 1000px) 210px, 100px" alt="Close-up of the ${esc(p.formula.toLowerCase())} texture" decoding="async"></picture></div>`
+    + `<div class="detail-t"><p class="micro"><span class="ix">(${esc(p.formula)})</span>${esc(p.lens)}</p><ul>${p.keys.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>`;
+}
+
+/** Pola lingkar (D-060, acuan 06 Silea dan 07 Osmo): tiga cincin garis pendek (tick) di belakang judul dan produk.
+ *  Tiap cincin satu <circle> dengan stroke tebal = panjang tick dan dasharray (pathLength = jumlah tick), jadi markup kecil.
+ *  Berputar saat digulir (ring.ts, ScrollTrigger scrub); warna dari token --ring (terang dan gelap). */
+export const RINGS = [
+  { r: 580, len: 18, n: 180, o: 1 },
+  { r: 506, len: 10, n: 144, o: .75 },
+  { r: 442, len: 6, n: 108, o: .5 },
+];
+export const ring = () => `<svg class="ring" viewBox="-600 -600 1200 1200" aria-hidden="true" focusable="false">`
+  + RINGS.map(c => `<circle r="${c.r}" pathLength="${c.n}" stroke-width="${c.len}" stroke-dasharray=".085 .915" opacity="${c.o}"/>`).join('')
+  + `</svg>`;
+
 export function hero(active: ProductId) {
   const p = PRODUCTS[active];
   return `<section class="hero" id="top" data-p="${p.id}" aria-labelledby="hero-title">`
     + `<canvas class="glow" aria-hidden="true"></canvas><canvas class="glow" aria-hidden="true"></canvas><i class="u-probe" aria-hidden="true"></i>`
+    + ring()
     + `<div class="hero-panel" id="hero-panel" role="tabpanel" aria-labelledby="tab-${p.id}">`
     + headline(p)
     + `<div class="bottles">${productPicture(p, true)}</div>`
-    + `<div class="lead"><div class="lead-t">${leadInner(p)}</div><a class="pill solid cta" href="${p.chapter}">${ctaInner(p)}</a></div>`
+    + `<div class="lead"><div class="lead-t">${leadInner(p)}</div><a class="cta gcta${CTA_VARIANT === 'circle' ? ' only' : ''}" href="${p.chapter}">${ctaInner(p)}</a></div>`
+    + hotButton(p)
+    + `<div class="detail" id="hero-detail" role="group" aria-label="${esc(p.lens)}" hidden><svg class="detail-line" aria-hidden="true"><path/></svg>${detailInner(p)}</div>`
     + `</div>`
     + dock(active)
     + `</section>`;
