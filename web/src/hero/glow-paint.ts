@@ -18,13 +18,14 @@ const hex = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 // D-061 (acuan 02): dua kurva Gauss bertumpuk yang berpusat di pojok kiri bawah, warna produk lebar lalu inti hampir putih
 // (D-062: warna dari products.ts, glowDark.corner).
 // Ikut dilukis di kanvas (dengan dither yang sama), jadi tidak ada banding. rx, ry dalam piksel desain.
-const CORNER = { desk: { mid: [470, 390], core: [270, 210] }, mob: { mid: [270, 300], core: [150, 170] } } as const;
+// HP (D-063, alternatif A): berpusat di bawah layar, warna produk saja (tanpa inti putih, supaya label CTA tetap terbaca).
+const CORNER = { desk: { mid: [470, 390], core: [270, 210], k: [.95, .96] }, mob: { mid: [320, 330], core: [150, 170], k: [.34, 0] } } as const;
 
 export const BASE_LIGHT = '#F8F1E7', BASE_DARK = '#130A0D';
 // Geometri dalam piksel desain (sama dengan glow.js r3). Elips = batas panggung; lobes = arah cahaya (sudut, kekuatan, lebar).
 const GEO = {
   desk: { W: 1440, H: 900, cx: 770, cy: 200, rx: 1150, ry: 800, sin: .20, lobes: [[2.36, 1.0, .5], [.15, .7, .42]], wmin: .05, back: [720, 560, 300, 380] },
-  mob: { W: 390, H: 844, cx: 150, cy: 250, rx: 420, ry: 640, sin: .34, lobes: [[.95, .9, .6], [2.6, .35, .5]], wmin: .05, back: [292, 600, 170, 260] },
+  mob: { W: 390, H: 844, cx: 195, cy: 250, rx: 420, ry: 640, sin: .34, lobes: [[.95, .75, .6], [2.19, .75, .6]], wmin: .05, back: [195, 450, 150, 250] }, // D-063: simetris
 } as const;
 
 const ss = (a: number, b: number, t: number) => { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -35,8 +36,8 @@ export function paintGlow(job: GlowJob): Uint8ClampedArray<ArrayBuffer> {
   const base = hex(job.base), deep = hex(job.deep), hot = hex(job.hot);
   const [, by, brx, bry] = g.back, bx = job.cx;
   const W = w / scale, H = h / scale; // ukuran CSS
-  // px CSS → piksel desain. Desktop: tengah horizontal, bawah. Mobile: kanan, bawah.
-  const toX = format === 'desk' ? (x: number) => g.W / 2 + (x - W / 2) / u : (x: number) => g.W - (W - x) / u;
+  // px CSS → piksel desain. Keduanya: tengah horizontal, bawah.
+  const toX = (x: number) => g.W / 2 + (x - W / 2) / u;
   const toY = (y: number) => g.H - (H - y) / u;
 
   // Medan (s1, s2) pada grid kasar setiap STEP piksel perangkat
@@ -54,9 +55,9 @@ export function paintGlow(job: GlowJob): Uint8ClampedArray<ArrayBuffer> {
     f1[gj * gw + gi] = ss(0, .9, t) * .9; f2[gj * gw + gi] = Math.min(1, .9 * b);
     if (job.corner) {
       // jarak dari pojok kiri bawah layar (bukan kanvas desain), dalam piksel desain
-      const px0 = gi * STEP / scale / u, py0 = (H - gj * STEP / scale) / u;
+      const px0 = (gi * STEP / scale - (format === 'mob' ? W / 2 : 0)) / u, py0 = (H - gj * STEP / scale) / u;
       const g2 = ([rx, ry]: readonly number[]) => Math.exp(-1.7 * ((px0 / rx) ** 2 + (py0 / ry) ** 2));
-      f3[gj * gw + gi] = .95 * g2(C.mid); f4[gj * gw + gi] = .96 * g2(C.core);
+      f3[gj * gw + gi] = C.k[0] * g2(C.mid); f4[gj * gw + gi] = C.k[1] * g2(C.core);
     }
   }
 

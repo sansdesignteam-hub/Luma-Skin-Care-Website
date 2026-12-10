@@ -1,0 +1,34 @@
+LULUS  390x844 light: tata letak A pada empat produk (tinggi produk cleanser 505, toner 521, serum 472, moisturizer 242)
+LULUS  390x844 light: kontras label CTA terendah 9.81:1
+LULUS  390x844 light: console bersih
+LULUS  390x844 dark: tata letak A pada empat produk (tinggi produk cleanser 505, toner 521, serum 472, moisturizer 242)
+LULUS  390x844 dark: kontras label CTA terendah 4.81:1
+LULUS  390x844 dark: console bersih
+LULUS  375x667 light: tata letak A pada empat produk (tinggi produk cleanser 380, toner 392, serum 353, moisturizer 233)
+LULUS  375x667 light: kontras label CTA terendah 10.05:1
+LULUS  375x667 light: console bersih
+LULUS  375x667 dark: tata letak A pada empat produk (tinggi produk cleanser 380, toner 392, serum 353, moisturizer 233)
+LULUS  375x667 dark: kontras label CTA terendah 5.02:1
+LULUS  375x667 dark: console bersih
+LULUS  390x844 safe-area 47/34 light: tata letak A pada empat produk (tinggi produk cleanser 424, toner 440, serum 391, moisturizer 242)
+LULUS  390x844 safe-area 47/34 light: kontras label CTA terendah 10.31:1
+LULUS  390x844 safe-area 47/34 light: console bersih
+LULUS  390x844 safe-area 47/34 dark: tata letak A pada empat produk (tinggi produk cleanser 424, toner 440, serum 391, moisturizer 242)
+LULUS  390x844 safe-area 47/34 dark: kontras label CTA terendah 5.29:1
+LULUS  390x844 safe-area 47/34 dark: console bersih
+LULUS  768x1024 light: tata letak A pada empat produk (tinggi produk cleanser 663, toner 682, serum 622, moisturizer 372)
+LULUS  768x1024 light: kontras label CTA terendah 9.47:1
+LULUS  768x1024 light: console bersih
+LULUS  768x1024 dark: tata letak A pada empat produk (tinggi produk cleanser 663, toner 682, serum 622, moisturizer 372)
+LULUS  768x1024 dark: kontras label CTA terendah 4.56:1
+LULUS  768x1024 dark: console bersih
+LULUS  390x844 keyboard: urutan Tab theme-m → logo → menu-btn → hot-lead → hot-lens → cta-hp → seg → dock-arrow → dock-arrow
+LULUS  390x844 keyboard: Enter di sakelar kiri menyalakan mode gelap
+LULUS  390x844 keyboard: Enter di CTA membuka #treat
+LULUS  390x844 keyboard: console bersih
+LULUS  375x667 keyboard: urutan Tab theme-m → logo → menu-btn → hot-lead → hot-lens → cta-hp → seg → dock-arrow → dock-arrow
+LULUS  375x667 keyboard: Enter di sakelar kiri menyalakan mode gelap
+LULUS  375x667 keyboard: Enter di CTA membuka #treat
+LULUS  375x667 keyboard: console bersih
+LULUS  Intro → Hero HP: CTA, kedua "+", dan dok tampil (1visible, 1visible, 1visible, 1visible)
+33/33 lulus

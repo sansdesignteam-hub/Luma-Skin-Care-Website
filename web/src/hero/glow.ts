@@ -19,7 +19,7 @@ export function createGlow(hero: HTMLElement) {
     const scale = Math.max(1, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PX / (W * H))));
     const pr = PRODUCTS[p], dark = document.documentElement.dataset.theme === 'dark', c = dark ? pr.glowDark : pr.glow;
     return { base: dark ? BASE_DARK : BASE_LIGHT, corner: dark ? pr.glowDark.corner : undefined, id: ++seq, w: Math.round(W * scale), h: Math.round(H * scale), scale, u: probe.offsetWidth / 1000 || 1,
-      format: desk ? 'desk' : 'mob', cx: desk ? pr.desk.cx : pr.mob.cx, deep: c.deep, hot: c.hot };
+      format: desk ? 'desk' : 'mob', cx: desk ? pr.desk.cx : 195, deep: c.deep, hot: c.hot };
   }
 
   async function draw(canvas: HTMLCanvasElement, p: ProductId) {

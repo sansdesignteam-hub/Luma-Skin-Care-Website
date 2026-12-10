@@ -1,0 +1,50 @@
+LULUS  1440x900 light: dua "+" (hover), satu panel sekaligus, tanpa tabrakan, tertutup lagi
+LULUS  1440x900 light: kontras teks panel kiri (persentil 5, empat produk) terendah 8.21:1
+LULUS  1440x900 light: menu, kontras tautan dan Add to ritual 12.29:1 (ikon tutup rgb(61, 39, 43), tautan rgb(61, 39, 43))
+LULUS  1440x900 light: console bersih
+LULUS  1440x900 dark: dua "+" (hover), satu panel sekaligus, tanpa tabrakan, tertutup lagi
+LULUS  1440x900 dark: kontras teks panel kiri (persentil 5, empat produk) terendah 7.32:1
+LULUS  1440x900 dark: menu, kontras tautan dan Add to ritual 15.73:1 (ikon tutup rgb(248, 241, 231), tautan rgb(248, 241, 231))
+LULUS  1440x900 dark: console bersih
+LULUS  390x844 light: dua "+" (ketuk), satu panel sekaligus, tanpa tabrakan, tertutup lagi
+LULUS  390x844 light: kontras teks panel kiri (persentil 5, empat produk) terendah 8.74:1
+LULUS  390x844 light: menu, kontras tautan dan Add to ritual 12.29:1 (ikon tutup rgb(61, 39, 43), tautan rgb(61, 39, 43))
+LULUS  390x844 light: console bersih
+LULUS  390x844 dark: dua "+" (ketuk), satu panel sekaligus, tanpa tabrakan, tertutup lagi
+LULUS  390x844 dark: kontras teks panel kiri (persentil 5, empat produk) terendah 9.90:1
+LULUS  390x844 dark: menu, kontras tautan dan Add to ritual 15.73:1 (ikon tutup rgb(248, 241, 231), tautan rgb(248, 241, 231))
+LULUS  390x844 dark: console bersih
+LULUS  375x667 light: dua "+" (ketuk), satu panel sekaligus, tanpa tabrakan, tertutup lagi
+LULUS  375x667 light: kontras teks panel kiri (persentil 5, empat produk) terendah 8.84:1
+LULUS  375x667 light: menu, kontras tautan dan Add to ritual 12.29:1 (ikon tutup rgb(61, 39, 43), tautan rgb(61, 39, 43))
+LULUS  375x667 light: console bersih
+LULUS  375x667 dark: dua "+" (ketuk), satu panel sekaligus, tanpa tabrakan, tertutup lagi
+LULUS  375x667 dark: kontras teks panel kiri (persentil 5, empat produk) terendah 10.03:1
+LULUS  375x667 dark: menu, kontras tautan dan Add to ritual 15.73:1 (ikon tutup rgb(248, 241, 231), tautan rgb(248, 241, 231))
+LULUS  375x667 dark: console bersih
+LULUS  1280x800 light: dua "+" (hover), satu panel sekaligus, tanpa tabrakan, tertutup lagi
+LULUS  1280x800 light: kontras teks panel kiri (persentil 5, empat produk) terendah 8.11:1
+LULUS  1280x800 light: menu, kontras tautan dan Add to ritual 12.29:1 (ikon tutup rgb(61, 39, 43), tautan rgb(61, 39, 43))
+LULUS  1280x800 light: console bersih
+LULUS  1280x800 dark: dua "+" (hover), satu panel sekaligus, tanpa tabrakan, tertutup lagi
+LULUS  1280x800 dark: kontras teks panel kiri (persentil 5, empat produk) terendah 6.75:1
+LULUS  1280x800 dark: menu, kontras tautan dan Add to ritual 15.73:1 (ikon tutup rgb(248, 241, 231), tautan rgb(248, 241, 231))
+LULUS  1280x800 dark: console bersih
+LULUS  1440x900 keyboard: fokus "+" kiri membuka panel, Tab berikutnya ke CTA dan panel tetap terbuka
+LULUS  1440x900 keyboard: Esc dari CTA menutup, fokus kembali ke "+" kiri
+LULUS  1440x900 keyboard: Enter membuka lagi; Tab keluar CTA ke "+" kanan menutup kiri dan membuka detail
+LULUS  1440x900 keyboard: Shift+Tab kembali ke "+" kiri
+LULUS  1440x900 CTA: penunjuk menyeberang dari "+" ke CTA lalu klik → #treat
+LULUS  1440x900 cincin: diam saat digulir (0°); ganti produk 1 searah jarum jam, 2 berlawanan, 3 searah (0 → 17.5 → 36 → 18.5 → 0 → 17.5 → 36)
+LULUS  1440x900 ganti produk saat panel kiri terbuka: ditutup, isi mengikuti produk baru ("Moisturize: about this step")
+LULUS  1440x900 interaksi: console bersih
+LULUS  390x844 keyboard: fokus "+" kiri membuka panel, Tab berikutnya ke "+" kanan (CTA HP di luar panel)
+LULUS  390x844 keyboard: Esc dari CTA menutup, fokus kembali ke "+" kiri
+LULUS  390x844 keyboard: Enter membuka lagi; Tab keluar CTA ke "+" kanan menutup kiri dan membuka detail
+LULUS  390x844 keyboard: Shift+Tab kembali ke "+" kiri
+LULUS  390x844 CTA: ketuk → #treat
+LULUS  390x844 cincin: diam saat digulir (0°); ganti produk 1 searah jarum jam, 2 berlawanan, 3 searah (0 → 17.4 → 36 → 18.5 → 0 → 17.5 → 36)
+LULUS  390x844 ganti produk saat panel kiri terbuka: ditutup, isi mengikuti produk baru ("Moisturize: about this step")
+LULUS  390x844 interaksi: console bersih
+LULUS  reduced motion: halo diam (none, none), cincin diam, panel kiri hanya fade (opacity 0.55)
+49/49 lulus

@@ -4,7 +4,7 @@
 //   → cahaya lebur ke warna produk baru → botol baru naik → kata judul baru naik masuk per baris → tombol "+" lebur.
 import { gsap } from 'gsap';
 import { ORDER, PRODUCTS, type ProductId } from './products';
-import { headline, productPicture } from '../markup/hero';
+import { headline, productPicture, ctaInner } from '../markup/hero';
 import { createGlow, DESKTOP_MQ } from './glow';
 import { initDetail } from './detail';
 import { initLead } from './lead';
@@ -33,13 +33,15 @@ export function initHero(hero: HTMLElement) {
   const spinRing = initRing(hero);
   const lead = initLead(hero);
   const hots = [lead.btn, detail.btn];
-  const cta = lead.cta;
+  const ctaHp = hero.querySelector<HTMLAnchorElement>('.cta-hp')!; // HP (D-063)
+  const acts = [...hots, ctaHp]; // elemen yang ikut lebur saat berganti dan masuk
   const desk = matchMedia(DESKTOP_MQ);
 
   // ---- CTA kaca (D-058): ?cta=circle|label membandingkan varian tanpa build (sorot: cta.ts) ----
   const ctaQ = new URLSearchParams(location.search).get('cta');
-  if (ctaQ === 'circle' || ctaQ === 'label') cta.classList.toggle('only', ctaQ === 'circle');
-  followSheen(cta);
+  if (ctaQ === 'circle' || ctaQ === 'label') [lead.cta, ctaHp].forEach(c => c.classList.toggle('only', ctaQ === 'circle'));
+  followSheen(lead.cta);
+  followSheen(ctaHp);
 
   let current = hero.dataset.p as ProductId;
   let selected = current;   // pilihan terakhir pengguna (bisa mendahului animasi)
@@ -129,11 +131,11 @@ export function initHero(hero: HTMLElement) {
     const rm = reduced(), ts = queued ? MOTION.queuedTimeScale : 1;
     const out = gsap.timeline({ defaults: { overwrite: 'auto' } }).timeScale(ts);
     if (rm) {
-      out.to([oldPic, oldH1, ...hots], { autoAlpha: 0, duration: MOTION.reduced.duration });
+      out.to([oldPic, oldH1, ...acts], { autoAlpha: 0, duration: MOTION.reduced.duration });
     } else {
       out.to(oldPic, { yPercent: MOTION.out.bottleY, autoAlpha: 0, duration: MOTION.out.duration, ease: MOTION.out.ease }, 0)
         .to(words(oldH1), { ...MOTION.out.words }, 0)
-        .to(hots, { autoAlpha: 0, y: -6, duration: MOTION.lead.duration, ease: 'power1.in' }, 0);
+        .to(acts, { autoAlpha: 0, y: -6, duration: MOTION.lead.duration, ease: 'power1.in' }, 0);
     }
     await Promise.all([timeline(out), decoded]);
 
@@ -143,23 +145,24 @@ export function initHero(hero: HTMLElement) {
     oldH1.replaceWith(newH1);
     oldPic.remove();
     lead.update(p);
+    ctaHp.innerHTML = ctaInner(p); ctaHp.href = p.chapter;
     detail.update(p);
     current = id;
 
     const tin = gsap.timeline().timeScale(ts);
     if (rm) {
       gsap.set(newH1, { autoAlpha: 0 });
-      tin.to([newPic, newH1, ...hots], { autoAlpha: 1, y: 0, duration: MOTION.reduced.duration });
+      tin.to([newPic, newH1, ...acts], { autoAlpha: 1, y: 0, duration: MOTION.reduced.duration });
     } else {
       const w = words(newH1);
       gsap.set(w, { yPercent: 115 });
       gsap.set(newPic, { yPercent: MOTION.in.bottleY });
       tin.to(newPic, { yPercent: 0, autoAlpha: 1, duration: MOTION.in.duration, ease: MOTION.in.ease }, 0)
         .to(w, { yPercent: 0, ...MOTION.in.words }, MOTION.in.overlap)
-        .to(hots, { autoAlpha: 1, y: 0, duration: MOTION.lead.duration * 1.4, ease: 'power2.out', stagger: .06 }, .28);
+        .to(acts, { autoAlpha: 1, y: 0, duration: MOTION.lead.duration * 1.4, ease: 'power2.out', stagger: .06 }, .28);
     }
     await Promise.all([timeline(tin), glowDone]);
-    gsap.set([newPic, ...hots], { clearProps: 'transform,opacity,visibility' });
+    gsap.set([newPic, ...acts], { clearProps: 'transform,opacity,visibility' });
     busy = false;
     if (selected !== current) run(true);
   }
@@ -183,11 +186,11 @@ export function initHero(hero: HTMLElement) {
       const w = words(hero.querySelector('.h1')!);
       gsap.set(w, { y: 26 });
       gsap.set(bottles.querySelector('.prod'), { yPercent: 5 });
-      gsap.set([...hots, dockEl], { autoAlpha: 0, y: 14 });
+      gsap.set([...acts, dockEl], { autoAlpha: 0, y: 14 });
     },
     /** Intro dilewati: langsung ke keadaan akhir. */
     enterSkip() {
-      gsap.set([...words(hero.querySelector('.h1')!), bottles.querySelector('.prod'), ...hots, dockEl], { clearProps: 'transform,opacity,visibility' });
+      gsap.set([...words(hero.querySelector('.h1')!), bottles.querySelector('.prod'), ...acts, dockEl], { clearProps: 'transform,opacity,visibility' });
       placeIndicator(false);
     },
     /** k: pengali semua durasi dan jeda (HP memakai gerak yang lebih rapat, D-056) */
@@ -195,9 +198,9 @@ export function initHero(hero: HTMLElement) {
       const w = words(hero.querySelector('.h1')!);
       tl.to(bottles.querySelector('.prod'), { yPercent: 0, duration: 1.1 * k, ease: 'power3.out' }, at)
         .to(w, { y: 0, duration: 1 * k, ease: 'power3.out', stagger: .05 * k }, at + .05 * k)
-        .to(hots, { autoAlpha: 1, y: 0, duration: .7 * k, ease: 'power2.out', stagger: .06 * k }, at + .3 * k)
+        .to(acts, { autoAlpha: 1, y: 0, duration: .7 * k, ease: 'power2.out', stagger: .06 * k }, at + .3 * k)
         .to(dockEl, { autoAlpha: 1, y: 0, duration: .7 * k, ease: 'power2.out' }, at + .4 * k)
-        .add(() => { gsap.set([...w, bottles.querySelector('.prod'), ...hots, dockEl], { clearProps: 'transform,opacity,visibility' }); placeIndicator(false); });
+        .add(() => { gsap.set([...w, bottles.querySelector('.prod'), ...acts, dockEl], { clearProps: 'transform,opacity,visibility' }); placeIndicator(false); });
     },
   };
 }

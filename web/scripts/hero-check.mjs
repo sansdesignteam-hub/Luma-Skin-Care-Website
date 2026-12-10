@@ -58,7 +58,7 @@ const geom = p => p.evaluate(() => {
   const textRects = el => { if (!el) return []; const out = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (!n.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const r of rg.getClientRects()) out.push({ l: r.left, t: r.top, r: r.right, b: r.bottom }); } return out; };
   const d = document.getElementById('hero-detail'), open = !d.hidden;
   return { vw: innerWidth, vh: innerHeight, words, lead: textRects(document.querySelector('.lead-t')), leadOp: +getComputedStyle(document.querySelector('.lead-t')).opacity,
-    cta: R(document.querySelector('.cta')), dock: R(document.querySelector('.dock')), hot: R(document.querySelector('.hot-lens')), nav: R(document.querySelector('.nav')),
+    cta: R(document.querySelector(innerWidth < 900 ? '.cta-hp' : '.cta')), dock: R(document.querySelector('.dock')), hot: R(document.querySelector('.hot-lens')), nav: R(document.querySelector('.nav')),
     logo: R(document.querySelector('.nav .logo-svg')), theme: R(document.querySelector('.theme-btn')), menu: R(document.querySelector('.menu-btn')),
     prod: (() => { const im = document.querySelector('.prod:not(.leaving) img'); return R(im); })(),
     open, exp: document.querySelector('.hot-lens').getAttribute('aria-expanded'), label: document.querySelector('.hot-lens').getAttribute('aria-label'),
@@ -79,7 +79,7 @@ for (const vp of VPS) for (const theme of THEMES) {
     const pre = PREFIX ? PREFIX + '-' : '';
     await p.screenshot({ path: `${OUT}/${pre}hero-${tag}-${theme}-${id}.png` });
     const g0 = await geom(p);
-    const ctaC = await contrast(p, '.cta .cta-t', scale);
+    const ctaC = await contrast(p, vp.mobile ? '.cta-hp .cta-t' : '.cta .cta-t', scale);
     // tombol "+"
     const hotIssues = [];
     if (!inView(g0.hot, g0)) hotIssues.push('di luar layar');
@@ -108,7 +108,8 @@ for (const vp of VPS) for (const theme of THEMES) {
     await wait(700);
     const g2 = await geom(p);
     data.push({ vp: tag, theme, id, cta: ctaC, detail: dC, hot: g0.hot, lens: g1.lens, prod: g0.prod, dock: g0.dock, cta_r: g0.cta });
-    check(!hotIssues.length && onProd, `${tag} ${theme} ${id}: tombol "+" di dalam layar, di atas produk, tanpa tabrakan${hotIssues.length ? ' (' + hotIssues.join(', ') + ')' : ''}`);
+    check(!hotIssues.length && (vp.mobile || onProd), // D-063: di HP "+" mengapit produk (cek-d063)
+      `${tag} ${theme} ${id}: tombol "+" di dalam layar, di atas produk, tanpa tabrakan${hotIssues.length ? ' (' + hotIssues.join(', ') + ')' : ''}`);
     check(!dIssues.length && !g2.open && g2.exp === 'false', `${tag} ${theme} ${id}: detail terbuka (${vp.mobile ? 'ketuk' : 'hover'}) tanpa tabrakan, tertutup lagi${dIssues.length ? ' (' + [...new Set(dIssues)].join(', ') + ')' : ''}`);
     check(ctaC == null || ctaC >= 4.5, `${tag} ${theme} ${id}: kontras label CTA ${ctaC == null ? '- (label tersembunyi)' : ctaC.toFixed(2) + ':1'}`);
     check(dC != null && dC >= 4.5, `${tag} ${theme} ${id}: kontras teks detail ${dC != null ? dC.toFixed(2) + ':1' : '-'}`);
@@ -124,16 +125,16 @@ for (const vp of VPS) {
   await p.setViewport({ width: vp.w, height: vp.h, deviceScaleFactor: 1, isMobile: vp.mobile, hasTouch: vp.mobile });
   const logs = []; p.on('console', m => { if (['error', 'warning'].includes(m.type())) logs.push(m.text()); }); p.on('pageerror', e => logs.push(String(e)));
   await p.goto(BASE + '?intro=0', { waitUntil: 'networkidle0' }); await wait(900);
-  const st = () => p.evaluate(() => ({ th: document.documentElement.dataset.theme || 'light', pressed: document.querySelector('.theme-btn').getAttribute('aria-pressed'), label: document.querySelector('.theme-btn').getAttribute('aria-label'), ls: (() => { try { return localStorage.getItem('luma-theme'); } catch { return 'x'; } })(), bg: getComputedStyle(document.querySelector('.hero')).backgroundColor }));
+  const st = () => p.evaluate(() => ({ th: document.documentElement.dataset.theme || 'light', pressed: document.querySelector(innerWidth < 900 ? '.theme-m' : '.theme-d').getAttribute('aria-pressed'), label: document.querySelector(innerWidth < 900 ? '.theme-m' : '.theme-d').getAttribute('aria-label'), ls: (() => { try { return localStorage.getItem('luma-theme'); } catch { return 'x'; } })(), bg: getComputedStyle(document.querySelector('.hero')).backgroundColor }));
   const s0 = await st();
-  await p.click('.theme-btn'); await wait(250); const sMid = await st(); await wait(700); const s1 = await st();
+  await p.click(vp.mobile ? '.theme-m' : '.theme-d'); await wait(250); const sMid = await st(); await wait(700); const s1 = await st();
   check(s0.th === 'light' && s0.pressed === 'false' && s1.th === 'dark' && s1.pressed === 'true' && s1.ls === 'dark' && s1.label === 'Dark mode' && sMid.bg !== s0.bg && sMid.bg !== s1.bg,
     `${tag} sakelar tema: default terang, klik → gelap (aria-pressed true, localStorage), transisi bertahap (latar di 250 ms ${sMid.bg})`);
   await p.goto(BASE + '?intro=0', { waitUntil: 'domcontentloaded' });
   const early = await p.evaluate(() => ({ th: document.documentElement.dataset.theme, bg: getComputedStyle(document.querySelector('.hero')).backgroundColor }));
   await p.waitForNetworkIdle().catch(() => {}); await wait(500); const s2 = await st();
   check(early.th === 'dark' && early.bg === 'rgb(19, 10, 13)' && s2.pressed === 'true', `${tag} muat ulang: gelap sudah terpasang saat DOMContentLoaded (latar ${early.bg}), tanpa kedip terang`);
-  await p.click('.theme-btn'); await wait(700);
+  await p.click(vp.mobile ? '.theme-m' : '.theme-d'); await wait(700);
   // keyboard: Tab sampai tombol "+"
   let found = false;
   for (let i = 0; i < 30 && !found; i++) { await p.keyboard.press('Tab'); found = await p.evaluate(() => document.activeElement?.classList.contains('hot-lens')); }
