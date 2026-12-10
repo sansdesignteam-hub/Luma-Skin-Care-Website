@@ -223,13 +223,22 @@ export function runIntro(hero: Hero) {
   // Klip berikutnya diletakkan tepat di belakang klip aktif (.next, terlihat tetapi tertutup), lalu dinaikkan setelah frame
   // pertamanya tersaji. Video yang tidak terlihat sama sekali bisa tidak pernah memanggil requestVideoFrameCallback,
   // jadi ada cadangan: event playing + 120 ms, dan batas 600 ms (hanya bila sudah ada frame; tanpa frame = macet, lihat clipTick).
+  // Klip lama tetap terlihat di bawah (.prev) sampai klip baru menyajikan frame sesudah pertukaran. Tanpa ini Chrome kadang
+  // menampilkan satu frame tanpa video di sambungan (lapisan video baru belum terkomposit; screencast 390×844, 3–4 dari 12 run).
+  function retire(old: HTMLVideoElement, next: HTMLVideoElement) {
+    old.classList.remove('on'); old.classList.add('prev');
+    let done = false;
+    const fin = () => { if (done) return; done = true; old.classList.remove('prev'); old.pause(); };
+    if (typeof next.requestVideoFrameCallback === 'function') next.requestVideoFrameCallback(() => requestAnimationFrame(() => requestAnimationFrame(fin)));
+    setTimeout(fin, 300);
+  }
   function show(v: HTMLVideoElement, after?: () => void) {
     let swapped = false;
     pendingSince = performance.now();
     const swap = () => {
       if (swapped || finished) return; swapped = true; pendingSince = 0;
       v.classList.add('on'); v.classList.remove('next');
-      if (active && active !== v) { active.classList.remove('on'); active.pause(); }
+      if (active && active !== v) retire(active, v);
       active = v; lastT = -1; lastMove = performance.now(); after?.();
     };
     v.dataset.go = '1';
@@ -289,7 +298,7 @@ export function runIntro(hero: Hero) {
     if (active === loop && exit.classList.contains('next') && exit.readyState >= 2 && !exit.seeking) {
       exit.dataset.go = '1';
       exit.play()?.catch(() => skip());
-      exit.classList.replace('next', 'on'); loop.classList.remove('on'); loop.pause();
+      exit.classList.replace('next', 'on'); retire(loop, exit);
       active = exit; lastT = -1; lastMove = performance.now();
       onExit();
     } else show(exit, onExit);              // cadangan: klip Keluar belum siap di belakang loop

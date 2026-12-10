@@ -92,7 +92,10 @@ async function run(vpStr, n) {
     const sc = meta.width / w, cx = meta.width / 2, cy = meta.height / 2, r = Math.round(box * sc);
     const { data, info } = await img.extract({ left: Math.round(cx - r), top: Math.round(cy - r), width: 2 * r, height: 2 * r }).raw().toBuffer({ resolveWithObject: true });
     let lit = 0; for (let i = 0; i < data.length; i += info.channels) if (Math.abs(data[i] - BG[0]) + Math.abs(data[i + 1] - BG[1]) + Math.abs(data[i + 2] - BG[2]) > 60) lit++;
-    pix.push({ dt: Math.round(s.t - near), lit });
+    const seam = seamTimes.indexOf(near) + 1;
+    pix.push({ seam, dt: Math.round(s.t - near), lit });
+    // SAVE=<dir>: simpan frame screencast tanpa logo untuk diperiksa
+    if (lit < 30 && process.env.SAVE) await sharp(Buffer.from(s.data, 'base64')).toFile(`${process.env.SAVE}/kosong-${vpStr}-run${n}-sambungan${seam}-dt${Math.round(s.t - near)}.png`);
   }
   const emptyPix = pix.filter(x => x.lit < 30);
   const ok = !blanks.length && !emptyPix.length && seams.length >= 2 && !logs.length;

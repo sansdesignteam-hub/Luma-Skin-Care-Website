@@ -45,6 +45,8 @@ html.intro-on .intro.clips:not(.lift) .intro-logo { transform: translateY(100%);
 html.intro-on .intro.clips.rise.lift .intro-logo { animation: intro-layer-in 1.4s cubic-bezier(.215, .61, .355, 1) both; }
 @keyframes intro-layer-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
 .intro.clips .intro-media video.on { opacity: 1; z-index: 2; }
+/* klip sebelumnya, sesaat sesudah sambungan, sampai klip baru menyajikan frame (intro.ts retire) */
+.intro.clips .intro-media video.prev { opacity: 1; z-index: 0; }
 
 /* Empat sudut (acuan Duyu). Tiap baris naik dari maskernya sendiri (.m > .mi). */
 .intro-ui { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
