@@ -1,0 +1,14 @@
+LULUS  1440x900: warna pojok mengikuti produk (hue cleanser 11°, toner 32°, serum 333°, moisturizer 65°; merah muda hanya Serum)
+LULUS  1440x900: pergantian produk melebur dua kanvas bertahap (opacity antara 0.22, 0.50, 0.71, 0.84, 0.92)
+LULUS  1440x900: tombol "+" inti 29 px (dulu 22), halo 52 px (dulu 40), target 56 px
+LULUS  1440x900: menu, fokus keyboard pada tautan pertama menggeser 10 px, garis bawah 100%, tautan lain 0.45
+LULUS  1440x900: Tab memindahkan efek ke tautan kedua
+LULUS  1440x900: menu, hover menggeser 10 px dengan garis bawah, tautan lain 0.45
+LULUS  1440x900: console bersih
+LULUS  390x844: warna pojok mengikuti produk (hue cleanser 9°, toner 30°, serum 334°, moisturizer 58°; merah muda hanya Serum)
+LULUS  390x844: pergantian produk melebur dua kanvas bertahap (opacity antara 0.07, 0.36, 0.61, 0.78, 0.89)
+LULUS  390x844: tombol "+" inti 29 px (dulu 22), halo 52 px (dulu 40), target 56 px
+LULUS  390x844: menu, fokus keyboard pada tautan pertama menggeser 10 px, garis bawah 100%, tautan lain 0.45
+LULUS  390x844: Tab memindahkan efek ke tautan kedua
+LULUS  390x844: console bersih
+13/13 lulus

@@ -31,7 +31,9 @@ export interface Product {
   /** warna cahaya panggung terang (glow.ts) */
   glow: { deep: string; hot: string };
   /** warna cahaya panggung mode gelap (D-058, acuan Hero Malam F2 r2): latar Espresso hampir hitam, glow warna produk */
-  glowDark: { deep: string; hot: string };
+  glowDark: { deep: string; hot: string;
+    /** cahaya pojok kiri bawah (D-062): warna produk dan intinya yang hampir putih */
+    corner: { mid: string; core: string } };
 }
 
 type Entry = { px: number[]; base_centre_px: number[]; product_box_px: number[]; product_height_px: number; px_per_mm_at_axis: number };
@@ -69,7 +71,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     hot: { desk: [871, 620], mob: [222, 600] },
     render: fromManifest('cleanser'), thumb: thumb('cleanser'),
     glow: { deep: '#F0C4B6', hot: '#FFFFFF' },
-    glowDark: { deep: '#9A5446', hot: '#5A2E26' },
+    glowDark: { deep: '#9A5446', hot: '#5A2E26', corner: { mid: '#CC7F6E', core: '#FAE7E1' } },
   },
   toner: {
     id: 'toner', n: '02', step: 'Prep', name: 'Hydrating Essence Toner', short: 'Toner', size: '150 mL', formula: 'Essence',
@@ -81,7 +83,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     hot: { desk: [812, 620], mob: [223, 600] },
     render: fromManifest('toner'), thumb: thumb('toner'),
     glow: { deep: '#F0D2A6', hot: '#FFFFFF' },
-    glowDark: { deep: '#93622F', hot: '#56391C' },
+    glowDark: { deep: '#93622F', hot: '#56391C', corner: { mid: '#C79253', core: '#FAEDD8' } },
   },
   serum: {
     id: 'serum', n: '03', step: 'Treat', name: 'Brightening Serum', short: 'Serum', size: '30 mL', formula: 'Serum',
@@ -92,7 +94,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     hot: { desk: [865, 640], mob: [215, 600] },
     render: fromManifest('serum'), thumb: thumb('serum'),
     glow: { deep: '#E6C3D2', hot: '#FFFFFF' },
-    glowDark: { deep: '#8E4E69', hot: '#5A2F42' },
+    glowDark: { deep: '#8E4E69', hot: '#5A2F42', corner: { mid: '#C888A6', core: '#F8E9F0' } },
   },
   moisturizer: {
     id: 'moisturizer', n: '04', step: 'Moisturize', name: 'Barrier Repair Moisturizer', short: 'Moisturizer', size: '50 mL', formula: 'Cream',
@@ -104,6 +106,6 @@ export const PRODUCTS: Record<ProductId, Product> = {
     hot: { desk: [975, 660], mob: [180, 548] },
     render: fromManifest('moisturizer'), thumb: thumb('moisturizer'),
     glow: { deep: '#DCDDBE', hot: '#FFFFFF' },
-    glowDark: { deep: '#666A40', hot: '#3C3E27' },
+    glowDark: { deep: '#666A40', hot: '#3C3E27', corner: { mid: '#969A6A', core: '#EFF0DD' } },
   },
 };
