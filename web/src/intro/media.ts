@@ -52,9 +52,9 @@ export const CLIPS: IntroClips | null = {
     exit: clip('exit-desktop', .8, 134, 263),
     width: 1920, height: 1080,
   },
-  portrait: { // 9:16, logo 40 % lebar frame
-    enter: clip('enter-mobile', 1.5, 196, 152),
-    loop: clip('loop-mobile', 3, 514, 472),
+  portrait: { // 9:16, logo 40 % lebar frame; Masuk, Putar, Keluar AV1 dan Masuk, Putar H.264 dari 3d@9d8f2fd (banding diperbaiki)
+    enter: clip('enter-mobile', 1.5, 197, 329),
+    loop: clip('loop-mobile', 3, 506, 412),
     exit: clip('exit-mobile', .8, 87, 224),
     width: 1080, height: 1920,
   },
