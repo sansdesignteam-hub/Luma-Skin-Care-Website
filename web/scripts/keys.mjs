@@ -16,20 +16,27 @@ async function page(w = 1440, h = 900, opts = {}) {
   return p;
 }
 
-{ // 1. Intro: Tab pertama ke "Skip intro", Enter melewati, fokus pindah ke main
+{ // 1. Intro tanpa tombol (D-049): tidak ada elemen yang bisa difokus selama Intro; Tab tidak masuk ke halaman di bawahnya
   const p = await page(); await p.goto(BASE + '?intro=1', { waitUntil: 'domcontentloaded' }); await wait(400);
-  await p.keyboard.press('Tab'); const f = await desc(p);
-  check('Intro: Tab pertama ke tombol Skip intro', /intro-skip/.test(f), f);
-  await p.screenshot({ path: `${OUT}/fokus-skip-intro-1440x900.png` });
-  const t0 = Date.now(); await p.keyboard.press('Enter'); await p.waitForFunction(() => !document.documentElement.classList.contains('intro-on'), { timeout: 3000 }).catch(() => {});
+  const foc = await p.evaluate(() => document.querySelectorAll('#intro :is(a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"]), video[controls])').length);
+  check('Intro: tidak ada elemen yang bisa difokus di dalam Intro', foc === 0, `${foc} elemen`);
+  const seen = [];
+  for (let i = 0; i < 3; i++) { await p.keyboard.press('Tab'); seen.push(await p.evaluate(() => { const a = document.activeElement; return !a || a === document.body ? 'body' : (document.getElementById('intro')?.contains(a) ? 'intro' : a.tagName.toLowerCase() + '.' + a.className); })); }
+  check('Intro: Tab tidak memfokus elemen apa pun (halaman di bawah inert)', seen.every(x => x === 'body'), seen.join(' → '));
+  await p.screenshot({ path: `${OUT}/intro-tab-1440x900.png` });
+  const t0 = Date.now(); await p.keyboard.press('Escape'); await p.waitForFunction(() => !document.documentElement.classList.contains('intro-on'), { timeout: 3000 }).catch(() => {});
   const gone = await p.evaluate(() => !document.documentElement.classList.contains('intro-on'));
-  check('Intro: Enter pada Skip intro menutup Intro', gone, `${Date.now() - t0} ms`);
-  check('Intro: fokus pindah ke konten utama', /main/.test(await desc(p)), await desc(p));
+  check('Intro: Esc menutup Intro', gone, `${Date.now() - t0} ms`);
+  await wait(400); await p.keyboard.press('Tab'); const f = await desc(p);
+  check('Intro: setelah Esc, Tab pertama ke logo navbar', /a\.logo/.test(f), f);
 }
-{ // 2. Esc melewati Intro
-  const p = await page(); await p.goto(BASE + '?intro=1', { waitUntil: 'domcontentloaded' }); await wait(500);
-  await p.keyboard.press('Escape'); await wait(500);
-  check('Intro: Esc melewati Intro', await p.evaluate(() => !document.documentElement.classList.contains('intro-on')));
+{ // 2. Intro selesai sendiri tanpa interaksi: halaman bisa dipakai dengan keyboard
+  const p = await page(390, 844); await p.goto(BASE + '?intro=1', { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => !document.getElementById('intro'), { timeout: 15000 }).catch(() => {});
+  const st = await p.evaluate(() => ({ gone: !document.getElementById('intro'), inert: [...document.querySelectorAll('#app > *, #main > *')].some(e => e.inert) }));
+  check('Intro: selesai sendiri, tidak ada sisa inert', st.gone && !st.inert, JSON.stringify(st));
+  await p.keyboard.press('Tab'); const f = await desc(p);
+  check('Intro: setelah selesai, Tab pertama ke logo navbar (390x844)', /a\.logo/.test(f), f);
 }
 { // 3. Urutan Tab dan dok produk
   const p = await page(); await p.goto(BASE + '?intro=0', { waitUntil: 'networkidle0' }); await wait(500);

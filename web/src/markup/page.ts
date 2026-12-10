@@ -67,7 +67,6 @@ function intro() {
     + `<div class="c tr">${mi('0%', ' pct')}</div>`
     + `<p class="c bl">${lines(CORNERS.left)}</p><p class="c br">${lines(CORNERS.right)}</p>`
     + `</div>`
-    + `<button class="intro-skip" type="button">Skip intro</button>`
     + `</div>`;
 }
 
