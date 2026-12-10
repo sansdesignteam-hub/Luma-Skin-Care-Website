@@ -48,5 +48,16 @@ html[data-theme=dark] .theme-btn .sun { display: block; }
 .menu-close:hover { background: var(--wash-2); }
 .menu-card nav { display: grid; gap: 6px; }
 .menu-card nav a { font: 400 36px/1.15 var(--serif); text-transform: uppercase; letter-spacing: -.01em; padding: 4px 0; }
+/* Hover dan fokus keyboard (D-062): teks bergeser sedikit dengan garis bawah tumbuh, tautan lain meredup. Efek di <span>,
+   karena <a> dianimasikan GSAP saat panel dibuka (nav.ts). */
+.menu-card nav a span { display: inline-block; padding-bottom: 2px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: transform .45s var(--ease-out), opacity .3s ease, background-size .45s var(--ease-out); }
+.menu-card nav a:focus-visible span { transform: translateX(10px); background-size: 100% 1px; }
+.menu-card nav:has(a:focus-visible) a:not(:focus-visible) span { opacity: .45; }
+@media (hover: hover) {
+  .menu-card nav a:hover span { transform: translateX(10px); background-size: 100% 1px; }
+  .menu-card nav:has(a:hover) a:not(:hover, :focus-visible) span { opacity: .45; }
+}
+@media (prefers-reduced-motion: reduce) { .menu-card nav a span { transition: none; transform: none !important; } }
 /* D-061: CTA menu = CTA kaca Hero (hero.css .gcta) */
 .menu-cta { justify-self: start; }
