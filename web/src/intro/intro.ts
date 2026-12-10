@@ -43,7 +43,10 @@ export function runIntro(hero: Hero) {
   // ---- klip video (bila CLIPS diisi) ----
   const vids = Object.fromEntries([...media.querySelectorAll<HTMLVideoElement>('video')].map(v => [v.dataset.c, v])) as Record<'enter' | 'loop' | 'exit', HTMLVideoElement | undefined>;
   const clipSet: ClipSet | null = CLIPS ? (media.dataset.k === 'portrait' && CLIPS.portrait ? CLIPS.portrait : CLIPS.landscape) : null;
-  const useClips = !!(clipSet && vids.enter && vids.loop && vids.exit);
+  // Klip putar (loop) cukup untuk memakai jalur klip; klip masuk dan keluar boleh menyusul (lihat media.ts).
+  const useClips = !!(clipSet && vids.loop);
+  const hasEnter = useClips && !!(clipSet!.enter && vids.enter), hasExit = useClips && !!(clipSet!.exit && vids.exit);
+  const clipNames = (['enter', 'loop', 'exit'] as const).filter(c => c === 'loop' ? useClips : c === 'enter' ? hasEnter : hasExit);
 
   // ---- progres muat yang jujur: bobot ≈ ukuran berkas (KB) ----
   const decodeImg = (img: HTMLImageElement) => (img.complete && img.naturalWidth ? Promise.resolve() : img.decode()).catch(() => {});
@@ -52,7 +55,7 @@ export function runIntro(hero: Hero) {
     v.addEventListener('canplaythrough', () => r(), { once: true });
   });
   const clipKb = (c: 'enter' | 'loop' | 'exit') => {
-    const v = vids[c]!, s = clipSet![c].sources;
+    const v = vids[c]!, s = clipSet![c]!.sources;
     return (s.find(x => v.currentSrc.endsWith(x.src)) ?? s[0]).kb;
   };
   const fonts = document.fonts;
@@ -63,7 +66,7 @@ export function runIntro(hero: Hero) {
     [60, decodeImg(heroImg)],
     [12, hero.glowReady],
     ...(useClips
-      ? (['enter', 'loop', 'exit'] as const).map(c => [clipKb(c), canPlay(vids[c]!)] as [number, Promise<unknown>])
+      ? clipNames.map(c => [clipKb(c), canPlay(vids[c]!)] as [number, Promise<unknown>])
       : [[10, Promise.all([...intro.querySelectorAll<HTMLImageElement>('img')].map(decodeImg))] as [number, Promise<unknown>]]),
   ];
   const total = tasks.reduce((s, [w]) => s + w, 0);
@@ -150,6 +153,7 @@ export function runIntro(hero: Hero) {
     else setTimeout(settle, Math.max(0, (T.logoIn + .25) * 1000 - t0));
   }
   function settle() {
+    if (finished) return;
     mark('logoIn');
     logoSettled = true;
     // Hemat TBT: GSAP membaca getComputedStyle saat pertama menyentuh elemen. Lakukan di waktu luang selama loading,
@@ -187,8 +191,11 @@ export function runIntro(hero: Hero) {
     const tl = gsap.timeline({ onComplete: () => { setTimeout(finish, 0); } }); // tugas baru: tidak menumpuk dengan clearProps Hero di frame terakhir
     tweens.push(tl);
     let logoOut = T.logoOut;
-    if (useClips) logoOut = clipSet!.exit.duration;
-    else {
+    if (hasExit) logoOut = clipSet!.exit!.duration;
+    else if (useClips) {
+      // belum ada klip keluar: seluruh lapisan video naik keluar layar, loop tetap berputar cepat
+      tl.to(logo, { yPercent: -100, duration: logoOut, ease: 'power3.in' }, 0);
+    } else {
       sway?.kill(); gsap.killTweensOf(logo);
       tl.to(logo, { y: offAbove(), duration: logoOut, ease: 'power3.in' }, 0)
         .to(media, { rotationY: '+=140', duration: logoOut, ease: 'power2.in' }, 0);
@@ -237,21 +244,38 @@ export function runIntro(hero: Hero) {
     setTimeout(swap, 600);
   }
   function clipEnter() {
-    const { enter, loop, exit } = vids as Record<'enter' | 'loop' | 'exit', HTMLVideoElement>;
+    const { enter, loop, exit } = vids;
     // iOS Safari tidak memuat video yang belum diputar walau preload=auto: putar sebentar lalu jeda supaya datanya mulai diunduh
-    [loop, exit].forEach(v => { v.play()?.then(() => { if (!v.dataset.go) { v.pause(); v.currentTime = 0; } }).catch(() => {}); });
+    [hasEnter ? loop : undefined, hasExit ? exit : undefined].forEach(v => {
+      v?.play()?.then(() => { if (!v.dataset.go) { v.pause(); v.currentTime = 0; } }).catch(() => {});
+    });
+    gsap.ticker.add(clipTick);
+    if (!hasEnter || !enter) {
+      // tanpa klip masuk: loop sudah berputar sejak HTML diurai, lapisan video naik dari bawah lewat animasi CSS (.rise)
+      loop!.classList.add('on'); active = loop;
+      if (loop!.paused) loop!.play()?.catch(() => skip());
+      const anims = typeof logo.getAnimations === 'function' ? logo.getAnimations() : [];
+      const settled = () => { handOver([logo], { yPercent: 0 }); settle(); };
+      if (anims.length) Promise.all(anims.map(a => a.finished)).then(settled, settled);
+      else setTimeout(settled, Math.max(0, (T.logoIn + .1) * 1000 - t0));
+      return;
+    }
     enter.classList.add('on'); active = enter;
     if (enter.paused) enter.play()?.catch(() => skip());
     // klip masuk sudah berputar sejak HTML diurai; bila main thread sibuk, ia bisa selesai sebelum listener ini terpasang
     let toLoop = false;
-    const next = () => { if (!toLoop) { toLoop = true; show(loop, settle); } };
+    const next = () => { if (!toLoop) { toLoop = true; show(loop!, settle); } };
     if (enter.ended) next(); else enter.addEventListener('ended', next, { once: true });
     enterDone = next;
-    gsap.ticker.add(clipTick);
   }
   function clipExit(then: () => void) {
-    onExit = then; wantExit = true;
-    if (!CLIPS!.exitFromFront) startExit();
+    onExit = then;
+    const loop = vids.loop!;
+    // setelah 100 %: loop dipercepat; klip keluar dimulai dari pose depan dengan kecepatan putar yang sama
+    loop.playbackRate = CLIPS!.loopRush ?? 3;
+    if (!hasExit) { then(); return; }      // sementara: lapisan video naik keluar layar sambil loop berputar cepat
+    wantExit = true;
+    if (!CLIPS!.exitFromFront || active !== loop) startExit();
   }
   function startExit() {
     if (exiting) return; exiting = true;

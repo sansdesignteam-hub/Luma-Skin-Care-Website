@@ -84,16 +84,22 @@ Angka per produk ada di `src/hero/products.ts` (`desk`, `mob`).
 - thumbnail dok: tinggi tampak (mm) = `product_height_px ÷ px_per_mm_at_axis`, dikali satu skala bersama (`THUMB_PX_PER_MM`) supaya keempatnya berskala fisik sama.
 Render baru dengan nama berkas yang sama cukup dipasang dengan `npm run assets`, lalu `npm run build`.
 
-**Klip logo Intro (3D Designer, BRIEF-3d-d046): belum datang.** Sampai klip datang, `CLIPS = null` dan Intro memakai still logo kaca bahan A (D-041, `public/img/intro/glass-espresso-*`) yang digerakkan transform: naik dari bawah sambil berputar pada sumbu Y, bergoyang pelan, lalu naik keluar.
-Memasang klip:
-1. `LUMA_INTRO_CLIPS=<folder klip> npm run assets` menyalin semua `.mp4` dan `.avif` di folder itu ke `public/video/`.
-2. Isi `CLIPS` di `src/intro/media.ts`: untuk `landscape` (1920×1080) dan `portrait` (1080×1920), tiap klip `enter`, `loop`, `exit` dengan sumber (AV1 dulu, lalu H.264; `kb` = ukuran berkas untuk bobot progres), poster, dan `duration`. Bila klip keluar hanya bisa mulai dari pose depan, set `exitFromFront: true`.
-3. `npm run build`. Tidak ada kode lain yang perlu diubah: skrip sebaris (`page.ts`) membuat tiga `<video>` hanya bila Intro aktif, `intro.ts` menyambungnya (masuk → loop berulang selama loading → keluar). Klip berikutnya baru ditampilkan setelah frame pertamanya tersaji (`requestVideoFrameCallback`), jadi sambungan tidak berkedip.
-4. Klip masuk tidak mulai dalam 1,6 dtk, klip macet 1,2 dtk, atau gagal dimuat: Intro dilewati dan Hero langsung tampil.
+**Klip logo Intro (3D Designer, BRIEF-3d-d046).** Terpasang: klip Putar (loop) 16:9 dari 3d@97b8be6 (`public/video/loop-desktop-*`, 3,0 dtk, 30 fps, pose depan di frame 0). Klip Masuk, Keluar, dan Putar 9:16 menyusul. Sementara itu:
+- tanpa klip Masuk, seluruh lapisan video (latar #3D272B) naik dari bawah layar lewat animasi CSS (`.intro.clips.rise`) sambil loop berputar;
+- tanpa klip Keluar, setelah 100 % loop dipercepat (`loopRush`, 3×) dan lapisan video naik keluar layar (`TIMING.logoOut`);
+- tanpa klip 9:16, layar potret memakai klip 16:9 dengan `object-fit: cover` (logo tetap di tengah, tampil lebih besar).
+
+Bila `CLIPS = null`, Intro memakai still logo kaca bahan A (D-041, `public/img/intro/glass-espresso-*`) yang digerakkan transform.
+
+Memasang atau mengganti klip:
+1. `npm run assets` menyalin semua `.mp4` dan `.avif` dari `<worktree 3d>/design/3d/intro/clips/` (atau `LUMA_INTRO_CLIPS=<folder>`) ke `public/video/`. Ambil dari commit 3D, bukan berkas yang belum di-commit.
+2. Di `src/intro/media.ts` isi `CLIPS`: per orientasi `loop` (wajib), `enter` dan `exit` (opsional), lewat `clip(nama, durasi, kbAv1, kbH264)`; `kb` = ukuran berkas untuk bobot progres. `exitFromFront: true`: klip Keluar mulai dari pose depan, jadi `intro.ts` mempercepat loop dengan `loopRush` sampai frame 0 lalu menyambung ke Keluar.
+3. `npm run build`. Skrip sebaris (`page.ts`) membuat `<video>` hanya untuk klip yang ada dan hanya bila Intro aktif; `intro.ts` menyambungnya (masuk → loop selama loading → keluar). Klip berikutnya baru ditampilkan setelah frame pertamanya tersaji (`requestVideoFrameCallback`), jadi sambungan tidak berkedip.
+4. Klip pertama tidak mulai dalam 1,6 dtk, klip macet 1,2 dtk, atau gagal dimuat: Intro dilewati dan Hero langsung tampil.
 
 ## Aset dan sumber
 
 - Font: Marcellus, Instrument Serif italic, Inter (SIL OFL), dari `design/f2/assets/fonts`, di-subset Latin dasar + Latin-1 + tanda baca.
 - Render Hero dan thumbnail dok keempat produk: render final 3D Designer (D-045, 3d@830b190, kamera rendah elevasi −14°).
-- Logo kaca Intro: sementara still bahan A dari `3d/reports/d036/stills/` (D-041); klip D-046 menyusul. Video D-045 tidak dipakai lagi dan dihapus dari `public/` (tetap ada di riwayat git).
+- Logo kaca Intro: klip Putar 16:9 dari 3d@97b8be6 (D-046); cadangan bila `CLIPS = null`: still bahan A dari `3d/reports/d036/stills/` (D-041). Video D-045 tidak dipakai lagi dan dihapus dari `public/` (tetap ada di riwayat git).
 - Gambar dikelola Git LFS (`.gitattributes`); aktifkan LFS di pengaturan project hosting saat deploy.

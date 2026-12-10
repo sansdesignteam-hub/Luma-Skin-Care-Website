@@ -14,7 +14,7 @@ for mode in aktif:1 dilewati:0; do
     done
     jq -s '[.[] | {p: (.categories.performance.score*100), a: (.categories.accessibility.score*100), b: (.categories["best-practices"].score*100),
         lcp: .audits["largest-contentful-paint"].numericValue, tbt: .audits["total-blocking-time"].numericValue, cls: .audits["cumulative-layout-shift"].numericValue,
-        el: (.audits["largest-contentful-paint-element"].details.items[0].items[0].node.snippet // "-" | .[0:70])}]
+        el: ([.audits["lcp-breakdown-insight"].details.items[]? | select(.type=="node") | .snippet][0] // "-" | capture("(?<u>/img/[^\" ]+)").u? // .[0:60])}]
         | sort_by(.p) | {runs: [.[].p], tbts: [.[].tbt|round], median: .[(length/2|floor)]}' "$OUT"/raw/$name-$ff-*.json \
       | jq -r --arg n "$name" --arg ff "$ff" '"Intro \($n), \($ff): runs \(.runs) · median Perf \(.median.p) · A11y \(.median.a) · BP \(.median.b) · LCP \(.median.lcp/1000*100|round/100) s · TBT \(.median.tbt|round) ms (run: \(.tbts)) · CLS \(.median.cls*1000|round/1000) · elemen LCP \(.median.el)"'
   done

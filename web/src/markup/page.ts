@@ -57,7 +57,8 @@ function intro() {
     const sz = 'calc(min(30svh, 56vw) * 1.106)'; // lebar gambar = tinggi logomark ÷ 0,838 × 1520/1640
     media = `<picture><source type="image/avif" data-srcset="${set('avif')}" sizes="${sz}"><img data-srcset="${set('webp')}" sizes="${sz}" width="${I.w}" height="${I.h}" alt=""></picture>`;
   }
-  return `<div class="intro${CLIPS ? ' clips' : ''}" id="intro">`
+  // .rise: belum ada klip masuk, jadi lapisan video naik dari bawah lewat animasi CSS
+  return `<div class="intro${CLIPS ? ' clips' + (CLIPS.landscape.enter ? '' : ' rise') : ''}" id="intro">`
     + half('l') + half('r')
     + `<span class="intro-line" aria-hidden="true"></span>`
     + `<div class="intro-logo" aria-hidden="true"><div class="intro-media">${media}</div></div>`
@@ -77,12 +78,14 @@ function introScript() {
   const failsafe = `setTimeout(function(){if(!window.__introRun){document.documentElement.classList.remove('intro-on');I(false)}},12000);`;
   if (!CLIPS) return failsafe + `document.querySelectorAll('#intro [data-srcset]').forEach(function(e){e.srcset=e.dataset.srcset});`;
   const sets = { landscape: CLIPS.landscape, portrait: CLIPS.portrait ?? CLIPS.landscape };
-  const slim = Object.fromEntries(Object.entries(sets).map(([k, v]) => [k, (['enter', 'loop', 'exit'] as const).map(c => ({ c, s: v[c].sources.map(({ src, type }) => ({ src, type })), p: v[c].poster || '' }))]));
+  // hanya klip yang ada; tanpa klip masuk, loop yang berputar sejak HTML diurai
+  const slim = Object.fromEntries(Object.entries(sets).map(([k, v]) => [k, (['enter', 'loop', 'exit'] as const).filter(c => v[c]).map(c => ({
+    c, s: v[c]!.sources.map(({ src, type }) => ({ src, type })), p: v[c]!.poster || '', a: c === 'enter' || (c === 'loop' && !v.enter) }))]));
   return failsafe
     + `var V=${JSON.stringify(slim)},k=matchMedia('(orientation: portrait)').matches?'portrait':'landscape',M=document.querySelector('#intro .intro-media');`
     + `M.dataset.k=k;V[k].forEach(function(C){var v=document.createElement('video');`
-    + `v.muted=v.playsInline=true;v.autoplay=C.c==='enter';v.loop=C.c==='loop';v.preload='auto';if(C.p)v.poster=C.p;`
-    + `v.setAttribute('muted','');v.setAttribute('playsinline','');v.dataset.c=C.c;`
+    + `v.muted=v.playsInline=true;v.autoplay=C.a;v.loop=C.c==='loop';v.preload='auto';if(C.p)v.poster=C.p;`
+    + `v.setAttribute('muted','');v.setAttribute('playsinline','');v.dataset.c=C.c;if(C.a){v.className='on';v.dataset.go='1'}`
     + `C.s.forEach(function(x){var e=document.createElement('source');e.src=x.src;e.type=x.type;v.appendChild(e)});`
     + `v.lastChild.addEventListener('error',function(){v.dataset.fail='1'});M.appendChild(v)});`;
 }

@@ -10,15 +10,18 @@
 export interface ClipSrc { src: string; type: string; kb: number }
 export interface Clip { sources: ClipSrc[]; poster?: string; duration: number }
 export interface ClipSet {
-  enter: Clip;   // logo naik dari bawah frame ke tengah sambil berputar, berhenti di tengah
-  loop: Clip;    // berputar pelan di tengah, frame akhir menyambung ke frame pertama
-  exit: Clip;    // naik cepat keluar dari atas frame, berakhir di latar polos
+  enter?: Clip;  // logo naik dari bawah frame ke tengah sambil berputar, berhenti di pose depan.
+                 // Tanpa klip ini: loop langsung berputar dan seluruh lapisan video naik dari bawah layar (animasi CSS).
+  loop: Clip;    // berputar di tengah, frame akhir menyambung ke frame pertama (pose depan di frame 0)
+  exit?: Clip;   // dari pose depan naik cepat keluar dari atas frame, berakhir di latar polos.
+                 // Tanpa klip ini: seluruh lapisan video naik keluar layar (transform, TIMING.logoOut).
   width: number; height: number;
 }
 export interface IntroClips {
   landscape: ClipSet;
   portrait?: ClipSet;        // 9:16; tanpa ini layar potret memakai landscape (object-fit: cover)
-  exitFromFront?: boolean;   // true: klip keluar hanya mulai dari pose depan, jadi intro.ts menunggu loop kembali ke frame 0
+  exitFromFront?: boolean;   // true: klip keluar mulai dari pose depan, jadi intro.ts menunggu loop mencapai akhir putarannya
+  loopRush?: number;         // playbackRate loop sambil menunggu pose depan setelah 100 % (default 3)
 }
 
 // Contoh isi (nama berkas menyusul dari 3D Designer):
@@ -32,7 +35,21 @@ export interface IntroClips {
 //   },
 //   portrait: { ... 1080×1920 ... },
 // };
-export const CLIPS: IntroClips | null = null;
+// Klip dari 3D Designer (3d@97b8be6, design/3d/intro/clips/, data di clips.json). Latar AV1 tepat #3D272B; H.264 bisa meleset
+// satu tingkat, jadi video menutup seluruh layar. Masuk dan Keluar menyusul; klip HP akan dirender ulang dengan logo lebih besar
+// (cukup ganti berkas dan angka kb di sini).
+const av1 = 'video/mp4; codecs="av01.0.08M.10"', h264 = 'video/mp4; codecs="avc1.640033"';
+const clip = (name: string, duration: number, kbAv1: number, kbH264: number): Clip => ({
+  sources: [{ src: `/video/${name}-av1.mp4`, type: av1, kb: kbAv1 }, { src: `/video/${name}-h264.mp4`, type: h264, kb: kbH264 }],
+  poster: `/video/${name}-poster.avif`, duration,
+});
+export const CLIPS: IntroClips | null = {
+  landscape: { loop: clip('loop-desktop', 3, 315, 734), width: 1920, height: 1080 },
+  // 9:16 menyusul (logo 40 % lebar frame). Sampai tiba, layar potret memakai klip 16:9 (object-fit: cover, logo tetap di tengah).
+  // portrait: { loop: clip('loop-mobile', 3, KB_AV1, KB_H264), width: 1080, height: 1920 },
+  exitFromFront: true,   // Masuk berakhir dan Keluar mulai di pose depan (frame 0 loop)
+  loopRush: 3,           // setelah 100 %: loop dipercepat 3× sampai pose depan (12 → 36°/dtk); awal klip Keluar berputar 36°/dtk
+};
 
 /** Pengganti sementara: still logo kaca bahan A (D-041) di atas Espresso, dari prepare-assets.mjs (assets.json → intro). */
 export const STILL = {

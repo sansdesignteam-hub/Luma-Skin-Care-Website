@@ -37,7 +37,7 @@ if (existsSync(path.join(HERO_DIR, 'manifest.json'))) {
 
 // Klip logo Intro D-046 (masuk, putar, keluar; BRIEF-3d-d046): bila folder klip ada, semua .mp4 dan .avif di dalamnya disalin apa adanya
 // ke public/video/. Path dan durasinya lalu diisi di CLIPS (src/intro/media.ts). Video D-045 tidak dipakai lagi (D-046).
-const CLIP_DIR = process.env.LUMA_INTRO_CLIPS || path.join(LUMA3D, 'design/3d/intro/d046');
+const CLIP_DIR = process.env.LUMA_INTRO_CLIPS || path.join(LUMA3D, 'design/3d/intro/clips');
 if (existsSync(CLIP_DIR)) {
   await mkdir(path.join(ROOT, 'public/video'), { recursive: true });
   for (const f of (await readdir(CLIP_DIR)).filter(f => /\.(mp4|avif)$/.test(f))) await copyFile(path.join(CLIP_DIR, f), path.join(ROOT, 'public/video', f));
