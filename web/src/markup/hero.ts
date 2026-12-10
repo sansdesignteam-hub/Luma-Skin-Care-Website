@@ -6,7 +6,6 @@ export const ICON = {
   arrow: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>',
   next: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
   prev: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4"/></svg>',
-  menu: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 5.5h12M2 10.5h12"/></svg>',
   close: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>',
 };
 
@@ -39,7 +38,10 @@ export function productPicture(p: Product, priority: boolean) {
 /** Judul: teks utuh untuk pembaca layar, baris visual desktop (kiri | kanan) dan mobile disembunyikan dari pembaca layar. */
 export function headline(p: Product) {
   const d = p.desk;
-  const desk = d.rows.map((r, i) => `<span class="row" style="--g:${d.gaps[i]}"><span class="cell l"><span class="w">${esc(r[0])}</span></span><span></span><span class="cell r"><span class="w">${esc(r[1])}</span></span></span>`).join('');
+  // celah 0 (D-053): satu sel berisi frasa dengan spasi kata biasa; tiap kata tetap .w sendiri untuk gerak masuk/keluar
+  const desk = d.rows.map((r, i) => d.gaps[i]
+    ? `<span class="row" style="--g:${d.gaps[i]}"><span class="cell l"><span class="w">${esc(r[0])}</span></span><span></span><span class="cell r"><span class="w">${esc(r[1])}</span></span></span>`
+    : `<span class="row one"><span class="cell"><span class="w">${esc(r[0])}</span> <span class="w">${esc(r[1])}</span></span></span>`).join('');
   const mob = p.mob.rows.map(w => `<span class="cell"><span class="w">${esc(w)}</span></span>`).join('');
   return `<h1 class="h1" id="hero-title" data-p="${p.id}" style="--fs:${d.fs};--top:${d.top};--cx:${d.cx};--mfs:${p.mob.fs}">`
     + `<span class="sr">${esc(p.headline)}</span>`

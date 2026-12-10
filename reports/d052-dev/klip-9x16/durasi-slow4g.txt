@@ -1,0 +1,2 @@
+390x844 slow4g  JS mulai (dari navigasi)=1.97 s  loading (0→p100)=3.57 s  aset termuat=3.25 s  keluar+wordmark (leave→line)=2.78 s  garis (line→open)=0.55 s  membuka (open→done)=1.50 s  total sejak JS=8.61 s  total sejak navigasi=10.58 s  LCP=IMG serum-443.avif 1988 ms  console=bersih
+375x667 slow4g  JS mulai (dari navigasi)=1.94 s  loading (0→p100)=3.64 s  aset termuat=3.32 s  keluar+wordmark (leave→line)=2.70 s  garis (line→open)=0.55 s  membuka (open→done)=1.50 s  total sejak JS=8.60 s  total sejak navigasi=10.54 s  LCP=IMG serum-443.avif 1968 ms  console=bersih

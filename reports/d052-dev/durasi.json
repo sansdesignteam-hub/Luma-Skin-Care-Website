@@ -1,0 +1,122 @@
+[
+  {
+    "vp": "1440x900",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 95,
+      "clipStart": 86,
+      "loaded": 209,
+      "logoIn": 1603,
+      "p100": 2202,
+      "leave": 2419,
+      "rush": 2419,
+      "clipExit": 3151,
+      "word": 3636,
+      "line": 4735,
+      "open": 5284,
+      "done": 6850
+    },
+    "lcp": {
+      "t": 108,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  },
+  {
+    "vp": "1280x800",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 87,
+      "clipStart": 69,
+      "loaded": 198,
+      "logoIn": 1582,
+      "p100": 2216,
+      "leave": 2416,
+      "rush": 2416,
+      "clipExit": 3116,
+      "word": 3597,
+      "line": 4697,
+      "open": 5249,
+      "done": 6801
+    },
+    "lcp": {
+      "t": 116,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  },
+  {
+    "vp": "768x1024",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 76,
+      "clipStart": 60,
+      "loaded": 248,
+      "logoIn": 1596,
+      "p100": 2345,
+      "leave": 2545,
+      "rush": 2546,
+      "clipExit": 3245,
+      "word": 3729,
+      "line": 4829,
+      "open": 5379,
+      "done": 6880
+    },
+    "lcp": {
+      "t": 100,
+      "el": "IMG",
+      "url": "serum-739.avif"
+    },
+    "logs": []
+  },
+  {
+    "vp": "390x844",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 98,
+      "clipStart": 109,
+      "loaded": 253,
+      "logoIn": 1644,
+      "p100": 2211,
+      "leave": 2412,
+      "rush": 2412,
+      "clipExit": 3178,
+      "word": 3661,
+      "line": 4761,
+      "open": 5311,
+      "done": 6929
+    },
+    "lcp": {
+      "t": 108,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  },
+  {
+    "vp": "375x667",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 45,
+      "clipStart": 53,
+      "loaded": 194,
+      "logoIn": 1589,
+      "p100": 2255,
+      "leave": 2455,
+      "rush": 2455,
+      "clipExit": 3153,
+      "word": 3638,
+      "line": 4738,
+      "open": 5289,
+      "done": 6791
+    },
+    "lcp": {
+      "t": 88,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  }
+]

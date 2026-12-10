@@ -1,0 +1,101 @@
+1440x900 run 1: LULUS  display frame dicatat=280  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:86 loop:87 loop:89 loop:89 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.14  (rush→Keluar 730 ms)
+   screencast di ±250 ms sambungan: 38 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 3598)
+1440x900 run 2: LULUS  display frame dicatat=277  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:85 loop:86 loop:89 loop:89 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.19  (rush→Keluar 733 ms)
+   screencast di ±250 ms sambungan: 38 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 3598)
+1440x900 run 3: LULUS  display frame dicatat=274  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:84 loop:84 loop:85 loop:85 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.11  (rush→Keluar 716 ms)
+   screencast di ±250 ms sambungan: 39 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 3598)
+1440x900 run 4: LULUS  display frame dicatat=280  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:86 loop:87 loop:89 loop:89 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.13  (rush→Keluar 740 ms)
+   screencast di ±250 ms sambungan: 37 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 3598)
+1280x800 run 1: LULUS  display frame dicatat=271  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:82 loop:84 loop:84 loop:87 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.13  (rush→Keluar 716 ms)
+   screencast di ±250 ms sambungan: 39 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 3460)
+1280x800 run 2: LULUS  display frame dicatat=274  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:82 loop:85 loop:85 loop:88 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.19  (rush→Keluar 717 ms)
+   screencast di ±250 ms sambungan: 39 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 3460)
+1280x800 run 3: LULUS  display frame dicatat=273  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:85 loop:86 loop:86 loop:89 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 2.90  (rush→Keluar 765 ms)
+   screencast di ±250 ms sambungan: 38 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 3460)
+1280x800 run 4: LULUS  display frame dicatat=280  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:86 loop:87 loop:87 loop:87 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.11  (rush→Keluar 733 ms)
+   screencast di ±250 ms sambungan: 38 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 3460)
+768x1024 run 1: LULUS  display frame dicatat=279  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:81 loop:84 loop:84 loop:88 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.20  (rush→Keluar 683 ms)
+   screencast di ±250 ms sambungan: 38 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 3188)
+768x1024 run 2: LULUS  display frame dicatat=279  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:83 loop:86 loop:86 loop:89 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.08  (rush→Keluar 734 ms)
+   screencast di ±250 ms sambungan: 38 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 3188)
+768x1024 run 3: LULUS  display frame dicatat=278  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:1 loop:2
+   sambungan 2 (loop → exit): loop:84 loop:85 loop:87 loop:88 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.11  (rush→Keluar 681 ms)
+   screencast di ±250 ms sambungan: 39 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 3188)
+768x1024 run 4: LULUS  display frame dicatat=279  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:86 loop:86 loop:88 loop:88 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 2.95  (rush→Keluar 733 ms)
+   screencast di ±250 ms sambungan: 37 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 3188)
+390x844 run 1: LULUS  display frame dicatat=277  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:86 loop:86 loop:89 loop:89 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 2.97  (rush→Keluar 734 ms)
+   screencast di ±250 ms sambungan: 38 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 2277)
+390x844 run 2: LULUS  display frame dicatat=275  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:83 loop:86 loop:86 loop:89 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.11  (rush→Keluar 733 ms)
+   screencast di ±250 ms sambungan: 38 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 2277)
+390x844 run 3: LULUS  display frame dicatat=279  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:84 loop:84 loop:87 loop:87 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.11  (rush→Keluar 717 ms)
+   screencast di ±250 ms sambungan: 38 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 2277)
+390x844 run 4: LULUS  display frame dicatat=278  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:85 loop:88 loop:88 loop:89 exit:0 exit:1 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.11  (rush→Keluar 736 ms)
+   screencast di ±250 ms sambungan: 39 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 2277)
+375x667 run 1: LULUS  display frame dicatat=272  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:81 loop:85 loop:85 loop:88 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.18  (rush→Keluar 749 ms)
+   screencast di ±250 ms sambungan: 38 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 2229)
+375x667 run 2: LULUS  display frame dicatat=276  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:86 loop:89 loop:89 loop:89 exit:0 exit:0 exit:1 exit:2
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.00  (rush→Keluar 767 ms)
+   screencast di ±250 ms sambungan: 39 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 2229)
+375x667 run 3: LULUS  display frame dicatat=275  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:84 loop:84 loop:85 loop:85 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 2.94  (rush→Keluar 717 ms)
+   screencast di ±250 ms sambungan: 40 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 2229)
+375x667 run 4: LULUS  display frame dicatat=273  frame kosong=0  >1 video .on=0  console=bersih
+   sambungan 1 (enter → loop): enter:44 enter:44 enter:44 enter:44 loop:1 loop:1 loop:2 loop:2
+   sambungan 2 (loop → exit): loop:82 loop:82 loop:85 loop:85 exit:0 exit:0 exit:1 exit:1
+   playbackRate loop setelah 100 %: diset 3, terukur dari mediaTime 3.03  (rush→Keluar 700 ms)
+   screencast di ±250 ms sambungan: 39 frame, tanpa logo di kotak tengah: 0  (piksel logo per frame min 2229)
+Semua lulus

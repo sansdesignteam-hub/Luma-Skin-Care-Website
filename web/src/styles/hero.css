@@ -6,7 +6,8 @@
 .u-probe { position: absolute; width: calc(1000 * var(--u)); height: 0; visibility: hidden; pointer-events: none; }
 .glow { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s ease; }
 .glow.on { opacity: 1; }
-.hero-panel { position: absolute; inset: 0; padding: calc(92 * var(--u)) 20px 0; }
+/* D-052: judul paling sedikit 92 px dari atas (tinta ± 99, jadi ≥ 40 px di bawah navbar 52) juga saat --u < 1 (375×667) */
+.hero-panel { position: absolute; inset: 0; padding: max(calc(92 * var(--u)), 92px) 20px 0; }
 
 /* Judul */
 .h1 { position: relative; z-index: 1; text-transform: uppercase; letter-spacing: -.012em; color: var(--ink); font-size: calc(var(--mfs) * var(--u)); line-height: .92; }
@@ -67,6 +68,8 @@
   .row { display: grid; align-items: baseline; white-space: nowrap;
     grid-template-columns: calc(50% + (var(--cx) - 720 - var(--g) / 2) * var(--u)) calc(var(--g) * var(--u)) 1fr; }
   .row .l { text-align: right; } .row .r { text-align: left; }
+  /* D-053: baris tanpa celah, satu frasa berpusat di x botol */
+  .row.one { display: block; text-align: center; transform: translateX(calc((var(--cx) - 720) * var(--u))); }
 
   .prod { width: calc(var(--dw) * var(--u)); left: calc(50% + var(--dx) * var(--u)); top: calc(100% + var(--dy) * var(--u)); }
 
