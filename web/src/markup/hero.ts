@@ -77,12 +77,22 @@ export function dock(active: ProductId) {
     + `</div>`;
 }
 
-/** Tombol "+" detail (D-058): posisi dari products.ts (hot), nama aksesibel = label lensa. */
-export const hotStyle = (p: Product) => `--hx:${p.hot.desk[0]};--hy:${p.hot.desk[1]};--mhx:${p.hot.mob[0]};--mhy:${p.hot.mob[1]}`;
+/** Tombol "+" (D-058, D-061): dua per produk. Kanan = detail lensa; kiri = langkah, deskripsi, dan CTA.
+ *  Posisi dari products.ts (hot = tombol di sisi lensa). Tombol kiri desktop = cerminan terhadap x tengah botol.
+ *  HP: produk menempel di tepi kanan layar; hot.mob ada di tepi kiri siluet (tombol kiri), tombol lensa cerminannya
+ *  (dijepit ke dalam layar oleh hero.css). */
+export const hotStyle = (p: Product) => `--hx:${p.hot.desk[0]};--hy:${p.hot.desk[1]};--mhx:${2 * p.mob.cx - p.hot.mob[0]};--mhy:${p.hot.mob[1]}`;
+const leadStyle = (p: Product) => `--hx:${2 * p.desk.cx - p.hot.desk[0]};--hy:${p.hot.desk[1]};--mhx:${p.hot.mob[0]};--mhy:${p.hot.mob[1]}`;
 const hotLabel = (p: Product) => `${p.lens}: texture and key ingredients`;
 export const hotAttrs = (p: Product) => ({ style: hotStyle(p), label: hotLabel(p) });
-function hotButton(p: Product) {
-  return `<button class="hot" type="button" aria-expanded="false" aria-controls="hero-detail" aria-label="${esc(hotLabel(p))}" style="${hotStyle(p)}">${ICON.plus}</button>`;
+export const leadAttrs = (p: Product) => ({ style: leadStyle(p), label: `${p.step}: about this step, ${p.cta}`, group: `Step ${p.n}, ${p.step}` });
+const HOT_INNER = ICON.plus;
+function hotButton(cls: string, controls: string, a: { style: string; label: string }) {
+  return `<button class="hot ${cls}" type="button" aria-expanded="false" aria-controls="${controls}" aria-label="${esc(a.label)}" style="${a.style}">${HOT_INNER}</button>`;
+}
+function leadPanel(p: Product) {
+  return `<div class="lead" id="hero-lead" role="group" aria-label="${esc(leadAttrs(p).group)}" hidden><i class="lead-line" aria-hidden="true"></i>`
+    + `<div class="lead-box"><div class="lead-t">${leadInner(p)}</div><a class="cta gcta${CTA_VARIANT === 'circle' ? ' only' : ''}" href="${p.chapter}">${ctaInner(p)}</a></div></div>`;
 }
 /** Isi detail (D-058, acuan 04): lensa bulat tekstur, label lensa, tiga bahan. Garis penunjuk dan posisi dihitung detail.ts saat dibuka. */
 export function detailInner(p: Product) {
@@ -111,8 +121,10 @@ export function hero(active: ProductId) {
     + `<div class="hero-panel" id="hero-panel" role="tabpanel" aria-labelledby="tab-${p.id}">`
     + headline(p)
     + `<div class="bottles">${productPicture(p, true)}</div>`
-    + `<div class="lead"><div class="lead-t">${leadInner(p)}</div><a class="cta gcta${CTA_VARIANT === 'circle' ? ' only' : ''}" href="${p.chapter}">${ctaInner(p)}</a></div>`
-    + hotButton(p)
+    // urutan DOM = urutan Tab: "+" kiri → panelnya (CTA) → "+" kanan → detail
+    + hotButton('hot-lead', 'hero-lead', leadAttrs(p))
+    + leadPanel(p)
+    + hotButton('hot-lens', 'hero-detail', hotAttrs(p))
     + `<div class="detail" id="hero-detail" role="group" aria-label="${esc(p.lens)}" hidden><svg class="detail-line" aria-hidden="true"><path/></svg>${detailInner(p)}</div>`
     + `</div>`
     + dock(active)

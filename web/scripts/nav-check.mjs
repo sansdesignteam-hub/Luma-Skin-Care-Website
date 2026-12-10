@@ -36,14 +36,14 @@ const measure = (BOX) => {
   const words = [...document.querySelectorAll(innerWidth >= 1000 && innerWidth / innerHeight >= 1.2 ? '.h1 .rows.desk .w' : '.h1 .rows.mob .w')];
   const first = words[0].getBoundingClientRect();
   const firstRow = words.filter(w => Math.abs(w.getBoundingClientRect().top - first.top) < 2).map(R);
-  const lead = document.querySelector('.lead-t'), cta = document.querySelector('.cta'), dock = document.querySelector('.dock');
+  const dock = document.querySelector('.dock');
   const h1 = document.querySelector('.h1');
   return {
     vw: innerWidth, vh: innerHeight, pad: parseFloat(getComputedStyle(nav).left),
     links: [...nav.querySelectorAll('.nl')].filter(vis).map(e => ({ t: e.textContent, ...R(e) })),
     logo: R(nav.querySelector('.logo-svg')), menu: R(nav.querySelector('.menu-btn')), menuIcon: R(nav.querySelector('.menu-btn svg')),
     navBottom: +navBottom.toFixed(1), firstRow, words: words.map(R),
-    h1: R(h1), lead: R(lead), leadLines: (() => { const out = [], tw = document.createTreeWalker(lead, NodeFilter.SHOW_TEXT); for (let n; (n = tw.nextNode());) { const r = document.createRange(); r.selectNodeContents(n); out.push(...[...r.getClientRects()].filter(x => x.width > 1).map(R)); } return out; })(), cta: R(cta), dock: R(dock), leadLeft: R(document.querySelector('.lead')),
+    h1: R(h1), dock: R(dock), 
     over: document.documentElement.scrollWidth > innerWidth,
     prod: (() => { const pic = document.querySelector('.prod:not(.leaving)'), r = pic.querySelector('img').getBoundingClientRect(), b = BOX[pic.dataset.p];
       return { x: +(r.x + b[0] * r.width).toFixed(1), y: +(r.y + b[1] * r.height).toFixed(1), r: +(r.x + b[2] * r.width).toFixed(1) }; })(),
@@ -96,27 +96,20 @@ for (const vp of VPS) {
   const lc = m.logo.x + m.logo.w / 2;
   // D-059: desktop logo di tengah; HP dan tablet potret logo di kiri, sejajar margin teks Hero
   if (desk) check(Math.abs(lc - vp.w / 2) <= .5, `${tag(vp)} logo di tengah halaman: pusat ${lc.toFixed(1)}, tengah layar ${vp.w / 2}`);
-  else check(Math.abs(m.logo.x - m.pad) <= .5 && Math.abs(m.logo.x - m.leadLeft.x) <= .5, `${tag(vp)} logo di kiri sejajar margin teks Hero: tepi kiri logo ${m.logo.x}, --pad ${m.pad}, teks pengantar ${m.leadLeft.x}`);
+  else check(Math.abs(m.logo.x - m.pad) <= .5, `${tag(vp)} logo di kiri sejajar margin teks Hero: tepi kiri logo ${m.logo.x}, --pad ${m.pad}`);
   const left = desk ? m.links[0].x : null, right = m.menuIcon.r;
-  check((left === null || Math.abs(left - m.pad) <= .5) && Math.abs(right - (vp.w - m.pad)) <= .5, `${tag(vp)} margin navbar = grid Hero (${m.pad.toFixed(1)} px): tepi kiri ${left ?? '–'}, tepi kanan ikon ${right} (lebar ${vp.w}); teks pengantar Hero mulai di ${m.leadLeft.x}`);
+  check((left === null || Math.abs(left - m.pad) <= .5) && Math.abs(right - (vp.w - m.pad)) <= .5, `${tag(vp)} margin navbar = grid Hero (${m.pad.toFixed(1)} px): tepi kiri ${left ?? '–'}, tepi kanan ikon ${right} (lebar ${vp.w})`);
   check(desk ? m.links.length === 4 : m.links.length === 0, `${tag(vp)} isi navbar: ${desk ? 'tiga tautan, Add to ritual, logo, menu' : 'logo dan menu saja'} (${m.links.map(l => l.t).join(', ') || 'tanpa tautan'})`);
   const min = desk ? MIN_GAP.desk : MIN_GAP.mob;
   check(res.every(r => r.gap !== null && r.gap >= min), `${tag(vp)} jarak bawah navbar (${m.navBottom}) ke tinta judul ≥ ${min}: ${res.map(r => `${r.id} ${r.gap}`).join(' · ')}`);
   const clash = res.flatMap(({ id, m }) => {
     const out = [];
-    const bottomMost = Math.max(m.h1.b, m.lead.b, desk ? m.cta.b : 0);
-    if (m.words.some(w => w.b > m.vh || w.r > m.vw + 1 || w.x < -1)) out.push(`${id}: judul keluar layar`);
-    if (m.lead.b > m.vh || m.cta.b > m.vh) out.push(`${id}: pengantar/CTA keluar layar`);
-    if (!desk && m.lead.b > m.dock.y) out.push(`${id}: pengantar ${m.lead.b} > dok ${m.dock.y}`);
-    if (desk && m.cta.b > m.dock.y && m.cta.r > m.dock.x) out.push(`${id}: CTA menabrak dok`);
-    // tinta huruf kapital ± 10–90 % tinggi kotak kata (line-height .93); baris teks pengantar dari Range, jadi hanya tumpang tindih nyata
-    const hit = m.words.find(w => m.leadLines.some(l => w.y + w.h * .1 < l.b && w.b - w.h * .1 > l.y && w.r > l.x && w.x < l.r));
-    if (hit) out.push(`${id}: judul menabrak teks pengantar`);
+        if (m.words.some(w => w.b > m.vh || w.r > m.vw + 1 || w.x < -1)) out.push(`${id}: judul keluar layar`);
     if (m.prod.y < m.logo.b + 12 && m.prod.r > m.logo.x && m.prod.x < m.logo.r) out.push(`${id}: puncak produk ${m.prod.y} < 12 px di bawah logo ${m.logo.b}`);
     if (desk && m.words.at(-1).b > m.dock.y && m.words.some(w => w.b > m.dock.y && w.r > m.dock.x && w.x < m.dock.r)) out.push(`${id}: judul menabrak dok`);
     return out;
   });
-  check(!clash.length && !m.over, `${tag(vp)} konten Hero di dalam layar, judul tidak menabrak dok atau teks pengantar, produk ≥ 12 px di bawah logo (puncak produk: ${res.map(r => `${r.id} ${r.m.prod.y}`).join(' · ')}; bawah logo ${m.logo.b}), tanpa gulir samping${clash.length ? ': ' + clash.join('; ') : ''}`);
+  check(!clash.length && !m.over, `${tag(vp)} konten Hero di dalam layar, judul tidak menabrak dok, produk ≥ 12 px di bawah logo (puncak produk: ${res.map(r => `${r.id} ${r.m.prod.y}`).join(' · ')}; bawah logo ${m.logo.b}), tanpa gulir samping${clash.length ? ': ' + clash.join('; ') : ''}`);
   const worst = Math.min(...res.flatMap(r => r.con.map(c => c.p5)));
   check(worst >= 4.5, `${tag(vp)} kontras teks navbar (persentil 5, keempat produk) terendah ${worst}:1 · ${res.map(r => `${r.id} ${Math.min(...r.con.map(c => c.p5))}`).join(' · ')}`);
   const tgt = Math.min(m.menu.w, m.menu.h);

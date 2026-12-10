@@ -58,10 +58,10 @@ const geom = p => p.evaluate(() => {
   const textRects = el => { if (!el) return []; const out = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (!n.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const r of rg.getClientRects()) out.push({ l: r.left, t: r.top, r: r.right, b: r.bottom }); } return out; };
   const d = document.getElementById('hero-detail'), open = !d.hidden;
   return { vw: innerWidth, vh: innerHeight, words, lead: textRects(document.querySelector('.lead-t')), leadOp: +getComputedStyle(document.querySelector('.lead-t')).opacity,
-    cta: R(document.querySelector('.cta')), dock: R(document.querySelector('.dock')), hot: R(document.querySelector('.hot')), nav: R(document.querySelector('.nav')),
+    cta: R(document.querySelector('.cta')), dock: R(document.querySelector('.dock')), hot: R(document.querySelector('.hot-lens')), nav: R(document.querySelector('.nav')),
     logo: R(document.querySelector('.nav .logo-svg')), theme: R(document.querySelector('.theme-btn')), menu: R(document.querySelector('.menu-btn')),
     prod: (() => { const im = document.querySelector('.prod:not(.leaving) img'); return R(im); })(),
-    open, exp: document.querySelector('.hot').getAttribute('aria-expanded'), label: document.querySelector('.hot').getAttribute('aria-label'),
+    open, exp: document.querySelector('.hot-lens').getAttribute('aria-expanded'), label: document.querySelector('.hot-lens').getAttribute('aria-label'),
     lens: open ? R(d.querySelector('.lens')) : null, dtext: open ? textRects(d.querySelector('.detail-t')) : [] };
 });
 const hit = (a, c, m = 0) => a && c && a.l < c.r - m && a.r > c.l + m && a.t < c.b - m && a.b > c.t + m;
@@ -89,7 +89,7 @@ for (const vp of VPS) for (const theme of THEMES) {
     if (hit(g0.hot, g0.cta, 2)) hotIssues.push('menabrak CTA');
     const onProd = g0.prod && g0.hot && (g0.hot.l + g0.hot.r) / 2 > g0.prod.l && (g0.hot.l + g0.hot.r) / 2 < g0.prod.r;
     // buka detail: desktop hover, HP ketuk
-    if (vp.mobile) await p.tap('.hot'); else await p.hover('.hot');
+    if (vp.mobile) await p.tap('.hot-lens'); else await p.hover('.hot-lens');
     await wait(1200);
     const g1 = await geom(p);
     await p.screenshot({ path: `${OUT}/${pre}detail-${tag}-${theme}-${id}.png` });
@@ -104,7 +104,7 @@ for (const vp of VPS) for (const theme of THEMES) {
       if (g1.leadOp > .05 && g1.lead.some(w => hit(r, w))) dIssues.push('menabrak teks pengantar');
     }
     // tutup
-    if (vp.mobile) await p.tap('.hot'); else await p.mouse.move(5, vp.h / 2);
+    if (vp.mobile) await p.tap('.hot-lens'); else await p.mouse.move(5, vp.h / 2);
     await wait(700);
     const g2 = await geom(p);
     data.push({ vp: tag, theme, id, cta: ctaC, detail: dC, hot: g0.hot, lens: g1.lens, prod: g0.prod, dock: g0.dock, cta_r: g0.cta });
@@ -136,40 +136,40 @@ for (const vp of VPS) {
   await p.click('.theme-btn'); await wait(700);
   // keyboard: Tab sampai tombol "+"
   let found = false;
-  for (let i = 0; i < 30 && !found; i++) { await p.keyboard.press('Tab'); found = await p.evaluate(() => document.activeElement?.classList.contains('hot')); }
+  for (let i = 0; i < 30 && !found; i++) { await p.keyboard.press('Tab'); found = await p.evaluate(() => document.activeElement?.classList.contains('hot-lens')); }
   await wait(1000);
-  const kOpen = await p.evaluate(() => ({ exp: document.querySelector('.hot').getAttribute('aria-expanded'), hidden: document.getElementById('hero-detail').hidden, name: document.querySelector('.hot').getAttribute('aria-label') }));
+  const kOpen = await p.evaluate(() => ({ exp: document.querySelector('.hot-lens').getAttribute('aria-expanded'), hidden: document.getElementById('hero-detail').hidden, name: document.querySelector('.hot-lens').getAttribute('aria-label') }));
   await p.keyboard.press('Escape'); await wait(600);
-  const kEsc = await p.evaluate(() => ({ exp: document.querySelector('.hot').getAttribute('aria-expanded'), hidden: document.getElementById('hero-detail').hidden, focus: document.activeElement?.classList.contains('hot') }));
+  const kEsc = await p.evaluate(() => ({ exp: document.querySelector('.hot-lens').getAttribute('aria-expanded'), hidden: document.getElementById('hero-detail').hidden, focus: document.activeElement?.classList.contains('hot-lens') }));
   await p.keyboard.press('Enter'); await wait(1000);
-  const kEnter = await p.evaluate(() => document.querySelector('.hot').getAttribute('aria-expanded'));
+  const kEnter = await p.evaluate(() => document.querySelector('.hot-lens').getAttribute('aria-expanded'));
   await p.keyboard.press('Enter'); await wait(600);
-  const kEnter2 = await p.evaluate(() => ({ exp: document.querySelector('.hot').getAttribute('aria-expanded'), hidden: document.getElementById('hero-detail').hidden }));
+  const kEnter2 = await p.evaluate(() => ({ exp: document.querySelector('.hot-lens').getAttribute('aria-expanded'), hidden: document.getElementById('hero-detail').hidden }));
   check(found && kOpen.exp === 'true' && !kOpen.hidden && kEsc.exp === 'false' && kEsc.hidden && kEsc.focus && kEnter === 'true' && kEnter2.exp === 'false' && kEnter2.hidden,
     `${tag} keyboard "+": Tab mencapai tombol ("${kOpen.name}"), fokus membuka (aria-expanded), Esc menutup dan fokus tetap, Enter membuka, Enter lagi menutup`);
   await p.keyboard.press('Tab'); await wait(500);
   // hover/ketuk cepat berulang
-  const hb = await p.evaluate(() => { const r = document.querySelector('.hot').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+  const hb = await p.evaluate(() => { const r = document.querySelector('.hot-lens').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
   if (vp.mobile) { for (let i = 0; i < 7; i++) { await p.touchscreen.tap(hb.x, hb.y); await wait(90); } }
   else { for (let i = 0; i < 8; i++) { await p.mouse.move(hb.x, hb.y); await wait(70); await p.mouse.move(hb.x + 160, hb.y + 120); await wait(70); } }
   await wait(1300);
-  const rap = await p.evaluate(() => { const d = document.getElementById('hero-detail'); const lens = d.querySelector('.lens'); return { exp: document.querySelector('.hot').getAttribute('aria-expanded'), hidden: d.hidden, lensOp: lens ? +getComputedStyle(lens).opacity : null }; });
+  const rap = await p.evaluate(() => { const d = document.getElementById('hero-detail'); const lens = d.querySelector('.lens'); return { exp: document.querySelector('.hot-lens').getAttribute('aria-expanded'), hidden: d.hidden, lensOp: lens ? +getComputedStyle(lens).opacity : null }; });
   const consistent = rap.exp === 'true' ? (!rap.hidden && rap.lensOp === 1) : rap.hidden;
   check(consistent, `${tag} ${vp.mobile ? '7 ketuk' : '8 hover keluar-masuk'} cepat: keadaan akhir konsisten (aria-expanded ${rap.exp}, detail ${rap.hidden ? 'tersembunyi' : 'terbuka penuh'})`);
   if (rap.exp === 'true') { await p.keyboard.press('Escape'); await wait(600); }
   // ganti produk saat detail terbuka (disematkan dengan klik)
-  await p.click('.hot'); await wait(900);
-  const before = await p.evaluate(() => document.querySelector('.hot').getAttribute('aria-label'));
+  await p.click('.hot-lens'); await wait(900);
+  const before = await p.evaluate(() => document.querySelector('.hot-lens').getAttribute('aria-label'));
   await p.click('.dock-arrow[data-step="1"]'); await wait(150);
-  const during = await p.evaluate(() => ({ exp: document.querySelector('.hot').getAttribute('aria-expanded') }));
+  const during = await p.evaluate(() => ({ exp: document.querySelector('.hot-lens').getAttribute('aria-expanded') }));
   await wait(2200);
-  const after = await p.evaluate(() => ({ exp: document.querySelector('.hot').getAttribute('aria-expanded'), hidden: document.getElementById('hero-detail').hidden, label: document.querySelector('.hot').getAttribute('aria-label'), p: document.querySelector('.hero').dataset.p, lens: document.querySelector('#hero-detail .micro')?.textContent }));
+  const after = await p.evaluate(() => ({ exp: document.querySelector('.hot-lens').getAttribute('aria-expanded'), hidden: document.getElementById('hero-detail').hidden, label: document.querySelector('.hot-lens').getAttribute('aria-label'), p: document.querySelector('.hero').dataset.p, lens: document.querySelector('#hero-detail .micro')?.textContent }));
   check(during.exp === 'false' && after.hidden && after.label !== before && after.lens.toLowerCase().includes(after.p === 'cleanser' ? 'gel' : after.p === 'toner' ? 'essence' : after.p === 'serum' ? 'serum' : 'cream'),
     `${tag} ganti produk saat detail terbuka: detail ditutup dulu, tombol dan isi mengikuti produk baru ("${after.label}")`);
   // prefers-reduced-motion: fade saja
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   await p.reload({ waitUntil: 'networkidle0' }); await wait(600);
-  await p.click('.hot'); await wait(70);
+  await p.click('.hot-lens'); await wait(70);
   const rm = await p.evaluate(() => { const d = document.getElementById('hero-detail'); return { op: +getComputedStyle(d).opacity, lens: getComputedStyle(d.querySelector('.lens')).transform, dash: getComputedStyle(d.querySelector('path')).strokeDashoffset }; });
   await wait(400); await p.keyboard.press('Escape'); await wait(400);
   const rmc = await p.evaluate(() => document.getElementById('hero-detail').hidden);

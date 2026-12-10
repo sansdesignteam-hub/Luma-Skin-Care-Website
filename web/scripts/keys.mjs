@@ -42,7 +42,7 @@ async function page(w = 1440, h = 900, opts = {}) {
 { // 3. Urutan Tab dan dok produk
   const p = await page(); await p.goto(BASE + '?intro=0', { waitUntil: 'networkidle0' }); await wait(500);
   const order = [];
-  for (let i = 0; i < 10; i++) { await p.keyboard.press('Tab'); order.push(await desc(p)); if (/seg/.test(order.at(-1))) break; }
+  for (let i = 0; i < 14; i++) { await p.keyboard.press('Tab'); order.push(await desc(p)); if (/seg/.test(order.at(-1))) break; }
   console.log('      urutan Tab:', order.join(' → '));
   const onTab = /seg/.test(order.at(-1));
   check('Dok: tab produk aktif terjangkau dengan Tab', onTab, order.at(-1));

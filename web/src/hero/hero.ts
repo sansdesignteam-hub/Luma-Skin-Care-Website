@@ -1,12 +1,13 @@
 // Hero berganti produk (D-043, D-045). Pemicu: klik dok, panah dok, tombol panah keyboard, geser di HP. Tidak otomatis.
 // Gerak (keputusan kecil, dari gerak.md varian Siang/Malam; semua angka di MOTION):
 //   penanda dok bergeser → botol lama turun keluar + pudar, kata judul lama naik keluar dari maskernya per baris
-//   → cahaya lebur ke warna produk baru → botol baru naik → kata judul baru naik masuk per baris → teks pengantar lebur.
+//   → cahaya lebur ke warna produk baru → botol baru naik → kata judul baru naik masuk per baris → tombol "+" lebur.
 import { gsap } from 'gsap';
 import { ORDER, PRODUCTS, type ProductId } from './products';
-import { headline, productPicture, leadInner, ctaInner } from '../markup/hero';
+import { headline, productPicture } from '../markup/hero';
 import { createGlow, DESKTOP_MQ } from './glow';
 import { initDetail } from './detail';
+import { initLead } from './lead';
 import { initRing } from './ring';
 import { followSheen } from '../cta';
 
@@ -27,12 +28,12 @@ export function initHero(hero: HTMLElement) {
   const dockEl = hero.querySelector<HTMLElement>('.dock')!;
   const ind = dockEl.querySelector<HTMLElement>('.dock-ind')!;
   const tabs = [...hero.querySelectorAll<HTMLButtonElement>('[role=tab]')];
-  const leadT = hero.querySelector<HTMLElement>('.lead-t')!;
-  const cta = hero.querySelector<HTMLAnchorElement>('.cta')!;
   const glow = createGlow(hero);
   const detail = initDetail(hero);
   const spinRing = initRing(hero);
-  const hot = detail.btn;
+  const lead = initLead(hero);
+  const hots = [lead.btn, detail.btn];
+  const cta = lead.cta;
   const desk = matchMedia(DESKTOP_MQ);
 
   // ---- CTA kaca (D-058): ?cta=circle|label membandingkan varian tanpa build (sorot: cta.ts) ----
@@ -109,7 +110,7 @@ export function initHero(hero: HTMLElement) {
   async function run(queued = false) {
     if (busy || selected === current) return;
     busy = true;
-    await detail.closeNow(); // detail produk lama ditutup dulu (D-058)
+    await Promise.all([detail.closeNow(), lead.closeNow()]); // panel produk lama ditutup dulu (D-058, D-061)
     const id = selected, p = PRODUCTS[id];
     const oldPic = bottles.querySelector<HTMLElement>('.prod:not(.leaving)')!;
     const oldH1 = hero.querySelector<HTMLElement>('.h1')!;
@@ -128,11 +129,11 @@ export function initHero(hero: HTMLElement) {
     const rm = reduced(), ts = queued ? MOTION.queuedTimeScale : 1;
     const out = gsap.timeline({ defaults: { overwrite: 'auto' } }).timeScale(ts);
     if (rm) {
-      out.to([oldPic, oldH1, leadT, cta, hot], { autoAlpha: 0, duration: MOTION.reduced.duration });
+      out.to([oldPic, oldH1, ...hots], { autoAlpha: 0, duration: MOTION.reduced.duration });
     } else {
       out.to(oldPic, { yPercent: MOTION.out.bottleY, autoAlpha: 0, duration: MOTION.out.duration, ease: MOTION.out.ease }, 0)
         .to(words(oldH1), { ...MOTION.out.words }, 0)
-        .to([leadT, cta, hot], { autoAlpha: 0, y: -6, duration: MOTION.lead.duration, ease: 'power1.in' }, 0);
+        .to(hots, { autoAlpha: 0, y: -6, duration: MOTION.lead.duration, ease: 'power1.in' }, 0);
     }
     await Promise.all([timeline(out), decoded]);
 
@@ -141,25 +142,24 @@ export function initHero(hero: HTMLElement) {
     const newH1 = h.firstElementChild as HTMLElement;
     oldH1.replaceWith(newH1);
     oldPic.remove();
-    leadT.innerHTML = leadInner(p);
-    cta.innerHTML = ctaInner(p); cta.href = p.chapter;
+    lead.update(p);
     detail.update(p);
     current = id;
 
     const tin = gsap.timeline().timeScale(ts);
     if (rm) {
       gsap.set(newH1, { autoAlpha: 0 });
-      tin.to([newPic, newH1, leadT, cta, hot], { autoAlpha: 1, y: 0, duration: MOTION.reduced.duration });
+      tin.to([newPic, newH1, ...hots], { autoAlpha: 1, y: 0, duration: MOTION.reduced.duration });
     } else {
       const w = words(newH1);
       gsap.set(w, { yPercent: 115 });
       gsap.set(newPic, { yPercent: MOTION.in.bottleY });
       tin.to(newPic, { yPercent: 0, autoAlpha: 1, duration: MOTION.in.duration, ease: MOTION.in.ease }, 0)
         .to(w, { yPercent: 0, ...MOTION.in.words }, MOTION.in.overlap)
-        .to([leadT, cta, hot], { autoAlpha: 1, y: 0, duration: MOTION.lead.duration * 1.4, ease: 'power2.out', stagger: .06 }, .28);
+        .to(hots, { autoAlpha: 1, y: 0, duration: MOTION.lead.duration * 1.4, ease: 'power2.out', stagger: .06 }, .28);
     }
     await Promise.all([timeline(tin), glowDone]);
-    gsap.set([newPic, leadT, cta, hot], { clearProps: 'transform,opacity,visibility' });
+    gsap.set([newPic, ...hots], { clearProps: 'transform,opacity,visibility' });
     busy = false;
     if (selected !== current) run(true);
   }
@@ -183,11 +183,11 @@ export function initHero(hero: HTMLElement) {
       const w = words(hero.querySelector('.h1')!);
       gsap.set(w, { y: 26 });
       gsap.set(bottles.querySelector('.prod'), { yPercent: 5 });
-      gsap.set([leadT, cta, hot, dockEl], { autoAlpha: 0, y: 14 });
+      gsap.set([...hots, dockEl], { autoAlpha: 0, y: 14 });
     },
     /** Intro dilewati: langsung ke keadaan akhir. */
     enterSkip() {
-      gsap.set([...words(hero.querySelector('.h1')!), bottles.querySelector('.prod'), leadT, cta, hot, dockEl], { clearProps: 'transform,opacity,visibility' });
+      gsap.set([...words(hero.querySelector('.h1')!), bottles.querySelector('.prod'), ...hots, dockEl], { clearProps: 'transform,opacity,visibility' });
       placeIndicator(false);
     },
     /** k: pengali semua durasi dan jeda (HP memakai gerak yang lebih rapat, D-056) */
@@ -195,9 +195,9 @@ export function initHero(hero: HTMLElement) {
       const w = words(hero.querySelector('.h1')!);
       tl.to(bottles.querySelector('.prod'), { yPercent: 0, duration: 1.1 * k, ease: 'power3.out' }, at)
         .to(w, { y: 0, duration: 1 * k, ease: 'power3.out', stagger: .05 * k }, at + .05 * k)
-        .to([leadT, cta, hot], { autoAlpha: 1, y: 0, duration: .7 * k, ease: 'power2.out', stagger: .06 * k }, at + .3 * k)
+        .to(hots, { autoAlpha: 1, y: 0, duration: .7 * k, ease: 'power2.out', stagger: .06 * k }, at + .3 * k)
         .to(dockEl, { autoAlpha: 1, y: 0, duration: .7 * k, ease: 'power2.out' }, at + .4 * k)
-        .add(() => { gsap.set([...w, bottles.querySelector('.prod'), leadT, cta, hot, dockEl], { clearProps: 'transform,opacity,visibility' }); placeIndicator(false); });
+        .add(() => { gsap.set([...w, bottles.querySelector('.prod'), ...hots, dockEl], { clearProps: 'transform,opacity,visibility' }); placeIndicator(false); });
     },
   };
 }
