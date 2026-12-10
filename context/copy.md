@@ -3,7 +3,7 @@
 Status per section: `draf` / `disetujui (D-NNN)`.
 
 ## S00 Intro
-Status: draf (D-046; pasangan kalimat sudut belum disetujui pengguna)
+Status: disetujui (D-047, pasangan 1)
 
 Dua kalimat sudut tampil selama loading, huruf kapital, dua baris ("/" memisahkan baris). Kiri bawah rata kiri, kanan bawah rata kanan.
 
