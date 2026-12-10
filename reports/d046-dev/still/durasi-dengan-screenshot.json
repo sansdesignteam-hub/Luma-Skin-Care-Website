@@ -1,0 +1,107 @@
+[
+  {
+    "vp": "1440x900",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 128,
+      "loaded": 147,
+      "logoIn": 1670,
+      "p100": 2171,
+      "leave": 2386,
+      "word": 2837,
+      "line": 3937,
+      "open": 4486,
+      "done": 6764
+    },
+    "lcp": {
+      "t": 148,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  },
+  {
+    "vp": "1280x800",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 129,
+      "loaded": 72,
+      "logoIn": 1654,
+      "p100": 2169,
+      "leave": 2372,
+      "word": 2838,
+      "line": 3938,
+      "open": 4488,
+      "done": 6054
+    },
+    "lcp": {
+      "t": 136,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  },
+  {
+    "vp": "768x1024",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 261,
+      "loaded": 115,
+      "logoIn": 1685,
+      "p100": 2053,
+      "leave": 2253,
+      "word": 2703,
+      "line": 3824,
+      "open": 4368,
+      "done": 5858
+    },
+    "lcp": {
+      "t": 312,
+      "el": "IMG",
+      "url": "serum-739.avif"
+    },
+    "logs": []
+  },
+  {
+    "vp": "390x844",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 148,
+      "loaded": 105,
+      "logoIn": 1676,
+      "p100": 2159,
+      "leave": 2359,
+      "word": 2810,
+      "line": 3909,
+      "open": 4459,
+      "done": 6132
+    },
+    "lcp": {
+      "t": 164,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  },
+  {
+    "vp": "375x667",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 125,
+      "loaded": 152,
+      "logoIn": 1670,
+      "p100": 2169,
+      "leave": 2369,
+      "word": 2836,
+      "line": 3935,
+      "open": 4486,
+      "done": 6109
+    },
+    "lcp": {
+      "t": 152,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  }
+]

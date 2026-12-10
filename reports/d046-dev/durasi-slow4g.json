@@ -1,0 +1,68 @@
+[
+  {
+    "vp": "1440x900",
+    "net": "slow4g",
+    "marks": {
+      "jsStart": 2061,
+      "clipStart": 635,
+      "loaded": 1218,
+      "logoIn": 1869,
+      "p100": 1869,
+      "leave": 2085,
+      "word": 2553,
+      "line": 3652,
+      "open": 4201,
+      "done": 5771
+    },
+    "lcp": {
+      "t": 2088,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  },
+  {
+    "vp": "390x844",
+    "net": "slow4g",
+    "marks": {
+      "jsStart": 2015,
+      "clipStart": 345,
+      "loaded": 765,
+      "logoIn": 1756,
+      "p100": 1756,
+      "leave": 1956,
+      "word": 2422,
+      "line": 3506,
+      "open": 4070,
+      "done": 5578
+    },
+    "lcp": {
+      "t": 2056,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  },
+  {
+    "vp": "375x667",
+    "net": "slow4g",
+    "marks": {
+      "jsStart": 2134,
+      "clipStart": 773,
+      "loaded": 945,
+      "logoIn": 2255,
+      "p100": 2257,
+      "leave": 2471,
+      "word": 2938,
+      "line": 4027,
+      "open": 4587,
+      "done": 6084
+    },
+    "lcp": {
+      "t": 2112,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  }
+]

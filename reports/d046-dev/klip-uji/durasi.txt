@@ -1,0 +1,2 @@
+1440x900 tanpa throttling  loading (0→p100)=2.39 s  aset termuat=0.23 s  keluar+wordmark (leave→line)=1.60 s  garis (line→open)=0.55 s  membuka (open→done)=1.61 s  total=6.36 s  LCP=IMG serum-443.avif 320 ms  console=bersih
+390x844 tanpa throttling  loading (0→p100)=2.30 s  aset termuat=0.24 s  keluar+wordmark (leave→line)=1.60 s  garis (line→open)=0.55 s  membuka (open→done)=1.52 s  total=6.17 s  LCP=IMG serum-443.avif 340 ms  console=bersih
