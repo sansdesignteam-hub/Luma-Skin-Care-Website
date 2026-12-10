@@ -25,13 +25,14 @@ const LINKS: [string, string][] = [['The ritual', '#boxes'], ['Collection', '#co
 
 /** Navbar (D-052, acuan Atelier Aesthetica): satu baris tanpa latar, garis, atau pil. Desktop: tiga tautan teks di kiri, logo tepat
  *  di tengah halaman (grid 1fr auto 1fr), "Add to ritual" sebagai tautan teks (D-040: tampilan saja, membawa ke Collection) dan
- *  tombol menu di kanan. HP: logo di kiri (D-059), sakelar tema dan tombol menu di kanan; tautan dan Add to ritual ada di menu. Urutan DOM = urutan baca. */
+ *  tombol menu di kanan. HP (D-063): sakelar tema di kiri, logo di tengah, menu di kanan; tautan dan Add to ritual ada di menu. Urutan DOM = urutan baca. */
 function nav() {
   return `<header class="nav">`
     + `<nav class="links" aria-label="Main">${LINKS.map(([t, h]) => `<a class="nl" href="${h}">${t}</a>`).join('')}</nav>`
+    + themeBtn('theme-m')
     + `<a class="logo" href="#top" aria-label="Luma Beauté, back to top">${logoSvg('logo-svg')}</a>`
     + `<div class="nav-end"><a class="nl add" href="#collection">Add to ritual</a>`
-    + `<button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode">${THEME_ICONS}</button>`
+    + themeBtn('theme-d')
     + `<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">${MENU_ICON}</button></div>`
     + `</header>`
     // .menu-card membawa bayangan (drop-shadow mengikuti bentuk yang dipotong), .menu-sheet dipotong clip-path saat buka/tutup (D-057)
@@ -40,6 +41,10 @@ function nav() {
     + `<nav aria-label="Menu links">${LINKS.map(([t, h]) => `<a href="${h}"><span>${t}</span></a>`).join('')}</nav>`
     + `<a class="gcta menu-cta" href="#collection">${ctaInner({ cta: 'Add to ritual' })}</a>`
     + `</div></div></div>`;
+}
+/** Dua sakelar, satu terlihat: theme-m di kiri navbar HP (D-063), theme-d di kanan navbar desktop */
+function themeBtn(cls: string) {
+  return `<button class="theme-btn ${cls}" type="button" aria-pressed="false" aria-label="Dark mode">${THEME_ICONS}</button>`;
 }
 /** Sakelar tema (D-058): bulan dan matahari bergaris tipis, 20 px; CSS menampilkan salah satunya menurut data-theme (tanpa kedip) */
 const THEME_ICONS = '<svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg>'

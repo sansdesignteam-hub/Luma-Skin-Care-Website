@@ -1,23 +1,35 @@
 /* Hero (D-043): versi terang F2 r3. Semua ukuran tampilan memakai --u = piksel desain → piksel layar.
    Desktop: kanvas desain 1440×900, botol di tengah (x dari tengah), alas dari tepi bawah.
-   Mobile/potret: kanvas desain 390×844, botol dari tepi kanan, alas dari tepi bawah. */
+   HP/potret (D-063, alternatif A Poros): satu sumbu di tengah: navbar, judul, panggung produk, CTA, dok. */
 .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--hero-bg); color: var(--ink);
-  --u: min(calc(100vw / 390), calc(100svh / 844)); --dock-y: 144px; /* HP: tepi atas dok dari bawah (bottom 88 + tinggi 56) */ }
+  --u: min(calc(100vw / 390), calc(100svh / 844));
+  /* HP: panggung = dari bawah judul sampai atas CTA. --t0 = atas judul (navbar + jarak), --g1 jarak judul → panggung,
+     --rsv = jarak panggung → bawah layar (celah 10 + CTA 52 + celah 14 + dok 56 + 8, ditambah safe area). */
+  --H: max(100svh, 560px); --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px);
+  --t0: calc(var(--sat) + 78px); --g1: 18px; --rsv: calc(var(--sab) + 140px); --cta-b: calc(var(--sab) + 78px); }
+@media (max-height: 720px) { .hero { --t0: calc(var(--sat) + 68px); --g1: 10px; --rsv: calc(var(--sab) + 128px); --cta-b: calc(var(--sab) + 72px); } }
+/* geometri panggung per produk (mobVars): dipakai gambar dan kedua tombol "+" */
+.prod, .hot {
+  --st: calc(var(--t0) + var(--n) * var(--f) * var(--u) * .95 + var(--g1));
+  --sh: calc(var(--H) - var(--st) - var(--rsv));
+  --ph: min(calc(var(--sh) * var(--phk)), calc(var(--phw) * min(100vw, 600px) / 390));
+  --ih: calc(var(--ph) / var(--bh)); --iw: calc(var(--ih) * var(--ar));
+  --foot: calc(var(--st) + var(--sh) - (var(--sh) - var(--ph)) * var(--bk)); /* alas produk */ }
 .u-probe { position: absolute; width: calc(1000 * var(--u)); height: 0; visibility: hidden; pointer-events: none; }
 .glow { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s ease; }
 .glow.on { opacity: 1; }
 /* Pola lingkar (D-060): cincin tick di belakang judul dan produk, berpusat di belakang produk. Satu SVG yang hanya diputar
    (transform: rotate, ring.ts); lapisan sendiri (will-change), jadi berputar tanpa melukis ulang. --rs = diameter (px desain).
-   HP: pusat di belakang botol (x 300 dari kiri 390, setinggi badan botol, diukur dari tepi atas dok seperti produk). */
-.ring { position: absolute; z-index: 1; /* = kanvas glow aktif (glow.ts); judul (z 1, sesudahnya di DOM) dan botol (z 2) tetap di depan */ --rs: 820; width: calc(var(--rs) * var(--u)); height: calc(var(--rs) * var(--u));
-  left: calc(100% + (300 - 390) * var(--u)); top: calc(100% - var(--dock-y) + (590 - 700) * var(--u));
+   HP: pusat di tengah layar, di belakang produk. */
+.ring { position: absolute; z-index: 1; /* = kanvas glow aktif (glow.ts); judul (z 1, sesudahnya di DOM) dan botol (z 2) tetap di depan */ --rs: 760; width: calc(var(--rs) * var(--u)); height: calc(var(--rs) * var(--u));
+  left: 50%; top: calc(var(--H) * .53);
   margin: calc(var(--rs) * var(--u) / -2) 0 0 calc(var(--rs) * var(--u) / -2);
   fill: none; stroke: var(--ring); overflow: visible; pointer-events: none; will-change: transform; }
-/* D-052: judul paling sedikit 92 px dari atas (tinta ± 99, jadi ≥ 40 px di bawah navbar 52) juga saat --u < 1 (375×667) */
-.hero-panel { position: absolute; inset: 0; padding: max(calc(92 * var(--u)), 92px) 20px 0; }
+.hero-panel { position: absolute; inset: 0; padding: var(--t0) 12px 0; }
 
 /* Judul */
-.h1 { position: relative; z-index: 1; text-transform: uppercase; letter-spacing: -.012em; color: var(--ink); font-size: calc(var(--mfs) * var(--u)); line-height: .92; }
+.h1 { position: relative; z-index: 1; text-align: center; text-transform: uppercase; letter-spacing: -.012em; color: var(--ink); font-size: calc(var(--mfs) * var(--u)); line-height: .95; }
+.rows.mob .cell { white-space: nowrap; }
 .rows { display: block; }
 .rows.desk { display: none; }
 .cell { display: block; clip-path: inset(-.2em -.3em -.22em -.3em); }
@@ -25,9 +37,7 @@
 
 /* Botol */
 .bottles { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-/* HP (D-059): posisi tegak diukur dari tepi atas dok (dok dan CTA berukuran px tetap, 144 px dari bawah), bukan dari tepi bawah layar,
-   jadi bagian botol yang tertutup dok sama di 390×844 dan 375×667. Di --u = 1 hasilnya sama dengan top: 100% + my. */
-.prod { position: absolute; width: calc(var(--mw) * var(--u)); left: calc(100% + var(--mx) * var(--u)); top: calc(100% - var(--dock-y) + (var(--my) + 144) * var(--u)); }
+.prod { position: absolute; width: var(--iw); left: calc(50% - var(--iw) / 2); top: calc(var(--foot) - var(--ph) - var(--y0) * var(--ih)); }
 .prod img { width: 100%; height: auto; user-select: none; -webkit-user-drag: none; filter: var(--prod-shadow); }
 :root:not([data-theme=dark]) .hero[data-p=cleanser] { --prod-shadow: drop-shadow(0 26px 40px rgba(140, 74, 58, .2)); }
 
@@ -39,6 +49,9 @@
   background: var(--card-bg); box-shadow: inset 0 0 0 1px var(--glass-edge), 0 18px 40px var(--glass-shadow);
   -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); }
 .lead-line { display: none; }
+.lead .cta { display: none; } /* HP: CTA ada di atas dok (.cta-hp) */
+.sub:last-child { margin-bottom: 0; }
+.cta-hp { position: absolute; z-index: 4; left: 0; right: 0; bottom: var(--cta-b); width: max-content; margin-inline: auto; }
 .lead .micro { color: var(--ink-2); margin-bottom: 10px; }
 .sub { font: 400 14px/1.5 var(--sans); color: var(--ink-2); margin-bottom: 14px; }
 /* CTA kaca (D-058, acuan Silea): label teks di samping lingkaran kaca bening (blur latar, tepi terang tipis, sorot lembut), panah ↗.
@@ -60,9 +73,9 @@
 
 /* Tombol "+" (D-058, D-061): titik bercahaya berisi "+" dengan halo yang berdenyut lembut (acuan 04 Maren). D-062: 1,3× (inti 29, halo 52, target 56 px).
    Kiri (.hot-lead) membuka langkah + CTA, kanan (.hot-lens) membuka detail lensa. Terbuka: + berputar menjadi ×.
-   Denyut hanya transform dan opacity; diam saat prefers-reduced-motion. HP dijepit ke dalam layar. */
+   Denyut hanya transform dan opacity; diam saat prefers-reduced-motion. HP: mengapit badan produk, dijepit ke dalam layar. */
 .hot { position: absolute; z-index: 4; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; display: grid; place-items: center;
-  left: min(calc(100% + (var(--mhx) - 390) * var(--u)), calc(100% - 36px)); top: calc(100% - var(--dock-y) + (var(--mhy) - 700) * var(--u));
+  left: clamp(36px, calc(50% + var(--side) * (var(--bw) * var(--iw) / 2 + 30px)), calc(100% - 36px)); top: calc(var(--foot) - var(--ph) * var(--hk));
   color: #3D272B; -webkit-tap-highlight-color: transparent; }
 .hot > span { grid-area: 1 / 1; border-radius: 50%; }
 .halo { width: 52px; height: 52px; background: var(--halo-bg); box-shadow: inset 0 0 0 1px var(--halo-edge), 0 0 22px var(--halo-glow);
@@ -84,19 +97,21 @@
   box-shadow: 0 0 0 1px var(--lens-edge), 0 0 0 7px var(--lens-ring); }
 .lens img { width: 100%; height: 100%; object-fit: cover; }
 .detail-t { position: absolute; white-space: nowrap; }
+/* HP (D-063): lensa dan teks dalam satu kartu kaca di atas tombol, cerminan panel kiri */
+.detail-card { position: absolute; display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: var(--r-card); will-change: transform, opacity;
+  background: var(--card-bg); box-shadow: inset 0 0 0 1px var(--glass-edge), 0 18px 40px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); }
+.detail-card .lens { position: relative; flex: none; width: 96px; height: 96px; box-shadow: 0 0 0 1px var(--lens-edge); }
+.detail-card .detail-t { position: static; min-width: 0; white-space: normal; }
 .detail-t .micro { color: var(--ink); margin-bottom: 8px; white-space: normal; }
 .detail-t .micro .ix { display: block; margin: 0 0 3px; }
 .detail-t li { font: 400 13px/1.6 var(--sans); color: var(--ink-2); }
-.detail.tight .micro .ix { display: none; }
-.detail.tight .detail-t .micro { margin-bottom: 5px; }
-.detail.tight .detail-t li { font-size: 12px; line-height: 1.45; }
-
 /* Dok pemilih produk (D-051): alternatif B Visual (D-050) dengan perubahan pengguna. Satu sistem:
    kapsul tab setinggi --dh dengan padding --dp, tab bulat --tab = --dh − 2·--dp, cakram --disc di tengah tab,
    dua tombol panah bulat setinggi kapsul (--dh), celah --gap antarpanah dan ke kapsul. HP: 56 / 6 / 44 / 38 / 8 (muat 4 cakram +
    2 panah di 375 px dengan target sentuh 44). Desktop: 76 / 6 / 64 / 48 / 8. Kaca dan garis sama untuk kapsul dan panah. */
 .dock { --dh: 56px; --dp: 6px; --tab: calc(var(--dh) - 2 * var(--dp)); --disc: 38px; --k: .7917; --gap: 8px;
-  position: absolute; z-index: 4; left: 0; right: 0; bottom: 88px; margin-inline: auto; width: min(calc(100% - 40px), 350px); display: flex; gap: var(--gap); color: var(--ink); }
+  position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(var(--sab) + 8px); margin-inline: auto; width: min(calc(100% - 40px), 350px); display: flex; gap: var(--gap); color: var(--ink); }
 .dock-glass { background: var(--dock-bg); box-shadow: inset 0 0 0 1px var(--dock-line);
   -webkit-backdrop-filter: blur(24px) saturate(1.15); backdrop-filter: blur(24px) saturate(1.15); }
 .dock-tabs { position: relative; flex: 1; min-width: 0; height: var(--dh); padding: var(--dp); border-radius: calc(var(--dh) / 2); }
@@ -118,13 +133,18 @@
 .dock-arrow::before { content: ''; position: absolute; inset: var(--dp); border-radius: 50%; transition: background-color .2s; }
 .dock-arrow:hover::before { background: var(--wash); }
 .dock-arrow svg { position: relative; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.dock [data-step="-1"] { order: -1; } /* HP (D-063): panah mengapit kapsul */
 .dock button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* ---------- Desktop ---------- */
 @media (min-aspect-ratio: 6/5) and (min-width: 1000px) {
   .hero { --u: min(calc(100vw / 1440), calc(100svh / 900)); }
+  .cta-hp { display: none; }
+  .lead .cta { display: inline-flex; }
+  .sub:last-child { margin-bottom: 26px; }
+  .rows.mob .cell { white-space: normal; }
   .hero-panel { padding: 0; }
-  .h1 { position: absolute; left: 0; right: 0; top: calc(100% - (900 - var(--top)) * var(--u)); font-size: calc(var(--fs) * var(--u)); line-height: .93; }
+  .h1 { text-align: left; position: absolute; left: 0; right: 0; top: calc(100% - (900 - var(--top)) * var(--u)); font-size: calc(var(--fs) * var(--u)); line-height: .93; }
   .rows.mob { display: none; }
   .rows.desk { display: block; }
   .row { display: grid; align-items: baseline; white-space: nowrap;
@@ -145,12 +165,16 @@
   .lead .micro { margin-bottom: 14px; }
   .sub { font-size: 15px; line-height: 1.6; margin-bottom: 26px; }
   .hot { left: calc(50% + (var(--hx) - 720) * var(--u)); top: calc(100% + (var(--hy) - 900) * var(--u)); }
+  .detail-card { display: contents; }
+  .detail-card .lens { position: absolute; box-shadow: 0 0 0 1px var(--lens-edge), 0 0 0 7px var(--lens-ring); }
+  .detail-card .detail-t { position: absolute; white-space: nowrap; }
   .detail-t .micro { margin-bottom: 12px; white-space: nowrap; }
   .detail-t .micro .ix { display: inline; margin: 0 .7em 0 0; }
   .detail-t li { font-size: 14px; line-height: 1.7; }
   .gdot { width: 56px; height: 56px; }
 
   .dock { --dh: 76px; --disc: 48px; --k: 1; bottom: 24px; width: max-content; }
+  .dock [data-step="-1"] { order: 0; }
   .dock-tabs { flex: none; }
   .tabs { justify-content: flex-start; gap: 2px; }
   .seg { width: 188px; justify-content: flex-start; gap: 12px; padding: 0 18px 0 8px; text-align: left; }

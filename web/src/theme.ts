@@ -9,12 +9,12 @@ export const isDark = () => document.documentElement.dataset.theme === 'dark';
 
 export function initTheme(onChange: () => void) {
   const root = document.documentElement;
-  const btn = document.querySelector<HTMLButtonElement>('.theme-btn');
-  if (!btn) return;
-  const sync = () => btn.setAttribute('aria-pressed', String(isDark()));
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.theme-btn')];
+  if (!btns.length) return;
+  const sync = () => btns.forEach(b => b.setAttribute('aria-pressed', String(isDark())));
   sync();
   let t = 0;
-  btn.addEventListener('click', () => {
+  btns.forEach(btn => btn.addEventListener('click', () => {
     const dark = !isDark();
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduce) { root.classList.add('theme-anim'); clearTimeout(t); t = window.setTimeout(() => root.classList.remove('theme-anim'), 600); }
@@ -26,5 +26,5 @@ export function initTheme(onChange: () => void) {
     if (!reduce) gsap.fromTo(btn.querySelector(dark ? '.sun' : '.moon'), { rotation: -40, opacity: 0, scale: .7, transformOrigin: '50% 50%' },
       { rotation: 0, opacity: 1, scale: 1, duration: .5, ease: 'power3.out', clearProps: 'transform,opacity' });
     onChange();
-  });
+  }));
 }

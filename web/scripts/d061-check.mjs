@@ -105,11 +105,12 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   for (let i = 0; i < 20 && !found; i++) { await p.keyboard.press('Tab'); found = await p.evaluate(() => document.activeElement?.classList.contains('hot-lead')); }
   await wait(900); const k0 = await st(p);
   await p.keyboard.press('Tab'); await wait(300); const k1 = await st(p);
-  check(found && k0.lead && /\bcta\b/.test(k1.focus) && k1.lead, `${tag} keyboard: fokus "+" kiri membuka panel, Tab berikutnya ke CTA dan panel tetap terbuka`);
+  check(found && k0.lead && (mob ? /hot-lens/.test(k1.focus) && k1.lens : /\bcta\b/.test(k1.focus) && k1.lead), `${tag} keyboard: fokus "+" kiri membuka panel, Tab berikutnya ke ${mob ? '"+" kanan (CTA HP di luar panel)' : 'CTA dan panel tetap terbuka'}`);
+  if (mob) { await p.keyboard.down('Shift'); await p.keyboard.press('Tab'); await p.keyboard.up('Shift'); await wait(900); }
   await p.keyboard.press('Escape'); await wait(700); const k2 = await st(p);
   check(!k2.lead && /hot-lead/.test(k2.focus), `${tag} keyboard: Esc dari CTA menutup, fokus kembali ke "+" kiri`);
   await p.keyboard.press('Enter'); await wait(900); const k3 = await st(p);
-  await p.keyboard.press('Tab'); await wait(200); await p.keyboard.press('Tab'); await wait(900); const k4 = await st(p);
+  await p.keyboard.press('Tab'); await wait(200); if (!mob) await p.keyboard.press('Tab'); await wait(900); const k4 = await st(p);
   check(k3.lead && /hot-lens/.test(k4.focus) && k4.lens && !k4.lead, `${tag} keyboard: Enter membuka lagi; Tab keluar CTA ke "+" kanan menutup kiri dan membuka detail`);
   await p.keyboard.down('Shift'); await p.keyboard.press('Tab'); await p.keyboard.up('Shift'); await wait(900); const k5 = await st(p);
   check(/hot-lead/.test(k5.focus) && k5.lead && !k5.lens, `${tag} keyboard: Shift+Tab kembali ke "+" kiri`);
@@ -117,7 +118,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   // CTA: klik membawa ke section produk
   await p.evaluate(() => document.activeElement?.blur());
   await openSide(p, mob, '.hot-lead');
-  if (mob) await p.tap('#hero-lead .cta'); else { await p.mouse.move(...await p.evaluate(() => { const r = document.querySelector('#hero-lead .cta .gdot').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }), { steps: 25 }); await wait(300); await p.mouse.down(); await p.mouse.up(); }
+  if (mob) await p.tap('.cta-hp'); else { await p.mouse.move(...await p.evaluate(() => { const r = document.querySelector('#hero-lead .cta .gdot').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }), { steps: 25 }); await wait(300); await p.mouse.down(); await p.mouse.up(); }
   await wait(1300);
   const c = await p.evaluate(() => ({ hash: location.hash, y: scrollY }));
   check(c.hash === '#treat' && c.y > 200, `${tag} CTA: ${mob ? 'ketuk' : 'penunjuk menyeberang dari "+" ke CTA lalu klik'} → ${c.hash}`);

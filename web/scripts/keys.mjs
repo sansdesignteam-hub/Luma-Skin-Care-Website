@@ -37,7 +37,7 @@ async function page(w = 1440, h = 900, opts = {}) {
   const st = await p.evaluate(() => ({ gone: !document.getElementById('intro'), inert: [...document.querySelectorAll('#app > *, #main > *')].some(e => e.inert) }));
   check('Intro: selesai sendiri, tidak ada sisa inert', st.gone && !st.inert, JSON.stringify(st));
   await p.keyboard.press('Tab'); const f = await desc(p);
-  check('Intro: setelah selesai, Tab pertama ke logo navbar (390x844)', /a\.logo/.test(f), f);
+  check('Intro: setelah selesai, Tab pertama ke sakelar tema di kiri navbar (390x844, D-063)', /theme-btn/.test(f), f);
 }
 { // 3. Urutan Tab dan dok produk
   const p = await page(); await p.goto(BASE + '?intro=0', { waitUntil: 'networkidle0' }); await wait(500);

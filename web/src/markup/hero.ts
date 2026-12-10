@@ -14,23 +14,28 @@ export const ICON = {
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const r2 = (v: number) => Math.round(v * 100) / 100;
 
-/** Lebar desain render (px) dan offset: desktop dari tengah 720 dan dari bawah 900; mobile dari kanan 390 dan dari bawah 844. */
+const r4 = (v: number) => Math.round(v * 10000) / 10000;
+/** Desktop: lebar desain render (px) dan offset dari tengah 720 dan dari bawah 900. */
 export function placement(p: Product) {
-  const { w, foot, height } = p.render, d = p.desk, m = p.mob;
-  const dk = d.ph / height, mk = m.ph / height; // skala render: tinggi tampil ÷ tinggi produk di berkas
-  return {
-    dw: r2(w * dk), dx: r2(d.cx - 720 - foot[0] * dk), dy: r2(d.base - foot[1] * dk - 900),
-    mw: r2(w * mk), mx: r2(m.cx - 390 - foot[0] * mk), my: r2(m.base - foot[1] * mk - 844),
-  };
+  const { w, foot, height } = p.render, d = p.desk;
+  const dk = d.ph / height; // skala render: tinggi tampil ÷ tinggi produk di berkas
+  return { dw: r2(w * dk), dx: r2(d.cx - 720 - foot[0] * dk), dy: r2(d.base - foot[1] * dk - 900) };
 }
-
+/** HP (D-063): angka per produk; hero.css menghitung panggung (bawah judul → atas CTA), ukuran produk, dan posisi "+".
+ *  n/f = baris dan font judul; y0/bh/ar = kotak produk di berkas (atas, tinggi, rasio berkas); bw = lebar badan.
+ *  Botol mengisi tinggi panggung; jar (tidak ramping) dibatasi lebar 236 px dan sedikit terangkat. */
+export function mobVars(p: Product) {
+  const { w, h, box: [x0, y0, x1, y1] } = p.render, asp = (x1 - x0) / (y1 - y0), jar = asp > .6;
+  return `--n:${p.mob.rows.length};--f:${p.mob.fs};--y0:${r4(y0 / h)};--bh:${r4((y1 - y0) / h)};--ar:${r4(w / h)};--bw:${r4(1 - 2 * p.mob.body)};`
+    + (jar ? `--phk:.72;--phw:${r2(236 / asp)};--bk:.35;--hk:.62` : `--phk:1;--phw:3000;--bk:0;--hk:.38`);
+}
 const srcset = (p: Product, ext: string) => p.render.widths.map(w => `/img/hero/${p.render.file}-${w}.${ext} ${w}w`).join(', ');
-/** sizes kira-kira dari skala tata letak (--u ≤ 100vw/1440 desktop, ≤ 100vw/390 mobile) */
-export const sizes = (p: Product) => { const q = placement(p); return `(min-aspect-ratio: 6/5) and (min-width: 1000px) ${Math.ceil(q.dw / 14.4)}vw, ${Math.ceil(q.mw / 3.9)}vw`; };
+/** sizes kira-kira dari skala tata letak (desktop --u ≤ 100vw/1440; HP: botol ± 50vw, jar ± 66vw) */
+export const sizes = (p: Product) => `(min-aspect-ratio: 6/5) and (min-width: 1000px) ${Math.ceil(placement(p).dw / 14.4)}vw, ${p.render.w / p.render.h > .6 ? 66 : 50}vw`;
 
 export function productPicture(p: Product, priority: boolean) {
   const q = placement(p), last = p.render.widths[p.render.widths.length - 1];
-  const style = `--dw:${q.dw};--dx:${q.dx};--dy:${q.dy};--mw:${q.mw};--mx:${q.mx};--my:${q.my}`;
+  const style = `--dw:${q.dw};--dx:${q.dx};--dy:${q.dy};${mobVars(p)}`;
   return `<picture class="prod" data-p="${p.id}" style="${style}">`
     + `<source type="image/avif" srcset="${srcset(p, 'avif')}" sizes="${sizes(p)}">`
     + `<img src="/img/hero/${p.render.file}-${last}.webp" srcset="${srcset(p, 'webp')}" sizes="${sizes(p)}" width="${p.render.w}" height="${p.render.h}" alt="${esc(p.name)}, ${p.size}"${priority ? ' fetchpriority="high"' : ' decoding="async"'}>`
@@ -45,7 +50,7 @@ export function headline(p: Product) {
     ? `<span class="row" style="--g:${d.gaps[i]}"><span class="cell l"><span class="w">${esc(r[0])}</span></span><span></span><span class="cell r"><span class="w">${esc(r[1])}</span></span></span>`
     : `<span class="row one"><span class="cell"><span class="w">${esc(r[0])}</span> <span class="w">${esc(r[1])}</span></span></span>`).join('');
   const mob = p.mob.rows.map(w => `<span class="cell"><span class="w">${esc(w)}</span></span>`).join('');
-  return `<h1 class="h1" id="hero-title" data-p="${p.id}" style="--fs:${d.fs};--top:${d.top};--cx:${d.cx};--mfs:${p.mob.fs}">`
+  return `<h1 class="h1" id="hero-title" data-p="${p.id}" style="--fs:${d.fs};--top:${d.top};--cx:${d.cx};--mfs:${p.mob.fs};--n:${p.mob.rows.length}">`
     + `<span class="sr">${esc(p.headline)}</span>`
     + `<span class="rows desk" aria-hidden="true">${desk}</span><span class="rows mob" aria-hidden="true">${mob}</span></h1>`;
 }
@@ -77,15 +82,14 @@ export function dock(active: ProductId) {
     + `</div>`;
 }
 
-/** Tombol "+" (D-058, D-061): dua per produk. Kanan = detail lensa; kiri = langkah, deskripsi, dan CTA.
- *  Posisi dari products.ts (hot = tombol di sisi lensa). Tombol kiri desktop = cerminan terhadap x tengah botol.
- *  HP: produk menempel di tepi kanan layar; hot.mob ada di tepi kiri siluet (tombol kiri), tombol lensa cerminannya
- *  (dijepit ke dalam layar oleh hero.css). */
-export const hotStyle = (p: Product) => `--hx:${p.hot.desk[0]};--hy:${p.hot.desk[1]};--mhx:${2 * p.mob.cx - p.hot.mob[0]};--mhy:${p.hot.mob[1]}`;
-const leadStyle = (p: Product) => `--hx:${2 * p.desk.cx - p.hot.desk[0]};--hy:${p.hot.desk[1]};--mhx:${p.hot.mob[0]};--mhy:${p.hot.mob[1]}`;
+/** Tombol "+" (D-058, D-061): dua per produk. Kanan = detail lensa; kiri = langkah dan deskripsi (desktop juga CTA).
+ *  Desktop: posisi dari products.ts (hot = tombol di sisi lensa), tombol kiri cerminan terhadap x tengah botol.
+ *  HP (D-063): mengapit badan produk (mobVars, --side −1 kiri, 1 kanan). */
+export const hotStyle = (p: Product) => `--hx:${p.hot.desk[0]};--hy:${p.hot.desk[1]};--side:1;${mobVars(p)}`;
+const leadStyle = (p: Product) => `--hx:${2 * p.desk.cx - p.hot.desk[0]};--hy:${p.hot.desk[1]};--side:-1;${mobVars(p)}`;
 const hotLabel = (p: Product) => `${p.lens}: texture and key ingredients`;
 export const hotAttrs = (p: Product) => ({ style: hotStyle(p), label: hotLabel(p) });
-export const leadAttrs = (p: Product) => ({ style: leadStyle(p), label: `${p.step}: about this step, ${p.cta}`, group: `Step ${p.n}, ${p.step}` });
+export const leadAttrs = (p: Product) => ({ style: leadStyle(p), label: `${p.step}: about this step`, group: `Step ${p.n}, ${p.step}` });
 /** Isi visual tombol: halo berdenyut dan titik bercahaya berisi "+" (D-061, acuan 04 Maren) */
 const HOT_INNER = `<span class="halo" aria-hidden="true"></span><span class="core" aria-hidden="true">${ICON.plus}</span>`;
 function hotButton(cls: string, controls: string, a: { style: string; label: string }) {
@@ -97,9 +101,10 @@ function leadPanel(p: Product) {
 }
 /** Isi detail (D-058, acuan 04): lensa bulat tekstur, label lensa, tiga bahan. Garis penunjuk dan posisi dihitung detail.ts saat dibuka. */
 export function detailInner(p: Product) {
-  return `<div class="lens"><picture><source type="image/avif" data-srcset="/img/tex/${p.id}-240.avif 240w, /img/tex/${p.id}-440.avif 440w">`
+  // .detail-card: HP = kartu kaca di atas tombol; desktop display: contents (lensa dan teks diposisikan detail.ts)
+  return `<div class="detail-card"><div class="lens"><picture><source type="image/avif" data-srcset="/img/tex/${p.id}-240.avif 240w, /img/tex/${p.id}-440.avif 440w">`
     + `<img data-src="/img/tex/${p.id}-440.webp" data-srcset="/img/tex/${p.id}-240.webp 240w, /img/tex/${p.id}-440.webp 440w" sizes="(min-aspect-ratio: 6/5) and (min-width: 1000px) 210px, 100px" alt="Close-up of the ${esc(p.formula.toLowerCase())} texture" decoding="async"></picture></div>`
-    + `<div class="detail-t"><p class="micro"><span class="ix">(${esc(p.formula)})</span>${esc(p.lens)}</p><ul>${p.keys.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>`;
+    + `<div class="detail-t"><p class="micro"><span class="ix">(${esc(p.formula)})</span>${esc(p.lens)}</p><ul>${p.keys.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div></div>`;
 }
 
 /** Pola lingkar (D-060, acuan 06 Silea dan 07 Osmo): tiga cincin garis pendek (tick) di belakang judul dan produk.
@@ -127,6 +132,8 @@ export function hero(active: ProductId) {
     + leadPanel(p)
     + hotButton('hot-lens', 'hero-detail', hotAttrs(p))
     + `<div class="detail" id="hero-detail" role="group" aria-label="${esc(p.lens)}" hidden><svg class="detail-line" aria-hidden="true"><path/></svg>${detailInner(p)}</div>`
+    // HP (D-063): CTA langsung terlihat di atas dok; desktop memakai CTA di panel "+" kiri
+    + `<a class="cta-hp gcta${CTA_VARIANT === 'circle' ? ' only' : ''}" href="${p.chapter}">${ctaInner(p)}</a>`
     + `</div>`
     + dock(active)
     + `</section>`;

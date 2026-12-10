@@ -15,7 +15,7 @@ const OUT = args.find(a => !a.startsWith('--')) || '../reports/d052-dev';
 const vpArg = (args.find(a => a.startsWith('--vp=')) || '').slice(5);
 const VPS = (vpArg || '1440x900,1280x800,768x1024,390x844,375x667').split(',').map(s => { const [w, h] = s.split('x').map(Number); return { w, h, mobile: w < 900 }; });
 const PRODUCTS = ['cleanser', 'toner', 'serum', 'moisturizer'];
-const MIN_GAP = { desk: 64, mob: 40 };
+const MIN_GAP = { desk: 64, mob: 28, short: 16 }; // D-063: jarak HP mengikuti alternatif A (judul 22 px, layar pendek 12 px di bawah navbar)
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const tag = vp => `${vp.w}x${vp.h}`;
 const lin = c => { c /= 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; };
@@ -94,13 +94,12 @@ for (const vp of VPS) {
   }
   const m = res[0].m, desk = !vp.mobile && vp.w >= 1000;
   const lc = m.logo.x + m.logo.w / 2;
-  // D-059: desktop logo di tengah; HP dan tablet potret logo di kiri, sejajar margin teks Hero
-  if (desk) check(Math.abs(lc - vp.w / 2) <= .5, `${tag(vp)} logo di tengah halaman: pusat ${lc.toFixed(1)}, tengah layar ${vp.w / 2}`);
-  else check(Math.abs(m.logo.x - m.pad) <= .5, `${tag(vp)} logo di kiri sejajar margin teks Hero: tepi kiri logo ${m.logo.x}, --pad ${m.pad}`);
+  // D-063: logo di tengah di semua ukuran
+  check(Math.abs(lc - vp.w / 2) <= .5, `${tag(vp)} logo di tengah halaman: pusat ${lc.toFixed(1)}, tengah layar ${vp.w / 2}`);
   const left = desk ? m.links[0].x : null, right = m.menuIcon.r;
   check((left === null || Math.abs(left - m.pad) <= .5) && Math.abs(right - (vp.w - m.pad)) <= .5, `${tag(vp)} margin navbar = grid Hero (${m.pad.toFixed(1)} px): tepi kiri ${left ?? '–'}, tepi kanan ikon ${right} (lebar ${vp.w})`);
   check(desk ? m.links.length === 4 : m.links.length === 0, `${tag(vp)} isi navbar: ${desk ? 'tiga tautan, Add to ritual, logo, menu' : 'logo dan menu saja'} (${m.links.map(l => l.t).join(', ') || 'tanpa tautan'})`);
-  const min = desk ? MIN_GAP.desk : MIN_GAP.mob;
+  const min = desk ? MIN_GAP.desk : vp.h <= 720 ? MIN_GAP.short : MIN_GAP.mob;
   check(res.every(r => r.gap !== null && r.gap >= min), `${tag(vp)} jarak bawah navbar (${m.navBottom}) ke tinta judul ≥ ${min}: ${res.map(r => `${r.id} ${r.gap}`).join(' · ')}`);
   const clash = res.flatMap(({ id, m }) => {
     const out = [];
