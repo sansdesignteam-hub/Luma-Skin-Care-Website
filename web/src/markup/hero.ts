@@ -86,7 +86,8 @@ const leadStyle = (p: Product) => `--hx:${2 * p.desk.cx - p.hot.desk[0]};--hy:${
 const hotLabel = (p: Product) => `${p.lens}: texture and key ingredients`;
 export const hotAttrs = (p: Product) => ({ style: hotStyle(p), label: hotLabel(p) });
 export const leadAttrs = (p: Product) => ({ style: leadStyle(p), label: `${p.step}: about this step, ${p.cta}`, group: `Step ${p.n}, ${p.step}` });
-const HOT_INNER = ICON.plus;
+/** Isi visual tombol: halo berdenyut dan titik bercahaya berisi "+" (D-061, acuan 04 Maren) */
+const HOT_INNER = `<span class="halo" aria-hidden="true"></span><span class="core" aria-hidden="true">${ICON.plus}</span>`;
 function hotButton(cls: string, controls: string, a: { style: string; label: string }) {
   return `<button class="hot ${cls}" type="button" aria-expanded="false" aria-controls="${controls}" aria-label="${esc(a.label)}" style="${a.style}">${HOT_INNER}</button>`;
 }

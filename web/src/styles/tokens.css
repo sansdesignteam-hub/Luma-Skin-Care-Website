@@ -39,7 +39,8 @@
   --glass-bg: rgba(255, 255, 255, .42); --glass-edge: rgba(61, 39, 43, .16); --glass-top: rgba(255, 255, 255, .95);
   --glass-shadow: rgba(61, 39, 43, .12); --glass-sheen: rgba(255, 255, 255, .9);
 
-  /* Kartu panel langkah HP (D-061) */
+  /* Tombol "+" bercahaya dan kartu panel langkah HP (D-061) */
+  --halo-bg: rgba(255, 250, 242, .42); --halo-edge: rgba(61, 39, 43, .14); --halo-glow: rgba(197, 160, 131, .55);
   --card-bg: rgba(252, 250, 247, .9); --lead-scrim: transparent;
 
   /* Permukaan yang berganti dengan tema (D-058). Terang di sini; gelap di bawah. */
@@ -65,6 +66,7 @@ html[data-theme=dark] :is(.hero, .nav, .menu) {
   --glass-shadow: rgba(0, 0, 0, .35); --glass-sheen: rgba(255, 255, 255, .3);
   --lens-edge: rgba(248, 241, 231, .42); --lens-ring: rgba(248, 241, 231, .07);
   --ring: rgba(248, 241, 231, .09);
+  --halo-bg: rgba(255, 236, 214, .22); --halo-edge: rgba(255, 244, 228, .32); --halo-glow: rgba(255, 222, 190, .45);
   --card-bg: rgba(30, 18, 23, .86); --lead-scrim: rgba(19, 10, 13, .6);
   --prod-shadow: drop-shadow(0 0 46px color-mix(in srgb, var(--pglow, #B2708F) 42%, transparent));
 }
