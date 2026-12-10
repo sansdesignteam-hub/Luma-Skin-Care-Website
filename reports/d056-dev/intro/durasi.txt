@@ -1,0 +1,8 @@
+390x844 tanpa throttling  total sejak navigasi=4.66 s  LCP=IMG serum-443.avif 112 ms  console=bersih
+  tahap 390x844: logo naik 1.35 · loading sampai 100 0.15 · tahan 100 0.05 · putar cepat ke pose depan 0.75 · logo keluar 0.40 · wordmark 0.60 · garis 0.38 · membuka 0.97
+375x667 tanpa throttling  total sejak navigasi=4.64 s  LCP=IMG serum-443.avif 64 ms  console=bersih
+  tahap 375x667: logo naik 1.32 · loading sampai 100 0.17 · tahan 100 0.07 · putar cepat ke pose depan 0.73 · logo keluar 0.40 · wordmark 0.58 · garis 0.40 · membuka 0.97
+768x1024 tanpa throttling  total sejak navigasi=6.91 s  LCP=IMG serum-739.avif 88 ms  console=bersih
+  tahap 768x1024: logo naik 1.64 · loading sampai 100 0.76 · tahan 100 0.20 · putar cepat ke pose depan 0.67 · logo keluar 0.48 · wordmark 1.10 · garis 0.55 · membuka 1.50
+1440x900 tanpa throttling  total sejak navigasi=6.90 s  LCP=IMG serum-443.avif 48 ms  console=bersih
+  tahap 1440x900: logo naik 1.60 · loading sampai 100 0.70 · tahan 100 0.21 · putar cepat ke pose depan 0.70 · logo keluar 0.48 · wordmark 1.10 · garis 0.55 · membuka 1.55

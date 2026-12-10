@@ -174,12 +174,13 @@ export function initHero(hero: HTMLElement) {
       gsap.set([...words(hero.querySelector('.h1')!), bottles.querySelector('.prod'), leadT, cta, dockEl], { clearProps: 'transform,opacity,visibility' });
       placeIndicator(false);
     },
-    enter(tl: gsap.core.Timeline, at: number) {
+    /** k: pengali semua durasi dan jeda (HP memakai gerak yang lebih rapat, D-056) */
+    enter(tl: gsap.core.Timeline, at: number, k = 1) {
       const w = words(hero.querySelector('.h1')!);
-      tl.to(bottles.querySelector('.prod'), { yPercent: 0, duration: 1.1, ease: 'power3.out' }, at)
-        .to(w, { y: 0, duration: 1, ease: 'power3.out', stagger: .05 }, at + .05)
-        .to([leadT, cta], { autoAlpha: 1, y: 0, duration: .7, ease: 'power2.out', stagger: .06 }, at + .3)
-        .to(dockEl, { autoAlpha: 1, y: 0, duration: .7, ease: 'power2.out' }, at + .4)
+      tl.to(bottles.querySelector('.prod'), { yPercent: 0, duration: 1.1 * k, ease: 'power3.out' }, at)
+        .to(w, { y: 0, duration: 1 * k, ease: 'power3.out', stagger: .05 * k }, at + .05 * k)
+        .to([leadT, cta], { autoAlpha: 1, y: 0, duration: .7 * k, ease: 'power2.out', stagger: .06 * k }, at + .3 * k)
+        .to(dockEl, { autoAlpha: 1, y: 0, duration: .7 * k, ease: 'power2.out' }, at + .4 * k)
         .add(() => { gsap.set([...w, bottles.querySelector('.prod'), leadT, cta, dockEl], { clearProps: 'transform,opacity,visibility' }); placeIndicator(false); });
     },
   };

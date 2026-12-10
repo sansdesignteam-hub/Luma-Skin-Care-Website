@@ -1,0 +1,2 @@
+390x844 slow4g  total sejak navigasi=9.42 s  LCP=IMG serum-443.avif 1976 ms  console=bersih
+  tahap 390x844: logo naik 3.87 · loading sampai 100 2.54 · tahan 100 0.05 · putar cepat ke pose depan 0.61 · logo keluar 0.39 · wordmark 0.62 · garis 0.38 · membuka 0.97

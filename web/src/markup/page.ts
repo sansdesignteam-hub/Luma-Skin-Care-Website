@@ -4,7 +4,7 @@ import { DEFAULT_PRODUCT } from '../hero/products';
 import { hero, ICON } from './hero';
 import { logoSvg, wordSvg } from './logo';
 import assets from '../generated/assets.json';
-import { CLIPS, INERT_SEL } from '../intro/media';
+import { CLIPS, INERT_SEL, PHONE_MQ, TIMING_PHONE } from '../intro/media';
 import { CORNERS } from '../intro/copy';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -93,8 +93,8 @@ function introScript() {
     c, s: v[c]!.sources.map(({ src, type }) => ({ src, type })), a: c === 'enter' || (c === 'loop' && !v.enter) }))]));
   return failsafe
     + `var V=${JSON.stringify(slim)},k=matchMedia('(orientation: portrait)').matches?'portrait':'landscape',M=document.querySelector('#intro .intro-media');`
-    + `M.dataset.k=k;var R=M.closest('.intro'),Q=[];V[k].forEach(function(C){var v=document.createElement('video');`
-    + `v.muted=v.playsInline=true;v.autoplay=C.a;v.loop=C.c==='loop';v.preload='auto';`
+    + `M.dataset.k=k;var R=M.closest('.intro'),Q=[],P=matchMedia(${JSON.stringify(PHONE_MQ)}).matches?${TIMING_PHONE.clipRate ?? 1}:1;V[k].forEach(function(C){var v=document.createElement('video');`
+    + `v.defaultPlaybackRate=v.playbackRate=P;v.muted=v.playsInline=true;v.autoplay=C.a;v.loop=C.c==='loop';v.preload='auto';`
     + `v.setAttribute('muted','');v.setAttribute('playsinline','');v.dataset.c=C.c;if(C.a){v.className='on';v.dataset.go='1';var L=function(){if(!R.classList.contains('lift')){R.classList.add('lift');R.dispatchEvent(new Event('lift'))}};if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(function(){requestAnimationFrame(L)});else v.addEventListener('playing',function(){setTimeout(L,100)},{once:true})}`
     + `M.appendChild(v);Q.push([v,C.s])});`
     + `function S(i){var q=Q[i];if(!q)return;var v=q[0],d=0,n=function(){if(!d){d=1;S(i+1)}};`

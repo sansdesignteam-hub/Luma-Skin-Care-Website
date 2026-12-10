@@ -86,6 +86,30 @@ export const TIMING = {
   // Klip video
   startMax: 1.6,      // klip masuk belum berputar sekian detik → Intro dilewati, Hero tampil
   stallMax: 1.2,      // klip macet lebih dari ini → Intro dilewati
+  clipRate: 1,        // playbackRate klip Masuk, Putar, Keluar (putar cepat = loopRush × clipRate)
+  cornersOut: .5,     // teks sudut naik keluar dari maskernya
+  heroAt: .25,        // Hero mulai masuk sekian detik setelah belahan mulai naik
+  heroK: 1,           // pengali durasi gerak masuk Hero (hero.enter)
+};
+
+/** HP (D-056): total Intro 4–5 dtk sejak navigasi tanpa throttling; desktop dan tablet memakai TIMING apa adanya.
+ *  Semua tahap tetap ada, hanya lebih rapat. Klip diputar 1,25× (Masuk, Putar, Keluar sama, jadi kecepatan putar di
+ *  sambungan tetap sama). Dengan klip, 100 % tidak perlu ditahan: angka 100 tetap tampil selama loop berputar cepat ke
+ *  pose depan. Persentase tetap jujur; bila aset belum siap, Intro menunggu seperti biasa (maxLoad sama). */
+export const PHONE_MQ = '(max-width: 599px), (max-height: 499px)';
+export const TIMING_PHONE: Partial<typeof TIMING> = {
+  clipRate: 1.25,
+  minLoad: 1.3,
+  hold100: .05,
+  wordIn: .5,
+  wordHold: .1,
+  line: .35,
+  openR: .9,
+  openL: .62,
+  openLDelay: .1,
+  cornersOut: .4,
+  heroAt: .15,
+  heroK: .65,
 };
 
 /** Elemen yang dibuat inert selama Intro (skrip sebaris page.ts) dan dilepas intro.ts. <main> sendiri tidak, supaya landmark main tetap ada. */
