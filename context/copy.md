@@ -3,9 +3,17 @@
 Status per section: `draf` / `disetujui (D-NNN)`.
 
 ## S00 Intro
-Status: draf
+Status: draf (D-046; pasangan kalimat sudut belum disetujui pengguna)
 
-Tanpa copy (storyboard V4.2; D-035).
+Dua kalimat sudut tampil selama loading, huruf kapital, dua baris ("/" memisahkan baris). Kiri bawah rata kiri, kanan bawah rata kanan.
+
+| Pasangan | Kiri bawah | Kanan bawah | Catatan |
+| --- | --- | --- | --- |
+| **1 (rekomendasi)** | FOUR FORMULAS, / ONE RITUAL | CLOSE ENOUGH / TO SEE TEXTURE | Kiri menyebut isi rangkaian, kanan arah B Tekstur; senada dengan subteks Hero Cleanser. |
+| 2 | ONE FORMULA / AT A TIME | FROM GEL / TO CREAM | Menekankan urutan, bukan tekstur. |
+| 3 | START WITH / THE GEL | FINISH WITH / THE CREAM | Paling konkret, tetapi mengulang headline Hero Cleanser dan Moisturizer. |
+
+Jumlah kata kiri / kanan: 4 / 5, 5 / 4, 4 / 4 (batas 5). Tidak ada klaim hasil pada kulit (D-031).
 
 ## S01 Hero
 Status: draf (D-045; arah B Tekstur dipilih di G2, D-043)
