@@ -93,7 +93,7 @@ export function detailInner(p: Product) {
 
 /** Pola lingkar (D-060, acuan 06 Silea dan 07 Osmo): tiga cincin garis pendek (tick) di belakang judul dan produk.
  *  Tiap cincin satu <circle> dengan stroke tebal = panjang tick dan dasharray (pathLength = jumlah tick), jadi markup kecil.
- *  Berputar saat digulir (ring.ts, ScrollTrigger scrub); warna dari token --ring (terang dan gelap). */
+ *  Berputar saat produk berganti (ring.ts, D-061); warna dari token --ring (terang dan gelap). */
 export const RINGS = [
   { r: 580, len: 18, n: 180, o: 1 },
   { r: 506, len: 10, n: 144, o: .75 },

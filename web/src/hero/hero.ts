@@ -7,6 +7,7 @@ import { ORDER, PRODUCTS, type ProductId } from './products';
 import { headline, productPicture, leadInner, ctaInner } from '../markup/hero';
 import { createGlow, DESKTOP_MQ } from './glow';
 import { initDetail } from './detail';
+import { initRing } from './ring';
 
 export const MOTION = {
   indicator: { duration: .5, ease: 'power3.inOut' },
@@ -29,6 +30,7 @@ export function initHero(hero: HTMLElement) {
   const cta = hero.querySelector<HTMLAnchorElement>('.cta')!;
   const glow = createGlow(hero);
   const detail = initDetail(hero);
+  const spinRing = initRing(hero);
   const hot = detail.btn;
   const desk = matchMedia(DESKTOP_MQ);
 
@@ -135,6 +137,7 @@ export function initHero(hero: HTMLElement) {
     bottles.append(newPic);
     const decoded = Promise.race([newImg.decode().catch(() => {}), new Promise(r => setTimeout(r, 1200))]);
     const glowDone = glow.show(id);
+    spinRing(); // D-061: satu putaran per pergantian, arah selang-seling
     oldPic.classList.add('leaving');
     hero.dataset.p = id;
 
