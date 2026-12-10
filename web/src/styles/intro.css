@@ -14,7 +14,7 @@ html.intro-on .intro { display: block; }
 .intro.split .ip { background: var(--espresso); }
 .ip-l { clip-path: inset(0 calc(50% - 1px) 0 0); }
 .ip-r { clip-path: inset(0 0 0 50%); }
-.iw { position: absolute; left: 50%; top: 50%; width: var(--ww); transform: translate(-50%, -50%); overflow: hidden; --ww: clamp(240px, 34vw, 540px); }
+.iw { position: absolute; left: 50%; top: 50%; width: var(--ww); transform: translate(-50%, -50%); overflow: hidden; --ww: clamp(180px, 20vw, 320px); }
 .iw-in { transform: translateY(115%); will-change: transform; }
 .iw-svg { width: 100%; height: auto; fill: var(--ivory); overflow: visible; }
 
@@ -73,7 +73,7 @@ html.intro-on .intro-ui .mi { animation: intro-line-in .9s cubic-bezier(.22, 1, 
   .tl { top: 44px; }
   .tr { top: 26px; }
 }
-@media (orientation: portrait) { .iw { --ww: min(66vw, 440px); } }
+@media (orientation: portrait) { .iw { --ww: min(48vw, 280px); } }
 @media (max-width: 599px) {
   .tl { top: 28px; }
   .tr { top: 18px; }
