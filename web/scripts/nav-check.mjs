@@ -1,4 +1,4 @@
-// Bukti navbar D-052: logo di tengah halaman, margin = grid Hero, jarak bawah navbar ke judul Hero (dari piksel tinta judul),
+// Bukti navbar D-052 (D-059: logo HP di kiri): logo di tengah halaman (desktop), margin = grid Hero, jarak bawah navbar ke judul Hero (dari piksel tinta judul),
 // konten Hero tidak keluar layar dan tidak menabrak dok, kontras teks navbar per produk (latar direkam dari piksel), screenshot.
 // Butuh `npm run preview`. Pakai: BASE=http://localhost:4173/ node scripts/nav-check.mjs [out-dir] [--vp=1440x900,...]
 import puppeteer from 'puppeteer-core';
@@ -94,7 +94,9 @@ for (const vp of VPS) {
   }
   const m = res[0].m, desk = !vp.mobile && vp.w >= 1000;
   const lc = m.logo.x + m.logo.w / 2;
-  check(Math.abs(lc - vp.w / 2) <= .5, `${tag(vp)} logo di tengah halaman: pusat ${lc.toFixed(1)}, tengah layar ${vp.w / 2}`);
+  // D-059: desktop logo di tengah; HP dan tablet potret logo di kiri, sejajar margin teks Hero
+  if (desk) check(Math.abs(lc - vp.w / 2) <= .5, `${tag(vp)} logo di tengah halaman: pusat ${lc.toFixed(1)}, tengah layar ${vp.w / 2}`);
+  else check(Math.abs(m.logo.x - m.pad) <= .5 && Math.abs(m.logo.x - m.leadLeft.x) <= .5, `${tag(vp)} logo di kiri sejajar margin teks Hero: tepi kiri logo ${m.logo.x}, --pad ${m.pad}, teks pengantar ${m.leadLeft.x}`);
   const left = desk ? m.links[0].x : null, right = m.menuIcon.r;
   check((left === null || Math.abs(left - m.pad) <= .5) && Math.abs(right - (vp.w - m.pad)) <= .5, `${tag(vp)} margin navbar = grid Hero (${m.pad.toFixed(1)} px): tepi kiri ${left ?? '–'}, tepi kanan ikon ${right} (lebar ${vp.w}); teks pengantar Hero mulai di ${m.leadLeft.x}`);
   check(desk ? m.links.length === 4 : m.links.length === 0, `${tag(vp)} isi navbar: ${desk ? 'tiga tautan, Add to ritual, logo, menu' : 'logo dan menu saja'} (${m.links.map(l => l.t).join(', ') || 'tanpa tautan'})`);

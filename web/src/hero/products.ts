@@ -100,8 +100,8 @@ export const PRODUCTS: Record<ProductId, Product> = {
     cta: 'Meet the cream', chapter: '#moisturize', lens: 'The cream, close', keys: ['Ceramide Complex', 'Squalane', 'Panthenol'],
     // D-053: jar berada di bawah judul, jadi celah tengah kosong dan baris terbaca berjarak; tanpa celah, spasi kata biasa.
     desk: { rows: [['Finish', 'with'], ['the', 'cream.']], fs: 168, top: 150, gaps: [0, 0], cx: 720, ph: 539, base: 1000 },
-    mob: { rows: ['Finish', 'with', 'the', 'cream.'], fs: 78, cx: 262, ph: 248, base: 836 },
-    hot: { desk: [975, 660], mob: [166, 625] },
+    mob: { rows: ['Finish', 'with', 'the', 'cream.'], fs: 70, cx: 266, ph: 248, base: 764 },
+    hot: { desk: [975, 660], mob: [180, 548] },
     render: fromManifest('moisturizer'), thumb: thumb('moisturizer'),
     glow: { deep: '#DCDDBE', hot: '#FFFFFF' },
     glowDark: { deep: '#666A40', hot: '#3C3E27' },

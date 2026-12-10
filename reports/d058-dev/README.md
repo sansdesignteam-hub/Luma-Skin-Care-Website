@@ -56,3 +56,44 @@ Cabang `dev-d045-intro-hero`, tiga commit terpisah:
 ## Catatan
 
 - HP 375x667: lensa otomatis mengecil (R 34–50 px) agar muat di antara judul dan dok. Tata letak HP akan dirapikan lagi di D-059 (logo kiri, Moisturizer naik), termasuk posisi "+".
+
+---
+
+# D-059 Developer: Hero HP (logo kiri, Moisturizer naik)
+
+Commit terpisah `fix(web): D-059 ...`. Bukti ada di `d059/`.
+
+## Perubahan
+
+- **Logo navbar HP di kiri.**
+  - Di HP dan tablet potret, logo berada di kiri dan sejajar margin teks Hero (tepi kiri 20 px = `--pad` = teks pengantar).
+  - Sakelar tema dan ikon menu tetap di kanan. Desktop tetap logo di tengah.
+- **Akhir Intro menyambung ke logo tanpa mengubah Intro.** Wordmark sudut kiri atas di Intro sudah berada di margin yang sama. Saat belahan naik, logo navbar terlihat di tempat yang sama (`d059/intro-akhir-390x844.jpg`).
+- **Moisturizer HP naik.**
+  - Alas jar dipindah dari 836 ke 764 px desain, dan judul mengecil dari 78 ke 70 px desain.
+  - Tutup, logo, dan nama produk kini utuh di atas dok. Hanya alas jar yang tertutup dok dan CTA.
+  - Jar tetap 248 px tinggi desain, jadi kesan close-up terjaga (`d059/banding-moisturizer.jpg`).
+- **Posisi tegak produk HP diukur dari tepi atas dok.**
+  - Dok dan CTA berukuran px tetap. Dulu di 375x667 (skala 0,79) botol turun relatif terhadap dok, sehingga nama produk cleanser, toner, dan serum ikut tertutup.
+  - Sekarang bagian yang tertutup dok sama di 390x844 dan 375x667. Di 390x844 posisi ketiga produk itu tidak berubah; di 375x667 ketiganya naik ±30 px dan namanya kini utuh di atas dok (`d059/banding-375x667-tiga-produk.jpg`).
+- **Subteks HP sedikit lebih sempit** (44vw → 42vw), supaya ada jarak ke tutup jar di 375x667.
+- **Tombol "+" mengikuti posisi baru.**
+  - Moisturizer: di sudut kiri tutup jar.
+  - Detail HP: di layar pendek teks dipadatkan (tanpa indeks formula, bahan 12 px) dan lensa mengecil sampai R 30–50 px, supaya muat di antara judul dan dok. Sebelumnya di 375x667 lensa menabrak dok pada cleanser dan serum.
+
+## Cek ringan (tanpa Lighthouse)
+
+| Cek | Sebelum | Sesudah |
+|---|---|---|
+| Hero 390x844 dan 375x667, 4 produk, terang dan gelap, termasuk detail terbuka (`sebelum-cek-hero.txt`, `sesudah-cek-hero.txt`) | 78/82, lensa menabrak dok di 375x667 | **123/123** (termasuk 1440x900) |
+| Navbar (`cek-navbar.txt`): logo HP di kiri sejajar margin, desktop di tengah, tanpa tabrakan | – | **41/41** |
+| Keyboard (`cek-keyboard.txt`) | – | **21/21** |
+| Intro HP: 4,96 dtk sejak navigasi, LCP tetap Serum, console bersih | – | lulus |
+| Build | – | lulus |
+
+- **Screenshot:** `d059/sebelum/` dan `d059/sesudah/`, per viewport, tema, dan produk, masing-masing dalam keadaan awal dan detail terbuka.
+- **Lembar ringkas:** `d059/lembar-*.jpg`.
+
+## Risiko performa
+
+Tidak ada risiko baru. Perubahan hanya pada posisi CSS dan geometri detail yang dihitung saat dibuka.

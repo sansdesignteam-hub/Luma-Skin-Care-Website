@@ -1,0 +1,23 @@
+LULUS  Intro: tidak ada elemen yang bisa difokus di dalam Intro  · 0 elemen
+LULUS  Intro: Tab tidak memfokus elemen apa pun (halaman di bawah inert)  · body → body → body
+LULUS  Intro: Esc menutup Intro  · 263 ms
+LULUS  Intro: setelah Esc, Tab pertama ke tautan pertama navbar (desktop)  · a.nl "The ritual"
+LULUS  Intro: selesai sendiri, tidak ada sisa inert  · {"gone":true,"inert":false}
+LULUS  Intro: setelah selesai, Tab pertama ke logo navbar (390x844)  · a.logo[Luma Beauté, back to top] ""
+      urutan Tab: a.nl "The ritual" → a.nl "Collection" → a.nl "About" → a.logo[Luma Beauté, back to top] "" → a.nl "Add to ritual" → button.theme-btn[Dark mode] "" → button.menu-btn[Open menu] "" → a.cta "Meet the serum" → button.hot[The serum, close: texture and key ingredients] "" → button.seg[Brightening Serum, 03 · Treat] "Serum 03 · Treat"
+LULUS  Dok: tab produk aktif terjangkau dengan Tab  · button.seg[Brightening Serum, 03 · Treat] "Serum 03 · Treat"
+LULUS  Dok: ArrowRight memilih produk berikutnya dan memindah fokus  · {"sel":"moisturizer","focus":"moisturizer","h1":"Finish with the cream."}
+LULUS  Dok: Home ke produk pertama
+LULUS  Dok: Tab berikutnya ke tombol panah  · button.dock-arrow[Previous product] ""
+LULUS  Dok: tombol Previous berputar ke produk terakhir
+LULUS  Fokus terlihat (outline)  · solid
+LULUS  Hero: ArrowRight tanpa fokus berganti produk
+LULUS  Hero: dua tekanan cepat berakhir di produk yang benar tanpa botol tertinggal  · {"sel":"toner","shown":"toner","pics":1}
+LULUS  HP: geser ke kiri berganti ke produk berikutnya
+LULUS  Navbar desktop: urutan Tab The ritual → Collection → About → logo → Add to ritual → mode gelap → menu  · a.nl "The ritual" → a.nl "Collection" → a.nl "About" → a.logo[Luma Beauté, back to top] "" → a.nl "Add to ritual" → button.theme-btn[Dark mode] "" → button.menu-btn[Open menu] ""
+LULUS  Navbar desktop: menu terbuka dengan Enter, fokus terjebak (Tab 7×), Esc menutup ke tombol menu  · true,true,true,true,true,true,true
+LULUS  Menu: terbuka dan aria-expanded=true  · a "The ritual"
+LULUS  Menu: Esc menutup dan fokus kembali ke tombol menu
+LULUS  prefers-reduced-motion: Intro tidak tampil
+LULUS  Kunjungan pertama dengan Intro, kunjungan ulang langsung ke Hero  · pertama true, ulang false
+21/21 lulus

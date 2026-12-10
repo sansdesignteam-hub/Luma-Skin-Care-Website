@@ -25,7 +25,7 @@ const LINKS: [string, string][] = [['The ritual', '#boxes'], ['Collection', '#co
 
 /** Navbar (D-052, acuan Atelier Aesthetica): satu baris tanpa latar, garis, atau pil. Desktop: tiga tautan teks di kiri, logo tepat
  *  di tengah halaman (grid 1fr auto 1fr), "Add to ritual" sebagai tautan teks (D-040: tampilan saja, membawa ke Collection) dan
- *  tombol menu di kanan. HP: logo di tengah, tombol menu di kanan; tautan dan Add to ritual ada di menu. Urutan DOM = urutan baca. */
+ *  tombol menu di kanan. HP: logo di kiri (D-059), sakelar tema dan tombol menu di kanan; tautan dan Add to ritual ada di menu. Urutan DOM = urutan baca. */
 function nav() {
   return `<header class="nav">`
     + `<nav class="links" aria-label="Main">${LINKS.map(([t, h]) => `<a class="nl" href="${h}">${t}</a>`).join('')}</nav>`

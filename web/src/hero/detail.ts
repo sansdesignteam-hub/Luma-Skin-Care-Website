@@ -45,7 +45,7 @@ export function initDetail(hero: HTMLElement) {
     const h1 = rel(hero.querySelector('.h1')!.getBoundingClientRect()).b;
     const pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad')) || 20;
     const W = H.width, text = box.querySelector<HTMLElement>('.detail-t')!, lens = box.querySelector<HTMLElement>('.lens')!;
-    text.style.maxWidth = '';
+    text.style.maxWidth = ''; box.classList.remove('tight');
     const th = text.offsetHeight, tw = text.offsetWidth;
     if (desk.matches) {
       // lensa di kanan titik; teks di bawah garis, rata kanan di tikungan (acuan 04)
@@ -59,15 +59,18 @@ export function initDetail(hero: HTMLElement) {
       return { origin: `0px ${R}px` };
     }
     // HP: titik di tepi kiri produk. Lensa di kiri setinggi titik (garis lurus), teks di atas lensa rata kiri,
-    // lebarnya dibatasi sampai sebelum titik, jadi teks dan garis tidak pernah menimpa produk. Di layar pendek lensa mengecil.
-    const x0 = cx - br - 6, top0 = h1 + 12, bot0 = dockTop - 14;
+    // lebarnya dibatasi sampai sebelum titik, jadi teks dan garis tidak pernah menimpa produk. Di layar pendek (375×667)
+    // teks dipadatkan (.tight: tanpa indeks, bahan 12 px) dan lensa mengecil, supaya muat di antara judul dan dok.
+    const x0 = cx - br - 6, top0 = h1 + 12, bot0 = dockTop - 22; // 22: cincin lensa 7 px + jarak 15 ke dok
     text.style.maxWidth = `${x0 - 12 - pad}px`;
+    const fit = () => (bot0 - top0 - text.offsetHeight - 12) / 2;
+    if (fit() < 44) box.classList.add('tight');
     const mth = text.offsetHeight;
-    const R = Math.round(Math.max(34, Math.min(50, (bot0 - top0 - mth - 14) / 2)));
+    const R = Math.round(Math.max(30, Math.min(50, fit())));
     const lx = pad + R;
-    const ly = Math.max(top0 + mth + 14 + R, Math.min(cy, bot0 - R));
+    const ly = Math.min(bot0 - R, Math.max(top0 + mth + 12 + R, Math.min(cy, bot0 - R)));
     Object.assign(lens.style, { left: `${lx - R}px`, top: `${ly - R}px`, width: `${2 * R}px`, height: `${2 * R}px` });
-    Object.assign(text.style, { left: `${pad}px`, top: `${Math.max(top0, ly - R - 14 - mth)}px`, textAlign: 'left' });
+    Object.assign(text.style, { left: `${pad}px`, top: `${Math.max(top0, ly - R - 12 - mth)}px`, textAlign: 'left' });
     const bend = Math.min(x0, lx + R + 20);
     path.setAttribute('d', Math.abs(ly - cy) < 1 ? `M${x0} ${cy}H${lx + R}` : `M${x0} ${cy}H${bend}L${lx + R} ${ly}`);
     return { origin: `${2 * R}px ${R}px` };
