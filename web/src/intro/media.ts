@@ -42,9 +42,8 @@ export const STILL = {
 /** Waktu (detik). Usulan Developer, lihat reports/d046-dev/README.md. */
 export const TIMING = {
   // 1. Loading
-  logoIn: 1.4,        // still: logo naik dari bawah ke tengah sambil berputar (klip: durasi klip masuk)
-  cornersIn: .2,      // teks sudut mulai naik masuk
-  minLoad: 2.2,       // persentase paling cepat mencapai 100 % (tidak melompat walau aset sudah di cache)
+  logoIn: 1.4,        // still: logo naik dari bawah ke tengah sambil berputar (animasi CSS di intro.css; klip: durasi klip masuk)
+  minLoad: 2.2,       // persentase paling cepat mencapai 100 %, dihitung dari awal navigasi (tidak melompat walau aset sudah di cache)
   maxLoad: 6,         // batas tunggu aset Hero; sesudahnya Intro tetap berlanjut dengan angka apa adanya (tidak dipalsukan ke 100)
   hold100: .2,        // 100 % ditahan sebentar sebelum logo keluar
   // 2. Setelah 100 %
@@ -53,9 +52,9 @@ export const TIMING = {
   wordHold: .3,       // wordmark diam sebelum garis
   // 3. Membuka
   line: .5,           // garis tipis tergambar dari atas ke bawah
-  openR: 1.25,        // belahan kanan mulai naik lebih dulu, pelan (acuan 04: potongan kanan sedikit lebih tinggi)
-  openL: .95,         // belahan kiri menyusul lebih cepat dan menyalip (acuan 05: kiri sudah jauh di atas)
-  openLDelay: .1,
+  openR: 1.4,         // belahan kanan mulai naik lebih dulu, pelan (acuan 04: potongan kanan sedikit lebih tinggi)
+  openL: .9,          // belahan kiri menyusul lebih cepat dan menyalip; selisih terbesar ± 35 % tinggi layar (acuan 05)
+  openLDelay: .12,
   // Klip video
   startMax: 1.6,      // klip masuk belum berputar sekian detik → Intro dilewati, Hero tampil
   stallMax: 1.2,      // klip macet lebih dari ini → Intro dilewati

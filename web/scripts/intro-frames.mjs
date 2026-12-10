@@ -60,7 +60,7 @@ for (const vp of VPS) {
   const row = { vp: tag, net: net || 'tanpa throttling', marks: m, lcp: r.lcp, logs };
   report.push(row);
   const d = (a, z) => (m[a] != null && m[z] != null ? ((m[z] - m[a]) / 1000).toFixed(2) + ' s' : '-');
-  console.log(`${tag} ${row.net}  loading (0→p100)=${m.p100 != null ? (m.p100 / 1000).toFixed(2) + ' s' : 'maxLoad ' + (m.maxLoad / 1000).toFixed(2) + ' s'}  aset termuat=${m.loaded != null ? (m.loaded / 1000).toFixed(2) + ' s' : '-'}  keluar+wordmark (leave→line)=${d('leave', 'line')}  garis (line→open)=${d('line', 'open')}  membuka (open→done)=${d('open', 'done')}  total=${m.done != null ? (m.done / 1000).toFixed(2) + ' s' : '-'}  LCP=${r.lcp?.el} ${r.lcp?.url} ${r.lcp?.t} ms  console=${logs.length ? logs.join(' | ') : 'bersih'}`);
+  console.log(`${tag} ${row.net}  JS mulai (dari navigasi)=${m.jsStart != null ? (m.jsStart / 1000).toFixed(2) + ' s' : '-'}  loading (0→p100)=${m.p100 != null ? (m.p100 / 1000).toFixed(2) + ' s' : 'maxLoad ' + (m.maxLoad / 1000).toFixed(2) + ' s'}  aset termuat=${m.loaded != null ? (m.loaded / 1000).toFixed(2) + ' s' : '-'}  keluar+wordmark (leave→line)=${d('leave', 'line')}  garis (line→open)=${d('line', 'open')}  membuka (open→done)=${d('open', 'done')}  total sejak JS=${m.done != null ? (m.done / 1000).toFixed(2) + ' s' : '-'}  total sejak navigasi=${m.done != null ? ((m.done + m.jsStart) / 1000).toFixed(2) + ' s' : '-'}  LCP=${r.lcp?.el} ${r.lcp?.url} ${r.lcp?.t} ms  console=${logs.length ? logs.join(' | ') : 'bersih'}`);
   await ctx.close();
 }
 await writeFile(`${OUT}/../durasi${net ? '-' + net : ''}.json`, JSON.stringify(report, null, 2));

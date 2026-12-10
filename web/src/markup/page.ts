@@ -48,7 +48,9 @@ function placeholders() {
 // reduced motion tidak mengunduh apa pun. Tanpa klip: still logo kaca, gambar dimuat lewat data-srcset oleh skrip yang sama.
 function intro() {
   const half = (side: string) => `<div class="ip ip-${side}" aria-hidden="true"><div class="iw"><div class="iw-in">${wordSvg('iw-svg')}</div></div></div>`;
-  const lines = (l: readonly string[]) => l.map(t => `<span class="m"><span class="mi">${esc(t)}</span></span>`).join('');
+  let i = 0; // urutan masuk sudut (--i): kiri atas, kanan atas, kiri bawah, kanan bawah
+  const mi = (inner: string, cls = '') => `<span class="m"><span class="mi${cls}" style="--i:${i++}">${inner}</span></span>`;
+  const lines = (l: readonly string[]) => l.map(t => mi(esc(t))).join('');
   let media = '';
   if (!CLIPS) {
     const I = assets.intro, set = (ext: string) => I.widths.map(w => `/img/intro/glass-espresso-${w}.${ext} ${w}w`).join(', ');
@@ -60,8 +62,8 @@ function intro() {
     + `<span class="intro-line" aria-hidden="true"></span>`
     + `<div class="intro-logo" aria-hidden="true"><div class="intro-media">${media}</div></div>`
     + `<div class="intro-ui" aria-hidden="true">`
-    + `<div class="c tl"><span class="m"><span class="mi">${wordSvg('c-logo')}</span></span></div>`
-    + `<div class="c tr"><span class="m"><span class="mi pct">0%</span></span></div>`
+    + `<div class="c tl">${mi(wordSvg('c-logo'))}</div>`
+    + `<div class="c tr">${mi('0%', ' pct')}</div>`
     + `<p class="c bl">${lines(CORNERS.left)}</p><p class="c br">${lines(CORNERS.right)}</p>`
     + `</div>`
     + `<button class="intro-skip" type="button">Skip intro</button>`

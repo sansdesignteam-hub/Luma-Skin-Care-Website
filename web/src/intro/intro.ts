@@ -38,6 +38,7 @@ export function runIntro(hero: Hero) {
   // ukuran waktu tiap tahap untuk laporan dan pengujian (window.__intro, ms sejak runIntro)
   const t0 = performance.now();
   const mark = (k: string) => { (window.__intro ??= {})[k] = Math.round(performance.now() - t0); };
+  (window.__intro ??= {}).jsStart = Math.round(t0); // satu-satunya tanda yang diukur dari awal navigasi
 
   // ---- klip video (bila CLIPS diisi) ----
   const vids = Object.fromEntries([...media.querySelectorAll<HTMLVideoElement>('video')].map(v => [v.dataset.c, v])) as Record<'enter' | 'loop' | 'exit', HTMLVideoElement | undefined>;
@@ -71,10 +72,13 @@ export function runIntro(hero: Hero) {
 
   // angka tampil = min(muat sebenarnya, kurva waktu minLoad), dikejar halus; teks diubah hanya bila angkanya berubah
   const curve = gsap.parseEase('power1.inOut');
+  // Lama loading minimum dihitung dari awal navigasi (layar Espresso dan animasi CSS sudah tampil sejak paint pertama),
+  // jadi bila JS terlambat (jaringan lambat) Intro tidak ikut memanjang; setelah JS tiba angka tetap naik paling sedikit 1,2 dtk.
+  const minLoad = Math.max(1.2, T.minLoad - t0 / 1000);
   let shown = 0, lastPct = 0, logoSettled = false, leaving = false;
   function progressTick() {
     const el = (performance.now() - t0) / 1000;
-    const target = Math.min(loaded / total, curve(Math.min(1, el / T.minLoad)));
+    const target = Math.min(loaded / total, curve(Math.min(1, el / minLoad)));
     shown += (target - shown) * .18;
     if (target - shown < .002) shown = target;
     const n = Math.floor(shown * 100 + 1e-6);
@@ -94,20 +98,22 @@ export function runIntro(hero: Hero) {
     tweens.forEach(t => t?.kill());
     Object.values(vids).forEach(v => v?.pause());
   }
+  // Selesai dipecah menjadi beberapa tugas pendek (TBT): sembunyikan lapisan dulu, lalu lepas inert, lalu buang DOM-nya.
   function finish() {
     if (finished) return; finished = true;
     mark('done');
     cleanup();
     const hadFocus = intro!.contains(document.activeElement);
+    intro!.style.display = 'none';
     root.classList.remove('intro-on');
-    document.querySelectorAll<HTMLElement>(INERT_SEL).forEach(e => { e.inert = false; });
     if (theme && themeIvory) theme.content = themeIvory;
     document.cookie = 'luma_intro=1; max-age=31536000; path=/; SameSite=Lax';
-    intro!.style.display = 'none';
-    setTimeout(() => intro!.remove(), 0);
     document.removeEventListener('keydown', onKey);
-    if (hadFocus) document.getElementById('main')!.focus({ preventScroll: true });
-    done();
+    setTimeout(() => {
+      document.querySelectorAll<HTMLElement>(INERT_SEL).forEach(e => { e.inert = false; });
+      if (hadFocus) document.getElementById('main')!.focus({ preventScroll: true });
+      setTimeout(() => { intro!.remove(); done(); }, 0);
+    }, 0);
   }
   function skip() {
     if (finished) return;
@@ -120,27 +126,46 @@ export function runIntro(hero: Hero) {
   document.addEventListener('keydown', onKey);
   skipBtn.addEventListener('click', skip);
 
+  // keadaan klip video (dideklarasikan sebelum dipakai: clipEnter() dipanggil di bawah)
+  let active: HTMLVideoElement | undefined, lastT = -1, lastMove = t0, playStart = 0, wantExit = false, exiting = false, prevLoopT = 0;
+  let onExit: () => void = () => {};
+  let enterDone: () => void = () => {};
+
   hero.enterFrom();
 
   // ---- 1. Loading: sudut masuk, logo masuk lalu berputar pelan ----
-  tweens.push(gsap.to(cornerLines, { yPercent: 0, y: 0, duration: .9, ease: 'power3.out', stagger: .07, delay: T.cornersIn }));
-  // tinggi kotak logo, dibaca sekali (posisi keluar/masuk relatif terhadap layar)
-  const offBelow = () => innerHeight / 2 + logo.offsetHeight * .62;
-  const offAbove = () => -(innerHeight / 2 + logo.offsetHeight * .62);
+  // Sudut dan logo (still) masuk lewat animasi CSS sejak paint pertama, tanpa menunggu bundel JS (penting di jaringan lambat).
+  // GSAP mengambil alih setelahnya: animasi CSS dimatikan dan keadaan akhirnya ditulis sebagai transform inline (tanpa lompatan).
+  const handOver = (els: HTMLElement[], vars: gsap.TweenVars) => { els.forEach(e => { e.style.animation = 'none'; }); gsap.set(els, vars); };
+  // tinggi kotak logo dibaca sekali di awal (sebelum ada tulisan gaya), supaya leave() tidak memaksa layout
+  const logoH = logo.offsetHeight;
+  const offAbove = () => -(innerHeight / 2 + logoH * .62);
   let sway: gsap.core.Timeline | undefined;
 
   if (useClips) clipEnter();
   else {
-    gsap.set(logo, { xPercent: -50, yPercent: -50, x: 0, y: offBelow() });
-    gsap.set(media, { transformPerspective: 1100, rotationY: -320, scale: .9 });
-    tweens.push(gsap.timeline({ onComplete: settle })
-      .to(logo, { y: 0, duration: T.logoIn, ease: 'power3.out' }, .1)
-      .to(media, { rotationY: 0, scale: 1, duration: T.logoIn + .15, ease: 'power3.out' }, .1));
+    // tunggu animasi masuk CSS selesai (bisa sudah selesai sebelum JS tiba); cadangan waktu bila getAnimations tidak ada
+    const anims = typeof media.getAnimations === 'function' ? [...logo.getAnimations(), ...media.getAnimations()] : [];
+    if (anims.length) Promise.all(anims.map(a => a.finished)).then(settle, settle);
+    else setTimeout(settle, Math.max(0, (T.logoIn + .25) * 1000 - t0));
   }
   function settle() {
     mark('logoIn');
     logoSettled = true;
+    // Hemat TBT: GSAP membaca getComputedStyle saat pertama menyentuh elemen. Lakukan di waktu luang selama loading,
+    // satu kelompok per tugas, supaya frame saat logo keluar tidak menanggung semuanya sekaligus.
+    const warm: (() => void)[] = [
+      () => handOver(cornerLines, { y: 0, yPercent: 0 }),
+      () => gsap.set(words, { y: 0, yPercent: 115 }),
+      () => gsap.set(line, { scaleY: 0, autoAlpha: 1 }),
+      () => gsap.set([panL, panR], { yPercent: 0 }),
+      () => gsap.set(skipBtn, { autoAlpha: 1 }),
+    ];
+    const next = () => { const f = warm.shift(); if (f && !leaving) { f(); idle(next); } };
+    idle(next);
     if (useClips) return;
+    handOver([logo], { xPercent: -50, yPercent: -50, x: 0, y: 0 });
+    handOver([media], { transformPerspective: 1100, rotationY: 0, scale: 1 });
     // berputar pelan: goyang pada sumbu Y dan melayang tipis (pengganti klip putar)
     sway = gsap.timeline({ repeat: -1 })
       .to(media, { rotationY: 16, duration: 1.3, ease: 'sine.inOut' })
@@ -159,7 +184,7 @@ export function runIntro(hero: Hero) {
   }
   function out() {
     if (finished) return;
-    const tl = gsap.timeline({ onComplete: finish });
+    const tl = gsap.timeline({ onComplete: () => { setTimeout(finish, 0); } }); // tugas baru: tidak menumpuk dengan clearProps Hero di frame terakhir
     tweens.push(tl);
     let logoOut = T.logoOut;
     if (useClips) logoOut = clipSet!.exit.duration;
@@ -168,12 +193,19 @@ export function runIntro(hero: Hero) {
       tl.to(logo, { y: offAbove(), duration: logoOut, ease: 'power3.in' }, 0)
         .to(media, { rotationY: '+=140', duration: logoOut, ease: 'power2.in' }, 0);
     }
+    if (cornerLines[0].style.animation !== 'none') handOver(cornerLines, { y: 0, yPercent: 0 });
     tl.to(cornerLines, { yPercent: -110, duration: .5, ease: 'power2.in', stagger: .04 }, .05);
     const tw = Math.max(.35, logoOut * .6);                  // wordmark mulai saat logo sudah melewati tengah atas
     tl.add(() => mark('word'), tw)
       .fromTo(words, { y: 0, yPercent: 115 }, { yPercent: 0, duration: T.wordIn, ease: 'power3.out' }, tw);
     const tLine = Math.max(tw + T.wordIn + T.wordHold, logoOut + .05);
-    tl.add(() => { mark('line'); intro!.classList.add('split'); }, tLine)
+    tl.add(() => {
+      mark('line');
+      intro!.classList.add('split');
+      // lapisan logo (klip: frame terakhir penuh layar) disembunyikan, supaya Hero terlihat saat belahan naik
+      logo.style.visibility = 'hidden';
+      Object.values(vids).forEach(v => v?.pause());
+    }, tLine)
       .to(skipBtn, { autoAlpha: 0, duration: .2 }, tLine - .15)  // tombol ada di garis tengah: keluar sebelum garis tergambar
       .to(line, { scaleY: 1, duration: T.line, ease: 'power2.inOut' }, tLine);
     const tOpen = tLine + T.line + .05;
@@ -186,25 +218,37 @@ export function runIntro(hero: Hero) {
 
   // ---- klip video: masuk → putar (loop) → keluar ----
   // Ganti klip tanpa kedipan: klip berikutnya diputar dulu, baru ditampilkan setelah frame pertamanya tersaji.
-  let active: HTMLVideoElement | undefined, lastT = -1, lastMove = t0, playStart = 0, wantExit = false, exiting = false;
-  // (show) klip masuk dan keluar berhenti di frame terakhir; loop berputar sampai klip keluar tampil
+  // Klip berikutnya diletakkan tepat di belakang klip aktif (.next, terlihat tetapi tertutup), lalu dinaikkan setelah frame
+  // pertamanya tersaji. Video yang tidak terlihat sama sekali bisa tidak pernah memanggil requestVideoFrameCallback,
+  // jadi ada cadangan: event playing + 120 ms, dan batas 600 ms.
   function show(v: HTMLVideoElement, after?: () => void) {
-    const swap = () => { v.classList.add('on'); if (active && active !== v) { active.classList.remove('on'); active.pause(); } active = v; lastT = -1; lastMove = performance.now(); after?.(); };
-    const p = v.play();
-    if (p) p.catch(() => skip());
+    let swapped = false;
+    const swap = () => {
+      if (swapped || finished) return; swapped = true;
+      v.classList.add('on'); v.classList.remove('next');
+      if (active && active !== v) { active.classList.remove('on'); active.pause(); }
+      active = v; lastT = -1; lastMove = performance.now(); after?.();
+    };
+    v.dataset.go = '1';
+    v.classList.add('next');
+    v.play()?.catch(() => skip());
     if (typeof v.requestVideoFrameCallback === 'function') v.requestVideoFrameCallback(() => swap());
-    else (v as HTMLVideoElement).addEventListener('playing', swap, { once: true });
+    v.addEventListener('playing', () => setTimeout(swap, 120), { once: true });
+    setTimeout(swap, 600);
   }
   function clipEnter() {
     const { enter, loop, exit } = vids as Record<'enter' | 'loop' | 'exit', HTMLVideoElement>;
     // iOS Safari tidak memuat video yang belum diputar walau preload=auto: putar sebentar lalu jeda supaya datanya mulai diunduh
-    [loop, exit].forEach(v => { const p = v.play(); if (p) p.then(() => { if (v !== active) { v.pause(); v.currentTime = 0; } }).catch(() => {}); });
+    [loop, exit].forEach(v => { v.play()?.then(() => { if (!v.dataset.go) { v.pause(); v.currentTime = 0; } }).catch(() => {}); });
     enter.classList.add('on'); active = enter;
     if (enter.paused) enter.play()?.catch(() => skip());
-    enter.addEventListener('ended', () => show(loop, settle), { once: true });
+    // klip masuk sudah berputar sejak HTML diurai; bila main thread sibuk, ia bisa selesai sebelum listener ini terpasang
+    let toLoop = false;
+    const next = () => { if (!toLoop) { toLoop = true; show(loop, settle); } };
+    if (enter.ended) next(); else enter.addEventListener('ended', next, { once: true });
+    enterDone = next;
     gsap.ticker.add(clipTick);
   }
-  let onExit: () => void = () => {};
   function clipExit(then: () => void) {
     onExit = then; wantExit = true;
     if (!CLIPS!.exitFromFront) startExit();
@@ -214,7 +258,6 @@ export function runIntro(hero: Hero) {
     mark('clipExit');
     show(vids.exit!, onExit);
   }
-  let prevLoopT = 0;
   function clipTick() {
     if (finished || !active) return;
     const v = active, now = performance.now(), ct = v.currentTime;
@@ -223,6 +266,7 @@ export function runIntro(hero: Hero) {
     if (!playStart && now - t0 > T.startMax * 1000) { skip(); return; }                               // klip masuk tidak pernah mulai
     if (playStart && !v.ended && !v.paused && now - lastMove > T.stallMax * 1000) { skip(); return; } // macet
     // keluar dari pose depan: tunggu loop kembali ke awal (waktu video mundur = sudah melingkar)
+    if (v === vids.enter && v.ended) enterDone();                                                       // cadangan bila event ended terlewat
     if (wantExit && !exiting && v === vids.loop) { if (ct < prevLoopT) startExit(); prevLoopT = ct; }
   }
 }

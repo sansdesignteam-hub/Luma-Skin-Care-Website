@@ -24,20 +24,30 @@ html.intro-on .intro { display: block; }
 
 /* Logo 3D. Still (pengganti sementara): tinggi logomark ≈ 30 % tinggi layar; berada di bawah layar sampai JS menggerakkannya. */
 .intro-logo { position: absolute; z-index: 1; left: 50%; top: 50%; height: calc(min(30svh, 56vw) / .838); aspect-ratio: 1520 / 1640;
-  transform: translate(-50%, 100svh); will-change: transform; }
+  transform: translate(-50%, -50%); will-change: transform; }
 .intro-media { width: 100%; height: 100%; will-change: transform; }
+/* Masuk (still): naik dari bawah layar ke tengah sambil berputar pada sumbu Y, melambat (≈ power3.out). Berjalan sejak paint
+   pertama tanpa JS; intro.ts mengambil alih setelah selesai (goyang pelan, lalu keluar). Angka: TIMING.logoIn di media.ts. */
+html.intro-on .intro:not(.clips) .intro-logo { animation: intro-logo-in 1.4s cubic-bezier(.215, .61, .355, 1) .1s both; }
+html.intro-on .intro:not(.clips) .intro-media { animation: intro-logo-spin 1.55s cubic-bezier(.215, .61, .355, 1) .1s both; }
+@keyframes intro-logo-in { from { transform: translate(-50%, calc(-50% + 50svh + 62%)); } to { transform: translate(-50%, -50%); } }
+@keyframes intro-logo-spin { from { transform: perspective(1100px) rotateY(-320deg) scale(.9); } to { transform: perspective(1100px) rotateY(0deg) scale(1); } }
 .intro-media img { width: 100%; height: 100%; object-fit: contain;
   -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); }
 /* Klip video (CLIPS di media.ts): penuh layar, logo di tengah frame, latar frame = Espresso. Hanya klip aktif yang terlihat. */
 .intro.clips .intro-logo { left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; transform: none; }
 .intro.clips .intro-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
-.intro.clips .intro-media video.on { opacity: 1; }
+.intro.clips .intro-media video.next { opacity: 1; z-index: 1; }
+.intro.clips .intro-media video.on { opacity: 1; z-index: 2; }
 
 /* Empat sudut (acuan Duyu). Tiap baris naik dari maskernya sendiri (.m > .mi). */
 .intro-ui { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .c { position: absolute; margin: 0; }
 .m { display: block; overflow: hidden; }
-.mi { display: block; transform: translateY(110%); will-change: transform; }
+.mi { display: block; transform: translateY(110%); }
+/* Sudut naik masuk dari maskernya sejak paint pertama (tanpa JS), berurutan lewat --i (page.ts) */
+html.intro-on .intro-ui .mi { animation: intro-line-in .9s cubic-bezier(.22, 1, .36, 1) calc(.2s + var(--i, 0) * .07s) both; }
+@keyframes intro-line-in { to { transform: translateY(0); } }
 .tl { left: var(--pad); top: 24px; }
 .c-logo { display: block; height: clamp(30px, 2.9vw, 42px); width: auto; fill: var(--ivory); }
 .tr { right: var(--pad); top: 14px; text-align: right; }
