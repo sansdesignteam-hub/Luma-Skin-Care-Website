@@ -1,0 +1,9 @@
+# Aset situs disimpan sebagai file biasa: build Vercel dari GitHub tidak mengambil Git LFS.
+*.png -filter -diff -merge -text
+*.jpg -filter -diff -merge -text
+*.jpeg -filter -diff -merge -text
+*.webp -filter -diff -merge -text
+*.avif -filter -diff -merge -text
+*.mp4 -filter -diff -merge -text
+*.webm -filter -diff -merge -text
+*.glb -filter -diff -merge -text
