@@ -6,7 +6,7 @@
 // 2. Setelah 100 %: logo naik cepat keluar layar, teks sudut naik keluar dari maskernya, wordmark besar naik masuk di tengah.
 // 3. Membuka: garis tipis tergambar dari atas membelah layar dan wordmark; belahan kanan mulai naik lebih dulu dan pelan,
 //    belahan kiri menyusul lebih cepat dan menyalip (acuan True Kind 04 → 05). Hero masuk di bawahnya; akhir gerak = Hero normal.
-// Tombol "Skip intro" dan Esc melewati kapan saja. Klip macet atau gagal → Intro dilewati. prefers-reduced-motion dan
+// Esc melewati kapan saja (tanpa tombol, D-049: Intro tidak berisi elemen yang bisa difokus). Klip macet atau gagal → Intro dilewati. prefers-reduced-motion dan
 // kunjungan ulang tidak pernah melihat Intro (index.html). Hero tidak menunggu Intro: gambar Serum tetap LCP (fetchpriority=high).
 import { gsap } from 'gsap';
 import type { Hero } from '../hero/hero';
@@ -29,7 +29,6 @@ export function runIntro(hero: Hero) {
   const logo = q('.intro-logo'), media = q('.intro-media');
   const cornerLines = [...intro.querySelectorAll<HTMLElement>('.intro-ui .mi')];
   const pct = q('.pct');
-  const skipBtn = q<HTMLButtonElement>('.intro-skip');
   const heroImg = document.querySelector<HTMLImageElement>('.hero .prod img')!;
   const theme = document.querySelector<HTMLMetaElement>('meta[name=theme-color]');
   const themeIvory = theme?.content;
@@ -106,7 +105,6 @@ export function runIntro(hero: Hero) {
     if (finished) return; finished = true;
     mark('done');
     cleanup();
-    const hadFocus = intro!.contains(document.activeElement);
     intro!.style.display = 'none';
     root.classList.remove('intro-on');
     if (theme && themeIvory) theme.content = themeIvory;
@@ -114,7 +112,6 @@ export function runIntro(hero: Hero) {
     document.removeEventListener('keydown', onKey);
     setTimeout(() => {
       document.querySelectorAll<HTMLElement>(INERT_SEL).forEach(e => { e.inert = false; });
-      if (hadFocus) document.getElementById('main')!.focus({ preventScroll: true });
       setTimeout(() => { intro!.remove(); done(); }, 0);
     }, 0);
   }
@@ -127,7 +124,6 @@ export function runIntro(hero: Hero) {
   }
   const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') skip(); };
   document.addEventListener('keydown', onKey);
-  skipBtn.addEventListener('click', skip);
 
   // keadaan klip video (dideklarasikan sebelum dipakai: clipEnter() dipanggil di bawah)
   let active: HTMLVideoElement | undefined, lastT = -1, lastMove = t0, playStart = 0, wantExit = false, exiting = false, prevLoopT = 0;
@@ -163,7 +159,6 @@ export function runIntro(hero: Hero) {
       () => gsap.set(words, { y: 0, yPercent: 115 }),
       () => gsap.set(line, { scaleY: 0, autoAlpha: 1 }),
       () => gsap.set([panL, panR], { yPercent: 0 }),
-      () => gsap.set(skipBtn, { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0% round 22px)' }),
     ];
     const next = () => { const f = warm.shift(); if (f && !leaving) { f(); idle(next); } };
     idle(next);
@@ -213,10 +208,6 @@ export function runIntro(hero: Hero) {
       logo.style.visibility = 'hidden';
       Object.values(vids).forEach(v => v?.pause());
     }, tLine)
-      // tombol ada di garis tengah: keluar sebelum garis tergambar. Disapu clip-path, bukan opacity: teks setengah transparan
-      // gagal color-contrast bila audit aksesibilitas (Lighthouse) kebetulan berjalan di tengah fade.
-      .to(skipBtn, { clipPath: 'inset(0% 0% 100% 0% round 22px)', duration: .2, ease: 'power2.in' }, tLine - .15)
-      .set(skipBtn, { autoAlpha: 0 }, tLine + .05)
       .to(line, { scaleY: 1, duration: T.line, ease: 'power2.inOut' }, tLine);
     const tOpen = tLine + T.line + .05;
     tl.add(() => { mark('open'); if (theme && themeIvory) theme.content = themeIvory; }, tOpen)

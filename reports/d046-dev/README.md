@@ -108,3 +108,7 @@ PM yang memutuskan diterima atau tidak.
 | `still/` | Bukti mode still (sebelum klip): frame, lembar, banding, durasi, kasus, Lighthouse |
 | `lighthouse-beban-tinggi/` | Run mode still saat beban mesin lebih tinggi, A/B dengan D-045 |
 | `klip-uji/` | Uji jalur tiga klip dengan klip sintetis |
+
+## Pembaruan sesudah D-046
+- **D-048** (`40dc4d7`): wordmark besar di tengah dikecilkan atas permintaan pengguna: `clamp(180px, 20vw, 320px)`, potret `min(48vw, 280px)` (keputusan kecil 1 di atas memakai angka lama). Garis dan belahan tetap memotong tepat di tengah karena wordmark berpusat di 50 % dan belahan dipotong di 50 %.
+- **D-049** (commit ini): tombol "Skip intro" dihapus beserta gaya dan logikanya (keputusan kecil 4 dan baris keyboard di tabel Cek wajib tidak berlaku lagi). Esc tetap melewati; reduced motion, kunjungan ulang, video gagal, dan pengaman JS 12 dtk tidak berubah. Selama Intro tidak ada elemen yang bisa difokus (halaman di bawah inert), jadi Tab tidak memfokus apa pun; setelah Esc atau setelah Intro selesai, Tab pertama ke logo navbar. Bukti di `d049/`: `cek-keyboard.txt` 19/19 lulus, `cek-kasus-intro.txt` 10 kasus lulus (ditambah kasus bundel JS gagal → pengaman 12 dtk melepas Intro; kolom "fokus di Intro" = 0), Lighthouse Intro aktif median 3 run: mobile Perf 98 · A11y 100 · BP 100 · LCP 1,38 s · TBT 170 ms (934/170/59, mesin sibuk) · CLS 0; desktop Perf 100 · A11y 100 · BP 100 · LCP 0,35 s · TBT 0 ms · CLS 0. A11y 100 di keenam run; elemen LCP tetap gambar Serum.

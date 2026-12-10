@@ -1,0 +1,21 @@
+LULUS  Intro: tidak ada elemen yang bisa difokus di dalam Intro  · 0 elemen
+LULUS  Intro: Tab tidak memfokus elemen apa pun (halaman di bawah inert)  · body → body → body
+LULUS  Intro: Esc menutup Intro  · 270 ms
+LULUS  Intro: setelah Esc, Tab pertama ke logo navbar  · a.logo[Luma Beauté, back to top] ""
+LULUS  Intro: selesai sendiri, tidak ada sisa inert  · {"gone":true,"inert":false}
+LULUS  Intro: setelah selesai, Tab pertama ke logo navbar (390x844)  · a.logo[Luma Beauté, back to top] ""
+      urutan Tab: a.logo[Luma Beauté, back to top] "" → a.micro "The ritual" → a.micro "Collection" → a.micro "About" → a.pill "Add to ritual" → a.pill "Meet the serum" → button.seg[Brightening Serum] "03SerumBrightening Serum"
+LULUS  Dok: tab produk aktif terjangkau dengan Tab  · button.seg[Brightening Serum] "03SerumBrightening Serum"
+LULUS  Dok: ArrowRight memilih produk berikutnya dan memindah fokus  · {"sel":"moisturizer","focus":"moisturizer","h1":"Finish with the cream."}
+LULUS  Dok: Home ke produk pertama
+LULUS  Dok: Tab berikutnya ke tombol panah  · button.round[Previous product] ""
+LULUS  Dok: tombol Previous berputar ke produk terakhir
+LULUS  Fokus terlihat (outline)  · solid
+LULUS  Hero: ArrowRight tanpa fokus berganti produk
+LULUS  Hero: dua tekanan cepat berakhir di produk yang benar tanpa botol tertinggal  · {"sel":"toner","shown":"toner","pics":1}
+LULUS  HP: geser ke kiri berganti ke produk berikutnya
+LULUS  Menu: terbuka dan aria-expanded=true  · a "The ritual"
+LULUS  Menu: Esc menutup dan fokus kembali ke tombol menu
+LULUS  prefers-reduced-motion: Intro tidak tampil
+LULUS  Kunjungan pertama dengan Intro, kunjungan ulang langsung ke Hero  · pertama true, ulang false
+19/19 lulus

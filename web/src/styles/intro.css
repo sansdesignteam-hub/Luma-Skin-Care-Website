@@ -63,12 +63,6 @@ html.intro-on .intro-ui .mi { animation: intro-line-in .9s cubic-bezier(.22, 1, 
 .bl { left: var(--pad); }
 .br { right: var(--pad); text-align: right; }
 
-.intro-skip { position: absolute; z-index: 5; left: 50%; bottom: calc(var(--pb) - 8px); transform: translateX(-50%); min-height: 44px; padding: 0 16px; border-radius: 22px;
-  font: 500 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: rgba(248, 241, 231, .78); border: 1px solid rgba(248, 241, 231, .26);
-  transition: color .2s, background-color .2s, border-color .2s; }
-.intro-skip:hover { color: var(--ivory); background: rgba(248, 241, 231, .08); border-color: rgba(248, 241, 231, .45); }
-.intro-skip:focus-visible { outline-color: var(--champagne); color: var(--ivory); }
-
 @media (min-aspect-ratio: 6/5) and (min-width: 1000px) {
   .tl { top: 44px; }
   .tr { top: 26px; }
@@ -78,5 +72,4 @@ html.intro-on .intro-ui .mi { animation: intro-line-in .9s cubic-bezier(.22, 1, 
   .tl { top: 28px; }
   .tr { top: 18px; }
   .bl, .br { font-size: 11px; letter-spacing: .06em; }
-  .intro-skip { padding: 0 12px; letter-spacing: .08em; }
 }
