@@ -9,7 +9,7 @@ const cdp = await p.createCDPSession();
 await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
 await p.tracing.start({ categories: ['devtools.timeline', 'disabled-by-default-devtools.timeline', 'v8.execute'] });
 await p.goto(url, { waitUntil: 'load' });
-await new Promise(r => setTimeout(r, 5000));
+await new Promise(r => setTimeout(r, +(process.env.WAIT || 5000)));
 const trace = JSON.parse(Buffer.from(await p.tracing.stop()).toString());
 await b.close();
 const ev = trace.traceEvents;

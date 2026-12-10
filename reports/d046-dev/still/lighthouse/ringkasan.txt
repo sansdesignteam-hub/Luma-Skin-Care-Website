@@ -1,0 +1,5 @@
+Intro aktif, mobile: runs [96,100,100] · median Perf 100 · A11y 100 · BP 100 · LCP 1.44 s · TBT 0 ms (run: [243,0,0]) · CLS 0 · elemen LCP /img/hero/serum-443.avif
+Intro aktif, desktop: runs [72,100,100] · median Perf 100 · A11y 100 · BP 100 · LCP 0.37 s · TBT 0 ms (run: [958,0,0]) · CLS 0 · elemen LCP /img/hero/serum-443.avif
+Intro dilewati, mobile: runs [77,97,100] · median Perf 97 · A11y 100 · BP 100 · LCP 1.36 s · TBT 196 ms (run: [1046,196,0]) · CLS 0 · elemen LCP /img/hero/serum-443.avif
+Intro dilewati, desktop: runs [73,100,100] · median Perf 100 · A11y 100 · BP 100 · LCP 0.37 s · TBT 0 ms (run: [841,0,9]) · CLS 0 · elemen LCP /img/hero/serum-443.avif
+load average: { 28.99 26.00 22.62 }

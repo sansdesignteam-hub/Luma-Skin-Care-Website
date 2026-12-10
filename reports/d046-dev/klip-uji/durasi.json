@@ -1,0 +1,46 @@
+[
+  {
+    "vp": "1440x900",
+    "net": "tanpa throttling",
+    "marks": {
+      "loaded": 230,
+      "clipStart": 242,
+      "logoIn": 1942,
+      "p100": 2394,
+      "leave": 2595,
+      "clipExit": 2595,
+      "word": 3095,
+      "line": 4196,
+      "open": 4743,
+      "done": 6356
+    },
+    "lcp": {
+      "t": 320,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  },
+  {
+    "vp": "390x844",
+    "net": "tanpa throttling",
+    "marks": {
+      "clipStart": 116,
+      "loaded": 242,
+      "logoIn": 1546,
+      "p100": 2297,
+      "leave": 2497,
+      "clipExit": 2497,
+      "word": 2997,
+      "line": 4097,
+      "open": 4647,
+      "done": 6166
+    },
+    "lcp": {
+      "t": 340,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  }
+]

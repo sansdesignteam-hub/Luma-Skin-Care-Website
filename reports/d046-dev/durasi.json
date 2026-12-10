@@ -1,0 +1,112 @@
+[
+  {
+    "vp": "1440x900",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 103,
+      "clipStart": 77,
+      "loaded": 92,
+      "logoIn": 1497,
+      "p100": 2191,
+      "leave": 2395,
+      "word": 2845,
+      "line": 3962,
+      "open": 4514,
+      "done": 6055
+    },
+    "lcp": {
+      "t": 104,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  },
+  {
+    "vp": "1280x800",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 335,
+      "clipStart": 170,
+      "loaded": 193,
+      "logoIn": 1567,
+      "p100": 1983,
+      "leave": 2182,
+      "word": 2633,
+      "line": 3733,
+      "open": 4283,
+      "done": 5851
+    },
+    "lcp": {
+      "t": 412,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  },
+  {
+    "vp": "768x1024",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 218,
+      "loaded": 124,
+      "clipStart": 139,
+      "logoIn": 1538,
+      "p100": 2086,
+      "leave": 2286,
+      "word": 2736,
+      "line": 3836,
+      "open": 4386,
+      "done": 5891
+    },
+    "lcp": {
+      "t": 268,
+      "el": "IMG",
+      "url": "serum-739.avif"
+    },
+    "logs": []
+  },
+  {
+    "vp": "390x844",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 72,
+      "loaded": 86,
+      "clipStart": 88,
+      "logoIn": 1491,
+      "p100": 2223,
+      "leave": 2438,
+      "word": 2890,
+      "line": 4246,
+      "open": 4555,
+      "done": 6082
+    },
+    "lcp": {
+      "t": 120,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  },
+  {
+    "vp": "375x667",
+    "net": "tanpa throttling",
+    "marks": {
+      "jsStart": 225,
+      "loaded": 155,
+      "clipStart": 163,
+      "logoIn": 1561,
+      "p100": 2077,
+      "leave": 2278,
+      "word": 2741,
+      "line": 3842,
+      "open": 4395,
+      "done": 5895
+    },
+    "lcp": {
+      "t": 236,
+      "el": "IMG",
+      "url": "serum-443.avif"
+    },
+    "logs": []
+  }
+]

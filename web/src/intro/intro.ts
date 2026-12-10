@@ -1,98 +1,127 @@
-// Intro (D-035, D-041, D-044, D-045).
-// Video (VIDEO di media.ts, dipakai sekarang): video logo kaca 2,8 dtk diputar penuh layar sejak HTML diurai (skrip sebaris di page.ts).
-//   1,3 dtk tepi frame sudah gading → tombol lewati dan progres berganti gelap. 2,1 dtk frame sudah diam → bila aset Hero siap,
-//   tepi frame di-mask ke sekitar logo dan seluruh lapisan mengecil ke logomark navbar (0,7 dtk), Hero masuk. Total ± 2,8 dtk.
-//   Video tidak mulai dalam 1,6 dtk atau macet 1,2 dtk → Intro dilewati (Hero tidak pernah menunggu video).
-// Urutan still (cadangan bila VIDEO = null, ± 1,85 dtk bila aset sudah siap):
-//   0,05–0,75  sapuan cahaya Champagne membuka logomark kaca di atas Espresso (Bright Biotech: logo terungkap lewat cahaya)
-//   sepanjang  garis tipis + angka mengikuti pemuatan aset Hero yang sebenarnya (True Kind: garis tipis; Duyu: progres jujur)
-//   ≥ 0,95     bila aset siap: Warm Ivory mekar dari sorot logo, kaca berganti ke render di atas Ivory
-//   +0,2       logo mengecil ke logomark navbar, overlay memudar, Hero masuk, wordmark muncul
-// Tombol "Skip intro" dan Esc melewati kapan saja. prefers-reduced-motion dan kunjungan ulang tidak pernah melihat Intro (index.html).
+// Intro (D-046, memperbarui D-044 dan D-045). Alur dari pengguna; semua angka di TIMING (media.ts).
+// 1. Loading: latar Espresso polos. Logo kaca 3D naik dari bawah ke tengah sambil berputar, lalu berputar pelan (acuan Bright Biotech).
+//    Empat sudut (acuan Duyu): wordmark kiri atas, persentase kanan atas, dua kalimat di bawah.
+//    Persentase jujur: mengikuti pemuatan aset Hero (font, gambar Serum, cahaya, aset logo) berbobot ukuran berkas,
+//    tetapi tidak lebih cepat dari kurva minLoad, jadi tidak melompat ke 100 % saat semuanya sudah di cache.
+// 2. Setelah 100 %: logo naik cepat keluar layar, teks sudut naik keluar dari maskernya, wordmark besar naik masuk di tengah.
+// 3. Membuka: garis tipis tergambar dari atas membelah layar dan wordmark; belahan kanan mulai naik lebih dulu dan pelan,
+//    belahan kiri menyusul lebih cepat dan menyalip (acuan True Kind 04 → 05). Hero masuk di bawahnya; akhir gerak = Hero normal.
+// Tombol "Skip intro" dan Esc melewati kapan saja. Klip macet atau gagal → Intro dilewati. prefers-reduced-motion dan
+// kunjungan ulang tidak pernah melihat Intro (index.html). Hero tidak menunggu Intro: gambar Serum tetap LCP (fetchpriority=high).
 import { gsap } from 'gsap';
 import type { Hero } from '../hero/hero';
-import { TIMING, VIDEO, VIDEO_TIMING } from './media';
+import { CLIPS, INERT_SEL, TIMING as T, type ClipSet } from './media';
 
+declare global { interface Window { __introRun?: boolean; __intro?: Record<string, number> } }
 
 export function runIntro(hero: Hero) {
+  window.__introRun = true;
   const root = document.documentElement;
   const intro = document.getElementById('intro');
   const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 1200));
   const done = () => idle(hero.preloadOthers);
   if (!intro || !root.classList.contains('intro-on')) { intro?.remove(); done(); return; }
 
-  const app = document.getElementById('app')!;
-  const logo = intro.querySelector<HTMLElement>('.intro-logo')!;
-  const media = intro.querySelector<HTMLElement>('.intro-media')!;
-  const gEsp = intro.querySelector<HTMLElement>('.g-espresso')!;
-  const gIvo = intro.querySelector<HTMLElement>('.g-ivory')!;
-  const glint = intro.querySelector<HTMLElement>('.glint')!;
-  const bg = intro.querySelector<HTMLElement>('.intro-bg')!;
-  const bloom = intro.querySelector<HTMLElement>('.intro-bloom')!;
-  const load = intro.querySelector<HTMLElement>('.intro-load')!;
-  const bar = load.querySelector<HTMLElement>('.bar i')!;
-  const num = load.querySelector<HTMLElement>('.num')!;
-  const skipBtn = intro.querySelector<HTMLButtonElement>('.intro-skip')!;
-  const navMark = document.querySelector<SVGElement>('.nav .logo-mark')!;
-  const navWord = document.querySelector<SVGElement>('.nav .logo-word')!;
+  const q = <E extends Element = HTMLElement>(s: string) => intro.querySelector<E>(s)!;
+  const panL = q('.ip-l'), panR = q('.ip-r');
+  const words = [...intro.querySelectorAll<HTMLElement>('.iw-in')];
+  const line = q('.intro-line');
+  const logo = q('.intro-logo'), media = q('.intro-media');
+  const cornerLines = [...intro.querySelectorAll<HTMLElement>('.intro-ui .mi')];
+  const pct = q('.pct');
+  const skipBtn = q<HTMLButtonElement>('.intro-skip');
   const heroImg = document.querySelector<HTMLImageElement>('.hero .prod img')!;
+  const theme = document.querySelector<HTMLMetaElement>('meta[name=theme-color]');
+  const themeIvory = theme?.content;
+  if (theme) theme.content = '#3D272B';
+
+  // ukuran waktu tiap tahap untuk laporan dan pengujian (window.__intro, ms sejak runIntro)
+  const t0 = performance.now();
+  const mark = (k: string) => { (window.__intro ??= {})[k] = Math.round(performance.now() - t0); };
+  (window.__intro ??= {}).jsStart = Math.round(t0); // satu-satunya tanda yang diukur dari awal navigasi
+
+  // ---- klip video (bila CLIPS diisi) ----
+  const vids = Object.fromEntries([...media.querySelectorAll<HTMLVideoElement>('video')].map(v => [v.dataset.c, v])) as Record<'enter' | 'loop' | 'exit', HTMLVideoElement | undefined>;
+  const clipSet: ClipSet | null = CLIPS ? (media.dataset.k === 'portrait' && CLIPS.portrait ? CLIPS.portrait : CLIPS.landscape) : null;
+  // Klip putar (loop) cukup untuk memakai jalur klip; klip masuk dan keluar boleh menyusul (lihat media.ts).
+  const useClips = !!(clipSet && vids.loop);
+  const hasEnter = useClips && !!(clipSet!.enter && vids.enter), hasExit = useClips && !!(clipSet!.exit && vids.exit);
+  const clipNames = (['enter', 'loop', 'exit'] as const).filter(c => c === 'loop' ? useClips : c === 'enter' ? hasEnter : hasExit);
 
   // ---- progres muat yang jujur: bobot ≈ ukuran berkas (KB) ----
   const decodeImg = (img: HTMLImageElement) => (img.complete && img.naturalWidth ? Promise.resolve() : img.decode()).catch(() => {});
-  const introImgs = [...intro.querySelectorAll<HTMLImageElement>('img')];
-  const vid = intro.querySelector<HTMLVideoElement>('video');
-  const vSet = VIDEO && (vid?.dataset.k === 'portrait' && VIDEO.portrait ? VIDEO.portrait : VIDEO.landscape);
-  // video dianggap termuat saat browser bisa memutarnya sampai habis, atau saat sudah diputar sampai flyAt
-  let videoLoaded = () => {};
-  const videoP = new Promise<void>(r => { videoLoaded = r; });
-  if (vid) { if (vid.readyState >= 4) videoLoaded(); else vid.addEventListener('canplaythrough', () => videoLoaded(), { once: true }); }
-  const videoKb = vSet ? (vSet.sources.find(s => vid?.currentSrc.endsWith(s.src)) ?? vSet.sources[0]).kb : 0;
+  const canPlay = (v: HTMLVideoElement) => new Promise<void>(r => {
+    if (v.readyState >= 4) return r();
+    v.addEventListener('canplaythrough', () => r(), { once: true });
+  });
+  const clipKb = (c: 'enter' | 'loop' | 'exit') => {
+    const v = vids[c]!, s = clipSet![c]!.sources;
+    return (s.find(x => v.currentSrc.endsWith(x.src)) ?? s[0]).kb;
+  };
+  const fonts = document.fonts;
   const tasks: [number, Promise<unknown>][] = [
-    [14, document.fonts ? document.fonts.load('400 1em Marcellus') : Promise.resolve()],
-    [24, document.fonts ? document.fonts.load('400 1em Inter') : Promise.resolve()],
+    [14, fonts ? fonts.load('400 1em Marcellus') : Promise.resolve()],
+    [24, fonts ? fonts.load('400 1em Inter') : Promise.resolve()],
+    [12, fonts ? fonts.load('italic 400 1em "Instrument Serif"') : Promise.resolve()],
     [60, decodeImg(heroImg)],
     [12, hero.glowReady],
-    VIDEO ? [videoKb, videoP] : [10, Promise.all(introImgs.map(decodeImg))],
+    ...(useClips
+      ? clipNames.map(c => [clipKb(c), canPlay(vids[c]!)] as [number, Promise<unknown>])
+      : [[10, Promise.all([...intro.querySelectorAll<HTMLImageElement>('img')].map(decodeImg))] as [number, Promise<unknown>]]),
   ];
   const total = tasks.reduce((s, [w]) => s + w, 0);
   let loaded = 0;
-  const shown = { v: 0 };
-  let lastNum = '';
-  const render = () => {
-    bar.style.transform = `scaleX(${shown.v})`;
-    const t = String(Math.round(shown.v * 100)).padStart(3, '0');
-    if (t !== lastNum) { num.textContent = t; lastNum = t; } // ubah teks hanya bila angkanya berubah (hindari layout per frame)
-  };
-  let ready = false, onReady: () => void = () => {};
-  const readyP = new Promise<void>(r => { onReady = r; });
-  const markReady = () => { if (!ready) { ready = true; onReady(); } };
-  tasks.forEach(([w, p]) => Promise.resolve(p).catch(() => {}).then(() => {
-    loaded += w;
-    gsap.to(shown, { v: loaded / total, duration: .3, ease: 'power1.out', onUpdate: render, overwrite: true });
-    if (loaded >= total) markReady();
-  }));
-  const maxT = window.setTimeout(markReady, TIMING.maxWait * 1000); // jangan pernah menahan halaman lebih dari ini
+  tasks.forEach(([w, p]) => Promise.resolve(p).catch(() => {}).then(() => { loaded += w; if (loaded >= total) mark('loaded'); }));
+
+  // angka tampil = min(muat sebenarnya, kurva waktu minLoad), dikejar halus; teks diubah hanya bila angkanya berubah
+  const curve = gsap.parseEase('power1.inOut');
+  // Lama loading minimum dihitung dari awal navigasi (layar Espresso dan animasi CSS sudah tampil sejak paint pertama),
+  // jadi bila JS terlambat (jaringan lambat) Intro tidak ikut memanjang; setelah JS tiba angka tetap naik paling sedikit 1,2 dtk.
+  const minLoad = Math.max(1.2, T.minLoad - t0 / 1000);
+  let shown = 0, lastPct = 0, logoSettled = false, leaving = false;
+  function progressTick() {
+    const el = (performance.now() - t0) / 1000;
+    const target = Math.min(loaded / total, curve(Math.min(1, el / minLoad)));
+    shown += (target - shown) * .18;
+    if (target - shown < .002) shown = target;
+    const n = Math.floor(shown * 100 + 1e-6);
+    if (n !== lastPct) { pct.textContent = `${n}%`; lastPct = n; }
+    if (leaving || !logoSettled) return;
+    if (n >= 100) { leaving = true; mark('p100'); gsap.delayedCall(T.hold100, leave); }
+    else if (el > T.maxLoad) { leaving = true; mark('maxLoad'); leave(); } // aset terlalu lama: lanjut dengan angka apa adanya
+  }
+  gsap.ticker.add(progressTick);
 
   // ---- selesai / lewati ----
   let finished = false;
+  const tweens: (gsap.core.Animation | undefined)[] = [];
+  function cleanup() {
+    gsap.ticker.remove(progressTick);
+    gsap.ticker.remove(clipTick);
+    tweens.forEach(t => t?.kill());
+    Object.values(vids).forEach(v => v?.pause());
+  }
+  // Selesai dipecah menjadi beberapa tugas pendek (TBT): sembunyikan lapisan dulu, lalu lepas inert, lalu buang DOM-nya.
   function finish() {
     if (finished) return; finished = true;
-    clearTimeout(maxT);
+    mark('done');
+    cleanup();
     const hadFocus = intro!.contains(document.activeElement);
-    root.classList.remove('intro-on');
-    app.inert = false;
-    document.cookie = 'luma_intro=1; max-age=31536000; path=/; SameSite=Lax';
-    gsap.set([navMark, navWord], { clearProps: 'opacity' });
     intro!.style.display = 'none';
-    setTimeout(() => intro!.remove(), 0);
+    root.classList.remove('intro-on');
+    if (theme && themeIvory) theme.content = themeIvory;
+    document.cookie = 'luma_intro=1; max-age=31536000; path=/; SameSite=Lax';
     document.removeEventListener('keydown', onKey);
-    if (hadFocus) document.getElementById('main')!.focus({ preventScroll: true });
-    done();
+    setTimeout(() => {
+      document.querySelectorAll<HTMLElement>(INERT_SEL).forEach(e => { e.inert = false; });
+      if (hadFocus) document.getElementById('main')!.focus({ preventScroll: true });
+      setTimeout(() => { intro!.remove(); done(); }, 0);
+    }, 0);
   }
   function skip() {
     if (finished) return;
-    tl.kill();
-    vid?.pause();
+    mark('skip');
+    cleanup();
     hero.enterSkip();
     gsap.to(intro, { autoAlpha: 0, duration: .25, ease: 'power1.out', onComplete: finish });
   }
@@ -100,92 +129,175 @@ export function runIntro(hero: Hero) {
   document.addEventListener('keydown', onKey);
   skipBtn.addEventListener('click', skip);
 
-  // ---- penerbangan logo ke logomark navbar ----
-  // mark = posisi logomark di dalam elemen media, pecahan [x0,y0,x1,y1]
-  const flyTo = (el: HTMLElement, mark: number[]) => {
-    const r = el.getBoundingClientRect(), t = navMark.getBoundingClientRect();
-    const o = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-    const m = { x: r.left + (mark[0] + mark[2]) / 2 * r.width, y: r.top + (mark[1] + mark[3]) / 2 * r.height };
-    const s = ((t.width / ((mark[2] - mark[0]) * r.width)) + (t.height / ((mark[3] - mark[1]) * r.height))) / 2;
-    return { s, x: t.left + t.width / 2 - o.x - s * (m.x - o.x), y: t.top + t.height / 2 - o.y - s * (m.y - o.y) };
-  };
+  // keadaan klip video (dideklarasikan sebelum dipakai: clipEnter() dipanggil di bawah)
+  let active: HTMLVideoElement | undefined, lastT = -1, lastMove = t0, playStart = 0, wantExit = false, exiting = false, prevLoopT = 0;
+  let onExit: () => void = () => {};
+  let enterDone: () => void = () => {};
 
   hero.enterFrom();
-  const tl = gsap.timeline();
 
-  if (VIDEO) {
-    videoSequence();
-  } else {
-    gsap.set(logo, { xPercent: -50, yPercent: -50, x: 0, y: 0 });
-    const css = getComputedStyle(logo);
-    const mark = ['--mx0', '--my0', '--mx1', '--my1'].map(k => parseFloat(css.getPropertyValue(k)));
-    const tb = TIMING.reveal + .05 + TIMING.holdMin; // mulai mekar (bila aset siap)
-    tl.fromTo(gEsp, { '--m': 100 }, { '--m': 0, duration: TIMING.reveal, ease: 'power2.inOut' }, .05)
-      .fromTo(glint, { xPercent: -40, opacity: 0 }, { xPercent: 230, duration: TIMING.reveal + .35, ease: 'power1.inOut' }, .05)
-      .to(glint, { opacity: 1, duration: .3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, .2)
-      .fromTo(load, { autoAlpha: 0 }, { autoAlpha: 1, duration: .4 }, .15)
-      .add(() => { if (!ready) { tl.pause(); readyP.then(() => tl.resume()); } }, tb)
-      .to(load, { autoAlpha: 0, duration: .25 }, tb)
-      .to(bloom, { scale: 1, duration: TIMING.bloom, ease: 'power1.in' }, tb)
-      // kaca berganti ke render di atas Ivory setelah lingkaran Ivory menutupi logo (skala ± 0,2)
-      .to(gIvo, { opacity: 1, duration: .22, ease: 'none' }, tb + .1)
-      .to(gEsp, { opacity: 0, duration: .22, ease: 'none' }, tb + .16)
-      .add(() => intro!.classList.add('lit'), tb + .2);
-    flySequence(tb + .4, () => flyTo(media, mark), tb + TIMING.bloom);
+  // ---- 1. Loading: sudut masuk, logo masuk lalu berputar pelan ----
+  // Sudut dan logo (still) masuk lewat animasi CSS sejak paint pertama, tanpa menunggu bundel JS (penting di jaringan lambat).
+  // GSAP mengambil alih setelahnya: animasi CSS dimatikan dan keadaan akhirnya ditulis sebagai transform inline (tanpa lompatan).
+  const handOver = (els: HTMLElement[], vars: gsap.TweenVars) => { els.forEach(e => { e.style.animation = 'none'; }); gsap.set(els, vars); };
+  // tinggi kotak logo dibaca sekali di awal (sebelum ada tulisan gaya), supaya leave() tidak memaksa layout
+  const logoH = logo.offsetHeight;
+  const offAbove = () => -(innerHeight / 2 + logoH * .62);
+  let sway: gsap.core.Timeline | undefined;
+
+  if (useClips) clipEnter();
+  else {
+    // tunggu animasi masuk CSS selesai (bisa sudah selesai sebelum JS tiba); cadangan waktu bila getAnimations tidak ada
+    const anims = typeof media.getAnimations === 'function' ? [...logo.getAnimations(), ...media.getAnimations()] : [];
+    if (anims.length) Promise.all(anims.map(a => a.finished)).then(settle, settle);
+    else setTimeout(settle, Math.max(0, (T.logoIn + .25) * 1000 - t0));
+  }
+  function settle() {
+    if (finished) return;
+    mark('logoIn');
+    logoSettled = true;
+    // Hemat TBT: GSAP membaca getComputedStyle saat pertama menyentuh elemen. Lakukan di waktu luang selama loading,
+    // satu kelompok per tugas, supaya frame saat logo keluar tidak menanggung semuanya sekaligus.
+    const warm: (() => void)[] = [
+      () => handOver(cornerLines, { y: 0, yPercent: 0 }),
+      () => gsap.set(words, { y: 0, yPercent: 115 }),
+      () => gsap.set(line, { scaleY: 0, autoAlpha: 1 }),
+      () => gsap.set([panL, panR], { yPercent: 0 }),
+      () => gsap.set(skipBtn, { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0% round 22px)' }),
+    ];
+    const next = () => { const f = warm.shift(); if (f && !leaving) { f(); idle(next); } };
+    idle(next);
+    if (useClips) return;
+    handOver([logo], { xPercent: -50, yPercent: -50, x: 0, y: 0 });
+    handOver([media], { transformPerspective: 1100, rotationY: 0, scale: 1 });
+    // berputar pelan: goyang pada sumbu Y dan melayang tipis (pengganti klip putar)
+    sway = gsap.timeline({ repeat: -1 })
+      .to(media, { rotationY: 16, duration: 1.3, ease: 'sine.inOut' })
+      .to(media, { rotationY: -16, duration: 2.6, ease: 'sine.inOut' })
+      .to(media, { rotationY: 0, duration: 1.3, ease: 'sine.inOut' });
+    tweens.push(sway, gsap.to(logo, { y: -6, duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
   }
 
-  /** tf: mulai terbang; tbg: mulai overlay memudar (setelah Ivory menutup layar) */
-  function flySequence(tf: number, target: () => { s: number; x: number; y: number }, tbg = tf + .15) {
-    let t: { s: number; x: number; y: number } | null = null;
-    const get = () => (t ??= target());
-    tl.to(logo, { x: () => get().x, y: () => get().y, scale: () => get().s, duration: TIMING.fly, ease: 'power3.inOut' }, tf)
-      .to(bg, { autoAlpha: 0, duration: .45, ease: 'power1.inOut' }, tbg)
-      .to(skipBtn, { autoAlpha: 0, duration: .25 }, tf)
-      .to(media, { autoAlpha: 0, duration: .22, ease: 'power1.in' }, tf + TIMING.fly - .22)
-      .to(navMark, { opacity: 1, duration: .28 }, tf + TIMING.fly - .28)
-      .to(navWord, { opacity: 1, duration: .5, ease: 'power1.out' }, tf + TIMING.fly - .05);
-    hero.enter(tl, tbg - .1);
-    tl.add(finish);
+  // ---- 2 dan 3. Keluar, wordmark, garis, membuka ----
+  // Lapisan: latar Espresso .intro < logo < belahan (transparan selama loading, membawa wordmark) < garis < sudut < tombol.
+  // Tepat sebelum garis, logo sudah keluar layar: latar dipindah ke kedua belahan (.split), tak terlihat karena warnanya sama.
+  function leave() {
+    if (finished) return;
+    mark('leave');
+    if (useClips) clipExit(out); else out();
+  }
+  function out() {
+    if (finished) return;
+    const tl = gsap.timeline({ onComplete: () => { setTimeout(finish, 0); } }); // tugas baru: tidak menumpuk dengan clearProps Hero di frame terakhir
+    tweens.push(tl);
+    let logoOut = T.logoOut;
+    if (hasExit) logoOut = clipSet!.exit!.duration;
+    else if (useClips) {
+      // belum ada klip keluar: seluruh lapisan video naik keluar layar, loop tetap berputar cepat
+      tl.to(logo, { yPercent: -100, duration: logoOut, ease: 'power3.in' }, 0);
+    } else {
+      sway?.kill(); gsap.killTweensOf(logo);
+      tl.to(logo, { y: offAbove(), duration: logoOut, ease: 'power3.in' }, 0)
+        .to(media, { rotationY: '+=140', duration: logoOut, ease: 'power2.in' }, 0);
+    }
+    if (cornerLines[0].style.animation !== 'none') handOver(cornerLines, { y: 0, yPercent: 0 });
+    tl.to(cornerLines, { yPercent: -110, duration: .5, ease: 'power2.in', stagger: .04 }, .05);
+    const tw = Math.max(.35, logoOut * .6);                  // wordmark mulai saat logo sudah melewati tengah atas
+    tl.add(() => mark('word'), tw)
+      .fromTo(words, { y: 0, yPercent: 115 }, { yPercent: 0, duration: T.wordIn, ease: 'power3.out' }, tw);
+    const tLine = Math.max(tw + T.wordIn + T.wordHold, logoOut + .05);
+    tl.add(() => {
+      mark('line');
+      intro!.classList.add('split');
+      // lapisan logo (klip: frame terakhir penuh layar) disembunyikan, supaya Hero terlihat saat belahan naik
+      logo.style.visibility = 'hidden';
+      Object.values(vids).forEach(v => v?.pause());
+    }, tLine)
+      // tombol ada di garis tengah: keluar sebelum garis tergambar. Disapu clip-path, bukan opacity: teks setengah transparan
+      // gagal color-contrast bila audit aksesibilitas (Lighthouse) kebetulan berjalan di tengah fade.
+      .to(skipBtn, { clipPath: 'inset(0% 0% 100% 0% round 22px)', duration: .2, ease: 'power2.in' }, tLine - .15)
+      .set(skipBtn, { autoAlpha: 0 }, tLine + .05)
+      .to(line, { scaleY: 1, duration: T.line, ease: 'power2.inOut' }, tLine);
+    const tOpen = tLine + T.line + .05;
+    tl.add(() => { mark('open'); if (theme && themeIvory) theme.content = themeIvory; }, tOpen)
+      .to(line, { autoAlpha: 0, duration: .35, ease: 'power1.in' }, tOpen + .1)
+      .to(panR, { yPercent: -100, duration: T.openR, ease: 'power2.inOut' }, tOpen)
+      .to(panL, { yPercent: -100, duration: T.openL, ease: 'power3.inOut' }, tOpen + T.openLDelay);
+    hero.enter(tl, tOpen + .25);
   }
 
-  // Video dari 3D Designer: sudah berputar penuh layar (object-fit: cover). Pada flyAt (frame diam) dan bila aset siap,
-  // tepi gading di-mask ke sekitar logo, latar Intro memudar, dan lapisan video diterbangkan ke logomark navbar.
-  function videoSequence() {
-    if (!vid || !vSet) { skip(); return; }
-    const T = VIDEO_TIMING, t0 = performance.now();
-    tl.pause();
-    // progres tampil dari 0,15 dtk; setelah 100 % ditahan sebentar lalu memudar (tidak menimpa tween masuk yang masih berjalan)
-    gsap.fromTo(load, { autoAlpha: 0 }, { autoAlpha: 1, duration: .4, delay: .15 });
-    readyP.then(() => gsap.to(load, { autoAlpha: 0, duration: .3, delay: Math.max(0, .55 - (performance.now() - t0) / 1000) + .3 }));
-    // posisi logomark di layar dengan object-fit: cover, pecahan dari lapisan penuh layar
-    const markInLayer = () => {
-      const W = innerWidth, H = innerHeight, k = Math.max(W / vSet.width, H / vSet.height);
-      const ox = (W - vSet.width * k) / 2, oy = (H - vSet.height * k) / 2, mk = vSet.mark;
-      return [(ox + mk[0] * vSet.width * k) / W, (oy + mk[1] * vSet.height * k) / H, (ox + mk[2] * vSet.width * k) / W, (oy + mk[3] * vSet.height * k) / H];
+  // ---- klip video: masuk → putar (loop) → keluar ----
+  // Ganti klip tanpa kedipan: klip berikutnya diputar dulu, baru ditampilkan setelah frame pertamanya tersaji.
+  // Klip berikutnya diletakkan tepat di belakang klip aktif (.next, terlihat tetapi tertutup), lalu dinaikkan setelah frame
+  // pertamanya tersaji. Video yang tidak terlihat sama sekali bisa tidak pernah memanggil requestVideoFrameCallback,
+  // jadi ada cadangan: event playing + 120 ms, dan batas 600 ms.
+  function show(v: HTMLVideoElement, after?: () => void) {
+    let swapped = false;
+    const swap = () => {
+      if (swapped || finished) return; swapped = true;
+      v.classList.add('on'); v.classList.remove('next');
+      if (active && active !== v) { active.classList.remove('on'); active.pause(); }
+      active = v; lastT = -1; lastMove = performance.now(); after?.();
     };
-    let lit = false, flying = false, playStart = 0, lastT = -1, lastMove = t0;
-    const stop = () => gsap.ticker.remove(tick);
-    function tick() {
-      if (finished) return stop();
-      const now = performance.now(), ct = vid!.currentTime;
-      if (vid!.dataset.fail || vid!.error) { stop(); skip(); return; }
-      if (ct !== lastT) { lastT = ct; lastMove = now; if (!playStart && ct > 0) playStart = now; }
-      if (!playStart && now - t0 > T.startMax * 1000) { stop(); skip(); return; }      // tidak pernah mulai
-      if (playStart && !vid!.ended && ct < T.flyAt && now - lastMove > T.stallMax * 1000) { stop(); skip(); return; } // macet
-      if (!lit && ct >= T.lit) { lit = true; intro!.classList.add('lit'); }
-      if (ct >= T.flyAt || vid!.ended) { videoLoaded(); if (ready) { stop(); fly(); } }
+    v.dataset.go = '1';
+    v.classList.add('next');
+    v.play()?.catch(() => skip());
+    if (typeof v.requestVideoFrameCallback === 'function') v.requestVideoFrameCallback(() => swap());
+    v.addEventListener('playing', () => setTimeout(swap, 120), { once: true });
+    setTimeout(swap, 600);
+  }
+  function clipEnter() {
+    const { enter, loop, exit } = vids;
+    // iOS Safari tidak memuat video yang belum diputar walau preload=auto: putar sebentar lalu jeda supaya datanya mulai diunduh
+    [hasEnter ? loop : undefined, hasExit ? exit : undefined].forEach(v => {
+      v?.play()?.then(() => { if (!v.dataset.go) { v.pause(); v.currentTime = 0; } }).catch(() => {});
+    });
+    gsap.ticker.add(clipTick);
+    if (!hasEnter || !enter) {
+      // tanpa klip masuk: loop sudah berputar sejak HTML diurai, lapisan video naik dari bawah lewat animasi CSS (.rise)
+      loop!.classList.add('on'); active = loop;
+      if (loop!.paused) loop!.play()?.catch(() => skip());
+      // lapisan baru naik setelah frame pertama loop tersaji (.lift dari skrip sebaris, lihat page.ts); tunggu naiknya selesai
+      const settled = () => { if (finished) return; handOver([logo], { y: 0, yPercent: 0 }); settle(); }; // y eksplisit: GSAP membaca translateY(100%) CSS sebagai y px
+      const afterLift = () => requestAnimationFrame(() => {
+        const anims = typeof logo.getAnimations === 'function' ? logo.getAnimations() : [];
+        if (anims.length) Promise.all(anims.map(a => a.finished)).then(settled, settled);
+        else setTimeout(settled, T.logoIn * 1000);
+      });
+      if (intro!.classList.contains('lift')) afterLift(); else intro!.addEventListener('lift', afterLift, { once: true });
+      return;
     }
-    function fly() {
-      if (flying) return; flying = true;
-      const mk = markInLayer(), cx = (mk[0] + mk[2]) / 2 * 100, cy = (mk[1] + mk[3]) / 2 * 100;
-      const rw = (mk[2] - mk[0]) * 100 * 1.25, rh = (mk[3] - mk[1]) * 100 * 1.25;
-      bg.style.background = 'var(--ivory)'; intro!.classList.add('lit');
-      // tepi frame sudah #F8F1E7 (= latar), jadi memasang mask tidak terlihat sampai latar mulai memudar
-      const m = `radial-gradient(${rw}% ${rh}% at ${cx}% ${cy}%, #000 55%, transparent 100%)`;
-      vid!.style.setProperty('-webkit-mask-image', m); vid!.style.setProperty('mask-image', m);
-      flySequence(0, () => flyTo(media, mk));
-      tl.play(0);
-    }
-    gsap.ticker.add(tick);
+    enter.classList.add('on'); active = enter;
+    if (enter.paused) enter.play()?.catch(() => skip());
+    // klip masuk sudah berputar sejak HTML diurai; bila main thread sibuk, ia bisa selesai sebelum listener ini terpasang
+    let toLoop = false;
+    const next = () => { if (!toLoop) { toLoop = true; show(loop!, settle); } };
+    if (enter.ended) next(); else enter.addEventListener('ended', next, { once: true });
+    enterDone = next;
+  }
+  function clipExit(then: () => void) {
+    onExit = then;
+    const loop = vids.loop!;
+    // setelah 100 %: loop dipercepat; klip keluar dimulai dari pose depan dengan kecepatan putar yang sama
+    loop.playbackRate = CLIPS!.loopRush ?? 3;
+    if (!hasExit) { then(); return; }      // sementara: lapisan video naik keluar layar sambil loop berputar cepat
+    wantExit = true;
+    if (!CLIPS!.exitFromFront || active !== loop) startExit();
+  }
+  function startExit() {
+    if (exiting) return; exiting = true;
+    mark('clipExit');
+    show(vids.exit!, onExit);
+  }
+  function clipTick() {
+    if (finished || !active) return;
+    const v = active, now = performance.now(), ct = v.currentTime;
+    if (v.dataset.fail || v.error) { skip(); return; }
+    if (ct !== lastT) { lastT = ct; lastMove = now; if (!playStart && ct > 0) { playStart = now; mark('clipStart'); } }
+    if (!playStart && now - t0 > T.startMax * 1000) { skip(); return; }                               // klip masuk tidak pernah mulai
+    if (playStart && !v.ended && !v.paused && now - lastMove > T.stallMax * 1000) { skip(); return; } // macet
+    // keluar dari pose depan: tunggu loop kembali ke awal (waktu video mundur = sudah melingkar)
+    if (v === vids.enter && v.ended) enterDone();                                                       // cadangan bila event ended terlewat
+    if (wantExit && !exiting && v === vids.loop) { if (ct < prevLoopT) startExit(); prevLoopT = ct; }
   }
 }

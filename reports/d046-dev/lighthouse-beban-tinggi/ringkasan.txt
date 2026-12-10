@@ -1,0 +1,5 @@
+Intro aktif, mobile: runs [69,70,97] · median Perf 70 · A11y 100 · BP 100 · LCP 1.47 s · TBT 4374 ms (run: [1884,4374,169]) · CLS 0 · elemen LCP -
+Intro aktif, desktop: runs [100,100,100] · median Perf 100 · A11y 100 · BP 100 · LCP 0.41 s · TBT 4 ms (run: [0,4,2]) · CLS 0 · elemen LCP -
+Intro dilewati, mobile: runs [71,93,94] · median Perf 93 · A11y 100 · BP 100 · LCP 1.51 s · TBT 303 ms (run: [2175,303,286]) · CLS 0 · elemen LCP -
+Intro dilewati, desktop: runs [95,97,100] · median Perf 97 · A11y 100 · BP 100 · LCP 0.76 s · TBT 92 ms (run: [181,92,0]) · CLS 0 · elemen LCP -
+load average: { 17.49 15.19 11.43 }

@@ -1,54 +1,81 @@
-// Titik pemasangan aset Intro. Saat ini: still logo kaca bahan A (D-041) dengan sapuan cahaya CSS.
-// Saat video dari 3D Designer datang (BRIEF-3d-d045 §2), isi VIDEO di bawah; intro.ts lalu memutar video
-// sebagai ganti koreografi still, dan tetap memakai progres muat, tombol lewati, dan penerbangan logo ke navbar yang sama.
+// Titik pemasangan aset Intro (D-046) dan semua angka waktunya.
 //
-// Syarat video (dari brief 3D): frame akhir latar Warm Ivory #F8F1E7 polos di tepi, logo di tengah;
-// `mark` = posisi logomark di frame akhir sebagai pecahan [x0, y0, x1, y1] dari lebar/tinggi frame.
+// Logo 3D: tiga klip dari 3D Designer (BRIEF-3d-d046): masuk, putar (loop), keluar, di latar Espresso #3D272B polos.
+// Sampai klip datang, CLIPS = null dan intro.ts memakai still logo kaca D-041 (STILL) yang digerakkan dengan transform:
+// naik dari bawah sambil berputar pada sumbu Y, bergoyang pelan selama loading, lalu naik cepat keluar layar.
+//
+// Memasang klip: isi CLIPS di bawah (path, codec, ukuran berkas dalam KB untuk bobot progres, durasi). Poster tidak dipakai: poster yang menutup layar menjadi elemen LCP di jaringan lambat.
+// Tidak ada kode lain yang perlu diubah: page.ts membuat elemen <video> dari CLIPS, intro.ts menyambung ketiganya.
 
-export interface IntroVideoSet {
-  sources: { src: string; type: string; kb: number }[]; // urutan = prioritas: AV1 dulu, lalu H.264; kb untuk bobot progres
-  poster: string;                            // frame pertama (AVIF)
+export interface ClipSrc { src: string; type: string; kb: number }
+export interface Clip { sources: ClipSrc[]; duration: number }
+export interface ClipSet {
+  enter?: Clip;  // logo naik dari bawah frame ke tengah sambil berputar, berhenti di pose depan.
+                 // Tanpa klip ini: loop langsung berputar dan seluruh lapisan video naik dari bawah layar (animasi CSS).
+  loop: Clip;    // berputar di tengah, frame akhir menyambung ke frame pertama (pose depan di frame 0)
+  exit?: Clip;   // dari pose depan naik cepat keluar dari atas frame, berakhir di latar polos.
+                 // Tanpa klip ini: seluruh lapisan video naik keluar layar (transform, TIMING.logoOut).
   width: number; height: number;
-  mark: [number, number, number, number];    // logomark di frame akhir
 }
-export interface IntroVideo {
-  landscape: IntroVideoSet;                  // 16:9, 1920×1080
-  portrait?: IntroVideoSet;                  // 9:16, 1080×1920 (opsional bila satu format cukup)
-  startBg: string;                           // warna tepi frame pertama (latar overlay sebelum video mulai)
+export interface IntroClips {
+  landscape: ClipSet;
+  portrait?: ClipSet;        // 9:16; tanpa ini layar potret memakai landscape (object-fit: cover)
+  exitFromFront?: boolean;   // true: klip keluar mulai dari pose depan, jadi intro.ts menunggu loop mencapai akhir putarannya
+  loopRush?: number;         // playbackRate loop sambil menunggu pose depan setelah 100 % (default 3)
 }
 
-/** Video logo kaca bening dari 3D Designer (3d@7ee9157, laporan 3d: reports/d045-3d/README.md). 2,8 dtk, 30 fps, 84 frame.
- *  Kotak logo di frame akhir: desktop 700,2 · 258,0 · 1219,8 · 822,0 dari 1920×1080; HP 280,2 · 678,0 · 799,8 · 1242,0 dari 1080×1920.
- *  AV1 (MP4, Main 10 bit, level 4.0) dipilih lebih dulu; H.264 High 5.1 sebagai cadangan (Safari tanpa dekoder AV1).
- *  Isi null untuk kembali ke koreografi still. */
+// Contoh isi (nama berkas menyusul dari 3D Designer):
+// const av1 = 'video/mp4; codecs="av01.0.08M.10"', h264 = 'video/mp4; codecs="avc1.640033"';
+// export const CLIPS: IntroClips | null = {
+//   landscape: {
+//     enter: { sources: [{ src: '/video/d046-enter-desktop-av1.mp4', type: av1, kb: 120 }, { src: '/video/d046-enter-desktop-h264.mp4', type: h264, kb: 420 }], duration: 1.4 },
+//     loop:  { sources: [...], duration: 2.4 },
+//     exit:  { sources: [...], duration: .8 },
+//     width: 1920, height: 1080,
+//   },
+//   portrait: { ... 1080×1920 ... },
+// };
+// Klip dari 3D Designer (3d@97b8be6, design/3d/intro/clips/, data di clips.json). Latar AV1 tepat #3D272B; H.264 bisa meleset
+// satu tingkat, jadi video menutup seluruh layar. Masuk dan Keluar menyusul; klip HP akan dirender ulang dengan logo lebih besar
+// (cukup ganti berkas dan angka kb di sini).
 const av1 = 'video/mp4; codecs="av01.0.08M.10"', h264 = 'video/mp4; codecs="avc1.640033"';
-export const VIDEO: IntroVideo | null = {
-  landscape: {
-    sources: [{ src: '/video/intro-desktop-av1.mp4', type: av1, kb: 261 }, { src: '/video/intro-desktop-h264.mp4', type: h264, kb: 1270 }],
-    poster: '/video/poster-desktop-first.avif', width: 1920, height: 1080,
-    mark: [700.2 / 1920, 258 / 1080, 1219.8 / 1920, 822 / 1080],
-  },
-  portrait: {
-    sources: [{ src: '/video/intro-mobile-av1.mp4', type: av1, kb: 257 }, { src: '/video/intro-mobile-h264.mp4', type: h264, kb: 809 }],
-    poster: '/video/poster-mobile-first.avif', width: 1080, height: 1920,
-    mark: [280.2 / 1080, 678 / 1920, 799.8 / 1080, 1242 / 1920],
-  },
-  startBg: '#3D272B',
+const clip = (name: string, duration: number, kbAv1: number, kbH264: number): Clip => ({
+  sources: [{ src: `/video/${name}-av1.mp4`, type: av1, kb: kbAv1 }, { src: `/video/${name}-h264.mp4`, type: h264, kb: kbH264 }],
+  duration,
+});
+export const CLIPS: IntroClips | null = {
+  landscape: { loop: clip('loop-desktop', 3, 315, 734), width: 1920, height: 1080 },
+  // 9:16 menyusul (logo 40 % lebar frame). Sampai tiba, layar potret memakai klip 16:9 (object-fit: cover, logo tetap di tengah).
+  // portrait: { loop: clip('loop-mobile', 3, KB_AV1, KB_H264), width: 1080, height: 1920 },
+  exitFromFront: true,   // Masuk berakhir dan Keluar mulai di pose depan (frame 0 loop)
+  loopRush: 3,           // setelah 100 %: loop dipercepat 3× sampai pose depan (12 → 36°/dtk); awal klip Keluar berputar 36°/dtk
 };
 
-/** Waktu video (detik, waktu video). Diukur dari frame: tepi frame menjadi Warm Ivory pada 1,3–1,5 dtk; gambar diam total mulai 2,07 dtk. */
-export const VIDEO_TIMING = {
-  lit: 1.3,         // tombol lewati dan progres berganti ke warna gelap (tepi frame sudah gading)
-  flyAt: 2.1,       // logo mulai terbang ke navbar; frame sudah diam, jadi sisa video (2,1–2,8) tidak perlu ditonton
-  startMax: 1.6,    // bila video belum berputar sekian detik sejak Intro mulai (jaringan lambat, autoplay diblokir), Intro dilewati
-  stallMax: 1.2,    // bila video macet lebih dari ini setelah mulai berputar, Intro dilewati
+/** Pengganti sementara: still logo kaca bahan A (D-041) di atas Espresso, dari prepare-assets.mjs (assets.json → intro). */
+export const STILL = {
+  markHeight: .30,   // tinggi logomark ≈ 30 % tinggi layar (sama dengan permintaan ukuran klip, 28–32 %)
 };
 
-/** Waktu koreografi still (detik). Total ± 1,85 dtk bila aset siap; selesai pada max(waktu ini, aset Hero termuat), paling lama maxWait. */
-export const TIMING = {  // juga dipakai jalur video: fly dan maxWait
-  reveal: .6,       // sapuan cahaya membuka logomark kaca di atas espresso
-  holdMin: .1,      // tahan frontal paling sedikit
-  bloom: .6,        // Warm Ivory mekar dari sorot logo
-  fly: .7,          // logo mengecil ke logomark navbar
-  maxWait: 4.5,     // batas tunggu aset; sesudahnya Intro tetap selesai dan Hero tampil dengan apa yang sudah ada
+/** Waktu (detik). Usulan Developer, lihat reports/d046-dev/README.md. */
+export const TIMING = {
+  // 1. Loading
+  logoIn: 1.4,        // still: logo naik dari bawah ke tengah sambil berputar (animasi CSS di intro.css; klip: durasi klip masuk)
+  minLoad: 2.2,       // persentase paling cepat mencapai 100 %, dihitung dari awal navigasi (tidak melompat walau aset sudah di cache)
+  maxLoad: 6,         // batas tunggu aset Hero; sesudahnya Intro tetap berlanjut dengan angka apa adanya (tidak dipalsukan ke 100)
+  hold100: .2,        // 100 % ditahan sebentar sebelum logo keluar
+  // 2. Setelah 100 %
+  logoOut: .75,       // still: logo naik cepat keluar layar (klip: durasi klip keluar)
+  wordIn: .8,         // wordmark naik dari maskernya, mulai saat logo melewati tengah atas
+  wordHold: .3,       // wordmark diam sebelum garis
+  // 3. Membuka
+  line: .5,           // garis tipis tergambar dari atas ke bawah
+  openR: 1.4,         // belahan kanan mulai naik lebih dulu, pelan (acuan 04: potongan kanan sedikit lebih tinggi)
+  openL: .9,          // belahan kiri menyusul lebih cepat dan menyalip; selisih terbesar ± 35 % tinggi layar (acuan 05)
+  openLDelay: .12,
+  // Klip video
+  startMax: 1.6,      // klip masuk belum berputar sekian detik → Intro dilewati, Hero tampil
+  stallMax: 1.2,      // klip macet lebih dari ini → Intro dilewati
 };
+
+/** Elemen yang dibuat inert selama Intro (skrip sebaris page.ts) dan dilepas intro.ts. <main> sendiri tidak, supaya landmark main tetap ada. */
+export const INERT_SEL = '#app > :not(main), #main > *';
