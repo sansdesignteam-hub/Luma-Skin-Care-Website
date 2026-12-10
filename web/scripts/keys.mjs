@@ -82,16 +82,16 @@ async function page(w = 1440, h = 900, opts = {}) {
   check('Navbar desktop: urutan Tab The ritual → Collection → About → logo → Add to ritual → menu', /The ritual/.test(ord[0]) && /Collection/.test(ord[1]) && /About/.test(ord[2]) && /a\.logo/.test(ord[3]) && /Add to ritual/.test(ord[4]) && /Open menu/.test(ord[5]), ord.join(' → '));
   await p.keyboard.press('Enter'); await wait(200);
   const inside = []; for (let i = 0; i < 7; i++) { await p.keyboard.press('Tab'); inside.push(await p.evaluate(() => document.getElementById('menu').contains(document.activeElement))); }
-  await p.keyboard.press('Escape'); await wait(100);
+  await p.keyboard.press('Escape'); await wait(600);
   check('Navbar desktop: menu terbuka dengan Enter, fokus terjebak (Tab 7×), Esc menutup ke tombol menu', inside.every(Boolean) && /Open menu/.test(await desc(p)) && await p.evaluate(() => document.getElementById('menu').hidden), inside.join(','));
 }
 { // 6. Menu mobile
   const p = await page(390, 844); await p.goto(BASE + '?intro=0', { waitUntil: 'networkidle0' }); await wait(300);
-  await p.focus('.menu-btn'); await p.keyboard.press('Enter'); await wait(200);
+  await p.focus('.menu-btn'); await p.keyboard.press('Enter'); await wait(800);
   const open = await p.evaluate(() => !document.getElementById('menu').hidden && document.querySelector('.menu-btn').getAttribute('aria-expanded'));
   check('Menu: terbuka dan aria-expanded=true', open === 'true', await desc(p));
   await p.screenshot({ path: `${OUT}/menu-390x844.png` });
-  await p.keyboard.press('Escape'); await wait(100);
+  await p.keyboard.press('Escape'); await wait(600);
   check('Menu: Esc menutup dan fokus kembali ke tombol menu', /Open menu/.test(await desc(p)) && await p.evaluate(() => document.getElementById('menu').hidden));
 }
 { // 7. Gerak dikurangi: tanpa Intro

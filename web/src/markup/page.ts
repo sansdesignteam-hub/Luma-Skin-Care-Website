@@ -33,11 +33,12 @@ function nav() {
     + `<div class="nav-end"><a class="nl add" href="#collection">Add to ritual</a>`
     + `<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">${MENU_ICON}</button></div>`
     + `</header>`
-    + `<div class="menu" id="menu" hidden><div class="menu-card" role="dialog" aria-modal="true" aria-label="Menu">`
+    // .menu-card membawa bayangan (drop-shadow mengikuti bentuk yang dipotong), .menu-sheet dipotong clip-path saat buka/tutup (D-057)
+    + `<div class="menu" id="menu" hidden><div class="menu-dim"></div><div class="menu-card" role="dialog" aria-modal="true" aria-label="Menu"><div class="menu-sheet">`
     + `<button class="round menu-close" type="button" aria-label="Close menu">${ICON.close}</button>`
     + `<nav aria-label="Menu links">${LINKS.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}</nav>`
     + `<a class="pill solid" href="#collection"><span>Add to ritual</span><span class="dot">${ICON.arrow}</span></a>`
-    + `</div></div>`;
+    + `</div></div></div>`;
 }
 /** Ikon menu: tiga garis tipis (acuan), 22 px, garis 1,2 */
 const MENU_ICON = '<svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M2 6h18M2 11h18M2 16h18"/></svg>';
