@@ -68,6 +68,8 @@
   .row { display: grid; align-items: baseline; white-space: nowrap;
     grid-template-columns: calc(50% + (var(--cx) - 720 - var(--g) / 2) * var(--u)) calc(var(--g) * var(--u)) 1fr; }
   .row .l { text-align: right; } .row .r { text-align: left; }
+  /* D-053: baris tanpa celah, satu frasa berpusat di x botol */
+  .row.one { display: block; text-align: center; transform: translateX(calc((var(--cx) - 720) * var(--u))); }
 
   .prod { width: calc(var(--dw) * var(--u)); left: calc(50% + var(--dx) * var(--u)); top: calc(100% + var(--dy) * var(--u)); }
 

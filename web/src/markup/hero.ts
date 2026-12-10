@@ -38,7 +38,10 @@ export function productPicture(p: Product, priority: boolean) {
 /** Judul: teks utuh untuk pembaca layar, baris visual desktop (kiri | kanan) dan mobile disembunyikan dari pembaca layar. */
 export function headline(p: Product) {
   const d = p.desk;
-  const desk = d.rows.map((r, i) => `<span class="row" style="--g:${d.gaps[i]}"><span class="cell l"><span class="w">${esc(r[0])}</span></span><span></span><span class="cell r"><span class="w">${esc(r[1])}</span></span></span>`).join('');
+  // celah 0 (D-053): satu sel berisi frasa dengan spasi kata biasa; tiap kata tetap .w sendiri untuk gerak masuk/keluar
+  const desk = d.rows.map((r, i) => d.gaps[i]
+    ? `<span class="row" style="--g:${d.gaps[i]}"><span class="cell l"><span class="w">${esc(r[0])}</span></span><span></span><span class="cell r"><span class="w">${esc(r[1])}</span></span></span>`
+    : `<span class="row one"><span class="cell"><span class="w">${esc(r[0])}</span> <span class="w">${esc(r[1])}</span></span></span>`).join('');
   const mob = p.mob.rows.map(w => `<span class="cell"><span class="w">${esc(w)}</span></span>`).join('');
   return `<h1 class="h1" id="hero-title" data-p="${p.id}" style="--fs:${d.fs};--top:${d.top};--cx:${d.cx};--mfs:${p.mob.fs}">`
     + `<span class="sr">${esc(p.headline)}</span>`

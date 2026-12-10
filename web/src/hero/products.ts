@@ -16,7 +16,8 @@ export interface Thumb { iw: number; cx: number; cy: number }
 export interface Product {
   id: ProductId; n: string; step: string; name: string; short: string; size: string; formula: string;
   headline: string; sub: string; cta: string; chapter: string; lens: string; keys: string[];
-  /** desktop: rows [kiri, kanan]; fs ukuran font; top y baris pertama; gaps celah tengah per baris; cx x tengah botol;
+  /** desktop: rows [kiri, kanan]; fs ukuran font; top y baris pertama; gaps celah tengah per baris (tempat botol menembus judul;
+   *  0 = tanpa celah, baris dibaca sebagai satu frasa dengan spasi kata biasa, berpusat di cx, D-053); cx x tengah botol;
    *  ph tinggi tampil produk; base y alas (semua dalam px desain) */
   desk: { rows: [string, string][]; fs: number; top: number; gaps: number[]; cx: number; ph: number; base: number };
   /** mobile: rows satu kata per baris; cx x tengah botol (dihitung dari tepi kanan 390); ph, base seperti desktop */
@@ -85,7 +86,8 @@ export const PRODUCTS: Record<ProductId, Product> = {
     id: 'moisturizer', n: '04', step: 'Moisturize', name: 'Barrier Repair Moisturizer', short: 'Moisturizer', size: '50 mL', formula: 'Cream',
     headline: 'Finish with the cream.', sub: 'Ceramide complex, squalane and panthenol in a soft cream, massaged in after serum until absorbed.',
     cta: 'Meet the cream', chapter: '#moisturize', lens: 'The cream, close', keys: ['Ceramide Complex', 'Squalane', 'Panthenol'],
-    desk: { rows: [['Finish', 'with'], ['the', 'cream.']], fs: 168, top: 150, gaps: [150, 210], cx: 720, ph: 539, base: 1000 },
+    // D-053: jar berada di bawah judul, jadi celah tengah kosong dan baris terbaca berjarak; tanpa celah, spasi kata biasa.
+    desk: { rows: [['Finish', 'with'], ['the', 'cream.']], fs: 168, top: 150, gaps: [0, 0], cx: 720, ph: 539, base: 1000 },
     mob: { rows: ['Finish', 'with', 'the', 'cream.'], fs: 78, cx: 262, ph: 248, base: 836 },
     render: fromManifest('moisturizer'), thumb: thumb('moisturizer'),
     glow: { deep: '#DCDDBE', hot: '#FFFFFF' },
