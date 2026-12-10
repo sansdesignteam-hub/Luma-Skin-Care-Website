@@ -1,0 +1,13 @@
+LULUS  1440x900 buka: panel penuh, isi opacity 1, latar redup, fokus di dalam menu (11 frame)
+LULUS  1440x900 tutup (Esc): panel tersembunyi, fokus kembali ke tombol menu (7 frame)
+LULUS  1440x900 tutup di tengah buka lalu buka lagi dari tengah tutup: lanjut dari posisi saat itu, berakhir terbuka penuh
+LULUS  1440x900 7 klik cepat di posisi ikon (tombol menu / tutup): keadaan akhir konsisten (aria-expanded false, tersembunyi)
+LULUS  1440x900 reduced motion: fade saja (opacity 0.65 di 60 ms, tanpa clip-path dan geser), Esc menutup
+LULUS  1440x900 console bersih
+LULUS  390x844 buka: panel penuh, isi opacity 1, latar redup, fokus di dalam menu (11 frame)
+LULUS  390x844 tutup (Esc): panel tersembunyi, fokus kembali ke tombol menu (7 frame)
+LULUS  390x844 tutup di tengah buka lalu buka lagi dari tengah tutup: lanjut dari posisi saat itu, berakhir terbuka penuh
+LULUS  390x844 7 klik cepat di posisi ikon (tombol menu / tutup): keadaan akhir konsisten (aria-expanded false, tersembunyi)
+LULUS  390x844 reduced motion: fade saja (opacity 0.61 di 60 ms, tanpa clip-path dan geser), Esc menutup
+LULUS  390x844 console bersih
+12/12 lulus

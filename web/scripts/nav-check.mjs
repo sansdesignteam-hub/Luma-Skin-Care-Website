@@ -121,12 +121,12 @@ for (const vp of VPS) {
   check(tgt >= 44, `${tag(vp)} target sentuh tombol menu ${m.menu.w}×${m.menu.h}`);
   // menu: buka, fokus di dalam, Tab berputar, Esc menutup dan fokus kembali
   await p.evaluate(() => document.activeElement?.blur());
-  await p.click('.menu-btn'); await wait(250);
+  await p.click('.menu-btn'); await wait(800);
   const mo = await p.evaluate(() => ({ open: !document.getElementById('menu').hidden, exp: document.querySelector('.menu-btn').getAttribute('aria-expanded'), inMenu: document.getElementById('menu').contains(document.activeElement) }));
   await p.screenshot({ path: `${OUT}/menu-${tag(vp)}.png` });
   const seen = [];
   for (let i = 0; i < 8; i++) { await p.keyboard.press('Tab'); seen.push(await p.evaluate(() => document.getElementById('menu').contains(document.activeElement))); }
-  await p.keyboard.press('Escape'); await wait(150);
+  await p.keyboard.press('Escape'); await wait(600);
   const mc = await p.evaluate(() => ({ closed: document.getElementById('menu').hidden, back: document.activeElement === document.querySelector('.menu-btn') }));
   check(mo.open && mo.exp === 'true' && mo.inMenu && seen.every(Boolean) && mc.closed && mc.back, `${tag(vp)} menu: terbuka (aria-expanded ${mo.exp}), fokus di dalam dan terjebak saat Tab 8×, Esc menutup dan fokus kembali ke tombol menu`);
   // keadaan hover dan fokus (desktop: tautan pertama; semua: tombol menu)

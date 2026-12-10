@@ -27,10 +27,14 @@
 :root { --pad: 20px; }
 @media (min-aspect-ratio: 6/5) and (min-width: 1000px) { :root { --pad: max(24px, min(calc(56 * 100vw / 1440), calc(56 * 100svh / 900))); } }
 
-/* Menu (HP dan desktop): panel sederhana di kanan; Esc, tombol tutup, klik di luar, atau memilih tautan menutupnya; fokus terjebak */
-.menu { position: fixed; inset: 0; z-index: 60; background: rgba(61, 39, 43, .18); display: flex; justify-content: flex-end; align-items: flex-start; padding: 12px; }
+/* Menu (HP dan desktop): panel sederhana di kanan; Esc, tombol tutup, klik di luar, atau memilih tautan menutupnya; fokus terjebak.
+   Buka/tutup (D-057, nav.ts): latar meredup (.menu-dim, opacity), panel tumbuh dari ikon menu (clip-path pada .menu-sheet),
+   isi masuk berurutan (transform dan opacity). Bayangan di .menu-card lewat drop-shadow supaya mengikuti bentuk yang dipotong. */
+.menu { position: fixed; inset: 0; z-index: 60; display: flex; justify-content: flex-end; align-items: flex-start; padding: 12px; }
 .menu[hidden] { display: none; }
-.menu-card { position: relative; width: min(100%, 360px); border-radius: var(--r-card); padding: 72px 24px 24px; display: grid; gap: 28px; background: var(--paper); box-shadow: 0 24px 60px rgba(61, 39, 43, .14); }
+.menu-dim { position: absolute; inset: 0; background: rgba(61, 39, 43, .2); }
+.menu-card { position: relative; width: min(100%, 360px); filter: drop-shadow(0 24px 30px rgba(61, 39, 43, .14)); }
+.menu-sheet { position: relative; border-radius: var(--r-card); padding: 72px 24px 24px; display: grid; gap: 28px; background: var(--paper); }
 .menu-close { position: absolute; top: 12px; right: 12px; border: 1px solid var(--line); }
 .menu-close:hover { background: rgba(61, 39, 43, .06); }
 .menu-card nav { display: grid; gap: 6px; }
