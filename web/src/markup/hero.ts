@@ -53,11 +53,13 @@ export const ctaInner = (p: Product) => `<span class="cta-t">${esc(p.cta)}</span
 
 /** Dok pemilih produk (D-051): alternatif B dari Visual (D-050), dengan perubahan pengguna. Kapsul tab berisi empat tab; tiap tab
  *  punya cakram ivory dengan thumbnail di tengahnya (desktop juga nama dan "01 · Cleanse"). Panah adalah dua tombol bulat terpisah
- *  dengan kaca dan garis yang sama, setinggi kapsul, berjarak sama antarpanah dan ke kapsul. Ukuran di hero.css. */
+ *  dengan kaca dan garis yang sama, setinggi kapsul, berjarak sama antarpanah dan ke kapsul. Ukuran di hero.css.
+ *  aria-label = nama lengkap + "01 · Cleanse", supaya teks yang terlihat di desktop ("Cleanser 01 · Cleanse") ada di nama aksesibel
+ *  (WCAG 2.5.3, audit Lighthouse label-content-name-mismatch). */
 function tab(p: Product, on: boolean) {
-  return `<button class="seg" type="button" role="tab" id="tab-${p.id}" data-p="${p.id}" aria-selected="${on}" aria-controls="hero-panel" tabindex="${on ? 0 : -1}" aria-label="${esc(p.name)}">`
+  return `<button class="seg" type="button" role="tab" id="tab-${p.id}" data-p="${p.id}" aria-selected="${on}" aria-controls="hero-panel" tabindex="${on ? 0 : -1}" aria-label="${esc(p.name)}, ${p.n} · ${esc(p.step)}">`
     + `<span class="disc" style="--iw:${p.thumb.iw};--cx:${p.thumb.cx};--cy:${p.thumb.cy}" aria-hidden="true"><picture><source type="image/avif" srcset="/img/thumb/${p.id}.avif"><img src="/img/thumb/${p.id}.webp" alt="" loading="lazy" decoding="async"></picture></span>`
-    + `<span class="tx" aria-hidden="true"><span class="nm">${esc(p.short)}</span><span class="mt"><span class="ix">${p.n}</span> · ${esc(p.step)}</span></span>`
+    + `<span class="tx" aria-hidden="true"><span class="nm">${esc(p.short)}</span> <span class="mt"><span class="ix">${p.n}</span> · ${esc(p.step)}</span></span>`
     + `</button>`;
 }
 
