@@ -35,6 +35,10 @@
   --accent: 'Instrument Serif', 'Marcellus Fallback', serif;
   --sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
 
+  /* Kaca CTA (D-058) */
+  --glass-bg: rgba(255, 255, 255, .42); --glass-edge: rgba(61, 39, 43, .16); --glass-top: rgba(255, 255, 255, .95);
+  --glass-shadow: rgba(61, 39, 43, .12); --glass-sheen: rgba(255, 255, 255, .9);
+
   --r-chip: 16px; --r-card: 24px; --r-panel: 32px; --r-round: 999px;
   --ease-out: cubic-bezier(.22, 1, .36, 1);
 }

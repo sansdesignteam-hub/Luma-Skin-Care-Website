@@ -1,6 +1,7 @@
 // Markup Hero. Dipakai dua kali: saat build (vite.config.ts menyuntikkan Hero produk default ke index.html,
 // supaya teks dan gambar LCP sudah ada di HTML tanpa menunggu JS) dan saat berganti produk di browser.
 import { ORDER, PRODUCTS, type Product, type ProductId } from '../hero/products';
+import { CTA_VARIANT } from '../flags';
 
 export const ICON = {
   arrow: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>',
@@ -51,7 +52,8 @@ export function headline(p: Product) {
 export const leadInner = (p: Product) =>
   `<p class="micro step"><span class="ix">(${p.n})</span>${esc(p.step)}</p><p class="sub">${esc(p.sub)}</p>`;
 
-export const ctaInner = (p: Product) => `<span class="cta-t">${esc(p.cta)}</span><span class="dot">${ICON.arrow}</span>`;
+/** CTA kaca (D-058, acuan Silea): label teks + lingkaran kaca bening dengan panah ↗ (sorot di .gsheen bergerak saat hover). */
+export const ctaInner = (p: Product) => `<span class="cta-t">${esc(p.cta)}</span><span class="gdot" aria-hidden="true"><span class="gsheen"></span>${ICON.arrow}</span>`;
 
 /** Dok pemilih produk (D-051): alternatif B dari Visual (D-050), dengan perubahan pengguna. Kapsul tab berisi empat tab; tiap tab
  *  punya cakram ivory dengan thumbnail di tengahnya (desktop juga nama dan "01 · Cleanse"). Panah adalah dua tombol bulat terpisah
@@ -81,7 +83,7 @@ export function hero(active: ProductId) {
     + `<div class="hero-panel" id="hero-panel" role="tabpanel" aria-labelledby="tab-${p.id}">`
     + headline(p)
     + `<div class="bottles">${productPicture(p, true)}</div>`
-    + `<div class="lead"><div class="lead-t">${leadInner(p)}</div><a class="pill solid cta" href="${p.chapter}">${ctaInner(p)}</a></div>`
+    + `<div class="lead"><div class="lead-t">${leadInner(p)}</div><a class="cta gcta${CTA_VARIANT === 'circle' ? ' only' : ''}" href="${p.chapter}">${ctaInner(p)}</a></div>`
     + `</div>`
     + dock(active)
     + `</section>`;

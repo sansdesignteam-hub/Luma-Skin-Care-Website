@@ -29,6 +29,28 @@ export function initHero(hero: HTMLElement) {
   const glow = createGlow(hero);
   const desk = matchMedia(DESKTOP_MQ);
 
+  // ---- CTA kaca (D-058): ?cta=circle|label membandingkan varian tanpa build; sorot kaca mengikuti penunjuk ----
+  const ctaQ = new URLSearchParams(location.search).get('cta');
+  if (ctaQ === 'circle' || ctaQ === 'label') cta.classList.toggle('only', ctaQ === 'circle');
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    // satu quickTo per elemen sorot (elemen diganti saat berganti produk), tanpa membuat tween baru di tiap pointermove
+    let el: Element | null = null, qx: gsap.QuickToFunc, qy: gsap.QuickToFunc;
+    const sheen = () => {
+      const s = cta.querySelector('.gsheen');
+      if (s && s !== el) { el = s; qx = gsap.quickTo(s, 'x', { duration: .55, ease: 'power3.out' }); qy = gsap.quickTo(s, 'y', { duration: .55, ease: 'power3.out' }); }
+      return !!s && !reduced();
+    };
+    const toward = (fx: number, fy: number) => { const d = cta.querySelector<HTMLElement>('.gdot')!.offsetWidth; qx(fx * d * .5); qy(fy * d * .5); };
+    cta.addEventListener('pointermove', (e) => {
+      if (!sheen()) return;
+      const r = cta.querySelector('.gdot')!.getBoundingClientRect();
+      toward(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)));
+    });
+    cta.addEventListener('pointerleave', () => { if (sheen()) toward(0, 0); });
+    cta.addEventListener('focus', () => { if (sheen() && cta.matches(':focus-visible')) toward(.45, .4); });
+    cta.addEventListener('blur', () => { if (sheen()) toward(0, 0); });
+  }
+
   let current = hero.dataset.p as ProductId;
   let selected = current;   // pilihan terakhir pengguna (bisa mendahului animasi)
   let busy = false;
