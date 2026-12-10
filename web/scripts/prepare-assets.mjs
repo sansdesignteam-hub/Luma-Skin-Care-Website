@@ -3,7 +3,7 @@
 // Hero dan thumbnail dok: render final 3D Designer (3d@830b190, design/3d/hero/) disalin apa adanya (sudah AVIF/WebP),
 // manifest.json disalin ke src/generated/hero-manifest.json dan dibaca src/hero/products.ts (titik alas, tinggi produk).
 import sharp from 'sharp';
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 
@@ -11,7 +11,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'public/img');
 const LUMA3D = process.env.LUMA_3D || '/Users/zaimmaulana/orca/workspaces/Luma/3d';
 const HERO_DIR = process.env.LUMA_HERO || path.join(LUMA3D, 'design/3d/hero');
-// Still logo kaca bahan A (D-041) dari worktree 3D, dipakai sementara sampai video Intro datang.
+// Still logo kaca bahan A (D-041) dari worktree 3D, dipakai sementara sampai klip Intro D-046 datang.
 const STILLS = process.env.LUMA_STILLS || path.join(LUMA3D, 'reports/d036/stills');
 
 const manifest = { intro: {} };
@@ -35,14 +35,13 @@ if (existsSync(path.join(HERO_DIR, 'manifest.json'))) {
   await writeFile(path.join(ROOT, 'src/generated/hero-manifest.json'), JSON.stringify(hm, null, 2) + '\n');
 } else console.warn('Manifest Hero tidak ditemukan di', HERO_DIR, '— lewati (pakai yang sudah ada di public/img).');
 
-// Video Intro (3d@7ee9157, design/3d/intro/video/): disalin apa adanya ke public/video/. Dipasang di src/intro/media.ts (VIDEO).
-const VIDEO_DIR = process.env.LUMA_INTRO_VIDEO || path.join(LUMA3D, 'design/3d/intro/video');
-if (existsSync(VIDEO_DIR)) {
+// Klip logo Intro D-046 (masuk, putar, keluar; BRIEF-3d-d046): bila folder klip ada, semua .mp4 dan .avif di dalamnya disalin apa adanya
+// ke public/video/. Path dan durasinya lalu diisi di CLIPS (src/intro/media.ts). Video D-045 tidak dipakai lagi (D-046).
+const CLIP_DIR = process.env.LUMA_INTRO_CLIPS || path.join(LUMA3D, 'design/3d/intro/d046');
+if (existsSync(CLIP_DIR)) {
   await mkdir(path.join(ROOT, 'public/video'), { recursive: true });
-  for (const f of ['intro-desktop-av1.mp4', 'intro-desktop-h264.mp4', 'intro-mobile-av1.mp4', 'intro-mobile-h264.mp4',
-    'poster-desktop-first.avif', 'poster-mobile-first.avif'])
-    await copyFile(path.join(VIDEO_DIR, f), path.join(ROOT, 'public/video', f));
-} else console.warn('Video Intro tidak ditemukan di', VIDEO_DIR, '— lewati.');
+  for (const f of (await readdir(CLIP_DIR)).filter(f => /\.(mp4|avif)$/.test(f))) await copyFile(path.join(CLIP_DIR, f), path.join(ROOT, 'public/video', f));
+} else console.warn('Klip Intro D-046 tidak ditemukan di', CLIP_DIR, '— lewati (Intro memakai still).');
 
 // Intro: potong ke logomark + ruang, samakan warna latar dengan token (Espresso #3D272B, Warm Ivory #F8F1E7).
 // Logomark di still espresso: bbox [391,314,1633,1689] dari 2000 px (diukur dari selisih terhadap warna latar).

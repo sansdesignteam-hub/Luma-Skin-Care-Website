@@ -2,9 +2,12 @@
 // Urutan 11 section (D-035, D-029, D-032): 00 Intro, 01 Hero, lalu sembilan penanda kosong untuk F3.
 import { DEFAULT_PRODUCT } from '../hero/products';
 import { hero, ICON } from './hero';
-import { logoSvg } from './logo';
+import { logoSvg, wordSvg } from './logo';
 import assets from '../generated/assets.json';
-import { VIDEO } from '../intro/media';
+import { CLIPS, INERT_SEL } from '../intro/media';
+import { CORNERS } from '../intro/copy';
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Section setelah Hero: id dipakai navbar dan CTA "Meet the …". Isi menyusul setelah G3. */
 export const SECTIONS: [string, string, string][] = [
@@ -40,44 +43,54 @@ function placeholders() {
     `<section class="ph" id="${id}" data-section="${n}" aria-labelledby="ph-${id}"><p class="micro"><span class="ix">(${n})</span>Section placeholder</p><h2 id="ph-${id}">${title}</h2><p class="ph-note">This section is built in a later phase.</p></section>`).join('');
 }
 
-// Intro (D-035, D-041, D-044, D-045). Dengan VIDEO: elemen <video> dibuat skrip sebaris di akhir body hanya bila Intro aktif,
-// jadi kunjungan ulang dan reduced motion tidak mengunduh apa pun. Tanpa VIDEO: still, gambar dimuat lewat data-srcset.
+// Intro (D-046): dua belahan Espresso (masing-masing membawa separuh wordmark besar), garis pembelah, logo 3D, empat sudut.
+// Logo 3D: klip video (CLIPS di media.ts) dibuat skrip sebaris di akhir body hanya bila Intro aktif, jadi kunjungan ulang dan
+// reduced motion tidak mengunduh apa pun. Tanpa klip: still logo kaca, gambar dimuat lewat data-srcset oleh skrip yang sama.
 function intro() {
-  if (VIDEO) {
-    return `<div class="intro vid" id="intro">`
-      + `<div class="intro-bg" aria-hidden="true" style="background:${VIDEO.startBg}"></div>`
-      + `<div class="intro-logo" aria-hidden="true"><div class="intro-media"></div></div>`
-      + `<div class="intro-load" aria-hidden="true"><span class="bar"><i></i></span><span class="num">000</span></div>`
-      + `<button class="intro-skip" type="button">Skip intro</button>`
-      + `</div>`;
+  const half = (side: string) => `<div class="ip ip-${side}" aria-hidden="true"><div class="iw"><div class="iw-in">${wordSvg('iw-svg')}</div></div></div>`;
+  const lines = (l: readonly string[]) => l.map(t => `<span class="m"><span class="mi">${esc(t)}</span></span>`).join('');
+  let media = '';
+  if (!CLIPS) {
+    const I = assets.intro, set = (ext: string) => I.widths.map(w => `/img/intro/glass-espresso-${w}.${ext} ${w}w`).join(', ');
+    const sz = 'calc(min(30svh, 56vw) * 1.106)'; // lebar gambar = tinggi logomark ÷ 0,838 × 1520/1640
+    media = `<picture><source type="image/avif" data-srcset="${set('avif')}" sizes="${sz}"><img data-srcset="${set('webp')}" sizes="${sz}" width="${I.w}" height="${I.h}" alt=""></picture>`;
   }
-  const I = assets.intro, set = (v: string, ext: string) => I.widths.map(w => `/img/intro/glass-${v}-${w}.${ext} ${w}w`).join(', ');
-  const pic = (v: string) => `<picture class="g g-${v}"><source type="image/avif" data-srcset="${set(v, 'avif')}" sizes="(min-width: 1000px) 460px, 240px"><img data-srcset="${set(v, 'webp')}" sizes="(min-width: 1000px) 460px, 240px" width="${I.w}" height="${I.h}" alt=""></picture>`;
-  return `<div class="intro" id="intro">`
-    + `<div class="intro-bg" aria-hidden="true"><span class="intro-bloom"></span></div>`
-    + `<div class="intro-logo" aria-hidden="true" style="--mx0:${I.mark[0]};--my0:${I.mark[1]};--mx1:${I.mark[2]};--my1:${I.mark[3]}"><div class="intro-media">${pic('espresso')}${pic('ivory')}<span class="glint"></span></div></div>`
-    + `<div class="intro-load" aria-hidden="true"><span class="bar"><i></i></span><span class="num">000</span></div>`
+  return `<div class="intro${CLIPS ? ' clips' : ''}" id="intro">`
+    + half('l') + half('r')
+    + `<span class="intro-line" aria-hidden="true"></span>`
+    + `<div class="intro-logo" aria-hidden="true"><div class="intro-media">${media}</div></div>`
+    + `<div class="intro-ui" aria-hidden="true">`
+    + `<div class="c tl"><span class="m"><span class="mi">${wordSvg('c-logo')}</span></span></div>`
+    + `<div class="c tr"><span class="m"><span class="mi pct">0%</span></span></div>`
+    + `<p class="c bl">${lines(CORNERS.left)}</p><p class="c br">${lines(CORNERS.right)}</p>`
+    + `</div>`
     + `<button class="intro-skip" type="button">Skip intro</button>`
     + `</div>`;
 }
 
-/** Skrip sebaris: video mulai dimuat dan berputar saat HTML diurai, tanpa menunggu bundel JS. Versi potret untuk layar potret.
- *  Gambar Hero (kandidat LCP) ada lebih awal di dokumen dengan fetchpriority=high, jadi permintaannya berangkat lebih dulu. */
-function introVideoScript() {
-  if (!VIDEO) return `document.querySelectorAll('#intro [data-srcset]').forEach(function(e){e.srcset=e.dataset.srcset});`;
-  const sets = { landscape: VIDEO.landscape, portrait: VIDEO.portrait ?? VIDEO.landscape };
-  const slim = Object.fromEntries(Object.entries(sets).map(([k, v]) => [k, { s: v.sources.map(({ src, type }) => ({ src, type })), p: v.poster }]));
-  return `var V=${JSON.stringify(slim)},k=matchMedia('(orientation: portrait)').matches?'portrait':'landscape',S=V[k],v=document.createElement('video');`
-    + `v.muted=v.autoplay=v.playsInline=true;v.preload='auto';v.poster=S.p;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.dataset.k=k;`
-    + `S.s.forEach(function(x){var e=document.createElement('source');e.src=x.src;e.type=x.type;v.appendChild(e)});`
-    + `v.lastChild.addEventListener('error',function(){v.dataset.fail='1'});`
-    + `document.querySelector('#intro .intro-media').appendChild(v);`;
+/** Skrip sebaris: aset logo Intro mulai dimuat saat HTML diurai, tanpa menunggu bundel JS. Versi potret untuk layar potret.
+ *  Gambar Hero (kandidat LCP) ada lebih awal di dokumen dengan fetchpriority=high, jadi permintaannya berangkat lebih dulu.
+ *  Pengaman: bila bundel JS tidak pernah mengambil alih dalam 12 dtk, Intro dilepas supaya halaman tetap bisa dipakai. */
+function introScript() {
+  const failsafe = `setTimeout(function(){if(!window.__introRun){document.documentElement.classList.remove('intro-on');I(false)}},12000);`;
+  if (!CLIPS) return failsafe + `document.querySelectorAll('#intro [data-srcset]').forEach(function(e){e.srcset=e.dataset.srcset});`;
+  const sets = { landscape: CLIPS.landscape, portrait: CLIPS.portrait ?? CLIPS.landscape };
+  const slim = Object.fromEntries(Object.entries(sets).map(([k, v]) => [k, (['enter', 'loop', 'exit'] as const).map(c => ({ c, s: v[c].sources.map(({ src, type }) => ({ src, type })), p: v[c].poster || '' }))]));
+  return failsafe
+    + `var V=${JSON.stringify(slim)},k=matchMedia('(orientation: portrait)').matches?'portrait':'landscape',M=document.querySelector('#intro .intro-media');`
+    + `M.dataset.k=k;V[k].forEach(function(C){var v=document.createElement('video');`
+    + `v.muted=v.playsInline=true;v.autoplay=C.c==='enter';v.loop=C.c==='loop';v.preload='auto';if(C.p)v.poster=C.p;`
+    + `v.setAttribute('muted','');v.setAttribute('playsinline','');v.dataset.c=C.c;`
+    + `C.s.forEach(function(x){var e=document.createElement('source');e.src=x.src;e.type=x.type;v.appendChild(e)});`
+    + `v.lastChild.addEventListener('error',function(){v.dataset.fail='1'});M.appendChild(v)});`;
 }
 
 export function body() {
   return `<div id="app">${nav()}<main id="main" tabindex="-1">${hero(DEFAULT_PRODUCT)}${placeholders()}</main>`
     + `<footer class="ph ph-foot" id="footer" data-section="10"><p class="micro"><span class="ix">(10)</span>Footer placeholder</p><p class="ph-note">Luma is a design exploration for a portfolio, not a real brand or shop. Prices and products shown on this site are illustrative.</p></footer></div>`
     + intro()
-    + `<script>(function(){if(!document.documentElement.classList.contains('intro-on'))return;document.getElementById('app').inert=true;`
-    + introVideoScript() + `})()</script>`;
+    // Selama Intro, isi halaman di bawahnya inert (tidak bisa dijangkau Tab), tetapi elemen <main> sendiri tidak, supaya landmark main tetap ada.
+    + `<script>(function(){if(!document.documentElement.classList.contains('intro-on'))return;`
+    + `function I(v){document.querySelectorAll(${JSON.stringify(INERT_SEL)}).forEach(function(e){e.inert=v})}I(true);`
+    + introScript() + `})()</script>`;
 }

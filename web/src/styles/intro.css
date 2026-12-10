@@ -1,47 +1,67 @@
-/* Intro (D-044): espresso → Warm Ivory, logomark kaca bening (D-041), progres muat yang jujur, bisa dilewati. */
-.intro { display: none; position: fixed; inset: 0; z-index: 100; overflow: hidden; }
+/* Intro (D-046): latar Espresso polos, logo kaca 3D naik dan berputar, empat sudut (acuan Duyu), lalu wordmark besar,
+   garis tipis membelah layar, dan dua belahan naik dengan kecepatan berbeda memperlihatkan Hero (acuan True Kind).
+   Semua gerak hanya transform dan opacity. Keadaan awal di CSS = frame pertama, jadi tidak ada kedipan sebelum JS jalan. */
+.intro { display: none; position: fixed; inset: 0; z-index: 100; overflow: hidden; color: var(--ivory); background: var(--espresso);
+  --pb: max(var(--pad), calc(env(safe-area-inset-bottom) + 16px)); }
 html.intro-on .intro { display: block; }
-.intro-bg { position: absolute; inset: 0; background: var(--espresso); overflow: hidden; }
-/* Warm Ivory mekar dari sorot cahaya di logo (storyboard: "Ivory muncul dari highlight, bukan hard cut"). Hanya transform. */
-.intro-bloom { position: absolute; left: 50%; top: 50%; width: 300vmax; height: 300vmax; margin: -150vmax 0 0 -150vmax; border-radius: 50%;
-  background: radial-gradient(closest-side, var(--ivory) 0 64%, rgba(248, 241, 231, .0) 100%); transform: scale(0); will-change: transform; }
 
-.intro-logo { position: absolute; left: 50%; top: 50%; width: clamp(220px, 44vmin, 460px); transform: translate(-50%, -50%); will-change: transform; }
-.intro-media { position: relative; aspect-ratio: 1520 / 1640; overflow: hidden; }
-.intro-media .g, .intro-media video { position: absolute; inset: 0; }
-.intro-media img, .intro-media video { width: 100%; height: 100%; object-fit: cover;
+/* Dua belahan. Masing-masing membawa wordmark utuh di tengah layar, dipotong clip-path pada garis tengah.
+   Selama loading belahan transparan dan latar Espresso ada di .intro, supaya logo 3D (di bawah belahan) terlihat;
+   .split (tepat sebelum garis, logo sudah keluar) memindahkan latar ke kedua belahan, lalu keduanya naik memperlihatkan Hero.
+   Belahan kiri melebihi garis 1 px supaya tidak ada celah subpiksel (warna dan wordmark identik, jadi tumpang tindihnya tak terlihat). */
+.ip { position: absolute; inset: 0; z-index: 2; will-change: transform; }
+.intro.split { background: none; }
+.intro.split .ip { background: var(--espresso); }
+.ip-l { clip-path: inset(0 calc(50% - 1px) 0 0); }
+.ip-r { clip-path: inset(0 0 0 50%); }
+.iw { position: absolute; left: 50%; top: 50%; width: var(--ww); transform: translate(-50%, -50%); overflow: hidden; --ww: clamp(240px, 34vw, 540px); }
+.iw-in { transform: translateY(115%); will-change: transform; }
+.iw-svg { width: 100%; height: auto; fill: var(--ivory); overflow: visible; }
+
+/* Garis pembelah: tergambar dari atas (scaleY) */
+.intro-line { position: absolute; z-index: 3; left: 50%; top: 0; width: 1px; height: 100%; margin-left: -.5px; background: rgba(248, 241, 231, .6);
+  transform: scaleY(0); transform-origin: 50% 0; will-change: transform; }
+
+/* Logo 3D. Still (pengganti sementara): tinggi logomark ≈ 30 % tinggi layar; berada di bawah layar sampai JS menggerakkannya. */
+.intro-logo { position: absolute; z-index: 1; left: 50%; top: 50%; height: calc(min(30svh, 56vw) / .838); aspect-ratio: 1520 / 1640;
+  transform: translate(-50%, 100svh); will-change: transform; }
+.intro-media { width: 100%; height: 100%; will-change: transform; }
+.intro-media img { width: 100%; height: 100%; object-fit: contain;
   -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); }
-/* sapuan cahaya membuka logo (acuan Bright Biotech): --m 100 → 0 */
-.g-espresso { --m: 100; -webkit-mask-image: linear-gradient(105deg, #000 40%, transparent 60%); mask-image: linear-gradient(105deg, #000 40%, transparent 60%);
-  -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-position: calc(var(--m) * 1%) 0; mask-position: calc(var(--m) * 1%) 0; }
-.g-ivory { opacity: 0; }
-.glint { position: absolute; left: -30%; top: -20%; width: 60%; height: 140%; border-radius: 50%; pointer-events: none; opacity: 0;
-  background: radial-gradient(closest-side, rgba(232, 212, 196, .4), rgba(197, 160, 131, 0)); mix-blend-mode: screen; transform: rotate(18deg); }
+/* Klip video (CLIPS di media.ts): penuh layar, logo di tengah frame, latar frame = Espresso. Hanya klip aktif yang terlihat. */
+.intro.clips .intro-logo { left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; transform: none; }
+.intro.clips .intro-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.intro.clips .intro-media video.on { opacity: 1; }
 
-/* progres muat (acuan Duyu) dan garis tipis (acuan True Kind) */
-.intro-load { position: absolute; left: 50%; bottom: max(32px, 6svh); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; color: var(--champagne); }
-.intro-load .bar { position: relative; width: 120px; height: 1px; background: rgba(197, 160, 131, .28); overflow: hidden; }
-.intro-load .bar i { position: absolute; inset: 0; background: var(--champagne); transform: scaleX(0); transform-origin: 0 50%; }
-.intro-load .num { font: 500 11px/1 var(--sans); letter-spacing: .12em; font-feature-settings: 'tnum'; min-width: 3ch; }
+/* Empat sudut (acuan Duyu). Tiap baris naik dari maskernya sendiri (.m > .mi). */
+.intro-ui { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.c { position: absolute; margin: 0; }
+.m { display: block; overflow: hidden; }
+.mi { display: block; transform: translateY(110%); will-change: transform; }
+.tl { left: var(--pad); top: 24px; }
+.c-logo { display: block; height: clamp(30px, 2.9vw, 42px); width: auto; fill: var(--ivory); }
+.tr { right: var(--pad); top: 14px; text-align: right; }
+/* masker diberi ruang untuk kemiringan italic dan ekor angka */
+.tr .m { padding: 0 .1em .08em; margin: 0 -.1em -.08em; }
+.pct { width: 2.3em; white-space: nowrap; font: italic 400 clamp(60px, 7.4vw, 112px)/.9 var(--accent); letter-spacing: -.02em; font-feature-settings: 'tnum', 'lnum'; }
+.bl, .br { bottom: var(--pb); font: 500 clamp(12px, 1.15vw, 17px)/1.32 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+.bl { left: var(--pad); }
+.br { right: var(--pad); text-align: right; }
 
-.intro-skip { position: absolute; right: max(16px, 3vw); bottom: max(20px, 5svh); min-height: 44px; padding: 0 18px; border-radius: 22px;
-  font: 500 12px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--ivory); border: 1px solid rgba(248, 241, 231, .32);
-  transition: color .4s, border-color .4s, background-color .2s; }
-.intro-skip:hover { background: rgba(248, 241, 231, .1); }
-.intro-skip:focus-visible { outline-color: var(--champagne); }
-.intro.lit .intro-skip { color: var(--espresso); border-color: rgba(61, 39, 43, .28); }
-.intro.lit .intro-skip:focus-visible { outline-color: var(--espresso); }
+.intro-skip { position: absolute; z-index: 5; left: 50%; bottom: calc(var(--pb) - 8px); transform: translateX(-50%); min-height: 44px; padding: 0 16px; border-radius: 22px;
+  font: 500 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: rgba(248, 241, 231, .78); border: 1px solid rgba(248, 241, 231, .26);
+  transition: color .2s, background-color .2s, border-color .2s; }
+.intro-skip:hover { color: var(--ivory); background: rgba(248, 241, 231, .08); border-color: rgba(248, 241, 231, .45); }
+.intro-skip:focus-visible { outline-color: var(--champagne); color: var(--ivory); }
 
-/* Selama Intro: logomark navbar disembunyikan sampai logo kaca mendarat */
-html.intro-on .nav .logo-mark, html.intro-on .nav .logo-word { opacity: 0; }
-/* HP: tombol lewati ke kanan atas supaya tidak bertabrakan dengan garis progres */
-@media (max-width: 599px) { .intro-skip { bottom: auto; top: max(16px, env(safe-area-inset-top)); right: 16px; } }
-
-/* Video Intro (D-045): video penuh layar (object-fit: cover), logo di tengah frame. intro.ts menerbangkan seluruh lapisan ke navbar
-   setelah tepi frame di-mask ke sekitar logo. */
-.intro.vid .intro-logo { left: 0; top: 0; width: 100%; height: 100%; transform: none; transform-origin: 50% 50%; }
-.intro.vid .intro-media { position: absolute; inset: 0; aspect-ratio: auto; overflow: visible; }
-.intro.vid .intro-media video { width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: none; mask-image: none; }
-.intro.lit .intro-load { color: var(--espresso); }
-.intro.lit .intro-load .bar { background: rgba(61, 39, 43, .18); }
-.intro.lit .intro-load .bar i { background: var(--espresso); }
+@media (min-aspect-ratio: 6/5) and (min-width: 1000px) {
+  .tl { top: 44px; }
+  .tr { top: 26px; }
+}
+@media (orientation: portrait) { .iw { --ww: min(66vw, 440px); } }
+@media (max-width: 599px) {
+  .tl { top: 28px; }
+  .tr { top: 18px; }
+  .bl, .br { font-size: 11px; letter-spacing: .06em; }
+  .intro-skip { padding: 0 12px; letter-spacing: .08em; }
+}
