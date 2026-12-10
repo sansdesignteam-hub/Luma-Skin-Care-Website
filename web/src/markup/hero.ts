@@ -51,19 +51,22 @@ export const leadInner = (p: Product) =>
 
 export const ctaInner = (p: Product) => `<span class="cta-t">${esc(p.cta)}</span><span class="dot">${ICON.arrow}</span>`;
 
+/** Dok pemilih produk (D-051): alternatif B dari Visual (D-050), dengan perubahan pengguna. Kapsul tab berisi empat tab; tiap tab
+ *  punya cakram ivory dengan thumbnail di tengahnya (desktop juga nama dan "01 · Cleanse"). Panah adalah dua tombol bulat terpisah
+ *  dengan kaca dan garis yang sama, setinggi kapsul, berjarak sama antarpanah dan ke kapsul. Ukuran di hero.css. */
 function tab(p: Product, on: boolean) {
   return `<button class="seg" type="button" role="tab" id="tab-${p.id}" data-p="${p.id}" aria-selected="${on}" aria-controls="hero-panel" tabindex="${on ? 0 : -1}" aria-label="${esc(p.name)}">`
-    + `<span class="th" style="--ti:${p.thumb.ih};--tb:${p.thumb.ib};--tw:${p.thumb.bw}" aria-hidden="true"><picture><source type="image/avif" srcset="/img/thumb/${p.id}.avif"><img src="/img/thumb/${p.id}.webp" alt="" loading="lazy" decoding="async"></picture></span>`
-    + `<span class="ix" aria-hidden="true">${p.n}</span><span class="nm" aria-hidden="true">${esc(p.short)}</span>`
-    + `<span class="full" aria-hidden="true"><span class="fn">${esc(p.name)}</span><small>${p.n} · ${esc(p.step)} · ${p.size}</small></span>`
+    + `<span class="disc" style="--iw:${p.thumb.iw};--cx:${p.thumb.cx};--cy:${p.thumb.cy}" aria-hidden="true"><picture><source type="image/avif" srcset="/img/thumb/${p.id}.avif"><img src="/img/thumb/${p.id}.webp" alt="" loading="lazy" decoding="async"></picture></span>`
+    + `<span class="tx" aria-hidden="true"><span class="nm">${esc(p.short)}</span><span class="mt"><span class="ix">${p.n}</span> · ${esc(p.step)}</span></span>`
     + `</button>`;
 }
 
 export function dock(active: ProductId) {
-  return `<div class="dock glass">`
-    + `<span class="dock-ind" aria-hidden="true"></span>`
-    + `<div class="tabs" role="tablist" aria-label="Choose a product">${ORDER.map(id => tab(PRODUCTS[id], id === active)).join('')}</div>`
-    + `<span class="arrows"><button class="round" type="button" data-step="-1" aria-label="Previous product">${ICON.prev}</button><button class="round" type="button" data-step="1" aria-label="Next product">${ICON.next}</button></span>`
+  return `<div class="dock">`
+    + `<div class="dock-tabs dock-glass"><span class="dock-ind" aria-hidden="true"></span>`
+    + `<div class="tabs" role="tablist" aria-label="Choose a product">${ORDER.map(id => tab(PRODUCTS[id], id === active)).join('')}</div></div>`
+    + `<button class="dock-arrow dock-glass" type="button" data-step="-1" aria-label="Previous product">${ICON.prev}</button>`
+    + `<button class="dock-arrow dock-glass" type="button" data-step="1" aria-label="Next product">${ICON.next}</button>`
     + `</div>`;
 }
 
