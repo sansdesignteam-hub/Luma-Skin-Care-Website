@@ -1,7 +1,7 @@
 // Urutan frame dan durasi tiap tahap Intro D-046. Butuh `npm run preview`.
 // Pakai: BASE=http://localhost:4176/ node scripts/intro-frames.mjs [out-dir] [--vp=1440x900,390x844] [--net=slow4g] [--no-shots]
 // Frame diambil relatif terhadap tanda waktu yang dicatat intro.ts di window.__intro (ms sejak runIntro):
-// loaded (aset termuat), logoIn, p100, leave, word, line, open, done. Mencetak durasi per tahap dan error console.
+// loaded (aset termuat), logoIn, p100, leave, rush/clipExit (klip), word, line, open, done. Mencetak durasi per tahap dan error console.
 import puppeteer from 'puppeteer-core';
 import { mkdir, writeFile } from 'node:fs/promises';
 
@@ -43,7 +43,10 @@ for (const vp of VPS) {
     await wait(450); await p.screenshot({ path: `${OUT}/${tag}-1b-logo-naik.png` });
     await at('logoIn', 150, '1c-loading');
     await at('leave', 0, '1d-100');
-    await at('leave', 320, '2a-logo-keluar');
+    // dengan klip Keluar: loop berputar 3× (rush) sampai pose depan, lalu klip Keluar (clipExit); tanpa klip Keluar: langsung naik
+    const hasExitClip = await p.evaluate(() => !!document.querySelector('#intro video[data-c=exit]'));
+    if (hasExitClip) { await at('rush', 250, '1e-putar-cepat'); await at('clipExit', 300, '2a-logo-keluar'); }
+    else await at('leave', 320, '2a-logo-keluar');
     await at('word', 700, '2b-wordmark');
     await at('line', 300, '3a-garis');
     await at('open', 0, '3b-garis-penuh');

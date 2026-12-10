@@ -127,6 +127,7 @@ export function runIntro(hero: Hero) {
 
   // keadaan klip video (dideklarasikan sebelum dipakai: clipEnter() dipanggil di bawah)
   let active: HTMLVideoElement | undefined, lastT = -1, lastMove = t0, playStart = 0, wantExit = false, exiting = false, prevLoopT = 0;
+  let pendingSince = 0, exitClip = false;
   let onExit: () => void = () => {};
   let enterDone: () => void = () => {};
 
@@ -186,7 +187,7 @@ export function runIntro(hero: Hero) {
     const tl = gsap.timeline({ onComplete: () => { setTimeout(finish, 0); } }); // tugas baru: tidak menumpuk dengan clearProps Hero di frame terakhir
     tweens.push(tl);
     let logoOut = T.logoOut;
-    if (hasExit) logoOut = clipSet!.exit!.duration;
+    if (exitClip) logoOut = clipSet!.exit!.duration;
     else if (useClips) {
       // belum ada klip keluar: seluruh lapisan video naik keluar layar, loop tetap berputar cepat
       tl.to(logo, { yPercent: -100, duration: logoOut, ease: 'power3.in' }, 0);
@@ -221,11 +222,12 @@ export function runIntro(hero: Hero) {
   // Ganti klip tanpa kedipan: klip berikutnya diputar dulu, baru ditampilkan setelah frame pertamanya tersaji.
   // Klip berikutnya diletakkan tepat di belakang klip aktif (.next, terlihat tetapi tertutup), lalu dinaikkan setelah frame
   // pertamanya tersaji. Video yang tidak terlihat sama sekali bisa tidak pernah memanggil requestVideoFrameCallback,
-  // jadi ada cadangan: event playing + 120 ms, dan batas 600 ms.
+  // jadi ada cadangan: event playing + 120 ms, dan batas 600 ms (hanya bila sudah ada frame; tanpa frame = macet, lihat clipTick).
   function show(v: HTMLVideoElement, after?: () => void) {
     let swapped = false;
+    pendingSince = performance.now();
     const swap = () => {
-      if (swapped || finished) return; swapped = true;
+      if (swapped || finished) return; swapped = true; pendingSince = 0;
       v.classList.add('on'); v.classList.remove('next');
       if (active && active !== v) { active.classList.remove('on'); active.pause(); }
       active = v; lastT = -1; lastMove = performance.now(); after?.();
@@ -235,14 +237,11 @@ export function runIntro(hero: Hero) {
     v.play()?.catch(() => skip());
     if (typeof v.requestVideoFrameCallback === 'function') v.requestVideoFrameCallback(() => swap());
     v.addEventListener('playing', () => setTimeout(swap, 120), { once: true });
-    setTimeout(swap, 600);
+    setTimeout(() => { if (v.readyState >= 2) swap(); }, 600);
   }
   function clipEnter() {
-    const { enter, loop, exit } = vids;
-    // iOS Safari tidak memuat video yang belum diputar walau preload=auto: putar sebentar lalu jeda supaya datanya mulai diunduh
-    [hasEnter ? loop : undefined, hasExit ? exit : undefined].forEach(v => {
-      v?.play()?.then(() => { if (!v.dataset.go) { v.pause(); v.currentTime = 0; } }).catch(() => {});
-    });
+    // Sumber dan "pancingan" unduh iOS (play lalu pause) untuk klip berikutnya diatur skrip sebaris secara berurutan (page.ts).
+    const { enter, loop } = vids;
     gsap.ticker.add(clipTick);
     if (!hasEnter || !enter) {
       // tanpa klip masuk: loop sudah berputar sejak HTML diurai, lapisan video naik dari bawah lewat animasi CSS (.rise)
@@ -271,14 +270,29 @@ export function runIntro(hero: Hero) {
     const loop = vids.loop!;
     // setelah 100 %: loop dipercepat; klip keluar dimulai dari pose depan dengan kecepatan putar yang sama
     loop.playbackRate = CLIPS!.loopRush ?? 3;
-    if (!hasExit) { then(); return; }      // sementara: lapisan video naik keluar layar sambil loop berputar cepat
+    mark('rush');
+    // Tanpa klip Keluar, atau klip Keluar belum cukup termuat (maxLoad di jaringan lambat): lapisan video naik keluar layar
+    // sambil loop berputar cepat, daripada menunggu unduhan dengan loop berputar 3×.
+    exitClip = hasExit && vids.exit!.readyState >= 3;
+    if (!exitClip) { then(); return; }
     wantExit = true;
+    // Klip Keluar disiapkan tepat di belakang loop (.next) dengan frame 0-nya (pose depan) sudah tersaji, jadi pergantian
+    // di titik lingkar terjadi pada frame yang sama, tanpa menunggu frame pertama klip baru.
+    const exit = vids.exit!;
+    if (exit.readyState >= 2) { exit.pause(); if (exit.currentTime) exit.currentTime = 0; exit.classList.add('next'); }
     if (!CLIPS!.exitFromFront || active !== loop) startExit();
   }
   function startExit() {
     if (exiting) return; exiting = true;
     mark('clipExit');
-    show(vids.exit!, onExit);
+    const exit = vids.exit!, loop = vids.loop!;
+    if (active === loop && exit.classList.contains('next') && exit.readyState >= 2 && !exit.seeking) {
+      exit.dataset.go = '1';
+      exit.play()?.catch(() => skip());
+      exit.classList.replace('next', 'on'); loop.classList.remove('on'); loop.pause();
+      active = exit; lastT = -1; lastMove = performance.now();
+      onExit();
+    } else show(exit, onExit);              // cadangan: klip Keluar belum siap di belakang loop
   }
   function clipTick() {
     if (finished || !active) return;
@@ -287,8 +301,14 @@ export function runIntro(hero: Hero) {
     if (ct !== lastT) { lastT = ct; lastMove = now; if (!playStart && ct > 0) { playStart = now; mark('clipStart'); } }
     if (!playStart && now - t0 > T.startMax * 1000) { skip(); return; }                               // klip masuk tidak pernah mulai
     if (playStart && !v.ended && !v.paused && now - lastMove > T.stallMax * 1000) { skip(); return; } // macet
-    // keluar dari pose depan: tunggu loop kembali ke awal (waktu video mundur = sudah melingkar)
+    if (pendingSince && now - pendingSince > (T.stallMax + .6) * 1000) { skip(); return; }            // klip berikutnya tak kunjung punya frame
     if (v === vids.enter && v.ended) enterDone();                                                       // cadangan bila event ended terlewat
-    if (wantExit && !exiting && v === vids.loop) { if (ct < prevLoopT) startExit(); prevLoopT = ct; }
+    // Keluar dari pose depan: ganti saat loop melingkar (currentTime mundur). Frame loop yang masih tersaji saat itu adalah
+    // 87–89 (diukur, scripts/intro-seams.mjs): dengan playbackRate 3 loop maju 1,5 frame per frame layar, jadi frame 0 Keluar
+    // menyambung dengan langkah gerak yang sama. Klip Keluar sudah tersaji di belakang loop, jadi pergantiannya di frame yang sama.
+    if (wantExit && !exiting && v === vids.loop) {
+      if (ct < prevLoopT) startExit();
+      prevLoopT = ct;
+    }
   }
 }
