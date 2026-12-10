@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D-050 · Dok produk Hero</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+/* ---------- Halaman pembanding (bukan bagian dok) ---------- */
+:root {
+  --ivory: #F8F1E7; --paper: #FCFAF7; --ink: #3D272B; --ink-2: #523D3F; --muted: #685455; --line: rgba(61, 39, 43, .14);
+  --serif: 'Marcellus', serif; --sans: 'Inter', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #EFE7DC; color: var(--ink); font: 400 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img { display: block; }
+.page { max-width: 1480px; margin: 0 auto; padding: 48px 24px 96px; }
+.page > header { display: grid; gap: 12px; max-width: 760px; margin-bottom: 32px; }
+.page h1 { font: 400 44px/1.05 var(--serif); }
+.page h2 { font: 400 30px/1.1 var(--serif); }
+.page h3 { font: 600 13px/1.3 var(--sans); letter-spacing: .02em; }
+.page p, .page li { color: var(--ink-2); }
+.note { font-size: 13px; color: var(--muted); }
+.bar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 12px 0; margin-bottom: 24px; background: #EFE7DCee; border-bottom: 1px solid var(--line); }
+.bar .lbl { font-size: 13px; color: var(--muted); }
+.chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.chip { height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--line); font-size: 13px; font-weight: 500; }
+.chip[aria-pressed=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip:focus-visible, .page a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.var { padding: 40px 0; border-top: 1px solid var(--line); display: grid; gap: 20px; }
+.var-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 40px; align-items: start; }
+.var-head .tag { font: 500 12px/1 var(--sans); letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; }
+.var-head ul { padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.reco { display: inline-block; margin-left: 10px; padding: 4px 10px; border-radius: 12px; background: var(--ink); color: var(--paper); font: 500 12px/1.4 var(--sans); vertical-align: 6px; }
+.stages { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; }
+.frame { position: relative; overflow: hidden; border-radius: 14px; background: var(--ivory); box-shadow: 0 0 0 1px var(--line); }
+.frame .fcap { position: absolute; left: 10px; top: 10px; z-index: 30; padding: 3px 8px; border-radius: 8px; background: rgba(252, 250, 247, .9); font: 500 11px/1.4 var(--sans); color: var(--ink-2); pointer-events: none; }
+.zoom { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; }
+.zoom .frame { border-radius: 10px; }
+.zoom-d { height: 180px; }
+.zoom-m { width: 390px; height: 250px; }
+.states { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.states .frame { height: 132px; }
+.states-m { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.states-m .frame { height: 112px; }
+.spec { width: 100%; border-collapse: collapse; font-size: 13px; }
+.spec th, .spec td { text-align: left; vertical-align: top; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); }
+.spec th { width: 170px; font-weight: 600; color: var(--ink); }
+.spec td { color: var(--ink-2); font-feature-settings: 'tnum'; }
+.spec td code { font: 500 12px/1.4 ui-monospace, Menlo, monospace; color: var(--ink); }
+.specs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+details.specwrap > summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 6px 0; }
+details.specwrap[open] > summary { margin-bottom: 8px; }
+.rec { padding: 28px; border-radius: 16px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); display: grid; gap: 10px; max-width: 900px; }
+.rec h2 { margin-bottom: 4px; }
+@media (max-width: 900px) {
+  .var-head, .stages, .zoom, .specs { grid-template-columns: 1fr; }
+  .zoom-m { width: 100%; }
+}
+
+/* ---------- Panggung: Hero asli 1:1 (screenshot build Developer), diskala ---------- */
+.stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+.stage[data-vp=desk] { width: 1440px; height: 900px; }
+.stage[data-vp=mob] { width: 390px; height: 844px; }
+.stage > .bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage .hit { position: absolute; z-index: 5; border-radius: 32px; }
+.stage .hit:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ======================================================================
+   Token bersama dok (berlaku untuk A, B, C)
+   ====================================================================== */
+.dk {
+  --glass: rgba(252, 250, 247, .74);
+  --edge: rgba(61, 39, 43, .12);
+  --hover: rgba(255, 255, 255, .72);
+  --t1: #3D272B;            /* teks utama non-aktif */
+  --t2: #523D3F;            /* teks kedua non-aktif */
+  --a1: #F8F1E7;            /* teks utama aktif */
+  --a2: rgba(248, 241, 231, .74); /* teks kedua aktif */
+  --ease: cubic-bezier(.65, 0, .35, 1); /* setara power3.inOut */
+  position: absolute; z-index: 4; display: flex; align-items: center; color: var(--t1);
+  font-family: var(--sans);
+}
+.dk .glass { background: var(--glass); box-shadow: inset 0 0 0 1px var(--edge);
+  -webkit-backdrop-filter: blur(24px) saturate(1.15); backdrop-filter: blur(24px) saturate(1.15); }
+.dk button { position: relative; z-index: 1; display: flex; align-items: center; flex: none; -webkit-tap-highlight-color: transparent; }
+.dk [role=tab] { transition: color .3s, background-color .2s; }
+.dk [role=tab][aria-selected=false]:hover, .dk [role=tab][aria-selected=false].is-hover,
+.dk .step:hover, .dk .step.is-hover { background: var(--hover); }
+.dk button:focus-visible, .dk button.is-focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.dk [role=tab][aria-selected=true] { cursor: default; }
+.dk .tablist { position: relative; display: flex; }
+.dk .ind { position: absolute; z-index: 0; left: 0; top: 0; pointer-events: none; transition: transform .5s var(--ease), width .5s var(--ease); }
+.dk .th { position: relative; flex: none; }
+.dk .th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.dk .step { justify-content: center; color: var(--t1); transition: background-color .2s; }
+.dk .step svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.dk .ix { font-feature-settings: 'tnum'; }
+.dk .steps { display: flex; }
+.dk .nm, .dk .mt { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .dk .ind, .dk [role=tab] { transition: none; } }
+
+/* ======================================================================
+   A · Satu baris
+   Satu kapsul. Empat segmen sama lebar, isi sama (thumbnail + nomor + nama) untuk aktif dan non-aktif.
+   Panah = segmen dengan tinggi dan radius yang sama di dalam kapsul, dipisah garis rambut.
+   ====================================================================== */
+.dk-a { left: 50%; bottom: 24px; transform: translateX(-50%); }
+.dk-a .cap { display: flex; align-items: center; height: 72px; padding: 6px; border-radius: 36px; }
+.dk-a .tablist { gap: 2px; }
+.dk-a [role=tab] { width: 184px; height: 60px; border-radius: 30px; padding: 0 20px 0 14px; gap: 0; }
+.dk-a .th { width: 24px; height: 40px; margin-right: 12px; }
+.dk-a .ix { font: 500 12px/1 var(--sans); letter-spacing: .04em; color: var(--t2); margin-right: 8px; }
+.dk-a .nm { font: 500 15px/1 var(--sans); }
+.dk-a [aria-selected=true] { color: var(--a1); }
+.dk-a [aria-selected=true] .ix { color: var(--a2); }
+.dk-a .ind { height: 60px; border-radius: 30px; background: var(--ink); }
+.dk-a .div { width: 1px; height: 28px; margin: 0 8px; background: var(--edge); flex: none; }
+.dk-a .steps { display: flex; gap: 2px; }
+.dk-a .step { width: 60px; height: 60px; border-radius: 30px; }
+/* HP: kapsul selebar CTA (350), nama saja, tanpa panah */
+[data-vp=mob] .dk-a { left: 20px; right: 20px; bottom: 88px; transform: none; }
+[data-vp=mob] .dk-a .cap { width: 100%; height: 56px; padding: 4px; border-radius: 28px; }
+[data-vp=mob] .dk-a .tablist { flex: 1; }
+/* lebar = lebar nama + sisa ruang dibagi rata, jadi jarak teks ke tepi segmen sama di keempat tab */
+[data-vp=mob] .dk-a [role=tab] { flex: 1 1 auto; width: auto; height: 48px; border-radius: 24px; padding: 0; justify-content: center; }
+[data-vp=mob] .dk-a .th, [data-vp=mob] .dk-a .ix, [data-vp=mob] .dk-a .div, [data-vp=mob] .dk-a .steps { display: none; }
+[data-vp=mob] .dk-a .nm { font: 500 13px/1 var(--sans); letter-spacing: -.005em; }
+[data-vp=mob] .dk-a .ind { height: 48px; border-radius: 24px; }
+
+/* ======================================================================
+   B · Cakram
+   Thumbnail selalu duduk di cakram ivory 48 px; semua tab dua baris (nama serif + keterangan).
+   Panah = kapsul kedua dengan spesifikasi yang sama persis (tinggi, padding, radius, kaca).
+   ====================================================================== */
+.dk-b { left: 50%; bottom: 24px; transform: translateX(-50%); gap: 8px; }
+.dk-b .cap { display: flex; align-items: center; height: 76px; padding: 6px; border-radius: 38px; }
+.dk-b .tablist { gap: 2px; }
+.dk-b [role=tab] { width: 188px; height: 64px; border-radius: 32px; padding: 0 18px 0 8px; gap: 12px; text-align: left; }
+.dk-b .disc { width: 48px; height: 48px; border-radius: 24px; background: #F8F1E7; box-shadow: inset 0 0 0 1px rgba(61, 39, 43, .06); display: grid; place-items: center; flex: none; }
+.dk-b .th { width: 30px; height: 36px; }
+.dk-b .tx { display: grid; gap: 5px; }
+.dk-b .nm { font: 400 17px/1 var(--serif); }
+.dk-b .mt { font: 400 12px/1 var(--sans); color: var(--t2); }
+.dk-b [aria-selected=true] { color: var(--a1); }
+.dk-b [aria-selected=true] .mt { color: var(--a2); }
+.dk-b .ind { height: 64px; border-radius: 32px; background: var(--ink); }
+.dk-b .step { width: 64px; height: 64px; border-radius: 32px; }
+.dk-b .steps { gap: 2px; }
+/* HP: cakram saja (tab bulat 48), kapsul panah tetap kapsul kedua */
+[data-vp=mob] .dk-b { left: 20px; right: 20px; bottom: 88px; transform: none; }
+[data-vp=mob] .dk-b .cap { height: 60px; padding: 6px; border-radius: 30px; }
+[data-vp=mob] .dk-b .cap.tabs { flex: 1; }
+[data-vp=mob] .dk-b .tablist { flex: 1; justify-content: space-between; gap: 0; }
+[data-vp=mob] .dk-b [role=tab] { width: 48px; height: 48px; border-radius: 24px; padding: 4px; gap: 0; }
+[data-vp=mob] .dk-b .disc { width: 40px; height: 40px; border-radius: 20px; }
+[data-vp=mob] .dk-b .th { width: 24px; height: 30px; }
+[data-vp=mob] .dk-b .tx { display: none; }
+[data-vp=mob] .dk-b .ind { height: 48px; border-radius: 24px; }
+[data-vp=mob] .dk-b .step { width: 48px; height: 48px; border-radius: 24px; }
+
+/* ======================================================================
+   C · Ubin
+   Kotak membulat, bukan kapsul. Label produk aktif di kiri; semua ubin (produk dan panah) satu ukuran.
+   Aktif = ubin kertas dengan cincin espresso, bukan isi gelap, supaya produk tetap terlihat.
+   ====================================================================== */
+.dk-c { left: 50%; bottom: 24px; transform: translateX(-50%); }
+.dk-c .cap { display: flex; align-items: center; height: 84px; padding: 8px; border-radius: 28px; }
+.dk-c .label { width: 248px; padding: 0 8px 0 16px; display: grid; gap: 4px; flex: none; }
+.dk-c .label .l1 { font: 500 12px/1.2 var(--sans); color: var(--t2); font-feature-settings: 'tnum'; letter-spacing: .04em; }
+.dk-c .label .l2 { font: 400 18px/1.1 var(--serif); white-space: nowrap; }
+.dk-c .label .l3 { font: 400 12px/1.2 var(--sans); color: var(--t2); }
+.dk-c .div { width: 1px; height: 40px; margin: 0 12px; background: var(--edge); flex: none; }
+.dk-c .tablist { gap: 4px; }
+.dk-c [role=tab] { width: 68px; height: 68px; border-radius: 20px; justify-content: center; align-items: flex-end; padding-bottom: 8px; }
+.dk-c .th { width: 40px; height: 52px; }
+.dk-c .ind { width: 68px; height: 68px; border-radius: 20px; background: #FCFAF7; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.dk-c .steps { display: flex; gap: 4px; }
+.dk-c .step { width: 68px; height: 68px; border-radius: 20px; }
+/* HP: tanpa label (nama sudah ada di label mikro dan CTA), ubin 50 */
+[data-vp=mob] .dk-c { left: 20px; right: 20px; bottom: 88px; transform: none; }
+[data-vp=mob] .dk-c .cap { width: 100%; height: 62px; padding: 6px; border-radius: 22px; }
+[data-vp=mob] .dk-c .label, [data-vp=mob] .dk-c .div.d1 { display: none; }
+[data-vp=mob] .dk-c [role=tab], [data-vp=mob] .dk-c .step { width: 50px; height: 50px; border-radius: 16px; padding-bottom: 6px; }
+[data-vp=mob] .dk-c .th { width: 30px; height: 38px; }
+[data-vp=mob] .dk-c .ind { width: 50px; height: 50px; border-radius: 16px; }
+[data-vp=mob] .dk-c .div { flex: 1; margin: 0; background: none; display: flex; justify-content: center; height: 28px; }
+[data-vp=mob] .dk-c .div::before { content: ''; width: 1px; height: 100%; background: var(--edge); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="note">Luma · eksplorasi desain portofolio, bukan klien nyata · D-050 · Visual Director · 2026-12-10</p>
+    <h1>Dok pemilih produk Hero</h1>
+    <p>Tiga alternatif dok, masing-masing dengan satu sistem ukuran, dibandingkan dengan dok sekarang. Latar adalah screenshot Hero asli dari build Developer (D-045/D-049) tanpa dok, per produk, jadi botol yang berada di belakang dok benar-benar ada di belakangnya. Klik produk atau panah di dok mana pun: semua panggung ikut berganti. Tab juga bisa dipakai dengan keyboard (Tab, panah kiri/kanan, Home, End).</p>
+  </header>
+
+  <div class="bar" role="group" aria-label="Kontrol">
+    <span class="lbl">Produk</span>
+    <div class="chips" id="pchips"></div>
+    <span class="lbl">Skala panggung desktop</span>
+    <div class="chips" id="schips"></div>
+  </div>
+
+  <div id="vars"></div>
+
+  <section class="rec" id="rekomendasi" aria-labelledby="rec-h">
+    <h2 id="rec-h">Rekomendasi: A · Satu baris</h2>
+    <p>A menjawab keluhan paling langsung tanpa mengubah karakter Hero yang sudah disetujui (D-043): pil gelap yang bergeser tetap ada, tetapi sekarang segmen, penanda aktif, dan tombol panah memakai satu tinggi (60), satu radius (30) dan satu jarak ke tepi (6) di dalam kapsul 72/36. Tab aktif dan non-aktif berisi hal yang sama dengan gaya huruf yang sama; yang berubah hanya warna. Lebar keempat segmen sama, jadi dok tidak lagi berubah lebar saat produk berganti (sekarang lebarnya melompat antara 823 dan 852 px).</p>
+    <p>B lebih kaya dan paling "produk" berkat cakram, tetapi dok desktop menjadi 920 px dengan dua kapsul dan di HP namanya hilang. C paling rapi secara grid dan menjaga produk tetap terlihat saat aktif, tetapi sudut kotaknya berbeda bahasa dengan pil navbar dan CTA, jadi butuh keputusan bahasa radius sendiri.</p>
+    <p class="note">Kontras dan target sentuh ada di tabel tiap alternatif; angka kontras diukur dari piksel screenshot, lihat <code>reports/d050-vd/README.md</code>.</p>
+  </section>
+</div>
+
+<script>
+const P = {
+  cleanser:    { n: '01', name: 'Purifying Gel Cleanser', short: 'Cleanser', step: 'Cleanse', size: '120 mL' },
+  toner:       { n: '02', name: 'Hydrating Essence Toner', short: 'Toner', step: 'Prep', size: '150 mL' },
+  serum:       { n: '03', name: 'Brightening Serum', short: 'Serum', step: 'Treat', size: '30 mL' },
+  moisturizer: { n: '04', name: 'Barrier Repair Moisturizer', short: 'Moisturizer', step: 'Moisturize', size: '50 mL' },
+};
+const ORDER = Object.keys(P);
+// Kotak tab dok sekarang (px CSS, diukur dari build Developer) untuk area klik di screenshot "Sekarang".
+const GEO = {"desk-cleanser":{"segs":[[310.2,804,241.3,64],[555.5,804,137.8,64],[697.3,804,136.8,64],[838.1,804,177.7,64]],"arrows":[[1027.8,812,48,48],[1079.8,812,48,48]]},"desk-toner":{"segs":[[290.9,804,155.5,64],[450.4,804,262.3,64],[716.6,804,136.8,64],[857.4,804,177.7,64]],"arrows":[[1047.1,812,48,48],[1099.1,812,48,48]]},"desk-serum":{"segs":[[316.3,804,155.5,64],[475.8,804,137.8,64],[617.6,804,210.4,64],[832,804,177.7,64]],"arrows":[[1021.7,812,48,48],[1073.7,812,48,48]]},"desk-moisturizer":{"segs":[[304.3,804,155.5,64],[463.8,804,137.8,64],[605.6,804,136.8,64],[746.3,804,275.4,64]],"arrows":[[1033.7,812,48,48],[1085.7,812,48,48]]},"mob-cleanser":{"segs":[[26,706,151.3,44],[181.3,706,58.2,44],[243.6,706,58.2,44],[305.8,706,58.2,44]]},"mob-toner":{"segs":[[26,706,58.2,44],[88.2,706,151.3,44],[243.6,706,58.2,44],[305.8,706,58.2,44]]},"mob-serum":{"segs":[[26,706,58.2,44],[88.2,706,58.2,44],[150.4,706,151.4,44],[305.8,706,58.2,44]]},"mob-moisturizer":{"segs":[[26,706,58.2,44],[88.2,706,58.2,44],[150.4,706,58.2,44],[212.6,706,151.4,44]]}};
+
+const ICON = {
+  prev: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4"/></svg>',
+  next: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
+};
+const th = id => `<span class="th" aria-hidden="true"><img src="img/thumb-${id}.webp" alt="" draggable="false"></span>`;
+const steps = () => `<span class="steps"><button class="step" type="button" data-step="-1" aria-label="Previous product">${ICON.prev}</button><button class="step" type="button" data-step="1" aria-label="Next product">${ICON.next}</button></span>`;
+let uid = 0;
+const tab = (id, on, inner) => `<button type="button" role="tab" data-p="${id}" aria-selected="${on}" tabindex="${on ? 0 : -1}" aria-label="${P[id].name}">${inner}</button>`;
+
+const DOCK = {
+  a: act => `<div class="dk dk-a"><div class="cap glass"><div class="tablist" role="tablist" aria-label="Choose a product"><span class="ind" aria-hidden="true"></span>`
+    + ORDER.map(id => tab(id, id === act, `${th(id)}<span class="ix" aria-hidden="true">${P[id].n}</span><span class="nm" aria-hidden="true">${P[id].short}</span>`)).join('')
+    + `</div><span class="div" aria-hidden="true"></span>${steps()}</div></div>`,
+  b: act => `<div class="dk dk-b"><div class="cap glass tabs"><div class="tablist" role="tablist" aria-label="Choose a product"><span class="ind" aria-hidden="true"></span>`
+    + ORDER.map(id => tab(id, id === act, `<span class="disc">${th(id)}</span><span class="tx" aria-hidden="true"><span class="nm">${P[id].short}</span><span class="mt"><span class="ix">${P[id].n}</span> · ${P[id].step}</span></span>`)).join('')
+    + `</div></div><div class="cap glass">${steps()}</div></div>`,
+  c: act => `<div class="dk dk-c"><div class="cap glass"><div class="label" aria-hidden="true"><span class="l1"></span><span class="l2"></span><span class="l3"></span></div><span class="div d1" aria-hidden="true"></span><div class="tablist" role="tablist" aria-label="Choose a product"><span class="ind" aria-hidden="true"></span>`
+    + ORDER.map(id => tab(id, id === act, th(id))).join('')
+    + `</div><span class="div" aria-hidden="true"></span>${steps()}</div></div>`,
+};
+
+/* ---------- Spesifikasi (angka untuk Developer) ---------- */
+const SPEC = {
+  a: {
+    title: 'A · Satu baris', tag: 'ALTERNATIF A',
+    idea: 'Satu kapsul. Semua yang bisa diklik di dalamnya adalah segmen setinggi 60 dengan radius 30; penanda aktif adalah segmen yang sama berisi espresso.',
+    points: [
+      'Radius konsentris: kapsul 36 = segmen 30 + padding 6. Panah tidak lagi lingkaran bergaris, tetapi segmen 60 di dalam kapsul.',
+      'Aktif dan non-aktif berisi sama (thumbnail, nomor, nama pendek) dengan ukuran huruf sama; hanya warna yang berubah.',
+      'Empat segmen sama lebar (184), jadi dok tidak bergeser saat berganti produk.',
+      'Thumbnail dalam kotak 24 × 40, dipotong ke kotak produk, rata bawah: botol 40 px, jar 25 px (sekarang 22 px berbanding 57).',
+    ],
+    desk: [
+      ['Posisi', 'tengah, <code>bottom: 24px</code>; lebar total 893'],
+      ['Kapsul', 'tinggi 72 · padding 6 · radius 36 · kaca <code>rgba(252,250,247,.74)</code> + <code>blur(24px) saturate(1.15)</code> · tepi <code>inset 0 0 0 1px rgba(61,39,43,.12)</code> (bukan border, jadi tidak menambah ukuran)'],
+      ['Segmen tab', '4 × lebar 184 · tinggi 60 · radius 30 · celah 2 · padding 0 20 0 14'],
+      ['Isi tab', 'thumbnail 24 × 40 → 12 → nomor Inter 500 12/1, tnum, spasi .04em, <code>#523D3F</code> → 8 → nama Inter 500 15/1 <code>#3D272B</code>'],
+      ['Aktif', 'penanda 60 × 184 radius 30 <code>#3D272B</code>, bergeser 0,5 s <code>power3.inOut</code>; nama <code>#F8F1E7</code>, nomor <code>rgba(248,241,231,.74)</code>'],
+      ['Hover non-aktif', 'latar <code>rgba(255,255,255,.72)</code>, 0,2 s'],
+      ['Fokus keyboard', 'outline 2 px <code>#3D272B</code>, offset 2 (tetap di dalam padding kapsul 6)'],
+      ['Pemisah', 'garis 1 × 28 <code>rgba(61,39,43,.12)</code>, jarak 8 kiri-kanan'],
+      ['Panah', '2 × 60 × 60 radius 30, celah 2, tanpa garis; ikon 16 stroke 1,6; hover sama dengan tab'],
+    ],
+    mob: [
+      ['Posisi', '<code>left/right: 20px</code> (selebar CTA, 350), <code>bottom: 88px</code>'],
+      ['Kapsul', 'tinggi 56 · padding 4 · radius 28 · kaca dan tepi sama'],
+      ['Segmen tab', '4 × <code>flex: 1 1 auto</code>, padding 0 (lebar = nama + sisa ruang dibagi rata, jadi ruang kiri-kanan teks 17 di keempatnya: 89 / 70 / 74 / 104) · tinggi 48 · radius 24 · celah 2'],
+      ['Isi tab', 'nama pendek saja, Inter 500 13/1, spasi −.005em, rata tengah; tanpa thumbnail, nomor, atau panah'],
+      ['Aktif · hover · fokus', 'sama seperti desktop dengan penanda 48 radius 24'],
+      ['Target sentuh', 'terkecil 70 × 48'],
+    ],
+  },
+  b: {
+    title: 'B · Cakram', tag: 'ALTERNATIF B',
+    idea: 'Produk selalu duduk di cakram ivory yang sama. Tab dan panah adalah dua kapsul dengan spesifikasi identik.',
+    points: [
+      'Radius konsentris: kapsul 38 = tab 32 + padding 6; cakram 24 = tab 32 − jarak 8.',
+      'Semua tab dua baris: nama Marcellus 17 dan keterangan "01 · Cleanse" Inter 12. Aktif dan non-aktif sama, cakram tetap ivory saat aktif.',
+      'Panah berada di kapsul kedua dengan tinggi, padding, radius, dan kaca yang sama; tombolnya 64 seperti tab.',
+      'Di HP hanya cakram (tab bulat 48); nama ada di label mikro Hero dan CTA.',
+    ],
+    desk: [
+      ['Posisi', 'tengah, <code>bottom: 24px</code>; lebar total 920 (kapsul tab 770 + 8 + kapsul panah 142)'],
+      ['Kapsul (keduanya)', 'tinggi 76 · padding 6 · radius 38 · kaca dan tepi seperti A'],
+      ['Tab', '4 × lebar 188 · tinggi 64 · radius 32 · celah 2 · padding 0 18 0 8 · jarak cakram ke teks 12'],
+      ['Cakram', '48 × 48 radius 24, <code>#F8F1E7</code> + garis dalam <code>rgba(61,39,43,.06)</code>; thumbnail 30 × 36 rata bawah di tengah'],
+      ['Teks', 'nama pendek Marcellus 17/1 <code>#3D272B</code>; jarak 5; keterangan "01 · Cleanse" Inter 400 12/1 <code>#523D3F</code>; keduanya <code>nowrap</code>'],
+      ['Aktif', 'penanda 64 radius 32 <code>#3D272B</code>, bergeser 0,5 s; nama <code>#F8F1E7</code>, keterangan <code>rgba(248,241,231,.74)</code>'],
+      ['Hover · fokus', 'seperti A'],
+      ['Panah', '2 × 64 × 64 radius 32, celah 2, dalam kapsul 76'],
+    ],
+    mob: [
+      ['Posisi', '<code>left/right: 20px</code>, <code>bottom: 88px</code>; kapsul tab <code>flex: 1</code> (232) + 8 + kapsul panah 110'],
+      ['Kapsul', 'tinggi 60 · padding 6 · radius 30'],
+      ['Tab', '4 × 48 × 48 radius 24, padding 4, <code>justify-content: space-between</code> (celah ± 9,3)'],
+      ['Cakram', '40 radius 20 (= 24 − 4); thumbnail 24 × 30'],
+      ['Aktif', 'penanda espresso 48 → terlihat sebagai cincin 4 px di sekeliling cakram'],
+      ['Panah', '2 × 48 radius 24, celah 2'],
+      ['Target sentuh', '48 × 48'],
+    ],
+  },
+  c: {
+    title: 'C · Ubin', tag: 'ALTERNATIF C',
+    idea: 'Kotak membulat, bukan pil. Label produk aktif tertulis sekali di kiri; produk dan panah adalah ubin dengan ukuran yang sama.',
+    points: [
+      'Radius konsentris: kapsul 28 = ubin 20 + padding 8.',
+      'Ubin aktif dan non-aktif identik; aktif ditandai ubin kertas dengan cincin espresso 1,5 px, jadi warna produk tetap terbaca (Serum plum tidak tenggelam di latar gelap).',
+      'Nama, nomor, langkah, dan ukuran hanya di label kiri, satu gaya, tidak berpindah-pindah.',
+      'Catatan: sudut kotak berbeda bahasa dengan pil navbar dan CTA Hero.',
+    ],
+    desk: [
+      ['Posisi', 'tengah, <code>bottom: 24px</code>; lebar total 738'],
+      ['Kapsul', 'tinggi 84 · padding 8 · radius 28 · kaca dan tepi seperti A'],
+      ['Label', 'lebar 248, padding 0 8 0 16: "03 / 04" Inter 500 12 tnum <code>#523D3F</code> · nama lengkap Marcellus 18/1.1 nowrap (terpanjang "Barrier Repair Moisturizer" muat) · "Treat · 30 mL" Inter 12 <code>#523D3F</code>, jarak 4'],
+      ['Pemisah', '1 × 40, jarak 12 kiri-kanan'],
+      ['Ubin tab', '4 × 68 × 68 radius 20 · celah 4 · thumbnail 40 × 52 rata bawah, 8 dari dasar ubin'],
+      ['Aktif', 'ubin <code>#FCFAF7</code> + <code>inset 0 0 0 1.5px #3D272B</code>, bergeser 0,5 s; label berganti teks'],
+      ['Hover · fokus', 'seperti A'],
+      ['Panah', '2 × 68 × 68 radius 20, celah 4'],
+    ],
+    mob: [
+      ['Posisi', '<code>left/right: 20px</code>, <code>bottom: 88px</code>'],
+      ['Kapsul', 'tinggi 62 · padding 6 · radius 22 (= 16 + 6)'],
+      ['Ubin', '6 × 50 × 50 radius 16 (4 produk + 2 panah), celah 4; sisa ruang jadi pemisah dengan garis 1 × 28 di tengahnya'],
+      ['Thumbnail', '30 × 38 rata bawah, 6 dari dasar ubin'],
+      ['Label', 'tidak ada di HP'],
+      ['Target sentuh', '50 × 50'],
+    ],
+  },
+};
+
+/* ---------- Panggung ---------- */
+let current = 'serum';
+const stages = []; // {el, variant, vp, scaleFn}
+
+function bgSrc(variant, vp, id) { return `img/${variant === 'now' ? 'now' : 'bg'}-${id}-${vp}.webp`; }
+
+function nowHits(stage, vp) {
+  stage.querySelectorAll('.hit').forEach(h => h.remove());
+  const g = GEO[`${vp}-${current}`];
+  g.segs.forEach((r, i) => stage.insertAdjacentHTML('beforeend', `<button class="hit" type="button" tabindex="-1" aria-hidden="true" data-p="${ORDER[i]}" style="left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px"></button>`));
+  (g.arrows || []).forEach((r, i) => r[2] && stage.insertAdjacentHTML('beforeend', `<button class="hit" type="button" tabindex="-1" aria-hidden="true" data-step="${i ? 1 : -1}" style="left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px"></button>`));
+}
+
+function makeStage(host, variant, vp, opts = {}) {
+  const st = document.createElement('div');
+  st.className = 'stage'; st.dataset.vp = vp; st.dataset.v = variant;
+  st.innerHTML = `<img class="bg" alt="" src="${bgSrc(variant, vp, current)}" draggable="false">` + (variant === 'now' ? '' : DOCK[variant](current));
+  host.appendChild(st);
+  const rec = { el: st, host, variant, vp, opts };
+  stages.push(rec);
+  if (variant === 'now') nowHits(st, vp);
+  if (opts.force) applyForce(rec);
+  return rec;
+}
+
+function applyForce(rec) {
+  const f = rec.opts.force; if (!f) return;
+  rec.el.querySelectorAll('.is-hover,.is-focus').forEach(e => e.classList.remove('is-hover', 'is-focus'));
+  const target = f.p ? rec.el.querySelector(`[role=tab][data-p=${f.p}]`) : rec.el.querySelector(`.step[data-step="${f.step}"]`);
+  if (target) target.classList.add(f.kind === 'hover' ? 'is-hover' : 'is-focus');
+}
+
+function placeInd(rec, animate) {
+  const ind = rec.el.querySelector('.ind'); if (!ind) return;
+  const t = rec.el.querySelector('[role=tab][aria-selected=true]');
+  if (!animate) ind.style.transition = 'none';
+  ind.style.width = t.offsetWidth + 'px';
+  ind.style.transform = `translate(${t.offsetLeft}px, ${t.offsetTop}px)`;
+  if (!animate) { ind.offsetWidth; ind.style.transition = ''; }
+}
+
+function syncStage(rec, animate) {
+  const st = rec.el;
+  st.querySelector('.bg').src = bgSrc(rec.variant, rec.vp, current);
+  if (rec.variant === 'now') { nowHits(st, rec.vp); return; }
+  st.querySelectorAll('[role=tab]').forEach(t => { const on = t.dataset.p === current; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+  const lab = st.querySelector('.dk-c .label');
+  if (lab) { const p = P[current]; lab.querySelector('.l1').textContent = `${p.n} / 04`; lab.querySelector('.l2').textContent = p.name; lab.querySelector('.l3').textContent = `${p.step} · ${p.size}`; }
+  placeInd(rec, animate);
+  applyForce(rec);
+}
+
+function select(id, animate = true) {
+  if (!P[id]) return;
+  current = id;
+  stages.forEach(r => syncStage(r, animate));
+  document.querySelectorAll('#pchips .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.p === id));
+  try { if (!SOLO) history.replaceState(null, '', '#' + id); } catch (e) {}
+  fit();
+}
+const stepBy = d => select(ORDER[(ORDER.indexOf(current) + d + ORDER.length) % ORDER.length]);
+
+/* ---------- Skala ---------- */
+let deskScale = 'fit';
+function fit() {
+  stages.forEach(r => {
+    const W = r.vp === 'desk' ? 1440 : 390, H = r.vp === 'desk' ? 900 : 844;
+    const o = r.opts;
+    if (o.solo) { r.el.style.transform = 'none'; return; }
+    if (o.crop) { // potongan 1:1 di sekitar dok, rata bawah; di tengah, atau berpusat pada elemen yang dipaksa hover/fokus
+      const hw = r.host.clientWidth, hh = r.host.clientHeight;
+      let cx = W / 2;
+      const t = o.force && r.el.querySelector('.is-hover,.is-focus');
+      if (t) { r.el.style.transform = 'none'; const a = t.getBoundingClientRect(), b = r.el.getBoundingClientRect(); cx = a.left - b.left + a.width / 2; }
+      const x = hw >= W ? Math.round((hw - W) / 2) : Math.min(0, Math.max(hw - W, Math.round(hw / 2 - cx)));
+      const lift = o.force && r.vp === 'mob' ? 76 : 0; // potongan keadaan HP: dok, bukan CTA
+      r.el.style.transform = `translate(${x}px, ${hh - H + lift}px)`;
+      return;
+    }
+    let s;
+    if (r.vp === 'desk') s = deskScale === 'fit' ? r.host.clientWidth / W : +deskScale;
+    else s = r.opts.mobScale || 0.62;
+    r.host.style.height = Math.round(H * s) + 'px';
+    if (r.vp === 'mob') r.host.style.width = Math.round(W * s) + 'px';
+    r.el.style.transform = `scale(${s})`;
+  });
+}
+
+/* ---------- Mode solo (?solo=a&vp=desk&p=serum[&force=hover-toner|focus-active|focus-next]) untuk screenshot bukti ---------- */
+const Q = new URLSearchParams(location.search);
+const SOLO = Q.get('solo');
+if (SOLO) {
+  document.body.innerHTML = ''; document.body.style.margin = '0';
+  const vp = Q.get('vp') || 'desk';
+  const host = document.createElement('div'); host.style.cssText = `position:relative;overflow:hidden;width:${vp === 'desk' ? 1440 : 390}px;height:${vp === 'desk' ? 900 : 844}px`;
+  document.body.appendChild(host);
+  const fq = Q.get('force'), force = fq === 'hover-toner' ? { kind: 'hover', p: 'toner' } : fq === 'focus-active' ? { kind: 'focus', active: true } : fq === 'focus-next' ? { kind: 'focus', step: 1 } : null;
+  if (Q.get('p')) current = Q.get('p');
+  makeStage(host, SOLO, vp, { solo: true, force });
+}
+
+/* ---------- Susun halaman ---------- */
+const vars = document.getElementById('vars');
+const VARS = ['now', 'a', 'b', 'c'];
+(SOLO ? [] : VARS).forEach(v => {
+  const sec = document.createElement('section');
+  sec.className = 'var'; sec.id = 'v-' + v;
+  const S = SPEC[v];
+  const head = v === 'now'
+    ? `<div class="var-head"><div><p class="tag">KEADAAN SEKARANG</p><h2>Sekarang · build Developer</h2></div><div><ul>
+        <li>Tombol panah lingkaran bergaris 48 dengan jarak ke tepi 16, sementara tab dan pil aktif 64 dengan jarak 8.</li>
+        <li>Tab aktif dua baris (Marcellus 17 + Inter 12), non-aktif satu baris (Inter 12 + 14).</li>
+        <li>Tinggi thumbnail 57 / 57 / 37 / 22 px; jar Moisturizer tenggelam.</li>
+        <li>Lebar tab 138–275 px dan lebar dok berubah tiap produk (823–852 px), jadi seluruh dok bergeser.</li>
+        <li>HP: nomor Inter 12 berspasi lebar, aktif "03 Serum" Marcellus 16; tab 58 berbanding 151.</li></ul></div></div>`
+    : `<div class="var-head"><div><p class="tag">${S.tag}</p><h2>${S.title}${v === 'a' ? '<span class="reco">Rekomendasi</span>' : ''}</h2><p style="margin-top:8px">${S.idea}</p></div><div><ul>${S.points.map(p => `<li>${p}</li>`).join('')}</ul></div></div>`;
+  sec.innerHTML = head
+    + `<div class="stages"><div class="frame fd"><span class="fcap">Desktop 1440 × 900</span></div><div class="frame fm"><span class="fcap">HP 390 × 844</span></div></div>`
+    + `<div class="zoom"><div class="frame zoom-d zd"><span class="fcap">Desktop, ukuran asli</span></div><div class="frame zoom-m zm"><span class="fcap">HP, ukuran asli</span></div></div>`
+    + (v === 'now' ? '' : `<h3>Keadaan: hover dan fokus keyboard (ukuran asli)</h3><div class="states"></div><div class="states-m"></div>`)
+    + (v === 'now' ? '' : `<details class="specwrap" ${v === 'a' ? 'open' : ''}><summary>Angka ukuran ${S.title}</summary><div class="specs">`
+      + `<div><h3 style="margin-bottom:6px">Desktop</h3><table class="spec">${S.desk.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>`
+      + `<div><h3 style="margin-bottom:6px">HP</h3><table class="spec">${S.mob.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div></div></details>`);
+  vars.appendChild(sec);
+  makeStage(sec.querySelector('.fd'), v, 'desk');
+  makeStage(sec.querySelector('.fm'), v, 'mob');
+  makeStage(sec.querySelector('.zd'), v, 'desk', { crop: true });
+  makeStage(sec.querySelector('.zm'), v, 'mob', { crop: true });
+  if (v !== 'now') {
+    const forces = [
+      { label: 'Hover pada Toner (non-aktif)', f: { kind: 'hover', p: 'toner' } },
+      { label: 'Fokus keyboard pada tab aktif', f: { kind: 'focus', active: true } },
+      { label: 'Fokus keyboard pada panah berikutnya', f: { kind: 'focus', step: 1 } },
+    ];
+    forces.forEach(x => {
+      const fr = document.createElement('div'); fr.className = 'frame';
+      fr.innerHTML = `<span class="fcap">${x.label}</span>`;
+      sec.querySelector('.states').appendChild(fr);
+      const rec = makeStage(fr, v, 'desk', { crop: true, force: x.f });
+      rec.el.inert = true;
+    });
+    [{ label: 'HP: hover/tekan pada Toner', f: { kind: 'hover', p: 'toner' } }, { label: 'HP: fokus keyboard pada tab aktif', f: { kind: 'focus', active: true } }].forEach(x => {
+      const fr = document.createElement('div'); fr.className = 'frame';
+      fr.innerHTML = `<span class="fcap">${x.label}</span>`;
+      sec.querySelector('.states-m').appendChild(fr);
+      const rec = makeStage(fr, v, 'mob', { crop: true, force: x.f });
+      rec.el.inert = true;
+    });
+  }
+});
+// fokus pada tab aktif berpindah bersama produk
+const _apply = applyForce;
+applyForce = function (rec) {
+  const f = rec.opts.force;
+  if (f && f.active) { rec.el.querySelectorAll('.is-focus').forEach(e => e.classList.remove('is-focus')); rec.el.querySelector('[role=tab][aria-selected=true]')?.classList.add('is-focus'); return; }
+  _apply(rec);
+};
+
+/* ---------- Kontrol ---------- */
+const pchips = document.getElementById('pchips') || document.createElement('div');
+const schips = document.getElementById('schips') || document.createElement('div');
+ORDER.forEach(id => pchips.insertAdjacentHTML('beforeend', `<button class="chip" type="button" data-p="${id}" aria-pressed="false">${P[id].n} ${P[id].short}</button>`));
+pchips.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) select(b.dataset.p); });
+[['fit', 'Penuh lebar'], ['0.5', '50%'], ['1', '100%']].forEach(([v, l]) => schips.insertAdjacentHTML('beforeend', `<button class="chip" type="button" data-s="${v}" aria-pressed="${v === 'fit'}">${l}</button>`));
+schips.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; deskScale = b.dataset.s; schips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); fit(); });
+
+document.addEventListener('click', e => {
+  const st = e.target.closest('.stage'); if (!st) return;
+  const t = e.target.closest('[data-p]'), s = e.target.closest('[data-step]');
+  if (t) select(t.dataset.p); else if (s) stepBy(+s.dataset.step);
+});
+document.addEventListener('keydown', e => {
+  const t = e.target.closest?.('.stage [role=tab]'); if (!t) return;
+  const i = ORDER.indexOf(t.dataset.p);
+  const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: ORDER.length - 1 }[e.key];
+  if (k === undefined) return;
+  e.preventDefault();
+  const id = ORDER[(k + ORDER.length) % ORDER.length];
+  select(id);
+  t.closest('.stage').querySelector(`[role=tab][data-p=${id}]`).focus();
+});
+
+const start = SOLO ? current : (location.hash || '').slice(1);
+addEventListener('resize', fit);
+document.fonts.ready.then(() => { fit(); select(P[start] ? start : 'serum', false); });
+fit(); select(P[start] ? start : 'serum', false);
+</script>
+</body>
+</html>
