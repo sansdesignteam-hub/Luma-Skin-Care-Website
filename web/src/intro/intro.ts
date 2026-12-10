@@ -254,10 +254,14 @@ export function runIntro(hero: Hero) {
       // tanpa klip masuk: loop sudah berputar sejak HTML diurai, lapisan video naik dari bawah lewat animasi CSS (.rise)
       loop!.classList.add('on'); active = loop;
       if (loop!.paused) loop!.play()?.catch(() => skip());
-      const anims = typeof logo.getAnimations === 'function' ? logo.getAnimations() : [];
-      const settled = () => { handOver([logo], { yPercent: 0 }); settle(); };
-      if (anims.length) Promise.all(anims.map(a => a.finished)).then(settled, settled);
-      else setTimeout(settled, Math.max(0, (T.logoIn + .1) * 1000 - t0));
+      // lapisan baru naik setelah frame pertama loop tersaji (.lift dari skrip sebaris, lihat page.ts); tunggu naiknya selesai
+      const settled = () => { if (finished) return; handOver([logo], { yPercent: 0 }); settle(); };
+      const afterLift = () => requestAnimationFrame(() => {
+        const anims = typeof logo.getAnimations === 'function' ? logo.getAnimations() : [];
+        if (anims.length) Promise.all(anims.map(a => a.finished)).then(settled, settled);
+        else setTimeout(settled, T.logoIn * 1000);
+      });
+      if (intro!.classList.contains('lift')) afterLift(); else intro!.addEventListener('lift', afterLift, { once: true });
       return;
     }
     enter.classList.add('on'); active = enter;

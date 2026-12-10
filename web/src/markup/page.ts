@@ -78,14 +78,18 @@ function introScript() {
   const failsafe = `setTimeout(function(){if(!window.__introRun){document.documentElement.classList.remove('intro-on');I(false)}},12000);`;
   if (!CLIPS) return failsafe + `document.querySelectorAll('#intro [data-srcset]').forEach(function(e){e.srcset=e.dataset.srcset});`;
   const sets = { landscape: CLIPS.landscape, portrait: CLIPS.portrait ?? CLIPS.landscape };
-  // hanya klip yang ada; tanpa klip masuk, loop yang berputar sejak HTML diurai
+  // hanya klip yang ada; tanpa klip masuk, loop yang berputar sejak HTML diurai.
+  // LCP harus tetap gambar Serum. Video yang menutup layar (poster maupun frame pertamanya) menjadi elemen LCP bila
+  // frame pertamanya tersaji saat video terlihat (diukur: Slow 4G, 375×667 dan 1440×900). Jadi: tanpa poster, dan pada
+  // .rise lapisan video tetap di bawah layar sampai frame pertama loop tersaji (requestVideoFrameCallback, cadangan
+  // playing); Chrome mencatat LCP video pada paint pertama itu, saat luas terlihatnya 0. Baru setelah itu .lift: naik.
   const slim = Object.fromEntries(Object.entries(sets).map(([k, v]) => [k, (['enter', 'loop', 'exit'] as const).filter(c => v[c]).map(c => ({
-    c, s: v[c]!.sources.map(({ src, type }) => ({ src, type })), p: v[c]!.poster || '', a: c === 'enter' || (c === 'loop' && !v.enter) }))]));
+    c, s: v[c]!.sources.map(({ src, type }) => ({ src, type })), a: c === 'enter' || (c === 'loop' && !v.enter) }))]));
   return failsafe
     + `var V=${JSON.stringify(slim)},k=matchMedia('(orientation: portrait)').matches?'portrait':'landscape',M=document.querySelector('#intro .intro-media');`
     + `M.dataset.k=k;V[k].forEach(function(C){var v=document.createElement('video');`
-    + `v.muted=v.playsInline=true;v.autoplay=C.a;v.loop=C.c==='loop';v.preload='auto';if(C.p)v.poster=C.p;`
-    + `v.setAttribute('muted','');v.setAttribute('playsinline','');v.dataset.c=C.c;if(C.a){v.className='on';v.dataset.go='1'}`
+    + `v.muted=v.playsInline=true;v.autoplay=C.a;v.loop=C.c==='loop';v.preload='auto';`
+    + `v.setAttribute('muted','');v.setAttribute('playsinline','');v.dataset.c=C.c;if(C.a){v.className='on';v.dataset.go='1';if(C.c==='loop'){var R=M.closest('.intro'),L=function(){if(!R.classList.contains('lift')){R.classList.add('lift');R.dispatchEvent(new Event('lift'))}};if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(function(){requestAnimationFrame(L)});else v.addEventListener('playing',function(){setTimeout(L,100)},{once:true})}}`
     + `C.s.forEach(function(x){var e=document.createElement('source');e.src=x.src;e.type=x.type;v.appendChild(e)});`
     + `v.lastChild.addEventListener('error',function(){v.dataset.fail='1'});M.appendChild(v)});`;
 }

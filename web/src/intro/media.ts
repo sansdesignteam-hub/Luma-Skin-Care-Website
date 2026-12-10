@@ -4,11 +4,11 @@
 // Sampai klip datang, CLIPS = null dan intro.ts memakai still logo kaca D-041 (STILL) yang digerakkan dengan transform:
 // naik dari bawah sambil berputar pada sumbu Y, bergoyang pelan selama loading, lalu naik cepat keluar layar.
 //
-// Memasang klip: isi CLIPS di bawah (path, codec, ukuran berkas dalam KB untuk bobot progres, durasi, poster).
+// Memasang klip: isi CLIPS di bawah (path, codec, ukuran berkas dalam KB untuk bobot progres, durasi). Poster tidak dipakai: poster yang menutup layar menjadi elemen LCP di jaringan lambat.
 // Tidak ada kode lain yang perlu diubah: page.ts membuat elemen <video> dari CLIPS, intro.ts menyambung ketiganya.
 
 export interface ClipSrc { src: string; type: string; kb: number }
-export interface Clip { sources: ClipSrc[]; poster?: string; duration: number }
+export interface Clip { sources: ClipSrc[]; duration: number }
 export interface ClipSet {
   enter?: Clip;  // logo naik dari bawah frame ke tengah sambil berputar, berhenti di pose depan.
                  // Tanpa klip ini: loop langsung berputar dan seluruh lapisan video naik dari bawah layar (animasi CSS).
@@ -28,7 +28,7 @@ export interface IntroClips {
 // const av1 = 'video/mp4; codecs="av01.0.08M.10"', h264 = 'video/mp4; codecs="avc1.640033"';
 // export const CLIPS: IntroClips | null = {
 //   landscape: {
-//     enter: { sources: [{ src: '/video/d046-enter-desktop-av1.mp4', type: av1, kb: 120 }, { src: '/video/d046-enter-desktop-h264.mp4', type: h264, kb: 420 }], poster: '/video/d046-enter-desktop.avif', duration: 1.4 },
+//     enter: { sources: [{ src: '/video/d046-enter-desktop-av1.mp4', type: av1, kb: 120 }, { src: '/video/d046-enter-desktop-h264.mp4', type: h264, kb: 420 }], duration: 1.4 },
 //     loop:  { sources: [...], duration: 2.4 },
 //     exit:  { sources: [...], duration: .8 },
 //     width: 1920, height: 1080,
@@ -41,7 +41,7 @@ export interface IntroClips {
 const av1 = 'video/mp4; codecs="av01.0.08M.10"', h264 = 'video/mp4; codecs="avc1.640033"';
 const clip = (name: string, duration: number, kbAv1: number, kbH264: number): Clip => ({
   sources: [{ src: `/video/${name}-av1.mp4`, type: av1, kb: kbAv1 }, { src: `/video/${name}-h264.mp4`, type: h264, kb: kbH264 }],
-  poster: `/video/${name}-poster.avif`, duration,
+  duration,
 });
 export const CLIPS: IntroClips | null = {
   landscape: { loop: clip('loop-desktop', 3, 315, 734), width: 1920, height: 1080 },
