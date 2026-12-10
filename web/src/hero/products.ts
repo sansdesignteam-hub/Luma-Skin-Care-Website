@@ -56,7 +56,8 @@ export const PRODUCTS: Record<ProductId, Product> = {
     id: 'cleanser', n: '01', step: 'Cleanse', name: 'Purifying Gel Cleanser', short: 'Cleanser', size: '120 mL', formula: 'Gel',
     headline: 'Start with the gel.', sub: 'Gel, essence, serum, cream. Four formulas, one at a time, close enough to see the texture.',
     cta: 'Meet the gel', chapter: '#cleanse', lens: 'The gel, close', keys: ['Amino Acid Surfactants', 'Centella Asiatica', 'Panthenol'],
-    desk: { rows: [['Start', 'with'], ['the', 'gel.']], fs: 184, top: 150, gaps: [214, 310], cx: 720, ph: 1007, base: 1038 },
+    // D-052: alas 1038 → 1088 (botol turun 50 px desain), supaya pompa tidak naik ke logo navbar yang kini di tengah (puncak ± 81 px desain)
+    desk: { rows: [['Start', 'with'], ['the', 'gel.']], fs: 184, top: 150, gaps: [214, 310], cx: 720, ph: 1007, base: 1088 },
     mob: { rows: ['Start', 'with', 'the', 'gel.'], fs: 80, cx: 296, ph: 516, base: 850 },
     render: fromManifest('cleanser'), thumb: thumb('cleanser'),
     glow: { deep: '#F0C4B6', hot: '#FFFFFF' },

@@ -23,20 +23,24 @@ export const SECTIONS: [string, string, string][] = [
 
 const LINKS: [string, string][] = [['The ritual', '#boxes'], ['Collection', '#collection'], ['About', '#about']];
 
+/** Navbar (D-052, acuan Atelier Aesthetica): satu baris tanpa latar, garis, atau pil. Desktop: tiga tautan teks di kiri, logo tepat
+ *  di tengah halaman (grid 1fr auto 1fr), "Add to ritual" sebagai tautan teks (D-040: tampilan saja, membawa ke Collection) dan
+ *  tombol menu di kanan. HP: logo di tengah, tombol menu di kanan; tautan dan Add to ritual ada di menu. Urutan DOM = urutan baca. */
 function nav() {
   return `<header class="nav">`
+    + `<nav class="links" aria-label="Main">${LINKS.map(([t, h]) => `<a class="nl" href="${h}">${t}</a>`).join('')}</nav>`
     + `<a class="logo" href="#top" aria-label="Luma Beauté, back to top">${logoSvg('logo-svg')}</a>`
-    + `<nav class="links" aria-label="Main">${LINKS.map(([t, h]) => `<a class="micro" href="${h}">${t}</a>`).join('')}</nav>`
-    // D-040: tampilan saja; belum ada keranjang, jadi tombol membawa ke Collection.
-    + `<a class="pill sm glass add" href="#collection"><span>Add to ritual</span><span class="dot">${ICON.arrow}</span></a>`
-    + `<button class="round glass menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">${ICON.menu}</button>`
+    + `<div class="nav-end"><a class="nl add" href="#collection">Add to ritual</a>`
+    + `<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">${MENU_ICON}</button></div>`
     + `</header>`
-    + `<div class="menu" id="menu" hidden><div class="menu-card glass" role="dialog" aria-modal="true" aria-label="Menu">`
+    + `<div class="menu" id="menu" hidden><div class="menu-card" role="dialog" aria-modal="true" aria-label="Menu">`
     + `<button class="round menu-close" type="button" aria-label="Close menu">${ICON.close}</button>`
     + `<nav aria-label="Menu links">${LINKS.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}</nav>`
     + `<a class="pill solid" href="#collection"><span>Add to ritual</span><span class="dot">${ICON.arrow}</span></a>`
     + `</div></div>`;
 }
+/** Ikon menu: tiga garis tipis (acuan), 22 px, garis 1,2 */
+const MENU_ICON = '<svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M2 6h18M2 11h18M2 16h18"/></svg>';
 
 function placeholders() {
   return SECTIONS.map(([n, id, title]) =>

@@ -28,7 +28,8 @@ async function page(w = 1440, h = 900, opts = {}) {
   const gone = await p.evaluate(() => !document.documentElement.classList.contains('intro-on'));
   check('Intro: Esc menutup Intro', gone, `${Date.now() - t0} ms`);
   await wait(400); await p.keyboard.press('Tab'); const f = await desc(p);
-  check('Intro: setelah Esc, Tab pertama ke logo navbar', /a\.logo/.test(f), f);
+  // D-052: urutan DOM navbar = urutan baca kiri ke kanan; di desktop tautan pertama adalah "The ritual"
+  check('Intro: setelah Esc, Tab pertama ke tautan pertama navbar (desktop)', /a\.nl.*The ritual/.test(f), f);
 }
 { // 2. Intro selesai sendiri tanpa interaksi: halaman bisa dipakai dengan keyboard
   const p = await page(390, 844); await p.goto(BASE + '?intro=1', { waitUntil: 'domcontentloaded' });
@@ -74,6 +75,15 @@ async function page(w = 1440, h = 900, opts = {}) {
   await touch('touchStart', 300, 500); for (let x = 280; x >= 120; x -= 40) { await touch('touchMove', x, 505); await wait(16); } await touch('touchEnd');
   await wait(1800);
   check('HP: geser ke kiri berganti ke produk berikutnya', await p.evaluate(() => document.querySelector('[role=tab][aria-selected=true]').dataset.p === 'moisturizer'));
+}
+{ // 3b. Navbar desktop (D-052): urutan Tab kiri ke kanan, menu desktop membuka panel yang sama
+  const p = await page(); await p.goto(BASE + '?intro=0', { waitUntil: 'networkidle0' }); await wait(300);
+  const ord = []; for (let i = 0; i < 6; i++) { await p.keyboard.press('Tab'); ord.push(await desc(p)); }
+  check('Navbar desktop: urutan Tab The ritual → Collection → About → logo → Add to ritual → menu', /The ritual/.test(ord[0]) && /Collection/.test(ord[1]) && /About/.test(ord[2]) && /a\.logo/.test(ord[3]) && /Add to ritual/.test(ord[4]) && /Open menu/.test(ord[5]), ord.join(' → '));
+  await p.keyboard.press('Enter'); await wait(200);
+  const inside = []; for (let i = 0; i < 7; i++) { await p.keyboard.press('Tab'); inside.push(await p.evaluate(() => document.getElementById('menu').contains(document.activeElement))); }
+  await p.keyboard.press('Escape'); await wait(100);
+  check('Navbar desktop: menu terbuka dengan Enter, fokus terjebak (Tab 7×), Esc menutup ke tombol menu', inside.every(Boolean) && /Open menu/.test(await desc(p)) && await p.evaluate(() => document.getElementById('menu').hidden), inside.join(','));
 }
 { // 6. Menu mobile
   const p = await page(390, 844); await p.goto(BASE + '?intro=0', { waitUntil: 'networkidle0' }); await wait(300);
