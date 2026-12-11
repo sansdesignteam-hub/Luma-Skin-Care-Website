@@ -1,3 +1,4 @@
+// D-074: posisi scroll bergeser +1 (transisi Hero → About di depan timeline).
 // Cek ringan D-071/D-072/D-073 (tanpa Lighthouse, D-055). Butuh `npm run preview` (BASE).
 // Pakai: node scripts/d071-check.mjs [out-dir]   hasil: check.json
 // 1. Ukur dua versi video (desktop 1440×900, HP 390×844): waktu siap putar (jaringan dibatasi 20 Mbps / 40 ms dan
@@ -45,7 +46,7 @@ for (const mode of ['scrub', 'segment']) for (const vp of [DESK, PHONE]) {
   const ready = await p.evaluate(() => ({ ...window.__formula }));
   // scroll maju lalu mundur melewati formula dengan kecepatan tetap (rAF), ukur jarak antar-frame
   const frames = await p.evaluate(async (mode) => {
-    const S = window.__story, a = S.posOf(2.3), b = S.posOf(S.total - .1);
+    const S = window.__story, a = S.posOf(3.3), b = S.posOf(S.total - .1);
     const dts = []; let last = performance.now();
     // frame video yang benar-benar tampil selama scroll (requestVideoFrameCallback pada video yang terlihat)
     let shown = 0; const vids = [...document.querySelectorAll('.f-box video')];
@@ -76,7 +77,7 @@ for (const mode of ['scrub', 'segment']) for (const vp of [DESK, PHONE]) {
   const navBox = () => p.evaluate(() => ['.logo', '.nav .add', '.menu-btn', '.nl'].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.width)]; }));
   const before = await navBox();
   const st0 = await p.evaluate(() => ({ dark: document.documentElement.dataset.theme, vis: getComputedStyle(document.querySelector('.theme-d')).visibility }));
-  await p.evaluate(() => scrollTo(0, innerHeight * .55)); await wait(900);
+  await p.evaluate(() => scrollTo({ top: window.__story.posOf(1.2), behavior: 'instant' })); await wait(900);
   const st1 = await p.evaluate(() => ({ dark: document.documentElement.dataset.theme || 'light', vis: getComputedStyle(document.querySelector('.theme-d')).visibility, op: getComputedStyle(document.querySelector('.theme-d')).opacity, navPos: getComputedStyle(document.querySelector('.nav')).position }));
   const after = await navBox();
   check('D-072 Hero gelap, sakelar terlihat', st0.dark === 'dark' && st0.vis === 'visible', st0);
@@ -91,7 +92,7 @@ for (const mode of ['scrub', 'segment']) for (const vp of [DESK, PHONE]) {
 for (const vp of [DESK, PHONE]) { // panel
   const p = await open(vp, '?intro=0&video=scrub');
   await at(p, .1); await p.waitForFunction(() => window.__formula?.readyMs, { timeout: 30000 }).catch(() => {});
-  await at(p, 4.3); await wait(1500);
+  await at(p, 5.3); await wait(1500);
   const auto = await p.evaluate(() => ({ open: window.__story.panels.open, hidden: document.getElementById('fp-cleanser').hidden, exp: document.querySelector('.fx[data-i="0"]').getAttribute('aria-expanded'), label: document.querySelector('.fx[data-i="0"]').getAttribute('aria-label') }));
   check(`panel otomatis di perhentian (${vp.w})`, auto.open === 0 && !auto.hidden && auto.exp === 'true', auto);
   await p.keyboard.press('Escape'); await wait(700);
@@ -107,10 +108,10 @@ for (const vp of [DESK, PHONE]) { // panel
   await p.click('.fx[data-i="0"]'); await wait(700);
   const x = await p.evaluate(() => window.__story.panels.open);
   check(`× menutup panel (${vp.w})`, x === -1, x);
-  await at(p, 6.6); await wait(1500);
+  await at(p, 7.6); await wait(1500);
   const next = await p.evaluate(() => ({ open: window.__story.panels.open, prevHidden: document.getElementById('fp-cleanser').hidden }));
   check(`scroll ke produk berikutnya: panel lama tertutup, panel baru otomatis (${vp.w})`, next.open === 1 && next.prevHidden, next);
-  await at(p, 7.6); await wait(900);
+  await at(p, 8.6); await wait(900);
   const gone = await p.evaluate(() => window.__story.panels.open);
   check(`lanjut scroll menutup panel (${vp.w})`, gone === -1, gone);
   await p.close();
@@ -120,13 +121,13 @@ for (const vp of [DESK, PHONE]) { // panel
   await p.evaluate(() => { const a = document.createElement('a'); a.href = '#prep'; a.id = 't-prep'; a.textContent = 'x'; document.body.append(a); });
   await p.evaluate(() => document.getElementById('t-prep').click()); await wait(2500);
   const s = await p.evaluate(() => ({ s: +window.__story.s.toFixed(2), open: window.__story.panels.open }));
-  check('hash #prep (CTA Hero toner) membawa ke perhentian Toner', s.s > 6.1 && s.s < 7.1, s);
+  check('hash #prep (CTA Hero toner) membawa ke perhentian Toner', s.s > 7.1 && s.s < 8.1, s);
   await p.close();
 }
 for (const [name, opts] of [['reduced motion', { reduce: true }], ['video 404', { block404: true }]]) for (const vp of [DESK, PHONE]) {
   const p = await open(vp, '?intro=0', opts);
   await at(p, .1); await wait(1500);
-  await at(p, 6.6); await wait(1500);
+  await at(p, 7.6); await wait(1500);
   const r = await p.evaluate(() => ({ fallback: document.getElementById('story').dataset.fallback, still: document.querySelector('.f-still.on')?.dataset.still, open: window.__story.panels.open,
     loaded: document.querySelector('.f-still.on img')?.complete && document.querySelector('.f-still.on img')?.naturalWidth > 0 }));
   check(`${name}: gambar diam per perhentian, panel bisa dibuka (${vp.w})`, r.fallback && r.still === 'toner' && r.open === 1 && r.loaded, r);

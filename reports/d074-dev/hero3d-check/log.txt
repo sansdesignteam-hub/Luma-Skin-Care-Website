@@ -1,0 +1,66 @@
+PASS desktop-light: ?3d=0 tidak mengunduh 3D 
+PASS desktop-light: 3D tampil live  probe 6.2 ms, siap 837 ms (695 ms dinding)
+PASS desktop-light: cleanser 3D diam dan sama dengan gambar diam beda rata-rata 0.92/255, >24: 0.32%
+PASS desktop-light: toner 3D diam dan sama dengan gambar diam beda rata-rata 1.14/255, >24: 0.79%
+PASS desktop-light: moisturizer 3D diam dan sama dengan gambar diam beda rata-rata 1.55/255, >24: 0.54%
+PASS desktop-light: serum 3D diam dan sama dengan gambar diam beda rata-rata 1.14/255, >24: 0.46%
+PASS desktop-light: gambar diam cadangan = produk aktif 
+PASS desktop-light: tombol +, dok, CTA bisa diklik di atas kanvas 
+PASS desktop-light: drag 200 px memutar produk yaw 110°
+PASS desktop-light: produk kembali ke depan, tombol + tidak bergeser frame drag: {"frames":35,"medianMs":16.7,"over25":0}
+PASS desktop-light: keyboard (Tab ke kanvas, panah memutar, Tab ke +) {"order":["canvas"],"kb":{"yaw":0.19898530652680185,"p":"serum","ring":"solid","next":"hot hot-lead"}}
+PASS desktop-light: ganti cepat tiga kali berakhir di Cleanser {"still":["cleanser"],"probes":4}
+PASS desktop-dark: ?3d=0 tidak mengunduh 3D 
+PASS desktop-dark: 3D tampil live  probe 3.8 ms, siap 692 ms (590 ms dinding)
+PASS desktop-dark: cleanser 3D diam dan sama dengan gambar diam beda rata-rata 1.01/255, >24: 0.37%
+PASS desktop-dark: toner 3D diam dan sama dengan gambar diam beda rata-rata 1.34/255, >24: 0.81%
+PASS desktop-dark: moisturizer 3D diam dan sama dengan gambar diam beda rata-rata 1.51/255, >24: 0.31%
+PASS desktop-dark: serum 3D diam dan sama dengan gambar diam beda rata-rata 1.26/255, >24: 0.69%
+PASS desktop-dark: gambar diam cadangan = produk aktif 
+PASS desktop-dark: tombol +, dok, CTA bisa diklik di atas kanvas 
+PASS desktop-dark: drag 200 px memutar produk yaw 110°
+PASS desktop-dark: produk kembali ke depan, tombol + tidak bergeser frame drag: {"frames":38,"medianMs":16.7,"over25":0}
+PASS desktop-dark: keyboard (Tab ke kanvas, panah memutar, Tab ke +) {"order":["canvas"],"kb":{"yaw":0.1990217587797906,"p":"serum","ring":"solid","next":"hot hot-lead"}}
+PASS desktop-dark: ganti cepat tiga kali berakhir di Cleanser {"still":["cleanser"],"probes":4}
+PASS phone-light: ?3d=0 tidak mengunduh 3D 
+PASS phone-light: 3D tampil live  probe 2.4 ms, siap 507 ms (426 ms dinding)
+PASS phone-light: cleanser 3D diam dan sama dengan gambar diam beda rata-rata 1.66/255, >24: 1.8%
+PASS phone-light: toner 3D diam dan sama dengan gambar diam beda rata-rata 2.12/255, >24: 2.82%
+PASS phone-light: moisturizer 3D diam dan sama dengan gambar diam beda rata-rata 2.6/255, >24: 1.68%
+PASS phone-light: serum 3D diam dan sama dengan gambar diam beda rata-rata 1.97/255, >24: 2.13%
+PASS phone-light: gambar diam cadangan = produk aktif 
+PASS phone-light: tombol +, dok, CTA bisa diklik di atas kanvas 
+PASS phone-light: usap mendatar memutar produk, tidak menggulir, tidak berganti produk yaw -96°, scroll 0,0, produk serum
+PASS phone-light: usap tegak di atas produk menggulir halaman scrollY 302, yaw 0.0°
+PASS phone-light: produk kembali ke depan, tombol + tidak bergeser frame drag: {"frames":441,"medianMs":16.7,"over25":0.2}
+PASS phone-light: keyboard (Tab ke kanvas, panah memutar, Tab ke +) {"order":["canvas"],"kb":{"yaw":0.20817614514044344,"p":"serum","ring":"solid","next":"hot hot-lead"}}
+PASS phone-light: ganti cepat tiga kali berakhir di Cleanser {"still":["cleanser"],"probes":4}
+PASS phone-dark: ?3d=0 tidak mengunduh 3D 
+PASS phone-dark: 3D tampil live  probe 3 ms, siap 393 ms (367 ms dinding)
+PASS phone-dark: cleanser 3D diam dan sama dengan gambar diam beda rata-rata 1.93/255, >24: 2.39%
+PASS phone-dark: toner 3D diam dan sama dengan gambar diam beda rata-rata 2.26/255, >24: 3.08%
+PASS phone-dark: moisturizer 3D diam dan sama dengan gambar diam beda rata-rata 3.25/255, >24: 2.17%
+PASS phone-dark: serum 3D diam dan sama dengan gambar diam beda rata-rata 2.66/255, >24: 2.92%
+PASS phone-dark: gambar diam cadangan = produk aktif 
+PASS phone-dark: tombol +, dok, CTA bisa diklik di atas kanvas 
+PASS phone-dark: usap mendatar memutar produk, tidak menggulir, tidak berganti produk yaw -96°, scroll 0,0, produk serum
+PASS phone-dark: usap tegak di atas produk menggulir halaman scrollY 302, yaw 0.0°
+PASS phone-dark: produk kembali ke depan, tombol + tidak bergeser frame drag: {"frames":441,"medianMs":16.7,"over25":0.2}
+PASS phone-dark: keyboard (Tab ke kanvas, panah memutar, Tab ke +) {"order":["canvas"],"kb":{"yaw":0.19902425798866547,"p":"serum","ring":"solid","next":"hot hot-lead"}}
+PASS phone-dark: ganti cepat tiga kali berakhir di Cleanser {"still":["cleanser"],"probes":4}
+PASS desktop: reduced motion, ganti produk tanpa naik dan putar {"y":0,"yaw":0,"mode":"enter"}
+PASS phone: reduced motion, ganti produk tanpa naik dan putar {"y":0,"yaw":0,"mode":"enter"}
+PASS desktop: Intro → 3D masuk saat Hero masuk {"ready":467,"live":5588,"jsStart":60,"open":5321,"done":6875}
+PASS phone: Intro → 3D masuk saat Hero masuk {"ready":439,"live":3889,"jsStart":116,"open":3722,"done":4624}
+PASS desktop: GLB 404 → gambar diam load: serum.glb: 404; visible
+PASS desktop: konteks hilang → gambar diam, ganti produk tetap jalan graphics context lost; visible; {"p":"Hydrating Essence Toner, 150 mL","v":"visible"}
+PASS desktop: CPU 40x → still a frame takes 49 ms probe 52.9 ms, rendah 48.8 ms
+PASS phone: GLB 404 → gambar diam load: serum.glb: 404; visible
+PASS phone: konteks hilang → gambar diam, ganti produk tetap jalan graphics context lost; visible; {"p":"Hydrating Essence Toner, 150 mL","v":"visible"}
+PASS phone: CPU 40x → still a frame takes 53 ms probe 84.8 ms, rendah 53.2 ms
+PASS HP memori 2 GB: gambar diam, 0 berkas 3D 2 GB memory
+PASS desktop --disable-3d-apis: gambar diam tampil no WebGL 2; visible
+PASS phone --disable-3d-apis: gambar diam tampil no WebGL 2; visible
+PASS desktop --disable-webgl2: gambar diam tampil no WebGL 2; visible
+PASS phone --disable-webgl2: gambar diam tampil no WebGL 2; visible
+65/65 lulus, console: 0 (galat 0)

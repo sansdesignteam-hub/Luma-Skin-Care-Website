@@ -1,0 +1,29 @@
+scrub 1440 {"mode":"scrub","vp":"desktop","readyMs":3671,"fullMs":2833,"src":"scrub-desktop-h264.mp4","frames":{"scrollS":15.3,"videoFps":16.3,"n":830,"median":16.7,"p95":16.8,"over25":1.33,"seeks":250},"bytes":[{"f":"scrub-desktop-h264.mp4","kb":3502}],"wallMs":18897}
+scrub 390 {"mode":"scrub","vp":"phone","readyMs":2132,"fullMs":2001,"src":"scrub-mobile-h264.mp4","frames":{"scrollS":13.9,"videoFps":16.9,"n":778,"median":16.7,"p95":16.7,"over25":0.26,"seeks":235},"bytes":[{"f":"scrub-mobile-h264.mp4","kb":2217}],"wallMs":16076}
+segment 1440 {"mode":"segment","vp":"desktop","readyMs":460,"fullMs":1559,"revReadyMs":452,"src":"seg-desktop-av1.mp4","frames":{"scrollS":23.5,"videoFps":26.6,"n":1292,"median":16.7,"p95":16.8,"over25":1.55,"seeks":3},"bytes":[{"f":"seg-desktop-av1.mp4","kb":2215},{"f":"seg-desktop-rev-av1.mp4","kb":2178}],"wallMs":25260}
+segment 390 {"mode":"segment","vp":"phone","readyMs":1071,"fullMs":1065,"revReadyMs":269,"src":"seg-mobile-av1.mp4","frames":{"scrollS":21.2,"videoFps":30.6,"n":1210,"median":16.7,"p95":16.8,"over25":0.5,"seeks":3},"bytes":[{"f":"seg-mobile-av1.mp4","kb":919},{"f":"seg-mobile-rev-av1.mp4","kb":901}],"wallMs":22391}
+PASS D-072 Hero gelap, sakelar terlihat {"dark":"dark","vis":"visible"}
+PASS D-072 About >= 50 %: terang, sakelar hilang (tidak bisa difokus) {"dark":"light","vis":"hidden","op":"0","navPos":"fixed"}
+PASS D-073 navbar fixed, tidak bergeser saat sakelar hilang {"before":[[684,24,71],[1220,42,80],[1371,35,44],[37,42,62]],"after":[[684,24,71],[1220,42,80],[1371,35,44],[37,42,62]]}
+PASS D-072 kembali ke Hero: gelap dipulihkan, sakelar muncul {"dark":"dark","vis":"visible"}
+PASS panel otomatis di perhentian (1440) {"open":0,"hidden":false,"exp":"true","label":"Close the Purifying Gel Cleanser formula"}
+PASS Esc menutup panel (1440) {"open":-1,"hidden":true,"label":"Show the Purifying Gel Cleanser formula"}
+PASS keyboard membuka panel, fokus pindah ke panel (1440) {"open":0,"focus":"fp-t#fp-cleanser-t"}
+PASS Esc dari panel: fokus kembali ke tombol (1440) "fx"
+PASS × menutup panel (1440) -1
+PASS scroll ke produk berikutnya: panel lama tertutup, panel baru otomatis (1440) {"open":1,"prevHidden":true}
+PASS lanjut scroll menutup panel (1440) -1
+PASS panel otomatis di perhentian (390) {"open":0,"hidden":false,"exp":"true","label":"Close the Purifying Gel Cleanser formula"}
+PASS Esc menutup panel (390) {"open":-1,"hidden":true,"label":"Show the Purifying Gel Cleanser formula"}
+PASS keyboard membuka panel, fokus pindah ke panel (390) {"open":0,"focus":"fp-t#fp-cleanser-t"}
+PASS Esc dari panel: fokus kembali ke tombol (390) "fx"
+PASS × menutup panel (390) -1
+PASS scroll ke produk berikutnya: panel lama tertutup, panel baru otomatis (390) {"open":1,"prevHidden":true}
+PASS lanjut scroll menutup panel (390) -1
+PASS hash #prep (CTA Hero toner) membawa ke perhentian Toner {"s":7.6,"open":1}
+PASS reduced motion: gambar diam per perhentian, panel bisa dibuka (1440) {"fallback":"reduced motion","still":"toner","open":1,"loaded":true}
+PASS reduced motion: gambar diam per perhentian, panel bisa dibuka (390) {"fallback":"reduced motion","still":"toner","open":1,"loaded":true}
+PASS video 404: gambar diam per perhentian, panel bisa dibuka (1440) {"fallback":"video failed to load","still":"toner","open":1,"loaded":true}
+PASS video 404: gambar diam per perhentian, panel bisa dibuka (390) {"fallback":"video failed to load","still":"toner","open":1,"loaded":true}
+PASS console 0 galat []
+24/24 lulus

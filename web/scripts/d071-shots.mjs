@@ -27,8 +27,9 @@ for (const vp of VPS) {
   p.on('pageerror', (e) => log.push({ vp: vp.name, type: 'pageerror', text: String(e) }));
   await p.goto(`${BASE}?intro=0&video=${MODE}`, { waitUntil: 'networkidle0' });
   await wait(600);
-  const STATES = [['a1-title', .5], ['a2-split', 1.3], ['a3-portal', 1.6], ['a4-expand', 2.2], ['f0-env', 2.52],
-    ['f1-cleanser', 4.3], ['f2-toner', 6.6], ['f3-serum', 8.9], ['f4-moisturizer', 11.2], ['f5-end', 12.95]];
+  // D-074: +1 (transisi Hero → About di depan timeline)
+  const STATES = [['a1-title', 1.2], ['a2-split', 2.3], ['a3-portal', 2.6], ['a4-expand', 3.2], ['f0-env', 3.52],
+    ['f1-cleanser', 5.3], ['f2-toner', 7.6], ['f3-serum', 9.9], ['f4-moisturizer', 12.2], ['f5-end', 13.95]];
   // video mulai dimuat saat About mendekati layar: scroll ke About dulu, tunggu siap
   await p.evaluate(() => scrollTo(0, window.__story.posOf(.2)));
   await p.waitForFunction(() => window.__formula?.readyMs || window.__story.fallback, { timeout: 30000 }).catch(() => {});
