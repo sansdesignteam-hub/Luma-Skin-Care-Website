@@ -42,3 +42,14 @@ Status: draf
 | A Urutan | Then, a few drops. | The third step is a few drops. |
 | B Tekstur | One drop, held to the light. | Three ingredients, one drop. |
 | C Kaca | The smallest bottle on the shelf. | A dropper, a few drops. |
+
+## Headline Hero (D-067, dari Figma pengguna 2026-12-11)
+
+| Produk | Headline | Status |
+| --- | --- | --- |
+| Cleanser | Begin With This Gentle *Gel Cleanse.* | disetujui (D-067) |
+| Toner | Pour Gently, Press Lightly, *Let It Sink In.* | disetujui (D-067) |
+| Serum | One Drop, Held to *The Light.* | disetujui (D-067) |
+| Moisturizer | Finish With *The Cream* | disetujui (D-067) |
+
+Baris miring memakai Instrument Serif italic; sisanya Marcellus.
