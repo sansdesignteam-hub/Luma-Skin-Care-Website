@@ -8,7 +8,7 @@ import { gsap } from 'gsap';
 export const RING_MOTION = { turn: 36, duration: 1.4, ease: 'power2.inOut' };
 
 export function initRing(hero: HTMLElement) {
-  const el = hero.querySelector<SVGSVGElement>('.ring');
+  const el = hero.querySelector<HTMLElement>('.ring');
   let cw = false;
   /** dipanggil hero.ts saat pergantian produk dimulai */
   return function spin() {

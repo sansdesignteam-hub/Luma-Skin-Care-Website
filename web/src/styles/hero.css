@@ -21,10 +21,20 @@
 /* Pola lingkar (D-060): cincin tick di belakang judul dan produk, berpusat di belakang produk. Satu SVG yang hanya diputar
    (transform: rotate, ring.ts); lapisan sendiri (will-change), jadi berputar tanpa melukis ulang. --rs = diameter (px desain).
    HP (D-067): pusat di bawah produk, jadi busurnya tampil di antara judul dan produk. */
-.ring { position: absolute; z-index: 1; /* = kanvas glow aktif (glow.ts); judul (z 1, sesudahnya di DOM) dan botol (z 2) tetap di depan */ --rs: 760; width: calc(var(--rs) * var(--u)); height: calc(var(--rs) * var(--u));
+.ring-move { position: absolute; z-index: 1; /* = kanvas glow aktif (glow.ts); judul (z 1, sesudahnya di DOM) dan botol (z 2) tetap di depan */ --rs: 760; width: calc(var(--rs) * var(--u)); height: calc(var(--rs) * var(--u));
   left: 50%; top: calc(var(--H) * .762);
-  margin: calc(var(--rs) * var(--u) / -2) 0 0 calc(var(--rs) * var(--u) / -2);
-  fill: none; stroke: var(--ring); overflow: visible; pointer-events: none; will-change: transform; }
+  margin: calc(var(--rs) * var(--u) / -2) 0 0 calc(var(--rs) * var(--u) / -2); pointer-events: none; will-change: transform; }
+.ring { position: absolute; inset: 0; will-change: transform; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; overflow: visible; }
+.ring-h { stroke: var(--ring); }
+/* D-074: pola ring About (Espresso), muncul saat ring menjadi ring About (story.ts) */
+.ring-a { stroke: #3D272B; opacity: 0; will-change: opacity; }
+/* D-074: transisi ke About (story.ts, hanya selama scroll melewati Hero): produk, dok, "+", panel dan CTA turun bersama
+   (--drop), judul memudar naik (--tx, --tx-y). Lewat translate dan filter, bukan transform/opacity yang dipakai hero.ts. */
+.hero.moving :is(.bottles, .dock, .hot, .lead, .detail, .cta-hp) { translate: 0 var(--drop, 0px); }
+.hero.moving .h1 { filter: opacity(var(--tx, 1)); translate: 0 var(--tx-y, 0px); }
+/* D-074: latar Warm Ivory About di atas cahaya Hero dan di bawah ring */
+.hero-fade { position: absolute; inset: 0; z-index: 1; background: #F8F1E7; opacity: 0; pointer-events: none; will-change: opacity; }
 .hero-panel { position: absolute; inset: 0; padding: var(--t0) 12px 0; }
 
 /* Judul */
@@ -177,7 +187,7 @@
   @supports (width: round(1.5px, 1px)) {
     .prod { width: round(var(--pw), 1px); left: round(calc(50% + var(--dx) * var(--u)), 1px); top: round(calc(var(--oy) + var(--dy) * var(--u)), 1px); }
   }
-  .ring { --rs: 1037; left: 50%; top: calc(var(--oy) + 484 * var(--u)); }
+  .ring-move { --rs: 1037; left: 50%; top: calc(var(--oy) + 484 * var(--u)); }
 
   .lead-box { left: var(--pad); width: 300px; padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   /* peredup lembut di belakang teks: di mode gelap cahaya pojok kiri bawah (D-061) tidak menurunkan kontras; ikut pudar dengan panel */
@@ -227,3 +237,5 @@ html[data-theme=dark] .seg[aria-selected=true] .disc { background: var(--surface
 /* Botol dan judul saat berganti (hero.ts) */
 .prod.leaving { z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .seg, .seg .mt, .dock-arrow::before, .glow, .gdot svg, .gcta .cta-t, .hot svg, .core { transition: none; } .halo { animation: none; } }
+/* D-074: judul yang sedang memudar ke About tidak ikut transisi tema (filter), supaya tetap mengikuti scroll */
+html.theme-anim .hero.moving .h1 { transition: none !important; }

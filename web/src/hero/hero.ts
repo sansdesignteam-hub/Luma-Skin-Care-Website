@@ -102,7 +102,7 @@ export function initHero(hero: HTMLElement) {
   let inView = true;
   new IntersectionObserver(([en]) => { inView = en.intersectionRatio > .5; }, { threshold: [0, .5, 1] }).observe(hero);
   document.addEventListener('keydown', (e) => {
-    if (!inView || e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || document.documentElement.classList.contains('intro-on')) return;
+    if (!inView || hero.classList.contains('away') || e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || document.documentElement.classList.contains('intro-on')) return;
     const a = document.activeElement;
     if (a && a !== document.body && a.id !== 'main' && !hero.contains(a)) return;
     if (a && hero.contains(a) && a.matches('a, button:not([role=tab])')) return;

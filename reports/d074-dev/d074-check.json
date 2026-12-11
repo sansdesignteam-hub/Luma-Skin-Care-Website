@@ -1,0 +1,2813 @@
+{
+ "results": [
+  {
+   "name": "d1440-cleanser-light",
+   "vp": "1440x900",
+   "product": "cleanser",
+   "theme": "light",
+   "reduce": false,
+   "before": {
+    "p": "cleanser",
+    "h3d": "cleanser",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "mid": {
+    "p": "cleanser",
+    "h3d": "cleanser",
+    "h3dState": "live",
+    "ring": "matrix(0.705587, 0.355535, -0.355535, 0.705587, 0, -104)",
+    "ringA": "1",
+    "fade": "1",
+    "theme": "light",
+    "cls": "hero moving away",
+    "inert": true
+   },
+   "after": {
+    "p": "cleanser",
+    "h3d": "cleanser",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "restored": true,
+   "geo": {
+    "cx": 720,
+    "cy": 441,
+    "r": 396,
+    "n": 144,
+    "ticks": [
+     144,
+     180,
+     204
+    ]
+   },
+   "perf": {
+    "n": 157,
+    "median": 16.7,
+    "p95": 16.7,
+    "over25": 0,
+    "compiles": 0,
+    "links": 0,
+    "drawsDuring": 0,
+    "drawsAfterOffscreen": 0,
+    "h3d": "live"
+   },
+   "ringMax": 1,
+   "ringMinAbout": 1,
+   "rings": [
+    {
+     "dir": "down",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.5,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.7,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 1.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.6,
+     "visible": 0,
+     "roots": 1,
+     "names": []
+    }
+   ]
+  },
+  {
+   "name": "d1440-serum-light",
+   "vp": "1440x900",
+   "product": "serum",
+   "theme": "light",
+   "reduce": false,
+   "before": {
+    "p": "serum",
+    "h3d": "serum",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "mid": {
+    "p": "serum",
+    "h3d": "serum",
+    "h3dState": "live",
+    "ring": "matrix(0.705587, 0.355535, -0.355535, 0.705587, 0, -104)",
+    "ringA": "1",
+    "fade": "1",
+    "theme": "light",
+    "cls": "hero moving away",
+    "inert": true
+   },
+   "after": {
+    "p": "serum",
+    "h3d": "serum",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "restored": true,
+   "geo": {
+    "cx": 720,
+    "cy": 441,
+    "r": 396,
+    "n": 144,
+    "ticks": [
+     144,
+     180,
+     204
+    ]
+   },
+   "perf": {
+    "n": 156,
+    "median": 16.7,
+    "p95": 16.8,
+    "over25": 0,
+    "compiles": 0,
+    "links": 0,
+    "drawsDuring": 0,
+    "drawsAfterOffscreen": 0,
+    "h3d": "live"
+   },
+   "ringMax": 1,
+   "ringMinAbout": 1,
+   "rings": [
+    {
+     "dir": "down",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.5,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.7,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 1.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.6,
+     "visible": 0,
+     "roots": 1,
+     "names": []
+    }
+   ]
+  },
+  {
+   "name": "d1440-toner-dark",
+   "vp": "1440x900",
+   "product": "toner",
+   "theme": "dark",
+   "reduce": false,
+   "before": {
+    "p": "toner",
+    "h3d": "toner",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "dark",
+    "cls": "hero",
+    "inert": false
+   },
+   "mid": {
+    "p": "toner",
+    "h3d": "toner",
+    "h3dState": "live",
+    "ring": "matrix(0.705587, 0.355535, -0.355535, 0.705587, 0, -104)",
+    "ringA": "1",
+    "fade": "1",
+    "theme": "light",
+    "cls": "hero moving away",
+    "inert": true
+   },
+   "after": {
+    "p": "toner",
+    "h3d": "toner",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "dark",
+    "cls": "hero",
+    "inert": false
+   },
+   "restored": true,
+   "geo": {
+    "cx": 720,
+    "cy": 441,
+    "r": 396,
+    "n": 144,
+    "ticks": [
+     144,
+     180,
+     204
+    ]
+   },
+   "perf": {
+    "n": 156,
+    "median": 16.7,
+    "p95": 16.8,
+    "over25": 0,
+    "compiles": 0,
+    "links": 0,
+    "drawsDuring": 0,
+    "drawsAfterOffscreen": 0,
+    "h3d": "live"
+   },
+   "ringMax": 1,
+   "ringMinAbout": 1,
+   "rings": [
+    {
+     "dir": "down",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.5,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.7,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 1.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.6,
+     "visible": 0,
+     "roots": 1,
+     "names": []
+    }
+   ]
+  },
+  {
+   "name": "d1440-moisturizer-light",
+   "vp": "1440x900",
+   "product": "moisturizer",
+   "theme": "light",
+   "reduce": false,
+   "before": {
+    "p": "moisturizer",
+    "h3d": "moisturizer",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "mid": {
+    "p": "moisturizer",
+    "h3d": "moisturizer",
+    "h3dState": "live",
+    "ring": "matrix(0.705587, 0.355535, -0.355535, 0.705587, 0, -104)",
+    "ringA": "1",
+    "fade": "1",
+    "theme": "light",
+    "cls": "hero moving away",
+    "inert": true
+   },
+   "after": {
+    "p": "moisturizer",
+    "h3d": "moisturizer",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "restored": true,
+   "geo": {
+    "cx": 720,
+    "cy": 441,
+    "r": 396,
+    "n": 144,
+    "ticks": [
+     144,
+     180,
+     204
+    ]
+   },
+   "perf": {
+    "n": 155,
+    "median": 16.7,
+    "p95": 16.7,
+    "over25": 0.6,
+    "compiles": 0,
+    "links": 0,
+    "drawsDuring": 0,
+    "drawsAfterOffscreen": 0,
+    "h3d": "live"
+   },
+   "ringMax": 1,
+   "ringMinAbout": 1,
+   "rings": [
+    {
+     "dir": "down",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.5,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.7,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 1.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.6,
+     "visible": 0,
+     "roots": 1,
+     "names": []
+    }
+   ]
+  },
+  {
+   "name": "f1440x778-toner-light",
+   "vp": "1440x778",
+   "product": "toner",
+   "theme": "light",
+   "reduce": false,
+   "before": {
+    "p": "toner",
+    "h3d": "toner",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "mid": {
+    "p": "toner",
+    "h3d": "toner",
+    "h3dState": "live",
+    "ring": "matrix(0.705657, 0.355396, -0.355396, 0.705657, 0, -104)",
+    "ringA": "1",
+    "fade": "1",
+    "theme": "light",
+    "cls": "hero moving away",
+    "inert": true
+   },
+   "after": {
+    "p": "toner",
+    "h3d": "toner",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "restored": true,
+   "geo": {
+    "cx": 720,
+    "cy": 380,
+    "r": 396,
+    "n": 144,
+    "ticks": [
+     144,
+     180,
+     204
+    ]
+   },
+   "perf": {
+    "n": 157,
+    "median": 16.7,
+    "p95": 16.7,
+    "over25": 0,
+    "compiles": 0,
+    "links": 0,
+    "drawsDuring": 0,
+    "drawsAfterOffscreen": 0,
+    "h3d": "live"
+   },
+   "ringMax": 1,
+   "ringMinAbout": 1,
+   "rings": [
+    {
+     "dir": "down",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.5,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.7,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 1.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.6,
+     "visible": 0,
+     "roots": 1,
+     "names": []
+    }
+   ]
+  },
+  {
+   "name": "p390-cleanser-light",
+   "vp": "390x844",
+   "product": "cleanser",
+   "theme": "light",
+   "reduce": false,
+   "before": {
+    "p": "cleanser",
+    "h3d": "cleanser",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "mid": {
+    "p": "cleanser",
+    "h3d": "cleanser",
+    "h3dState": "live",
+    "ring": "matrix(0.585861, 0.295133, -0.295133, 0.585861, 0, -221)",
+    "ringA": "1",
+    "fade": "1",
+    "theme": "light",
+    "cls": "hero moving away",
+    "inert": true
+   },
+   "after": {
+    "p": "cleanser",
+    "h3d": "cleanser",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "restored": true,
+   "geo": {
+    "cx": 195,
+    "cy": 422.1,
+    "r": 241,
+    "n": 144,
+    "ticks": [
+     144,
+     180,
+     204
+    ]
+   },
+   "perf": {
+    "n": 156,
+    "median": 16.7,
+    "p95": 16.7,
+    "over25": 0,
+    "compiles": 0,
+    "links": 0,
+    "drawsDuring": 0,
+    "drawsAfterOffscreen": 0,
+    "h3d": "live"
+   },
+   "ringMax": 1,
+   "ringMinAbout": 1,
+   "rings": [
+    {
+     "dir": "down",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.5,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.7,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 1.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.6,
+     "visible": 0,
+     "roots": 1,
+     "names": []
+    }
+   ]
+  },
+  {
+   "name": "p390-moisturizer-light",
+   "vp": "390x844",
+   "product": "moisturizer",
+   "theme": "light",
+   "reduce": false,
+   "before": {
+    "p": "moisturizer",
+    "h3d": "moisturizer",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "mid": {
+    "p": "moisturizer",
+    "h3d": "moisturizer",
+    "h3dState": "live",
+    "ring": "matrix(0.585861, 0.295133, -0.295133, 0.585861, 0, -221)",
+    "ringA": "1",
+    "fade": "1",
+    "theme": "light",
+    "cls": "hero moving away",
+    "inert": true
+   },
+   "after": {
+    "p": "moisturizer",
+    "h3d": "moisturizer",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "restored": true,
+   "geo": {
+    "cx": 195,
+    "cy": 422.1,
+    "r": 241,
+    "n": 144,
+    "ticks": [
+     144,
+     180,
+     204
+    ]
+   },
+   "perf": {
+    "n": 156,
+    "median": 16.7,
+    "p95": 16.7,
+    "over25": 0,
+    "compiles": 0,
+    "links": 0,
+    "drawsDuring": 0,
+    "drawsAfterOffscreen": 0,
+    "h3d": "live"
+   },
+   "ringMax": 1,
+   "ringMinAbout": 1,
+   "rings": [
+    {
+     "dir": "down",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.5,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.7,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 1.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.6,
+     "visible": 0,
+     "roots": 1,
+     "names": []
+    }
+   ]
+  },
+  {
+   "name": "p390-serum-dark",
+   "vp": "390x844",
+   "product": "serum",
+   "theme": "dark",
+   "reduce": false,
+   "before": {
+    "p": "serum",
+    "h3d": "serum",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "dark",
+    "cls": "hero",
+    "inert": false
+   },
+   "mid": {
+    "p": "serum",
+    "h3d": "serum",
+    "h3dState": "live",
+    "ring": "matrix(0.585861, 0.295133, -0.295133, 0.585861, 0, -221)",
+    "ringA": "1",
+    "fade": "1",
+    "theme": "light",
+    "cls": "hero moving away",
+    "inert": true
+   },
+   "after": {
+    "p": "serum",
+    "h3d": "serum",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "dark",
+    "cls": "hero",
+    "inert": false
+   },
+   "restored": true,
+   "geo": {
+    "cx": 195,
+    "cy": 422.1,
+    "r": 241,
+    "n": 144,
+    "ticks": [
+     144,
+     180,
+     204
+    ]
+   },
+   "perf": {
+    "n": 156,
+    "median": 16.7,
+    "p95": 16.8,
+    "over25": 0,
+    "compiles": 0,
+    "links": 0,
+    "drawsDuring": 0,
+    "drawsAfterOffscreen": 0,
+    "h3d": "live"
+   },
+   "ringMax": 1,
+   "ringMinAbout": 1,
+   "rings": [
+    {
+     "dir": "down",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.5,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.7,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 1.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.6,
+     "visible": 0,
+     "roots": 1,
+     "names": []
+    }
+   ]
+  },
+  {
+   "name": "p375-toner-light",
+   "vp": "375x667",
+   "product": "toner",
+   "theme": "light",
+   "reduce": false,
+   "before": {
+    "p": "toner",
+    "h3d": "toner",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "mid": {
+    "p": "toner",
+    "h3d": "toner",
+    "h3dState": "live",
+    "ring": "matrix(0.585488, 0.294982, -0.294982, 0.585488, 0, -175)",
+    "ringA": "1",
+    "fade": "1",
+    "theme": "light",
+    "cls": "hero moving away",
+    "inert": true
+   },
+   "after": {
+    "p": "toner",
+    "h3d": "toner",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "restored": true,
+   "geo": {
+    "cx": 187.5,
+    "cy": 333.3,
+    "r": 190.3,
+    "n": 144,
+    "ticks": [
+     144,
+     180,
+     204
+    ]
+   },
+   "perf": {
+    "n": 156,
+    "median": 16.7,
+    "p95": 16.8,
+    "over25": 0,
+    "compiles": 0,
+    "links": 0,
+    "drawsDuring": 0,
+    "drawsAfterOffscreen": 0,
+    "h3d": "live"
+   },
+   "ringMax": 1,
+   "ringMinAbout": 1,
+   "rings": [
+    {
+     "dir": "down",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.5,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.7,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 1.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.6,
+     "visible": 0,
+     "roots": 1,
+     "names": []
+    }
+   ]
+  },
+  {
+   "name": "d1440-reduced-light",
+   "vp": "1440x900",
+   "product": "serum",
+   "theme": "light",
+   "reduce": true,
+   "before": {
+    "p": "serum",
+    "h3d": "serum",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "mid": {
+    "p": "serum",
+    "h3d": "serum",
+    "h3dState": "live",
+    "ring": "matrix(0.705587, 0.355535, -0.355535, 0.705587, 0, -104)",
+    "ringA": "1",
+    "fade": "1",
+    "theme": "light",
+    "cls": "hero moving away",
+    "inert": true
+   },
+   "after": {
+    "p": "serum",
+    "h3d": "serum",
+    "h3dState": "live",
+    "ring": "matrix(1, 0, 0, 1, 0, 0)",
+    "ringA": "0",
+    "fade": "0",
+    "theme": "light",
+    "cls": "hero",
+    "inert": false
+   },
+   "restored": true,
+   "geo": {
+    "cx": 720,
+    "cy": 441,
+    "r": 396,
+    "n": 144,
+    "ticks": [
+     144,
+     180,
+     204
+    ]
+   },
+   "perf": {
+    "n": 156,
+    "median": 16.7,
+    "p95": 16.7,
+    "over25": 0,
+    "compiles": 0,
+    "links": 0,
+    "drawsDuring": 0,
+    "drawsAfterOffscreen": 0,
+    "h3d": "live"
+   },
+   "ringMax": 1,
+   "ringMinAbout": 1,
+   "rings": [
+    {
+     "dir": "down",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.5,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.7,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 0.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "down",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 1,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.8,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.4,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0.2,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "up",
+     "s": 0,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 1.6,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.3,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 2.9,
+     "visible": 1,
+     "roots": 1,
+     "names": [
+      "ring-move"
+     ]
+    },
+    {
+     "dir": "about",
+     "s": 3.4,
+     "visible": 0,
+     "roots": 1,
+     "names": []
+    },
+    {
+     "dir": "about",
+     "s": 3.6,
+     "visible": 0,
+     "roots": 1,
+     "names": []
+    }
+   ]
+  }
+ ],
+ "errors": []
+}
