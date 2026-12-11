@@ -1,6 +1,7 @@
 // Video formula (D-071), dua versi yang dipilih lewat ?video=scrub | ?video=segment di build yang sama.
 //   A. scrub: posisi video = posisi scroll (maju dan mundur). H.264 dengan GOP pendek (keyframe tiap 5 frame), supaya
-//      seek cepat di Chrome dan Safari. Seek baru dikirim setelah seek sebelumnya selesai (tidak menumpuk).
+//      seek cepat di Chrome dan Safari; berkas diunduh utuh (blob) sebelum dipakai, jadi seek tidak menunggu jaringan.
+//      Seek baru dikirim setelah seek sebelumnya selesai (tidak menumpuk).
 //   B. segment: scroll memicu putar dari satu perhentian ke berikutnya lalu berhenti. Mundur memutar berkas terbalik
 //      (waktu terbalik = durasi − waktu), lalu berkas maju di-seek ke perhentian yang sama dan ditukar lagi.
 // Dimuat malas (story.ts memanggil load() saat About mendekati viewport). Audio sudah dibuang saat encode.
@@ -29,15 +30,24 @@ export const FILES: Record<Mode, { desk: Src[]; phone: Src[]; deskRev?: Src[]; p
 /** kecepatan putar versi B antar-perhentian */
 export const SEGMENT_RATE = 1.6;
 
-export interface Metrics { mode: Mode; src?: string; revSrc?: string; loadStart?: number; readyMs?: number; revReadyMs?: number; failed?: string; seeks: number }
+export interface Metrics { mode: Mode; src?: string; revSrc?: string; loadStart?: number; readyMs?: number; fullMs?: number; revReadyMs?: number; failed?: string; seeks: number }
 
-function makeVideo(box: HTMLElement, sources: Src[], cls: string) {
+function makeVideo(box: HTMLElement, sources: Src[], cls: string, src?: string) {
   const v = document.createElement('video');
   v.muted = true; v.playsInline = true; v.preload = 'auto'; v.disablePictureInPicture = true;
   v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.className = cls;
-  for (const s of sources) { const e = document.createElement('source'); e.src = s.src; e.type = s.type; v.append(e); }
+  if (src) v.src = src;
+  else for (const s of sources) { const e = document.createElement('source'); e.src = s.src; e.type = s.type; v.append(e); }
   box.append(v);
   return v;
+}
+/** versi A: berkas diunduh utuh dulu (blob), supaya setiap seek saat scroll langsung dari memori, tidak menunggu jaringan */
+async function wholeFile(sources: Src[]) {
+  const probe = document.createElement('video');
+  const s = sources.find(x => probe.canPlayType(x.type)) ?? sources[sources.length - 1];
+  const r = await fetch(s.src);
+  if (!r.ok) throw new Error(`video ${r.status}`);
+  return { url: URL.createObjectURL(await r.blob()), src: s.src };
 }
 const seekTo = (v: HTMLVideoElement, t: number) => new Promise<void>(done => {
   if (Math.abs(v.currentTime - t) < .001) return done();
@@ -114,13 +124,25 @@ export function createVideo(box: HTMLElement, mode: Mode, phone: boolean, hooks:
       if (fwd || failed) return;
       const f = FILES[mode];
       m.loadStart = performance.now();
-      fwd = makeVideo(box, phone ? f.phone : f.desk, 'on');
-      const last = fwd.lastElementChild as HTMLSourceElement;
-      last.addEventListener('error', () => fail('video failed to load'));
-      fwd.addEventListener('error', () => fail('video error'));
+      if (mode === 'scrub') {
+        fwd = makeVideo(box, [], 'on');
+        wholeFile(phone ? f.phone : f.desk).then(({ url, src }) => {
+          m.fullMs = Math.round(performance.now() - m.loadStart!); m.src = src;
+          fwd!.src = url;
+        }).catch(() => fail('video failed to load'));
+      } else {
+        fwd = makeVideo(box, phone ? f.phone : f.desk, 'on');
+        (fwd.lastElementChild as HTMLSourceElement).addEventListener('error', () => fail('video failed to load'));
+        // berkas maju terunduh penuh (untuk laporan)
+        const full = () => { if (!fwd || m.fullMs) return; const b = fwd.buffered; if (b.length && b.end(b.length - 1) >= fwd.duration - .1) { m.fullMs = Math.round(performance.now() - m.loadStart!); fwd.removeEventListener('progress', full); } };
+        fwd.addEventListener('progress', full);
+      }
+      fwd.addEventListener('error', () => { if (fwd?.getAttribute('src') || fwd?.currentSrc) fail('video error'); });
       fwd.addEventListener('loadeddata', () => hooks.onFirstFrame(), { once: true });
+      // versi A: posisi yang diminta sebelum metadata ada diterapkan begitu bisa di-seek
+      fwd.addEventListener('loadedmetadata', () => { if (mode === 'scrub' && !raf) raf = requestAnimationFrame(pump); }, { once: true });
       fwd.addEventListener('canplaythrough', () => {
-        m.readyMs = Math.round(performance.now() - m.loadStart!); m.src = fwd!.currentSrc;
+        m.readyMs = Math.round(performance.now() - m.loadStart!); if (!m.src) m.src = fwd!.currentSrc;
         // berkas terbalik (versi B) baru dimuat setelah berkas maju siap, supaya tidak berebut jaringan
         const rs = phone ? f.phoneRev : f.deskRev;
         if (rs && !rev) {
@@ -130,7 +152,7 @@ export function createVideo(box: HTMLElement, mode: Mode, phone: boolean, hooks:
         }
       }, { once: true });
       // iOS: preload saja kadang tidak mengunduh; play lalu pause di frame 0 memancing unduhan
-      fwd.play().then(() => { if (dir === 0 && mode === 'segment' && target === 0) { fwd!.pause(); fwd!.currentTime = 0; } else if (mode === 'scrub') fwd!.pause(); }).catch(() => {});
+      if (mode === 'segment') fwd.play().then(() => { if (dir === 0 && target === 0) { fwd!.pause(); fwd!.currentTime = 0; } }).catch(() => {});
     },
     /** versi A: waktu yang diinginkan */
     scrub(t: number) { want = t; if (!raf) raf = requestAnimationFrame(pump); },

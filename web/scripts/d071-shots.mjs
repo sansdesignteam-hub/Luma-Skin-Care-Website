@@ -11,6 +11,7 @@ const MODE = process.argv[3] || 'segment';
 const ONLY = process.argv[4] || 'all';
 const VPS = [
   { name: 'd1440', w: 1440, h: 900, dpr: 1, mobile: false },
+  { name: 'figma', w: 1440, h: 778, dpr: 1, mobile: false }, // ukuran frame Figma, untuk perbandingan berdampingan
   { name: 'd1280', w: 1280, h: 800, dpr: 1, mobile: false },
   { name: 'p390', w: 390, h: 844, dpr: 2, mobile: true },
   { name: 'p375', w: 375, h: 667, dpr: 2, mobile: true },
@@ -26,11 +27,7 @@ for (const vp of VPS) {
   p.on('pageerror', (e) => log.push({ vp: vp.name, type: 'pageerror', text: String(e) }));
   await p.goto(`${BASE}?intro=0&video=${MODE}`, { waitUntil: 'networkidle0' });
   await wait(600);
-  const plan = await p.evaluate(() => {
-    const s = window.__story; const d = [];
-    return { total: s.total };
-  });
-  const STATES = [['a1-title', .5], ['a2-split', 1.3], ['a3-portal', 1.62], ['a4-expand', 2.2], ['f0-env', 2.52],
+  const STATES = [['a1-title', .5], ['a2-split', 1.3], ['a3-portal', 1.6], ['a4-expand', 2.2], ['f0-env', 2.52],
     ['f1-cleanser', 4.3], ['f2-toner', 6.6], ['f3-serum', 8.9], ['f4-moisturizer', 11.2], ['f5-end', 12.95]];
   // video mulai dimuat saat About mendekati layar: scroll ke About dulu, tunggu siap
   await p.evaluate(() => scrollTo(0, window.__story.posOf(.2)));

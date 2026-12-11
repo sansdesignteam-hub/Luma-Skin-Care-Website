@@ -29,7 +29,6 @@ export function initStory(story: HTMLElement, hooks: { navTone(tone: 'dark' | 'l
   const poster = stage.querySelector<HTMLElement>('.f-poster')!;
   const title = stage.querySelector<HTMLElement>('.about-h')!;
   const ringEl = stage.querySelector<HTMLElement>('.about-ring')!;
-  const ringSvg = ringEl.querySelector('svg')!;
   const lefts = [...stage.querySelectorAll<HTMLElement>('.al')], rights = [...stage.querySelectorAll<HTMLElement>('.aright')];
   const formula = stage.querySelector<HTMLElement>('.formula')!;
   const stills = [...stage.querySelectorAll<HTMLElement>('.f-still')];
@@ -155,7 +154,7 @@ export function initStory(story: HTMLElement, hooks: { navTone(tone: 'dark' | 'l
 
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
   const [a0, a1] = ABOUT.appear, [s0, s1] = ABOUT.split, [p0, p1] = ABOUT.portal, [e0, e1] = ABOUT.expand;
-  tl.fromTo(ringSvg, { rotation: 0 }, { rotation: 72, duration: e1, transformOrigin: '50% 50%' }, 0);
+  tl.fromTo(ringEl, { rotation: 0 }, { rotation: 72, duration: e1 }, 0);
   if (reduce) {
     // fade saja: judul utuh → (pudar) → judul terbelah; portal muncul dengan fade; melebar = crossfade
     tl.fromTo(title, { opacity: 0 }, { opacity: 1, duration: a1 - a0 }, a0)
@@ -205,6 +204,12 @@ export function initStory(story: HTMLElement, hooks: { navTone(tone: 'dark' | 'l
     if (nt !== tone) { tone = nt; hooks.navTone(nt); }
   }
   tl.eventCallback('onUpdate', () => { s = tl.time(); update(); });
+  // HP versi B: video berjalan sendiri di antara perhentian, potongan horizontal ikut bergerak tiap frame
+  gsap.ticker.add(() => {
+    if (fallback || !video || mode !== 'segment' || desk()) return;
+    const t = video.time();
+    if (Math.abs(t - lastT) > .005) { placeMedia(t); placePanels(); }
+  });
 
   const st = ScrollTrigger.create({
     trigger: story, start: 'top top', end: () => `+=${TOTAL * stage.clientHeight}`,
