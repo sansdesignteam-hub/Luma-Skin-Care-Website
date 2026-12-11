@@ -1,5 +1,5 @@
 // Panel langkah (D-061): tombol "+" kiri membuka label langkah, deskripsi, dan CTA "Meet the …" (dulu tampil terus-menerus).
-// Desktop: panel di margin kiri, baris CTA sejajar tombol, dihubungkan garis ke tombol; garis itu juga jembatan hover.
+// Desktop: panel di margin kiri, baris CTA sejajar tombol, dihubungkan garis ke tombol (zona hover: popover.ts).
 // HP: kartu kaca tepat di atas tombol. Perilaku buka/tutup: popover.ts. Gerak: hanya transform dan opacity.
 import { gsap } from 'gsap';
 import { DESKTOP_MQ } from './glow';
@@ -54,7 +54,7 @@ export function initLead(hero: HTMLElement) {
       .fromTo(items, { y: L.textY, opacity: 0 }, { y: 0, opacity: 1, duration: L.text, ease: 'power3.out', stagger: L.stagger }, L.textAt);
   }
 
-  const pop = popover({ btn, box, build, hover: [panel, line], leaveDelay: 220 });
+  const pop = popover({ btn, box, build, zone: () => [panel, line] });
   return {
     closeNow: pop.closeNow,
     update(p: Product) {

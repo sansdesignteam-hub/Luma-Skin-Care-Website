@@ -83,7 +83,7 @@ export function initDetail(hero: HTMLElement) {
     return t.fromTo(items, { y: D.textY, opacity: 0 }, { y: 0, opacity: 1, duration: D.text, ease: 'power3.out', stagger: D.stagger }, at + D.textAt - D.lensAt);
   }
 
-  const pop = popover({ btn, box, build, onIntent: loadTex });
+  const pop = popover({ btn, box, build, onIntent: loadTex, zone: () => [...box.querySelectorAll('.lens, .detail-t')] });
   (window.requestIdleCallback || ((f: () => void) => setTimeout(f, 2000)))(() => loadTex());
 
   return {

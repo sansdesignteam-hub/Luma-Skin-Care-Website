@@ -1,6 +1,9 @@
 // Perilaku bersama dua tombol "+" (D-058, D-061).
 // Desktop: hover atau fokus keyboard membuka, klik menyematkan (tetap terbuka), klik lagi menutup. HP: ketuk membuka/menutup,
 // ketuk di luar menutup. Esc menutup. Hanya satu panel terbuka pada satu waktu. Fokus di dalam panel (CTA) menahannya terbuka.
+// Zona hover (D-067): selama terbuka, kotak yang mencakup tombol dan seluruh isi panel (termasuk ruang kosong di antaranya)
+// dihitung sebagai "di dalam", jadi penunjuk bisa menyeberang ke panel lewat jalur apa pun tanpa panel menutup lalu membuka lagi.
+// Keluar dari zona menutup setelah jeda kecil; kembali sebelum jeda habis membatalkannya.
 // Gerak: satu timeline GSAP per panel, diputar maju untuk buka dan dibalik 2× lebih cepat untuk tutup, jadi aman saat
 // hover cepat keluar-masuk.
 import type { gsap } from 'gsap';
@@ -11,16 +14,16 @@ export interface PopoverOpts {
   box: HTMLElement;
   /** hitung posisi dan buat timeline buka (paused); dipanggil dengan box sudah terlihat */
   build: () => gsap.core.Timeline;
-  /** elemen di dalam box yang ikut menahan hover (panel dan jembatan ke tombol) */
-  hover?: HTMLElement[];
-  leaveDelay?: number;
+  /** isi panel yang bersama tombol membentuk zona hover (dibaca ulang tiap kali, isinya bisa diganti) */
+  zone: () => Element[];
   onIntent?: () => void;
 }
 
 const CLOSE_RATE = 2;
+const LEAVE_DELAY = 220, ZONE_PAD = 18;
 const all: { dismiss: () => void }[] = [];
 
-export function popover({ btn, box, build, hover = [], leaveDelay = 90, onIntent }: PopoverOpts) {
+export function popover({ btn, box, build, zone, onIntent }: PopoverOpts) {
   let tl: gsap.core.Timeline | null = null;
   let isOpen = false, hovered = false, focused = false, pinned = false, suppress = false, leaveT = 0;
   let done: (() => void) | null = null;
@@ -51,14 +54,20 @@ export function popover({ btn, box, build, hover = [], leaveDelay = 90, onIntent
   }
   const update = () => { if (!suppress && (hovered || focused || pinned)) open(); else close(); };
 
-  for (const el of [btn, ...hover]) {
-    el.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; onIntent?.(); clearTimeout(leaveT); hovered = true; update(); });
-    el.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      clearTimeout(leaveT); // jeda kecil: keluar-masuk cepat tidak memulai ulang gerak, dan penunjuk sempat menyeberang ke panel
-      leaveT = window.setTimeout(() => { hovered = false; suppress = false; update(); }, leaveDelay);
-    });
+  const stay = () => { clearTimeout(leaveT); leaveT = 0; };
+  const leave = () => { leaveT ||= window.setTimeout(() => { leaveT = 0; hovered = false; suppress = false; update(); }, LEAVE_DELAY); };
+  function inZone(x: number, y: number) {
+    const rects = [btn, ...(box.hidden ? [] : zone())].map(e => e.getBoundingClientRect()).filter(r => r.width || r.height);
+    return x >= Math.min(...rects.map(r => r.left)) - ZONE_PAD && x <= Math.max(...rects.map(r => r.right)) + ZONE_PAD
+      && y >= Math.min(...rects.map(r => r.top)) - ZONE_PAD && y <= Math.max(...rects.map(r => r.bottom)) + ZONE_PAD;
   }
+  // membuka hanya dari tombol; zona hanya menahan yang sudah terbuka
+  btn.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; onIntent?.(); stay(); hovered = true; update(); });
+  document.addEventListener('pointermove', (e) => {
+    if (!hovered || e.pointerType !== 'mouse') return;
+    if (inZone(e.clientX, e.clientY)) stay(); else leave();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', (e) => { if (hovered && e.pointerType === 'mouse') leave(); });
   for (const el of [btn, box]) {
     el.addEventListener('focusin', (e) => { onIntent?.(); if ((e.target as Element).matches(':focus-visible')) { focused = true; update(); } });
     el.addEventListener('focusout', (e) => {
@@ -87,10 +96,10 @@ export function popover({ btn, box, build, hover = [], leaveDelay = 90, onIntent
   addEventListener('resize', () => { if (isOpen) { pinned = hovered = focused = false; close(4); } });
 
   const self = {
-    dismiss() { pinned = hovered = focused = false; clearTimeout(leaveT); close(); },
+    dismiss() { pinned = hovered = focused = false; stay(); close(); },
     /** tutup sebelum berganti produk; selesai saat panel tersembunyi */
     closeNow(): Promise<void> {
-      pinned = hovered = focused = false; suppress = false; clearTimeout(leaveT);
+      pinned = hovered = focused = false; suppress = false; stay();
       if (!isOpen && box.hidden) return Promise.resolve();
       // timeScale() di GSAP 3 menghapus arah balik, jadi reverse() harus dipanggil lagi
       return new Promise(r => { done = r; if (isOpen) close(3); else if (tl && tl.progress() > 0) tl.timeScale(3).reverse(); else hide(); });

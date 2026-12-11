@@ -1,0 +1,16 @@
+LULUS  kiri: "+" → teks deskripsi → "+" → teks deskripsi tetap terbuka (perubahan: hot-lead:true)
+LULUS  kiri: "+" → label langkah → "+" → label langkah tetap terbuka (perubahan: hot-lead:true)
+LULUS  kiri: "+" → CTA → "+" → CTA tetap terbuka (perubahan: hot-lead:true)
+LULUS  kiri: penunjuk pergi → tertutup
+LULUS  kiri: klik menyematkan, klik lagi menutup dan tetap tertutup selama penunjuk di tombol
+LULUS  kanan: "+" → lensa → "+" → lensa tetap terbuka (perubahan: hot-lens:true)
+LULUS  kanan: "+" → daftar bahan → "+" → daftar bahan tetap terbuka (perubahan: hot-lens:true)
+LULUS  kanan: penunjuk pergi → tertutup
+LULUS  kanan: klik menyematkan, klik lagi menutup dan tetap tertutup selama penunjuk di tombol
+LULUS  keyboard: Tab ke "+" kiri membuka
+LULUS  keyboard: Tab ke CTA, panel tetap terbuka
+LULUS  keyboard: Esc menutup dan fokus kembali ke tombol
+LULUS  keyboard: Tab ke "+" kanan membuka
+LULUS  HP: ketuk membuka, ketuk lagi menutup, ketuk di luar menutup
+LULUS  console bersih
+15/15 lulus
