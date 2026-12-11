@@ -10,6 +10,7 @@ import { initDetail } from './detail';
 import { initLead } from './lead';
 import { initRing } from './ring';
 import { followSheen } from '../cta';
+import { createStage } from './stage3d';
 
 export const MOTION = {
   indicator: { duration: .5, ease: 'power3.inOut' },
@@ -20,6 +21,8 @@ export const MOTION = {
   queuedTimeScale: 1.6,
 };
 
+/** gambar produk Hero; .prod.probe adalah kotak ukur 3D (stage3d.ts), bukan gambar */
+const PIC = '.prod:not(.probe)';
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function initHero(hero: HTMLElement) {
@@ -46,6 +49,18 @@ export function initHero(hero: HTMLElement) {
   let current = hero.dataset.p as ProductId;
   let selected = current;   // pilihan terakhir pengguna (bisa mendahului animasi)
   let busy = false;
+
+  // ---- produk 3D (D-068, D-070): kanvas menggantikan gambar diam bila siap; gambar diam tetap cadangan (stage3d.ts) ----
+  const stage = createStage(hero, { current: () => current, busy: () => busy });
+  /** Tombol "+" dan CTA HP muncul saat produk 3D hampir tiba (masuk 1,25 dtk), supaya tidak mendahului produknya. */
+  const ARRIVE = { normal: .85, reduced: .15 };
+  function actsIn(id: ProductId, k = 1) {
+    return stage.when('enter', id).then(() => new Promise<void>(r => {
+      if (current !== id) return r(); // sudah berganti lagi: pergantian berikutnya yang memunculkannya
+      gsap.to(acts, { autoAlpha: 1, y: 0, duration: MOTION.lead.duration * 1.4 * k, ease: 'power2.out', stagger: .06 * k,
+        delay: reduced() ? ARRIVE.reduced : ARRIVE.normal, overwrite: 'auto', onComplete: () => { gsap.set(acts, { clearProps: 'transform,opacity,visibility' }); r(); } });
+    }));
+  }
 
   // ---- dok ----
   function placeIndicator(animate: boolean) {
@@ -91,12 +106,13 @@ export function initHero(hero: HTMLElement) {
     const a = document.activeElement;
     if (a && a !== document.body && a.id !== 'main' && !hero.contains(a)) return;
     if (a && hero.contains(a) && a.matches('a, button:not([role=tab])')) return;
+    if (stage.owns(a)) return; // panah di kanvas 3D memutar produk (hero3d.js)
     if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
   });
 
   // geser horizontal di HP
   let sx = 0, sy = 0, st = 0, track = false;
-  hero.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; track = true; sx = e.clientX; sy = e.clientY; st = e.timeStamp; }, { passive: true });
+  hero.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' || stage.owns(e.target)) return; track = true; sx = e.clientX; sy = e.clientY; st = e.timeStamp; }, { passive: true });
   hero.addEventListener('pointerup', (e) => {
     if (!track) return; track = false;
     const dx = e.clientX - sx, dy = e.clientY - sy;
@@ -114,7 +130,7 @@ export function initHero(hero: HTMLElement) {
     busy = true;
     await Promise.all([detail.closeNow(), lead.closeNow()]); // panel produk lama ditutup dulu (D-058, D-061)
     const id = selected, p = PRODUCTS[id];
-    const oldPic = bottles.querySelector<HTMLElement>('.prod:not(.leaving)')!;
+    const oldPic = bottles.querySelector<HTMLElement>(`${PIC}:not(.leaving)`)!;
     const oldH1 = hero.querySelector<HTMLElement>('.h1')!;
 
     // gambar baru (dimuat sejak idle, lihat preloadOthers)
@@ -123,6 +139,8 @@ export function initHero(hero: HTMLElement) {
     gsap.set(newPic, { autoAlpha: 0 });
     bottles.append(newPic);
     const decoded = Promise.race([newImg.decode().catch(() => {}), new Promise(r => setTimeout(r, 1200))]);
+    const led = stage.live; // produk 3D yang keluar dan masuk; gambar diam di bawahnya ikut berganti sebagai cadangan
+    if (led) stage.show(id);
     const glowDone = glow.show(id);
     spinRing(); // D-061: satu putaran per pergantian, arah selang-seling
     oldPic.classList.add('leaving');
@@ -137,7 +155,7 @@ export function initHero(hero: HTMLElement) {
         .to(words(oldH1), { ...MOTION.out.words }, 0)
         .to(acts, { autoAlpha: 0, y: -6, duration: MOTION.lead.duration, ease: 'power1.in' }, 0);
     }
-    await Promise.all([timeline(out), decoded]);
+    await Promise.all([timeline(out), led ? null : decoded]);
 
     // isi baru
     const h = document.createElement('div'); h.innerHTML = headline(p);
@@ -150,21 +168,27 @@ export function initHero(hero: HTMLElement) {
     current = id;
 
     const tin = gsap.timeline().timeScale(ts);
+    // 3D: gambar diam baru langsung di tempatnya (tersembunyi di bawah kanvas); tombol "+" menunggu produk 3D tiba
+    const still3d = led && stage.live;
+    if (still3d) gsap.set(newPic, { autoAlpha: 1 });
+    const pics = still3d ? [] : [newPic], late = still3d ? [] : acts;
     if (rm) {
       gsap.set(newH1, { autoAlpha: 0 });
-      tin.to([newPic, newH1, ...acts], { autoAlpha: 1, y: 0, duration: MOTION.reduced.duration });
+      tin.to([...pics, newH1, ...late], { autoAlpha: 1, y: 0, duration: MOTION.reduced.duration });
     } else {
       const w = words(newH1);
       gsap.set(w, { yPercent: 115 });
-      gsap.set(newPic, { yPercent: MOTION.in.bottleY });
-      tin.to(newPic, { yPercent: 0, autoAlpha: 1, duration: MOTION.in.duration, ease: MOTION.in.ease }, 0)
-        .to(w, { yPercent: 0, ...MOTION.in.words }, MOTION.in.overlap)
-        .to(acts, { autoAlpha: 1, y: 0, duration: MOTION.lead.duration * 1.4, ease: 'power2.out', stagger: .06 }, .28);
+      if (pics.length) gsap.set(newPic, { yPercent: MOTION.in.bottleY });
+      if (pics.length) tin.to(newPic, { yPercent: 0, autoAlpha: 1, duration: MOTION.in.duration, ease: MOTION.in.ease }, 0);
+      tin.to(w, { yPercent: 0, ...MOTION.in.words }, MOTION.in.overlap);
+      if (late.length) tin.to(acts, { autoAlpha: 1, y: 0, duration: MOTION.lead.duration * 1.4, ease: 'power2.out', stagger: .06 }, .28);
     }
+    if (still3d) actsIn(id, 1 / ts);
     await Promise.all([timeline(tin), glowDone]);
-    gsap.set([newPic, ...acts], { clearProps: 'transform,opacity,visibility' });
+    gsap.set([newPic, ...late], { clearProps: 'transform,opacity,visibility' });
     busy = false;
     if (selected !== current) run(true);
+    else stage.heroRest(); // 3D yang siap selama pergantian mengambil alih sekarang
   }
 
   // muat render produk lain saat idle, supaya berganti terasa langsung
@@ -185,23 +209,34 @@ export function initHero(hero: HTMLElement) {
     enterFrom() {
       const w = words(hero.querySelector('.h1')!);
       gsap.set(w, { y: 26 });
-      gsap.set(bottles.querySelector('.prod'), { yPercent: 5 });
+      gsap.set(bottles.querySelector(PIC), { yPercent: 5 });
       gsap.set([...acts, dockEl], { autoAlpha: 0, y: 14 });
     },
     /** Intro dilewati: langsung ke keadaan akhir. */
     enterSkip() {
-      gsap.set([...words(hero.querySelector('.h1')!), bottles.querySelector('.prod'), ...acts, dockEl], { clearProps: 'transform,opacity,visibility' });
+      gsap.killTweensOf(acts);
+      gsap.set([...words(hero.querySelector('.h1')!), bottles.querySelector(PIC), ...acts, dockEl], { clearProps: 'transform,opacity,visibility' });
       placeIndicator(false);
+      stage.heroRest();
     },
     /** k: pengali semua durasi dan jeda (HP memakai gerak yang lebih rapat, D-056) */
     enter(tl: gsap.core.Timeline, at: number, k = 1) {
       const w = words(hero.querySelector('.h1')!);
-      tl.to(bottles.querySelector('.prod'), { yPercent: 0, duration: 1.1 * k, ease: 'power3.out' }, at)
+      // D-068: bila 3D sudah siap, produk 3D yang masuk (naik dari bawah sambil berputar) dan tombol "+" menunggunya tiba;
+      // bila belum, gambar diam yang masuk dan 3D mengambil alih setelah geraknya selesai (stage.heroRest)
+      let led = false;
+      tl.add(() => { led = stage.heroEnter(); }, at)
+        .to(bottles.querySelector(PIC), { yPercent: 0, duration: 1.1 * k, ease: 'power3.out' }, at)
         .to(w, { y: 0, duration: 1 * k, ease: 'power3.out', stagger: .05 * k }, at + .05 * k)
-        .to(acts, { autoAlpha: 1, y: 0, duration: .7 * k, ease: 'power2.out', stagger: .06 * k }, at + .3 * k)
+        .add(() => {
+          if (led) { actsIn(current, k); return; }
+          gsap.to(acts, { autoAlpha: 1, y: 0, duration: .7 * k, ease: 'power2.out', stagger: .06 * k, onComplete: () => { gsap.set(acts, { clearProps: 'transform,opacity,visibility' }); } });
+        }, at + .3 * k)
         .to(dockEl, { autoAlpha: 1, y: 0, duration: .7 * k, ease: 'power2.out' }, at + .4 * k)
-        .add(() => { gsap.set([...w, bottles.querySelector('.prod'), ...acts, dockEl], { clearProps: 'transform,opacity,visibility' }); placeIndicator(false); });
+        .add(() => { gsap.set([...w, bottles.querySelector(PIC), dockEl], { clearProps: 'transform,opacity,visibility' }); placeIndicator(false); stage.heroRest(); });
     },
+    /** mulai memuat 3D (gerbang, lalu import dinamis setelah gambar diam dimuat); dipanggil main.ts saat Intro mulai */
+    start3d: () => stage.start(),
   };
 }
 export type Hero = ReturnType<typeof initHero>;

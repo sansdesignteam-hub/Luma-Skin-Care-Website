@@ -15,6 +15,7 @@ npm run preview    # sajikan dist/ di http://localhost:4173
 Parameter URL untuk pengujian:
 - `?intro=1` memaksa Intro tampil, `?intro=0` melewatinya.
 - Tanpa parameter, Intro tampil setiap kali halaman dimuat (D-066) dan tidak pernah tampil bila `prefers-reduced-motion: reduce`.
+- `?3d=0` mematikan produk Hero 3D (gambar diam saja). `HERO_3D_PHONE` di `src/flags.ts` mematikan 3D khusus HP.
 
 ## Lighthouse (build lokal)
 
@@ -41,6 +42,7 @@ node scripts/intro-frames.mjs ../reports/d046-dev/frames   # Intro D-046: frame 
 node scripts/frames-sheet.mjs <dir> <prefix> <out.png>     # lembar kontak frame bernama (opsional --ref=acuan.jpg,...)
 node scripts/intro-cases.mjs                               # Intro: muat dua kali, reduced motion, ?intro=0, aset gagal, elemen LCP
 node scripts/intro-seams.mjs                               # Intro: sambungan klip di browser (frame kosong, pose, playbackRate)
+node scripts/hero3d-check.mjs ../reports/d070-dev            # produk Hero 3D (D-070): empat produk, drag, keyboard, cadangan, unduhan
 ```
 
 `shots.mjs` memakai Chrome terpasang lewat `puppeteer-core` (variabel `CHROME` untuk path lain) dan mencatat error/warning console ke `console.json`.
@@ -58,6 +60,8 @@ node scripts/intro-seams.mjs                               # Intro: sambungan kl
 index.html                 kerangka + skrip sebaris yang memutuskan Intro sebelum render pertama
 vite.config.ts             menyuntikkan markup halaman saat build
 src/main.ts                titik masuk
+src/hero/stage3d.ts        produk Hero 3D (D-068, D-070): gerbang, muat saat Intro, tukar gambar diam ↔ kanvas, cadangan
+public/hero3d/             modul 3D (bundle prototipe branch 3d @21708cd, three.js 0.170) dan model WebP; disalin apa adanya
 src/markup/                markup HTML (logo, navbar, Hero, Intro, penanda section)
 src/hero/products.ts       data empat produk: copy, tata letak desktop/mobile, render, warna glow
 src/hero/hero.ts           pergantian produk (klik, panah, keyboard, geser) dan angka gerak (MOTION)

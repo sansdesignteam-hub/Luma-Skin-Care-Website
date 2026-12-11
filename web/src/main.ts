@@ -20,4 +20,5 @@ const afterPaint = () => new Promise<void>(r => requestAnimationFrame(() => setT
   initTheme(() => hero.retheme());
   await nextTask();
   runIntro(hero);
+  hero.start3d(); // D-068, D-070: 3D dimuat selama Intro berjalan (stage3d.ts)
 })();

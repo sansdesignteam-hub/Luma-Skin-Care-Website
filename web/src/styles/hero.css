@@ -41,6 +41,23 @@
 .bottles { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .prod { position: absolute; width: var(--iw); left: calc(50% - var(--iw) / 2); top: calc(var(--foot) - var(--ph) - var(--y0) * var(--ih)); }
 .prod img { width: 100%; height: auto; user-select: none; -webkit-user-drag: none; filter: var(--prod-shadow); }
+.prod { --pw: var(--iw); }
+/* D-068: kotak gambar diam pada piksel CSS bulat di keempat sisi. Browser membulatkan kotak gambar sebelum melukisnya,
+   sedangkan kanvas 3D menggambar pecahannya; tanpa ini pergantian gambar diam → kanvas meloncat satu piksel perangkat. */
+@supports (width: round(1.5px, 1px)) {
+  .prod { width: round(var(--pw), 1px); left: round(calc(50% - var(--pw) / 2), 1px); top: round(calc(var(--foot) - var(--ph) - var(--y0) * var(--ih)), 1px); }
+  .prod img, .probe-img { height: round(calc(var(--pw) / var(--ar)), 1px); }
+}
+/* Produk 3D (D-068, D-070, stage3d.ts): kolom kanvas di sekitar produk. Tersembunyi sampai siap, lalu menggantikan gambar
+   diam di frame yang sama. Drag mendatar memutar produk; geser tegak tetap menggulir halaman (touch-action pan-y). */
+.probe { visibility: hidden; pointer-events: none; }
+.probe-img { display: block; width: 100%; }
+.stage3d { position: absolute; z-index: 1; display: block; visibility: hidden; pointer-events: auto; touch-action: pan-y; cursor: grab;
+  outline: none; filter: var(--prod-shadow); -webkit-tap-highlight-color: transparent; user-select: none; }
+.stage3d.is-live { visibility: visible; }
+.stage3d.is-held { cursor: grabbing; }
+.stage3d:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; border-radius: 12px; }
+.bottles.is-3d .prod { visibility: hidden !important; }
 :root:not([data-theme=dark]) .hero[data-p=cleanser] { --prod-shadow: drop-shadow(0 26px 40px rgba(140, 74, 58, .2)); }
 
 /* Panel langkah (D-061): dibuka tombol "+" kiri (lead.ts). HP: kartu kaca di atas tombol; desktop: teks di margin kiri
@@ -156,7 +173,10 @@
   /* D-053: baris tanpa celah, satu frasa berpusat */
   .row.one { display: block; text-align: center; }
 
-  .prod { width: calc(var(--dw) * var(--u)); left: calc(50% + var(--dx) * var(--u)); top: calc(var(--oy) + var(--dy) * var(--u)); }
+  .prod { --pw: calc(var(--dw) * var(--u)); width: calc(var(--dw) * var(--u)); left: calc(50% + var(--dx) * var(--u)); top: calc(var(--oy) + var(--dy) * var(--u)); }
+  @supports (width: round(1.5px, 1px)) {
+    .prod { width: round(var(--pw), 1px); left: round(calc(50% + var(--dx) * var(--u)), 1px); top: round(calc(var(--oy) + var(--dy) * var(--u)), 1px); }
+  }
   .ring { --rs: 1037; left: 50%; top: calc(var(--oy) + 484 * var(--u)); }
 
   .lead-box { left: var(--pad); width: 300px; padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }

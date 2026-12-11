@@ -1,0 +1,719 @@
+{
+  "base": "http://localhost:4176/",
+  "chrome": "Chrome/158.0.8127.108",
+  "runs": [
+    {
+      "tag": "desktop-light",
+      "products": {
+        "cleanser": {
+          "rest": true,
+          "product": "cleanser",
+          "swapDiff": {
+            "mean": 0.8,
+            "over24": 0.21
+          }
+        },
+        "toner": {
+          "rest": true,
+          "product": "toner",
+          "swapDiff": {
+            "mean": 1.19,
+            "over24": 0.87
+          }
+        },
+        "moisturizer": {
+          "rest": true,
+          "product": "moisturizer",
+          "swapDiff": {
+            "mean": 1.34,
+            "over24": 0.2
+          }
+        },
+        "serum": {
+          "rest": true,
+          "product": "serum",
+          "swapDiff": {
+            "mean": 1.17,
+            "over24": 0.55
+          }
+        }
+      },
+      "state": {
+        "state": "live",
+        "marks": {
+          "fetch": 80,
+          "module": 135,
+          "ready": 308,
+          "probeMs": 5.9,
+          "live": 482
+        },
+        "mode": "idle",
+        "product": "serum",
+        "still": true
+      },
+      "dragFrames": {
+        "frames": 38,
+        "medianMs": 16.7,
+        "over25": 0
+      }
+    },
+    {
+      "tag": "desktop-dark",
+      "products": {
+        "cleanser": {
+          "rest": true,
+          "product": "cleanser",
+          "swapDiff": {
+            "mean": 0.89,
+            "over24": 0.31
+          }
+        },
+        "toner": {
+          "rest": true,
+          "product": "toner",
+          "swapDiff": {
+            "mean": 1.25,
+            "over24": 0.75
+          }
+        },
+        "moisturizer": {
+          "rest": true,
+          "product": "moisturizer",
+          "swapDiff": {
+            "mean": 1.38,
+            "over24": 0.26
+          }
+        },
+        "serum": {
+          "rest": true,
+          "product": "serum",
+          "swapDiff": {
+            "mean": 1.33,
+            "over24": 0.73
+          }
+        }
+      },
+      "state": {
+        "state": "live",
+        "marks": {
+          "fetch": 61,
+          "module": 83,
+          "ready": 240,
+          "probeMs": 3.6,
+          "live": 340
+        },
+        "mode": "idle",
+        "product": "serum",
+        "still": true
+      },
+      "dragFrames": {
+        "frames": 38,
+        "medianMs": 16.7,
+        "over25": 0
+      }
+    },
+    {
+      "tag": "phone-light",
+      "products": {
+        "cleanser": {
+          "rest": true,
+          "product": "cleanser",
+          "swapDiff": {
+            "mean": 1.63,
+            "over24": 1.79
+          }
+        },
+        "toner": {
+          "rest": true,
+          "product": "toner",
+          "swapDiff": {
+            "mean": 2.09,
+            "over24": 2.82
+          }
+        },
+        "moisturizer": {
+          "rest": true,
+          "product": "moisturizer",
+          "swapDiff": {
+            "mean": 2.61,
+            "over24": 1.68
+          }
+        },
+        "serum": {
+          "rest": true,
+          "product": "serum",
+          "swapDiff": {
+            "mean": 1.97,
+            "over24": 2.13
+          }
+        }
+      },
+      "state": {
+        "state": "live",
+        "marks": {
+          "fetch": 51,
+          "module": 70,
+          "ready": 229,
+          "probeMs": 2.6,
+          "live": 299
+        },
+        "mode": "idle",
+        "product": "serum",
+        "still": true
+      },
+      "dragFrames": {
+        "frames": 443,
+        "medianMs": 16.7,
+        "over25": 0
+      }
+    },
+    {
+      "tag": "phone-dark",
+      "products": {
+        "cleanser": {
+          "rest": true,
+          "product": "cleanser",
+          "swapDiff": {
+            "mean": 1.92,
+            "over24": 2.39
+          }
+        },
+        "toner": {
+          "rest": true,
+          "product": "toner",
+          "swapDiff": {
+            "mean": 2.38,
+            "over24": 3.1
+          }
+        },
+        "moisturizer": {
+          "rest": true,
+          "product": "moisturizer",
+          "swapDiff": {
+            "mean": 2.7,
+            "over24": 1.88
+          }
+        },
+        "serum": {
+          "rest": true,
+          "product": "serum",
+          "swapDiff": {
+            "mean": 2.12,
+            "over24": 2.47
+          }
+        }
+      },
+      "state": {
+        "state": "live",
+        "marks": {
+          "fetch": 74,
+          "module": 95,
+          "ready": 254,
+          "probeMs": 2.7,
+          "live": 320
+        },
+        "mode": "idle",
+        "product": "serum",
+        "still": true
+      },
+      "dragFrames": {
+        "frames": 442,
+        "medianMs": 16.7,
+        "over25": 0
+      }
+    }
+  ],
+  "console": [],
+  "checks": [
+    {
+      "name": "desktop-light: ?3d=0 tidak mengunduh 3D",
+      "ok": true
+    },
+    {
+      "name": "desktop-light: 3D tampil",
+      "ok": true,
+      "detail": "live  probe 5.9 ms, siap 482 ms (442 ms dinding)"
+    },
+    {
+      "name": "desktop-light: cleanser 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 0.8/255, >24: 0.21%"
+    },
+    {
+      "name": "desktop-light: toner 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 1.19/255, >24: 0.87%"
+    },
+    {
+      "name": "desktop-light: moisturizer 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 1.34/255, >24: 0.2%"
+    },
+    {
+      "name": "desktop-light: serum 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 1.17/255, >24: 0.55%"
+    },
+    {
+      "name": "desktop-light: gambar diam cadangan = produk aktif",
+      "ok": true
+    },
+    {
+      "name": "desktop-light: tombol +, dok, CTA bisa diklik di atas kanvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-light: drag 200 px memutar produk",
+      "ok": true,
+      "detail": "yaw 110°"
+    },
+    {
+      "name": "desktop-light: produk kembali ke depan, tombol + tidak bergeser",
+      "ok": true,
+      "detail": "frame drag: {\"frames\":38,\"medianMs\":16.7,\"over25\":0}"
+    },
+    {
+      "name": "desktop-light: keyboard (Tab ke kanvas, panah memutar, Tab ke +)",
+      "ok": true,
+      "detail": "{\"order\":[\"canvas\"],\"kb\":{\"yaw\":0.19901978456700073,\"p\":\"serum\",\"ring\":\"solid\",\"next\":\"hot hot-lead\"}}"
+    },
+    {
+      "name": "desktop-light: ganti cepat tiga kali berakhir di Cleanser",
+      "ok": true,
+      "detail": "{\"still\":[\"cleanser\"],\"probes\":4}"
+    },
+    {
+      "name": "desktop-dark: ?3d=0 tidak mengunduh 3D",
+      "ok": true
+    },
+    {
+      "name": "desktop-dark: 3D tampil",
+      "ok": true,
+      "detail": "live  probe 3.6 ms, siap 340 ms (312 ms dinding)"
+    },
+    {
+      "name": "desktop-dark: cleanser 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 0.89/255, >24: 0.31%"
+    },
+    {
+      "name": "desktop-dark: toner 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 1.25/255, >24: 0.75%"
+    },
+    {
+      "name": "desktop-dark: moisturizer 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 1.38/255, >24: 0.26%"
+    },
+    {
+      "name": "desktop-dark: serum 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 1.33/255, >24: 0.73%"
+    },
+    {
+      "name": "desktop-dark: gambar diam cadangan = produk aktif",
+      "ok": true
+    },
+    {
+      "name": "desktop-dark: tombol +, dok, CTA bisa diklik di atas kanvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-dark: drag 200 px memutar produk",
+      "ok": true,
+      "detail": "yaw 110°"
+    },
+    {
+      "name": "desktop-dark: produk kembali ke depan, tombol + tidak bergeser",
+      "ok": true,
+      "detail": "frame drag: {\"frames\":38,\"medianMs\":16.7,\"over25\":0}"
+    },
+    {
+      "name": "desktop-dark: keyboard (Tab ke kanvas, panah memutar, Tab ke +)",
+      "ok": true,
+      "detail": "{\"order\":[\"canvas\"],\"kb\":{\"yaw\":0.19900370017866917,\"p\":\"serum\",\"ring\":\"solid\",\"next\":\"hot hot-lead\"}}"
+    },
+    {
+      "name": "desktop-dark: ganti cepat tiga kali berakhir di Cleanser",
+      "ok": true,
+      "detail": "{\"still\":[\"cleanser\"],\"probes\":4}"
+    },
+    {
+      "name": "phone-light: ?3d=0 tidak mengunduh 3D",
+      "ok": true
+    },
+    {
+      "name": "phone-light: 3D tampil",
+      "ok": true,
+      "detail": "live  probe 2.6 ms, siap 299 ms (264 ms dinding)"
+    },
+    {
+      "name": "phone-light: cleanser 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 1.63/255, >24: 1.79%"
+    },
+    {
+      "name": "phone-light: toner 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 2.09/255, >24: 2.82%"
+    },
+    {
+      "name": "phone-light: moisturizer 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 2.61/255, >24: 1.68%"
+    },
+    {
+      "name": "phone-light: serum 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 1.97/255, >24: 2.13%"
+    },
+    {
+      "name": "phone-light: gambar diam cadangan = produk aktif",
+      "ok": true
+    },
+    {
+      "name": "phone-light: tombol +, dok, CTA bisa diklik di atas kanvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-light: usap mendatar memutar produk, tidak menggulir, tidak berganti produk",
+      "ok": true,
+      "detail": "yaw -96°, scroll 0,0, produk serum"
+    },
+    {
+      "name": "phone-light: usap tegak di atas produk menggulir halaman",
+      "ok": true,
+      "detail": "scrollY 302, yaw 0.0°"
+    },
+    {
+      "name": "phone-light: produk kembali ke depan, tombol + tidak bergeser",
+      "ok": true,
+      "detail": "frame drag: {\"frames\":443,\"medianMs\":16.7,\"over25\":0}"
+    },
+    {
+      "name": "phone-light: keyboard (Tab ke kanvas, panah memutar, Tab ke +)",
+      "ok": true,
+      "detail": "{\"order\":[\"canvas\"],\"kb\":{\"yaw\":0.19894388704144958,\"p\":\"serum\",\"ring\":\"solid\",\"next\":\"hot hot-lead\"}}"
+    },
+    {
+      "name": "phone-light: ganti cepat tiga kali berakhir di Cleanser",
+      "ok": true,
+      "detail": "{\"still\":[\"cleanser\"],\"probes\":4}"
+    },
+    {
+      "name": "phone-dark: ?3d=0 tidak mengunduh 3D",
+      "ok": true
+    },
+    {
+      "name": "phone-dark: 3D tampil",
+      "ok": true,
+      "detail": "live  probe 2.7 ms, siap 320 ms (296 ms dinding)"
+    },
+    {
+      "name": "phone-dark: cleanser 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 1.92/255, >24: 2.39%"
+    },
+    {
+      "name": "phone-dark: toner 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 2.38/255, >24: 3.1%"
+    },
+    {
+      "name": "phone-dark: moisturizer 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 2.7/255, >24: 1.88%"
+    },
+    {
+      "name": "phone-dark: serum 3D diam dan sama dengan gambar diam",
+      "ok": true,
+      "detail": "beda rata-rata 2.12/255, >24: 2.47%"
+    },
+    {
+      "name": "phone-dark: gambar diam cadangan = produk aktif",
+      "ok": true
+    },
+    {
+      "name": "phone-dark: tombol +, dok, CTA bisa diklik di atas kanvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-dark: usap mendatar memutar produk, tidak menggulir, tidak berganti produk",
+      "ok": true,
+      "detail": "yaw -96°, scroll 0,0, produk serum"
+    },
+    {
+      "name": "phone-dark: usap tegak di atas produk menggulir halaman",
+      "ok": true,
+      "detail": "scrollY 302, yaw 0.0°"
+    },
+    {
+      "name": "phone-dark: produk kembali ke depan, tombol + tidak bergeser",
+      "ok": true,
+      "detail": "frame drag: {\"frames\":442,\"medianMs\":16.7,\"over25\":0}"
+    },
+    {
+      "name": "phone-dark: keyboard (Tab ke kanvas, panah memutar, Tab ke +)",
+      "ok": true,
+      "detail": "{\"order\":[\"canvas\"],\"kb\":{\"yaw\":0.19904529728749315,\"p\":\"serum\",\"ring\":\"solid\",\"next\":\"hot hot-lead\"}}"
+    },
+    {
+      "name": "phone-dark: ganti cepat tiga kali berakhir di Cleanser",
+      "ok": true,
+      "detail": "{\"still\":[\"cleanser\"],\"probes\":4}"
+    },
+    {
+      "name": "desktop: reduced motion, ganti produk tanpa naik dan putar",
+      "ok": true,
+      "detail": "{\"y\":0,\"yaw\":0,\"mode\":\"enter\"}"
+    },
+    {
+      "name": "phone: reduced motion, ganti produk tanpa naik dan putar",
+      "ok": true,
+      "detail": "{\"y\":0,\"yaw\":0,\"mode\":\"enter\"}"
+    },
+    {
+      "name": "desktop: Intro → 3D masuk saat Hero masuk",
+      "ok": true,
+      "detail": "{\"ready\":782,\"live\":5694,\"jsStart\":190,\"open\":5427,\"done\":6984}"
+    },
+    {
+      "name": "phone: Intro → 3D masuk saat Hero masuk",
+      "ok": true,
+      "detail": "{\"ready\":375,\"live\":3851,\"jsStart\":78,\"open\":3684,\"done\":4588}"
+    },
+    {
+      "name": "desktop: GLB 404 → gambar diam",
+      "ok": true,
+      "detail": "load: serum.glb: 404; visible"
+    },
+    {
+      "name": "desktop: konteks hilang → gambar diam, ganti produk tetap jalan",
+      "ok": true,
+      "detail": "graphics context lost; visible; {\"p\":\"Hydrating Essence Toner, 150 mL\",\"v\":\"visible\"}"
+    },
+    {
+      "name": "desktop: CPU 40x → still",
+      "ok": true,
+      "detail": "a frame takes 49 ms probe 50.6 ms, rendah 49.3 ms"
+    },
+    {
+      "name": "phone: GLB 404 → gambar diam",
+      "ok": true,
+      "detail": "load: serum.glb: 404; visible"
+    },
+    {
+      "name": "phone: konteks hilang → gambar diam, ganti produk tetap jalan",
+      "ok": true,
+      "detail": "graphics context lost; visible; {\"p\":\"Hydrating Essence Toner, 150 mL\",\"v\":\"visible\"}"
+    },
+    {
+      "name": "phone: CPU 40x → still",
+      "ok": true,
+      "detail": "a frame takes 63 ms probe 49.9 ms, rendah 63.1 ms"
+    },
+    {
+      "name": "HP memori 2 GB: gambar diam, 0 berkas 3D",
+      "ok": true,
+      "detail": "2 GB memory"
+    },
+    {
+      "name": "desktop --disable-3d-apis: gambar diam tampil",
+      "ok": true,
+      "detail": "no WebGL 2; visible"
+    },
+    {
+      "name": "phone --disable-3d-apis: gambar diam tampil",
+      "ok": true,
+      "detail": "no WebGL 2; visible"
+    },
+    {
+      "name": "desktop --disable-webgl2: gambar diam tampil",
+      "ok": true,
+      "detail": "no WebGL 2; visible"
+    },
+    {
+      "name": "phone --disable-webgl2: gambar diam tampil",
+      "ok": true,
+      "detail": "no WebGL 2; visible"
+    }
+  ],
+  "download-desktop": [
+    {
+      "file": "/hero3d/hero3d.js",
+      "bytes": 41645,
+      "start": 227
+    },
+    {
+      "file": "/hero3d/chunks/chunk-YU4OJYZK.js",
+      "bytes": 706,
+      "start": 237
+    },
+    {
+      "file": "/hero3d/chunks/chunk-J5WIAWRL.js",
+      "bytes": 131504,
+      "start": 238
+    },
+    {
+      "file": "/hero3d/webp/serum.glb",
+      "bytes": 472380,
+      "start": 340
+    },
+    {
+      "file": "/hero3d/light/serum.png",
+      "bytes": 22565,
+      "start": 341
+    },
+    {
+      "file": "/hero3d/webp/cleanser.glb",
+      "bytes": 477580,
+      "start": 5697
+    },
+    {
+      "file": "/hero3d/webp/toner.glb",
+      "bytes": 433952,
+      "start": 5697
+    },
+    {
+      "file": "/hero3d/light/cleanser.png",
+      "bytes": 11142,
+      "start": 5698
+    },
+    {
+      "file": "/hero3d/light/toner.png",
+      "bytes": 23883,
+      "start": 5698
+    },
+    {
+      "file": "/hero3d/webp/moisturizer.glb",
+      "bytes": 421892,
+      "start": 5698
+    },
+    {
+      "file": "/hero3d/light/moisturizer.png",
+      "bytes": 17527,
+      "start": 5698
+    }
+  ],
+  "download-phone": [
+    {
+      "file": "/hero3d/hero3d.js",
+      "bytes": 41645,
+      "start": 89
+    },
+    {
+      "file": "/hero3d/chunks/chunk-YU4OJYZK.js",
+      "bytes": 706,
+      "start": 94
+    },
+    {
+      "file": "/hero3d/chunks/chunk-J5WIAWRL.js",
+      "bytes": 131504,
+      "start": 94
+    },
+    {
+      "file": "/hero3d/webp/serum.glb",
+      "bytes": 472380,
+      "start": 159
+    },
+    {
+      "file": "/hero3d/light/serum.png",
+      "bytes": 22565,
+      "start": 159
+    },
+    {
+      "file": "/hero3d/webp/cleanser.glb",
+      "bytes": 477580,
+      "start": 3854
+    },
+    {
+      "file": "/hero3d/webp/toner.glb",
+      "bytes": 433952,
+      "start": 3854
+    },
+    {
+      "file": "/hero3d/webp/moisturizer.glb",
+      "bytes": 421892,
+      "start": 3855
+    },
+    {
+      "file": "/hero3d/light/cleanser.png",
+      "bytes": 11142,
+      "start": 3855
+    },
+    {
+      "file": "/hero3d/light/toner.png",
+      "bytes": 23883,
+      "start": 3855
+    },
+    {
+      "file": "/hero3d/light/moisturizer.png",
+      "bytes": 17527,
+      "start": 3855
+    }
+  ],
+  "files": {
+    "hero3d/hero3d.js": {
+      "bytes": 127214,
+      "brotli": 36665,
+      "gzip": 41570
+    },
+    "hero3d/chunks/chunk-J5WIAWRL.js": {
+      "bytes": 517067,
+      "brotli": 107471,
+      "gzip": 131130
+    },
+    "hero3d/chunks/chunk-YU4OJYZK.js": {
+      "bytes": 1396,
+      "brotli": 621,
+      "gzip": 706
+    },
+    "hero3d/webp/cleanser.glb": {
+      "bytes": 477580,
+      "brotli": 307028,
+      "gzip": 317920
+    },
+    "hero3d/webp/toner.glb": {
+      "bytes": 433952,
+      "brotli": 284118,
+      "gzip": 292100
+    },
+    "hero3d/webp/serum.glb": {
+      "bytes": 472380,
+      "brotli": 293584,
+      "gzip": 303401
+    },
+    "hero3d/webp/moisturizer.glb": {
+      "bytes": 421892,
+      "brotli": 286049,
+      "gzip": 292485
+    },
+    "hero3d/light/cleanser.png": {
+      "bytes": 11142,
+      "brotli": 11109,
+      "gzip": 11133
+    },
+    "hero3d/light/toner.png": {
+      "bytes": 23883,
+      "brotli": 23887,
+      "gzip": 23911
+    },
+    "hero3d/light/serum.png": {
+      "bytes": 22565,
+      "brotli": 22569,
+      "gzip": 22593
+    },
+    "hero3d/light/moisturizer.png": {
+      "bytes": 17527,
+      "brotli": 17531,
+      "gzip": 17555
+    }
+  },
+  "ok": true,
+  "consoleErrors": 0
+}
