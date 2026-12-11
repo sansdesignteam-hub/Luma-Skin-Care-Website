@@ -1,15 +1,19 @@
+/* D-074: Hero dan panggung About bertumpuk. Hero lengket (sticky) di bawah panggung selama seluruh pin, supaya transisi
+   Hero → About terjadi di tempat (story.ts): .hs membatasi lengketnya sampai pin selesai. Panggung transparan di atas Hero;
+   latar Warm Ivory About = .hero-fade di dalam Hero (di bawah ring Hero yang menjadi ring About). */
+.hs { position: relative; }
+.hs > .hero { position: sticky; top: 0; }
+.hs .story { margin-top: calc(-1 * max(100svh, 560px)); }
+.hs > .pin-spacer { pointer-events: none; } /* wadah pin GSAP menutup Hero: klik tembus ke Hero */
+.hero.gone { visibility: hidden; } /* portal menutup layar: Hero tidak dilukis lagi */
+
 /* D-071: About + One line formula. Satu panggung 100svh yang di-pin (story/story.ts). Ukuran desktop dari Figma 1440×778
    (--u = piksel desain → layar, kanvas di tengah vertikal), HP dari kanvas 390×844 (adaptasi sendiri, lihat laporan).
    Semua gerak hanya transform, opacity, dan clip-path (portal). Lapisan: latar + ring (1) → media/portal (2) → judul (3) → UI formula (4). */
-.story { position: relative; height: 100svh; min-height: 520px; }
-.story-stage { position: relative; height: 100%; overflow: hidden; background: var(--ivory); color: var(--espresso);
+.story { position: relative; height: 100svh; min-height: 560px; pointer-events: none; } /* D-074: Hero di bawahnya tetap bisa diklik; .fp dan .fx menyalakan pointer sendiri */
+.story-stage { position: relative; height: 100%; overflow: hidden; color: var(--espresso); pointer-events: none;
   --u: min(calc(100vw / 390), calc(100svh / 844)); --cy: 50%; --R: calc(150 * var(--u)); --fs: calc(52 * var(--u)); }
 .about, .formula { position: absolute; inset: 0; }
-
-/* Ring (pola Hero, markup/hero.ts ring()): diam di tengah, berputar mengikuti scroll */
-.about-ring { position: absolute; z-index: 1; left: 50%; top: var(--ry, var(--cy)); width: var(--rs); height: var(--rs); margin: calc(var(--rs) / -2) 0 0 calc(var(--rs) / -2);
-  --rs: calc(var(--R) * 2 * 824 / 493); pointer-events: none; will-change: transform, opacity; }
-.about-ring .ring { width: 100%; height: 100%; fill: none; stroke: var(--espresso); overflow: visible; }
 
 /* Judul: Marcellus, baris ketiga Instrument Serif italic (D-030). Ukuran dari Figma: 112 px, tinggi baris 1,2 (134), margin −32 (jarak baris 102), celah kata 24. */
 .about-h { position: absolute; z-index: 3; left: 0; right: 0; top: calc(var(--cy) - var(--fs) * (3.6 - 64 / 112) / 2); margin: 0;
@@ -77,7 +81,7 @@
 /* ---------- Desktop ---------- */
 @media (min-aspect-ratio: 6/5) and (min-width: 1000px) {
   .story-stage { --u: min(calc(100vw / 1440), calc(100svh / 778)); --oy: calc((100svh - 778 * var(--u)) / 2);
-    --cy: calc(var(--oy) + 388.5 * var(--u)); --ry: calc(var(--oy) + 380.5 * var(--u)); --R: calc(246.5 * var(--u)); --fs: calc(112 * var(--u)); }
+    --cy: calc(var(--oy) + 388.5 * var(--u)); --R: calc(246.5 * var(--u)); --fs: calc(112 * var(--u)); }
   .about-h { top: calc(var(--oy) + 212 * var(--u)); }
 }
 

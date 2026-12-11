@@ -9,21 +9,11 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 /** Ikon × (Figma: tanda tambah tipis diputar 48°); tombol diputar dengan CSS, + saat panel tertutup */
 const PLUS = '<svg viewBox="0 0 26.4828 26.4828" aria-hidden="true" focusable="false"><path d="M13.2413 4.13784V22.3447M4.13784 13.2413H22.3447"/></svg>';
 
-/** Ring About (Figma 40007401:1504–1506): pola tick yang sama dengan ring Hero (markup/hero.ts ring(): satu <circle> per cincin,
- *  stroke tebal = panjang tick, dasharray per tick), dengan ukuran dari Figma pada 1440: jari-jari tengah tick 396 / 346 / 302,
- *  panjang tick 32 / 10 / 10, jumlah tick 144 / 180 / 204, lebar tick ±1,34, Espresso 24 / 24 / 20 %. viewBox = kotak 824 Figma.
- *  dashoffset menaruh sambungan awal/akhir lingkaran di tengah celah, supaya tidak ada tick yang tergambar menebal. */
-const ABOUT_RINGS = [{ r: 396, len: 32, n: 144, o: .24 }, { r: 346, len: 10, n: 180, o: .24 }, { r: 302, len: 10, n: 204, o: .2 }];
-const aboutRing = () => `<svg class="ring" viewBox="-412 -412 824 824" aria-hidden="true" focusable="false">`
-  + ABOUT_RINGS.map(c => { const f = +(1.34 * c.n / (2 * Math.PI * c.r)).toFixed(3); return `<circle r="${c.r}" pathLength="${c.n}" stroke-width="${c.len}" stroke-dasharray="${f} ${+(1 - f).toFixed(3)}" stroke-dashoffset="${+(f + (1 - f) / 2).toFixed(3)}" stroke-opacity="${c.o}"/>`; }).join('')
-  + `</svg>`;
-
 /** Judul About: tiap baris dua kata; kiri dan kanan digeser terpisah saat membelah (Figma 40007401:1502 → :1629) */
 const ROWS: [string, string, boolean][] = [['Four', 'boxes.', false], ['Four', 'steps.', false], ['One', 'ritual.', true]];
 
 function about() {
   return `<section class="about" id="about" aria-labelledby="about-title">`
-    + `<div class="about-ring">${aboutRing()}</div>`
     + `<h2 class="about-h" id="about-title">`
     + ROWS.map(([l, r, it]) => `<span class="ar${it ? ' it' : ''}"><span class="aw al">${l}</span> <span class="aw aright">${r}</span></span>`).join('')
     + `</h2></section>`;

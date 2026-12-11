@@ -117,14 +117,31 @@ export const RINGS = [
   { r: 506, len: 10, n: 144, o: .75 },
   { r: 442, len: 6, n: 108, o: .5 },
 ];
-export const ring = () => `<svg class="ring" viewBox="-600 -600 1200 1200" aria-hidden="true" focusable="false">`
+/** D-074: ring yang sama menjadi ring About (Figma 40007401:1504–1506): jari-jari tengah tick 396 / 346 / 302, panjang tick
+ *  32 / 10 / 10, jumlah tick 144 / 180 / 204, lebar tick ±1,34, Espresso 24 / 24 / 20 % (satuan Figma 1440). Kedua pola ada di
+ *  satu elemen ring: pola About digambar dengan skala ABOUT_K supaya jari-jarinya jatuh di jari-jari pola Hero (580/396 ≈ 506/346
+ *  ≈ 442/302), lalu story.ts memindah dan mengecilkan ring dan melebur silang kedua pola. dashoffset menaruh sambungan awal/akhir
+ *  lingkaran di tengah celah, supaya tidak ada tick yang tergambar menebal. */
+export const ABOUT_RINGS = [{ r: 396, len: 32, n: 144, o: .24 }, { r: 346, len: 10, n: 180, o: .24 }, { r: 302, len: 10, n: 204, o: .2 }];
+export const ABOUT_K = 580 / 396;
+const aboutCircles = () => ABOUT_RINGS.map(c => {
+  const f = +(1.34 * c.n / (2 * Math.PI * c.r)).toFixed(3);
+  return `<circle r="${c.r}" pathLength="${c.n}" stroke-width="${c.len}" stroke-dasharray="${f} ${+(1 - f).toFixed(3)}" stroke-dashoffset="${+(f + (1 - f) / 2).toFixed(3)}" stroke-opacity="${c.o}"/>`;
+}).join('');
+/** .ring-move: digeser dan diskalakan scroll (story.ts). .ring: diputar saat produk berganti (ring.ts). Dua lapisan SVG
+ *  (pola Hero, pola About) supaya lebur silangnya hanya opacity lapisan, tanpa melukis ulang. */
+export const ring = () => `<div class="ring-move" aria-hidden="true"><div class="ring">`
+  + `<svg class="ring-h" viewBox="-600 -600 1200 1200" focusable="false">`
   + RINGS.map(c => `<circle r="${c.r}" pathLength="${c.n}" stroke-width="${c.len}" stroke-dasharray=".085 .915" opacity="${c.o}"/>`).join('')
-  + `</svg>`;
+  + `</svg><svg class="ring-a" viewBox="-600 -600 1200 1200" focusable="false"><g transform="scale(${+ABOUT_K.toFixed(5)})">${aboutCircles()}</g></svg>`
+  + `</div></div>`;
 
 export function hero(active: ProductId) {
   const p = PRODUCTS[active];
   return `<section class="hero" id="top" data-p="${p.id}" aria-labelledby="hero-title">`
     + `<canvas class="glow" aria-hidden="true"></canvas><canvas class="glow" aria-hidden="true"></canvas><i class="u-probe" aria-hidden="true"></i>`
+    // D-074: latar Warm Ivory About, dilebur di atas cahaya Hero saat menggulir ke About (story.ts)
+    + `<i class="hero-fade" aria-hidden="true"></i>`
     + ring()
     + `<div class="hero-panel" id="hero-panel" role="tabpanel" aria-labelledby="tab-${p.id}">`
     + headline(p)
