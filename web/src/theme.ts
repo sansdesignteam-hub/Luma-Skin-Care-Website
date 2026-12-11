@@ -10,12 +10,14 @@ export const isDark = () => document.documentElement.dataset.theme === 'dark';
 export function initTheme(onChange: () => void) {
   const root = document.documentElement;
   const btns = [...document.querySelectorAll<HTMLButtonElement>('.theme-btn')];
-  if (!btns.length) return;
+  if (!btns.length) return null;
   const sync = () => btns.forEach(b => b.setAttribute('aria-pressed', String(isDark())));
   sync();
   let t = 0;
+  let choice = isDark(); // pilihan pengguna, juga bila localStorage diblokir
   btns.forEach(btn => btn.addEventListener('click', () => {
     const dark = !isDark();
+    choice = dark;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduce) { root.classList.add('theme-anim'); clearTimeout(t); t = window.setTimeout(() => root.classList.remove('theme-anim'), 600); }
     if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
@@ -27,4 +29,27 @@ export function initTheme(onChange: () => void) {
       { rotation: 0, opacity: 1, scale: 1, duration: .5, ease: 'power3.out', clearProps: 'transform,opacity' });
     onChange();
   }));
+
+  // D-072: mode gelap hanya untuk Hero. Di luar Hero halaman terang dan sakelar memudar + mengecil sampai hilang (nav.css
+  // .theme-off: opacity/transform/visibility, jadi tata letak navbar tidak bergeser dan sakelar tidak bisa difokus).
+  // Kembali ke Hero: pilihan pengguna dipulihkan dan sakelar muncul lagi.
+  let away = false;
+  const setDark = (dark: boolean) => {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.add('theme-anim'); clearTimeout(t); t = window.setTimeout(() => root.classList.remove('theme-anim'), 600); }
+    if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+    const meta = document.querySelector<HTMLMetaElement>('meta[name=theme-color]');
+    if (meta && !root.classList.contains('intro-on')) meta.content = dark ? META.dark : META.light;
+    sync(); onChange();
+  };
+  return {
+    /** false = Hero keluar dari layar (About menutup ≥ 50 %), true = kembali ke Hero */
+    hero(inHero: boolean) {
+      if (away === !inHero) return;
+      away = !inHero;
+      root.classList.toggle('theme-off', away);
+      const want = !away && choice;
+      if (want !== isDark()) setDark(want);
+      if (away && btns.includes(document.activeElement as HTMLButtonElement)) (document.activeElement as HTMLElement).blur();
+    },
+  };
 }

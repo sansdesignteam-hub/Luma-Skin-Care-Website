@@ -20,11 +20,12 @@ const afterPaint = () => new Promise<void>(r => requestAnimationFrame(() => setT
   await afterPaint();
   initNav();
   const hero = initHero(document.querySelector<HTMLElement>('.hero')!);
-  initTheme(() => hero.retheme());
+  const theme = initTheme(() => hero.retheme());
   await nextTask();
-  // D-071 About + One line formula
+  // D-071 About + formula; D-072 mode gelap hanya Hero
   const story = document.getElementById('story')!;
   (window as unknown as { __story: unknown }).__story = initStory(story, { navTone: () => {} });
+  ScrollTrigger.create({ trigger: story, start: 'top 50%', onEnter: () => theme?.hero(false), onLeaveBack: () => theme?.hero(true) });
   runIntro(hero);
   hero.start3d(); // D-068, D-070: 3D dimuat selama Intro berjalan (stage3d.ts)
 })();
