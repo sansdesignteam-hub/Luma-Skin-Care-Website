@@ -1,5 +1,5 @@
 // Panel langkah (D-061): tombol "+" kiri membuka label langkah, deskripsi, dan CTA "Meet the …" (dulu tampil terus-menerus).
-// Desktop: panel di margin kiri (posisi lama blok teks, hero.css), dihubungkan garis ke tombol; garis itu juga jembatan hover.
+// Desktop: panel di margin kiri, baris CTA sejajar tombol, dihubungkan garis ke tombol; garis itu juga jembatan hover.
 // HP: kartu kaca tepat di atas tombol. Perilaku buka/tutup: popover.ts. Gerak: hanya transform dan opacity.
 import { gsap } from 'gsap';
 import { DESKTOP_MQ } from './glow';
@@ -27,9 +27,12 @@ export function initLead(hero: HTMLElement) {
     const pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad')) || 20;
     panel.style.cssText = '';
     if (desk.matches) {
-      panel.style.width = `${Math.min(300, bl - 40 - pad)}px`;
-      // garis dari ujung baris CTA ke tombol "+" (CTA setinggi tombol, jadi tidak melintasi teks)
-      const right = panel.offsetLeft + cta.offsetLeft + cta.offsetWidth + 14, end = bl - 4;
+      // di layar sempit panel juga menyempit supaya tidak menimpa judul
+      const h1l = Math.min(...[...hero.querySelectorAll('.rows.desk .w')].map(w => w.getBoundingClientRect().left - H.left));
+      panel.style.width = `${Math.min(300, bl - 40 - pad, Math.max(200, h1l - 18 - pad))}px`;
+      // baris CTA setinggi pusat tombol "+", jadi garisnya mendatar dan tidak melintasi teks
+      panel.style.top = `${cy - cta.offsetTop - cta.offsetHeight / 2}px`;
+      const right = panel.offsetLeft + cta.offsetLeft + cta.offsetWidth + 14, end = cx - 30;
       Object.assign(line.style, { left: `${right}px`, top: `${cy}px`, width: `${Math.max(0, end - right)}px` });
       return { origin: `100% ${cy - panel.offsetTop}px` };
     }

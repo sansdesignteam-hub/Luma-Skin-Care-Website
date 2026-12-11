@@ -15,19 +15,19 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const r2 = (v: number) => Math.round(v * 100) / 100;
 
 const r4 = (v: number) => Math.round(v * 10000) / 10000;
-/** Desktop: lebar desain render (px) dan offset dari tengah 720 dan dari bawah 900. */
+/** Desktop: lebar gambar (px desain 1440×778), offset x dari tengah 720 dan y dari atas kanvas. */
 export function placement(p: Product) {
-  const { w, foot, height } = p.render, d = p.desk;
-  const dk = d.ph / height; // skala render: tinggi tampil ÷ tinggi produk di berkas
-  return { dw: r2(w * dk), dx: r2(d.cx - 720 - foot[0] * dk), dy: r2(d.base - foot[1] * dk - 900) };
+  const [x, y, w] = p.desk.img;
+  return { dw: w, dx: r2(x - 720), dy: y };
 }
-/** HP (D-063): angka per produk; hero.css menghitung panggung (bawah judul → atas CTA), ukuran produk, dan posisi "+".
- *  n/f = baris dan font judul; y0/bh/ar = kotak produk di berkas (atas, tinggi, rasio berkas); bw = lebar badan.
- *  Botol mengisi tinggi panggung; jar (tidak ramping) dibatasi lebar 236 px dan sedikit terangkat. */
+/** HP (D-063, D-067): angka per produk; hero.css menghitung panggung (bawah judul → atas CTA), ukuran produk, dan posisi "+".
+ *  y0/bh/ar = kotak produk di berkas (atas, tinggi, rasio berkas). Pada 393×852 panggung setinggi STAGE dan alasnya di y STAGE_BASE,
+ *  jadi ukuran dan posisinya sama dengan Figma; di layar lain semuanya mengecil bersama tinggi produk. */
+const STAGE = 464, STAGE_BASE = 715, MOB_FS = 54, MOB_ROWS = 3;
 export function mobVars(p: Product) {
-  const { w, h, box: [x0, y0, x1, y1] } = p.render, asp = (x1 - x0) / (y1 - y0), jar = asp > .6;
-  return `--n:${p.mob.rows.length};--f:${p.mob.fs};--y0:${r4(y0 / h)};--bh:${r4((y1 - y0) / h)};--ar:${r4(w / h)};--bw:${r4(1 - 2 * p.mob.body)};`
-    + (jar ? `--phk:.72;--phw:${r2(236 / asp)};--bk:.35;--hk:.62` : `--phk:1;--phw:3000;--bk:0;--hk:.38`);
+  const { w, h, box: [, y0, , y1] } = p.render, { ph, base, plus: [dx, cy] } = p.mob;
+  return `--n:${MOB_ROWS};--f:${MOB_FS};--y0:${r4(y0 / h)};--bh:${r4((y1 - y0) / h)};--ar:${r4(w / h)};`
+    + `--phk:${r4(ph / STAGE)};--phw:${ph};--bk:${r4((STAGE_BASE - base) / (STAGE - ph))};--hk:${r4((base - cy) / ph)};--dxk:${r4(dx / ph)}`;
 }
 const srcset = (p: Product, ext: string) => p.render.widths.map(w => `/img/hero/${p.render.file}-${w}.${ext} ${w}w`).join(', ');
 /** sizes kira-kira dari skala tata letak (desktop --u ≤ 100vw/1440; HP: botol ± 50vw, jar ± 66vw) */
@@ -42,15 +42,17 @@ export function productPicture(p: Product, priority: boolean) {
     + `</picture>`;
 }
 
-/** Judul: teks utuh untuk pembaca layar, baris visual desktop (kiri | kanan) dan mobile disembunyikan dari pembaca layar. */
+/** Judul: teks utuh untuk pembaca layar, baris visual desktop (kiri | kanan) dan mobile disembunyikan dari pembaca layar.
+ *  D-067: baris tegak Marcellus, baris terakhir (.it) Instrument Serif italic. */
 export function headline(p: Product) {
-  const d = p.desk;
-  // celah 0 (D-053): satu sel berisi frasa dengan spasi kata biasa; tiap kata tetap .w sendiri untuk gerak masuk/keluar
-  const desk = d.rows.map((r, i) => d.gaps[i]
-    ? `<span class="row" style="--g:${d.gaps[i]}"><span class="cell l"><span class="w">${esc(r[0])}</span></span><span></span><span class="cell r"><span class="w">${esc(r[1])}</span></span></span>`
-    : `<span class="row one"><span class="cell"><span class="w">${esc(r[0])}</span> <span class="w">${esc(r[1])}</span></span></span>`).join('');
-  const mob = p.mob.rows.map(w => `<span class="cell"><span class="w">${esc(w)}</span></span>`).join('');
-  return `<h1 class="h1" id="hero-title" data-p="${p.id}" style="--fs:${d.fs};--top:${d.top};--cx:${d.cx};--mfs:${p.mob.fs};--n:${p.mob.rows.length}">`
+  const d = p.desk, it = (i: number, n: number) => i === n - 1 ? ' it' : '';
+  // cols null (D-053): satu sel berisi frasa dengan spasi kata biasa; tiap kata tetap .w sendiri untuk gerak masuk/keluar
+  const desk = d.rows.map((r, i) => d.cols
+    ? `<span class="row${it(i, d.rows.length)}" style="--a:${d.cols[i][0]};--b:${d.cols[i][1]}"><span class="cell l"><span class="w">${esc(r[0])}</span></span><span></span><span class="cell r"><span class="w">${esc(r[1])}</span></span></span>`
+    : `<span class="row one${it(i, d.rows.length)}"><span class="cell"><span class="w">${esc(r[0])}</span> <span class="w">${esc(r[1])}</span></span></span>`).join('');
+  const mob = p.mob.rows.map((w, i) => `<span class="cell${it(i, p.mob.rows.length)}"><span class="w">${esc(w)}</span></span>`).join('');
+  // --skip: judul HP yang lebih pendek (Moisturizer) rata bawah dengan judul tiga baris
+  return `<h1 class="h1" id="hero-title" data-p="${p.id}" style="--fs:${d.fs};--top:${d.top};--lh:${d.lh};--ls:${d.ls};--mfs:${MOB_FS};--skip:${MOB_ROWS - p.mob.rows.length}">`
     + `<span class="sr">${esc(p.headline)}</span>`
     + `<span class="rows desk" aria-hidden="true">${desk}</span><span class="rows mob" aria-hidden="true">${mob}</span></h1>`;
 }
@@ -83,10 +85,10 @@ export function dock(active: ProductId) {
 }
 
 /** Tombol "+" (D-058, D-061): dua per produk. Kanan = detail lensa; kiri = langkah dan deskripsi (desktop juga CTA).
- *  Desktop: posisi dari products.ts (hot = tombol di sisi lensa), tombol kiri cerminan terhadap x tengah botol.
- *  HP (D-063): mengapit badan produk (mobVars, --side −1 kiri, 1 kanan). */
-export const hotStyle = (p: Product) => `--hx:${p.hot.desk[0]};--hy:${p.hot.desk[1]};--side:1;${mobVars(p)}`;
-const leadStyle = (p: Product) => `--hx:${2 * p.desk.cx - p.hot.desk[0]};--hy:${p.hot.desk[1]};--side:-1;${mobVars(p)}`;
+ *  Desktop: posisi dari products.ts (desk.hot). HP: mengapit produk (mobVars, --side −1 kiri, 1 kanan). */
+const hotVars = (p: Product, i: 0 | 1) => `--hx:${p.desk.hot[i][0]};--hy:${p.desk.hot[i][1]};--side:${i ? 1 : -1};${mobVars(p)}`;
+export const hotStyle = (p: Product) => hotVars(p, 1);
+const leadStyle = (p: Product) => hotVars(p, 0);
 const hotLabel = (p: Product) => `${p.lens}: texture and key ingredients`;
 export const hotAttrs = (p: Product) => ({ style: hotStyle(p), label: hotLabel(p) });
 export const leadAttrs = (p: Product) => ({ style: leadStyle(p), label: `${p.step}: about this step`, group: `Step ${p.n}, ${p.step}` });

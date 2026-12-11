@@ -1,5 +1,6 @@
 // Data empat produk Hero (D-043, D-045). Copy: context/copy.md § S01 Hero (final untuk build ini, main 28b242a).
-// Fakta produk dari Label V4 (D-031). Layout dalam piksel desain: desktop 1440×900, mobile 390×844 (D-008).
+// Fakta produk dari Label V4 (D-031). Judul dan tata letak D-067 (Figma "Hero Section Tweak 1"):
+// piksel desain desktop 1440×778, HP 393×852.
 import manifest from '../generated/hero-manifest.json';
 
 export type ProductId = 'cleanser' | 'toner' | 'serum' | 'moisturizer';
@@ -16,18 +17,17 @@ export interface Thumb { iw: number; cx: number; cy: number }
 export interface Product {
   id: ProductId; n: string; step: string; name: string; short: string; size: string; formula: string;
   headline: string; sub: string; cta: string; chapter: string; lens: string; keys: string[];
-  /** desktop: rows [kiri, kanan]; fs ukuran font; top y baris pertama; gaps celah tengah per baris (tempat botol menembus judul;
-   *  0 = tanpa celah, baris dibaca sebagai satu frasa dengan spasi kata biasa, berpusat di cx, D-053); cx x tengah botol;
-   *  ph tinggi tampil produk; base y alas (semua dalam px desain) */
-  desk: { rows: [string, string][]; fs: number; top: number; gaps: number[]; cx: number; ph: number; base: number };
-  /** HP (D-063, alternatif A Poros): baris judul berpusat dan ukuran font pada lebar 390; body = tepi kiri badan produk
-   *  sebagai pecahan lebar berkas (diukur dari alfa), untuk menaruh tombol "+" mengapit badan */
-  mob: { rows: string[]; fs: number; body: number };
+  /** desktop (piksel desain 1440×778): rows [kiri, kanan], baris terakhir Instrument Serif italic; fs ukuran font; top y kotak
+   *  baris pertama; lh jarak baris (em); ls jarak huruf (em); cols [tepi kanan kata kiri, tepi kiri kata kanan] per baris,
+   *  celahnya tempat botol menembus judul (null = baris dibaca sebagai satu frasa berpusat, D-053);
+   *  img [x, y, lebar] gambar render; hot pusat tombol "+" [kiri (langkah), kanan (detail lensa)] */
+  desk: { rows: [string, string][]; fs: number; top: number; lh: number; ls: number; cols: [number, number][] | null;
+    img: [number, number, number]; hot: [[number, number], [number, number]] };
+  /** HP (piksel desain 393×852): baris judul berpusat; ph tinggi dan base y alas kotak produk; plus [jarak dari sumbu tengah, y]
+   *  pusat kedua tombol "+" yang mengapit produk */
+  mob: { rows: string[]; ph: number; base: number; plus: [number, number] };
   render: Render;
   thumb: Thumb;
-  /** tombol "+" detail (D-058): px desain [x, y] (desktop dari kiri 1440, mobile dari kiri 390).
-   *  Desktop: di tepi kanan produk (tepi kanan kotak manifest − 8). HP: dihitung dari mob.body (markup/hero.ts). */
-  hot: { desk: [number, number] };
   /** warna cahaya panggung terang (glow.ts) */
   glow: { deep: string; hot: string };
   /** warna cahaya panggung mode gelap (D-058, acuan Hero Malam F2 r2): latar Espresso hampir hitam, glow warna produk */
@@ -63,47 +63,40 @@ function thumb(id: ProductId): Thumb {
 export const PRODUCTS: Record<ProductId, Product> = {
   cleanser: {
     id: 'cleanser', n: '01', step: 'Cleanse', name: 'Purifying Gel Cleanser', short: 'Cleanser', size: '120 mL', formula: 'Gel',
-    headline: 'Start with the gel.', sub: 'Gel, essence, serum, cream. Four formulas, one at a time, close enough to see the texture.',
+    headline: 'Begin With This Gentle Gel Cleanse.', sub: 'Gel, essence, serum, cream. Four formulas, one at a time, close enough to see the texture.',
     cta: 'Meet the gel', chapter: '#cleanse', lens: 'The gel, close', keys: ['Amino Acid Surfactants', 'Centella Asiatica', 'Panthenol'],
-    // D-052: alas 1038 → 1088 (botol turun 50 px desain), supaya pompa tidak naik ke logo navbar yang kini di tengah (puncak ± 81 px desain)
-    desk: { rows: [['Start', 'with'], ['the', 'gel.']], fs: 184, top: 150, gaps: [214, 310], cx: 720, ph: 1007, base: 1088 },
-    mob: { rows: ['Start with', 'the gel.'], fs: 54, body: .109 },
-    hot: { desk: [871, 620] },
+    desk: { rows: [['Begin', 'With'], ['This', 'Gentle'], ['Gel', 'Cleanse.']], fs: 112, top: 145, lh: .929, ls: -.017, cols: [[656, 777], [637, 790], [596, 823]], img: [553.8, 104, 332.8], hot: [[595, 547], [848.6, 558.6]] },
+    mob: { rows: ['Begin With', 'This Gentle', 'Gel Cleanse.'], ph: 415, base: 715, plus: [106.6, 517.2] },
     render: fromManifest('cleanser'), thumb: thumb('cleanser'),
     glow: { deep: '#F0C4B6', hot: '#FFFFFF' },
     glowDark: { deep: '#9A5446', hot: '#5A2E26', corner: { mid: '#CC7F6E', core: '#FAE7E1' } },
   },
   toner: {
     id: 'toner', n: '02', step: 'Prep', name: 'Hydrating Essence Toner', short: 'Toner', size: '150 mL', formula: 'Essence',
-    headline: 'Pour a little, press it in.', sub: 'Hyaluronic acid, betaine and trehalose in a lightweight essence, used after cleansing.',
+    headline: 'Pour Gently, Press Lightly, Let It Sink In.', sub: 'Hyaluronic acid, betaine and trehalose in a lightweight essence, used after cleansing.',
     cta: 'Meet the essence', chapter: '#prep', lens: 'The essence, close', keys: ['Hyaluronic Acid', 'Betaine', 'Trehalose'],
-    // "A LITTLE," (4,05 em) terlalu lebar untuk 184 px di kanan botol; 144 px dengan botol digeser 50 px ke kiri.
-    desk: { rows: [['Pour', 'a little,'], ['press', 'it in.']], fs: 144, top: 168, gaps: [190, 300], cx: 670, ph: 881, base: 990 },
-    mob: { rows: ['Pour a little,', 'press it in.'], fs: 46, body: .105 },
-    hot: { desk: [812, 620] },
+    desk: { rows: [['Pour', 'Gently,'], ['Press', 'Lightly,'], ['Let It', 'Sink In.']], fs: 112, top: 137, lh: .929, ls: -.0133, cols: [[625, 806], [617, 819], [603, 824]], img: [565, 94, 310.1], hot: [[595, 547], [848.6, 558.6]] },
+    mob: { rows: ['Pour Gently,', 'Press Lightly,', 'Let It Sink In.'], ph: 428, base: 715.5, plus: [114.9, 511.4] },
     render: fromManifest('toner'), thumb: thumb('toner'),
     glow: { deep: '#F0D2A6', hot: '#FFFFFF' },
     glowDark: { deep: '#93622F', hot: '#56391C', corner: { mid: '#C79253', core: '#FAEDD8' } },
   },
   serum: {
     id: 'serum', n: '03', step: 'Treat', name: 'Brightening Serum', short: 'Serum', size: '30 mL', formula: 'Serum',
-    headline: 'One drop, held to the light.', sub: 'Niacinamide, alpha arbutin and licorice root extract in a silky serum, two to three drops at a time.',
+    headline: 'One Drop, Held to The Light.', sub: 'Niacinamide, alpha arbutin and licorice root extract in a silky serum, two to three drops at a time.',
     cta: 'Meet the serum', chapter: '#treat', lens: 'The serum, close', keys: ['Niacinamide', 'Alpha Arbutin', 'Licorice Root Extract'],
-    desk: { rows: [['One', 'drop,'], ['held', 'to'], ['the', 'light.']], fs: 130, top: 158, gaps: [96, 180, 286], cx: 720, ph: 892, base: 979 },
-    mob: { rows: ['One drop,', 'held to', 'the light.'], fs: 48, body: .101 },
-    hot: { desk: [865, 640] },
+    desk: { rows: [['One', 'Drop,'], ['Held', 'to'], ['The', 'Light.']], fs: 112, top: 137, lh: .933, ls: -.012, cols: [[652, 779], [618, 821], [584, 840]], img: [561.7, 93, 316.6], hot: [[595, 547], [848.6, 558.6]] },
+    mob: { rows: ['One Drop,', 'Held to', 'The Light.'], ph: 424, base: 714, plus: [108.3, 530.3] },
     render: fromManifest('serum'), thumb: thumb('serum'),
     glow: { deep: '#E6C3D2', hot: '#FFFFFF' },
     glowDark: { deep: '#8E4E69', hot: '#5A2F42', corner: { mid: '#C888A6', core: '#F8E9F0' } },
   },
   moisturizer: {
     id: 'moisturizer', n: '04', step: 'Moisturize', name: 'Barrier Repair Moisturizer', short: 'Moisturizer', size: '50 mL', formula: 'Cream',
-    headline: 'Finish with the cream.', sub: 'Ceramide complex, squalane and panthenol in a soft cream, massaged in after serum until absorbed.',
+    headline: 'Finish With The Cream', sub: 'Ceramide complex, squalane and panthenol in a soft cream, massaged in after serum until absorbed.',
     cta: 'Meet the cream', chapter: '#moisturize', lens: 'The cream, close', keys: ['Ceramide Complex', 'Squalane', 'Panthenol'],
-    // D-053: jar berada di bawah judul, jadi celah tengah kosong dan baris terbaca berjarak; tanpa celah, spasi kata biasa.
-    desk: { rows: [['Finish', 'with'], ['the', 'cream.']], fs: 168, top: 150, gaps: [0, 0], cx: 720, ph: 539, base: 1000 },
-    mob: { rows: ['Finish with', 'the cream.'], fs: 50, body: .048 },
-    hot: { desk: [975, 660] },
+    desk: { rows: [['Finish', 'With'], ['The', 'Cream']], fs: 112, top: 147, lh: .893, ls: -.0156, cols: null, img: [477.1, 394.7, 485.9], hot: [[508, 522], [933, 603]] },
+    mob: { rows: ['Finish With', 'The Cream'], ph: 244, base: 615.3, plus: [144.9, 464.1] },
     render: fromManifest('moisturizer'), thumb: thumb('moisturizer'),
     glow: { deep: '#DCDDBE', hot: '#FFFFFF' },
     glowDark: { deep: '#666A40', hot: '#3C3E27', corner: { mid: '#969A6A', core: '#EFF0DD' } },

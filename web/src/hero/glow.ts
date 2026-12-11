@@ -18,8 +18,12 @@ export function createGlow(hero: HTMLElement) {
     const W = hero.clientWidth, H = hero.clientHeight, desk = matchMedia(DESKTOP_MQ).matches;
     const scale = Math.max(1, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PX / (W * H))));
     const pr = PRODUCTS[p], dark = document.documentElement.dataset.theme === 'dark', c = dark ? pr.glowDark : pr.glow;
-    return { base: dark ? BASE_DARK : BASE_LIGHT, corner: dark ? pr.glowDark.corner : undefined, id: ++seq, w: Math.round(W * scale), h: Math.round(H * scale), scale, u: probe.offsetWidth / 1000 || 1,
-      format: desk ? 'desk' : 'mob', cx: desk ? pr.desk.cx : 195, deep: c.deep, hot: c.hot };
+    // Medan cahaya desktop berskala 1440×900 (terlepas dari --u tata letak). D-067: HP gelap memakai potongan kiri medan
+    // desktop (cahaya pojok kiri bawah), seperti di Figma.
+    const crop = !desk && dark, wide = desk || crop;
+    return { base: dark ? BASE_DARK : BASE_LIGHT, corner: dark ? pr.glowDark.corner : undefined, id: ++seq, w: Math.round(W * scale), h: Math.round(H * scale), scale,
+      u: crop ? H / 900 : desk ? Math.min(W / 1440, H / 900) : probe.offsetWidth / 1000 || 1, left: crop,
+      format: wide ? 'desk' : 'mob', cx: wide ? 720 : 195, deep: c.deep, hot: c.hot };
   }
 
   async function draw(canvas: HTMLCanvasElement, p: ProductId) {

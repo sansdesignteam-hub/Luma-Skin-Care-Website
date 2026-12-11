@@ -35,9 +35,10 @@ export function initDetail(hero: HTMLElement) {
   function geometry() {
     const H = hero.getBoundingClientRect();
     const rel = (r: DOMRect) => ({ l: r.left - H.left, t: r.top - H.top, r: r.right - H.left, b: r.bottom - H.top });
-    const b = rel(btn.getBoundingClientRect()), cx = (b.l + b.r) / 2, cy = (b.t + b.b) / 2, br = (b.r - b.l) / 2;
+    const b = rel(btn.getBoundingClientRect()), cx = (b.l + b.r) / 2, cy = (b.t + b.b) / 2, br = desk.matches ? 24 : (b.r - b.l) / 2;
     const dockTop = rel(hero.querySelector('.dock')!.getBoundingClientRect()).t;
     const h1 = rel(hero.querySelector('.h1')!.getBoundingClientRect()).b;
+    const h1r = Math.max(...[...hero.querySelectorAll('.rows.desk .w')].map(w => rel(w.getBoundingClientRect()).r));
     const pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad')) || 20;
     const W = H.width, text = box.querySelector<HTMLElement>('.detail-t')!, lens = box.querySelector<HTMLElement>('.lens')!;
     const card = box.querySelector<HTMLElement>('.detail-card')!;
@@ -47,7 +48,8 @@ export function initDetail(hero: HTMLElement) {
       // lensa di kanan titik; teks di bawah garis, rata kanan di tikungan (acuan 04)
       const R = Math.max(70, Math.min(104, (W - pad - cx - br - 140) / 2));
       const lx = Math.min(W - pad - R, cx + br + 250 + R);
-      const ly = Math.max(h1 + 12 + R, Math.min(cy - 10, dockTop - 20 - R));
+      // lensa hanya perlu turun ke bawah judul bila berada di kolom yang sama
+      const ly = Math.max(lx - R > h1r + 12 ? 0 : h1 + 12 + R, Math.min(cy - 10, dockTop - 20 - R));
       const bend = lx - R - 34, x0 = cx + br + 6;
       Object.assign(lens.style, { left: `${lx - R}px`, top: `${ly - R}px`, width: `${2 * R}px`, height: `${2 * R}px` });
       Object.assign(text.style, { left: `${bend - tw}px`, top: `${Math.min(cy + 16, dockTop - 16 - th)}px`, textAlign: 'right' });
