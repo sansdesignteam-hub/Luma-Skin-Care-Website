@@ -1,0 +1,92 @@
+[
+ {
+  "vp": "p390",
+  "name": "a1-title",
+  "s": 0.5,
+  "open": -1,
+  "t": 0,
+  "tone": "dark",
+  "themeOff": true
+ },
+ {
+  "vp": "p390",
+  "name": "a2-split",
+  "s": 1.3,
+  "open": -1,
+  "t": 0,
+  "tone": "dark",
+  "themeOff": true
+ },
+ {
+  "vp": "p390",
+  "name": "a3-portal",
+  "s": 1.6,
+  "open": -1,
+  "t": 0,
+  "tone": "dark",
+  "themeOff": true
+ },
+ {
+  "vp": "p390",
+  "name": "a4-expand",
+  "s": 2.2,
+  "open": -1,
+  "t": 0,
+  "tone": "dark",
+  "themeOff": true
+ },
+ {
+  "vp": "p390",
+  "name": "f0-env",
+  "s": 2.52,
+  "open": -1,
+  "t": 0.09,
+  "tone": "dark",
+  "themeOff": true
+ },
+ {
+  "vp": "p390",
+  "name": "f1-cleanser",
+  "s": 4.3,
+  "open": 0,
+  "t": 6.9,
+  "tone": "dark",
+  "themeOff": true
+ },
+ {
+  "vp": "p390",
+  "name": "f2-toner",
+  "s": 6.6,
+  "open": 1,
+  "t": 14.2,
+  "tone": "dark",
+  "themeOff": true
+ },
+ {
+  "vp": "p390",
+  "name": "f3-serum",
+  "s": 8.9,
+  "open": 2,
+  "t": 21.7,
+  "tone": "dark",
+  "themeOff": true
+ },
+ {
+  "vp": "p390",
+  "name": "f4-moisturizer",
+  "s": 11.2,
+  "open": 3,
+  "t": 29,
+  "tone": "dark",
+  "themeOff": true
+ },
+ {
+  "vp": "p390",
+  "name": "f5-end",
+  "s": 12.95,
+  "open": -1,
+  "t": 34.36,
+  "tone": "dark",
+  "themeOff": true
+ }
+]

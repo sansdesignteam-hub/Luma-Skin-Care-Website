@@ -1,0 +1,339 @@
+{
+ "base": "http://localhost:4173/",
+ "video": [
+  {
+   "mode": "scrub",
+   "vp": "desktop",
+   "readyMs": 2601,
+   "fullMs": 2404,
+   "src": "scrub-desktop-h264.mp4",
+   "frames": {
+    "scrollS": 14.7,
+    "videoFps": 17.1,
+    "n": 830,
+    "median": 16.7,
+    "p95": 16.7,
+    "over25": 0,
+    "seeks": 250
+   },
+   "bytes": [
+    {
+     "f": "scrub-desktop-h264.mp4",
+     "kb": 3502
+    }
+   ],
+   "wallMs": 17265
+  },
+  {
+   "mode": "scrub",
+   "vp": "phone",
+   "readyMs": 1970,
+   "fullMs": 1924,
+   "src": "scrub-mobile-h264.mp4",
+   "frames": {
+    "scrollS": 13.8,
+    "videoFps": 17,
+    "n": 778,
+    "median": 16.7,
+    "p95": 16.8,
+    "over25": 0,
+    "seeks": 235
+   },
+   "bytes": [
+    {
+     "f": "scrub-mobile-h264.mp4",
+     "kb": 2217
+    }
+   ],
+   "wallMs": 15770
+  },
+  {
+   "mode": "segment",
+   "vp": "desktop",
+   "readyMs": 237,
+   "fullMs": 1683,
+   "revReadyMs": 184,
+   "src": "seg-desktop-av1.mp4",
+   "frames": {
+    "scrollS": 22.3,
+    "videoFps": 18.3,
+    "n": 1291,
+    "median": 16.7,
+    "p95": 16.8,
+    "over25": 0,
+    "seeks": 3
+   },
+   "bytes": [
+    {
+     "f": "seg-desktop-av1.mp4",
+     "kb": 2215
+    },
+    {
+     "f": "seg-desktop-rev-av1.mp4",
+     "kb": 2178
+    }
+   ],
+   "wallMs": 24042
+  },
+  {
+   "mode": "segment",
+   "vp": "phone",
+   "readyMs": 231,
+   "fullMs": 1450,
+   "revReadyMs": 199,
+   "src": "seg-mobile-av1.mp4",
+   "frames": {
+    "scrollS": 21,
+    "videoFps": 18.6,
+    "n": 1210,
+    "median": 16.7,
+    "p95": 16.8,
+    "over25": 0,
+    "seeks": 3
+   },
+   "bytes": [
+    {
+     "f": "seg-mobile-av1.mp4",
+     "kb": 919
+    },
+    {
+     "f": "seg-mobile-rev-av1.mp4",
+     "kb": 901
+    }
+   ],
+   "wallMs": 22460
+  }
+ ],
+ "checks": [
+  {
+   "name": "D-072 Hero gelap, sakelar terlihat",
+   "ok": true,
+   "detail": {
+    "dark": "dark",
+    "vis": "visible"
+   }
+  },
+  {
+   "name": "D-072 About >= 50 %: terang, sakelar hilang (tidak bisa difokus)",
+   "ok": true,
+   "detail": {
+    "dark": "light",
+    "vis": "hidden",
+    "op": "0",
+    "navPos": "fixed"
+   }
+  },
+  {
+   "name": "D-073 navbar fixed, tidak bergeser saat sakelar hilang",
+   "ok": true,
+   "detail": {
+    "before": [
+     [
+      684,
+      24,
+      71
+     ],
+     [
+      1220,
+      42,
+      80
+     ],
+     [
+      1371,
+      35,
+      44
+     ],
+     [
+      37,
+      42,
+      62
+     ]
+    ],
+    "after": [
+     [
+      684,
+      24,
+      71
+     ],
+     [
+      1220,
+      42,
+      80
+     ],
+     [
+      1371,
+      35,
+      44
+     ],
+     [
+      37,
+      42,
+      62
+     ]
+    ]
+   }
+  },
+  {
+   "name": "D-072 kembali ke Hero: gelap dipulihkan, sakelar muncul",
+   "ok": true,
+   "detail": {
+    "dark": "dark",
+    "vis": "visible"
+   }
+  },
+  {
+   "name": "panel otomatis di perhentian (1440)",
+   "ok": true,
+   "detail": {
+    "open": 0,
+    "hidden": false,
+    "exp": "true",
+    "label": "Close the Purifying Gel Cleanser formula"
+   }
+  },
+  {
+   "name": "Esc menutup panel (1440)",
+   "ok": true,
+   "detail": {
+    "open": -1,
+    "hidden": true,
+    "label": "Show the Purifying Gel Cleanser formula"
+   }
+  },
+  {
+   "name": "keyboard membuka panel, fokus pindah ke panel (1440)",
+   "ok": true,
+   "detail": {
+    "open": 0,
+    "focus": "fp-t#fp-cleanser-t"
+   }
+  },
+  {
+   "name": "Esc dari panel: fokus kembali ke tombol (1440)",
+   "ok": true,
+   "detail": "fx"
+  },
+  {
+   "name": "× menutup panel (1440)",
+   "ok": true,
+   "detail": -1
+  },
+  {
+   "name": "scroll ke produk berikutnya: panel lama tertutup, panel baru otomatis (1440)",
+   "ok": true,
+   "detail": {
+    "open": 1,
+    "prevHidden": true
+   }
+  },
+  {
+   "name": "lanjut scroll menutup panel (1440)",
+   "ok": true,
+   "detail": -1
+  },
+  {
+   "name": "panel otomatis di perhentian (390)",
+   "ok": true,
+   "detail": {
+    "open": 0,
+    "hidden": false,
+    "exp": "true",
+    "label": "Close the Purifying Gel Cleanser formula"
+   }
+  },
+  {
+   "name": "Esc menutup panel (390)",
+   "ok": true,
+   "detail": {
+    "open": -1,
+    "hidden": true,
+    "label": "Show the Purifying Gel Cleanser formula"
+   }
+  },
+  {
+   "name": "keyboard membuka panel, fokus pindah ke panel (390)",
+   "ok": true,
+   "detail": {
+    "open": 0,
+    "focus": "fp-t#fp-cleanser-t"
+   }
+  },
+  {
+   "name": "Esc dari panel: fokus kembali ke tombol (390)",
+   "ok": true,
+   "detail": "fx"
+  },
+  {
+   "name": "× menutup panel (390)",
+   "ok": true,
+   "detail": -1
+  },
+  {
+   "name": "scroll ke produk berikutnya: panel lama tertutup, panel baru otomatis (390)",
+   "ok": true,
+   "detail": {
+    "open": 1,
+    "prevHidden": true
+   }
+  },
+  {
+   "name": "lanjut scroll menutup panel (390)",
+   "ok": true,
+   "detail": -1
+  },
+  {
+   "name": "hash #prep (CTA Hero toner) membawa ke perhentian Toner",
+   "ok": true,
+   "detail": {
+    "s": 6.6,
+    "open": 1
+   }
+  },
+  {
+   "name": "reduced motion: gambar diam per perhentian, panel bisa dibuka (1440)",
+   "ok": true,
+   "detail": {
+    "fallback": "reduced motion",
+    "still": "toner",
+    "open": 1,
+    "loaded": true
+   }
+  },
+  {
+   "name": "reduced motion: gambar diam per perhentian, panel bisa dibuka (390)",
+   "ok": true,
+   "detail": {
+    "fallback": "reduced motion",
+    "still": "toner",
+    "open": 1,
+    "loaded": true
+   }
+  },
+  {
+   "name": "video 404: gambar diam per perhentian, panel bisa dibuka (1440)",
+   "ok": true,
+   "detail": {
+    "fallback": "video failed to load",
+    "still": "toner",
+    "open": 1,
+    "loaded": true
+   }
+  },
+  {
+   "name": "video 404: gambar diam per perhentian, panel bisa dibuka (390)",
+   "ok": true,
+   "detail": {
+    "fallback": "video failed to load",
+    "still": "toner",
+    "open": 1,
+    "loaded": true
+   }
+  },
+  {
+   "name": "console 0 galat",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "console": []
+}
