@@ -1,22 +1,17 @@
 // Markup halaman yang disuntikkan ke index.html saat build (lihat vite.config.ts).
-// Urutan 11 section (D-035, D-029, D-032): 00 Intro, 01 Hero, lalu sembilan penanda kosong untuk F3.
+// Urutan (D-071): 00 Intro, 01 Hero, About + One line formula (story.ts), lalu penanda Human moment, Collection, footer.
 import { DEFAULT_PRODUCT } from '../hero/products';
 import { hero, ctaInner, ICON } from './hero';
 import { logoSvg, wordSvg } from './logo';
 import assets from '../generated/assets.json';
 import { CLIPS, INERT_SEL, PHONE_MQ, TIMING_PHONE } from '../intro/media';
 import { CORNERS } from '../intro/copy';
+import { story } from './story';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-/** Section setelah Hero: id dipakai navbar dan CTA "Meet the …". Isi menyusul setelah G3. */
+/** Section setelah About + formula (D-071: storyboard 02–07 diganti story.ts): id dipakai navbar. Isi menyusul. */
 export const SECTIONS: [string, string, string][] = [
-  ['02', 'boxes', 'Four boxes'],
-  ['03', 'about', 'About'],
-  ['04', 'cleanse', 'Cleanse'],
-  ['05', 'prep', 'Prep'],
-  ['06', 'treat', 'Treat'],
-  ['07', 'moisturize', 'Moisturize'],
   ['08', 'human', 'Human moment'],
   ['09', 'collection', 'Collection'],
 ];
@@ -115,7 +110,7 @@ function introScript() {
 }
 
 export function body() {
-  return `<div id="app">${nav()}<main id="main" tabindex="-1">${hero(DEFAULT_PRODUCT)}${placeholders()}</main>`
+  return `<div id="app">${nav()}<main id="main" tabindex="-1">${hero(DEFAULT_PRODUCT)}${story()}${placeholders()}</main>`
     + `<footer class="ph ph-foot" id="footer" data-section="10"><p class="micro"><span class="ix">(10)</span>Footer placeholder</p><p class="ph-note">Luma is a design exploration for a portfolio, not a real brand or shop. Prices and products shown on this site are illustrative.</p></footer></div>`
     + intro()
     // Selama Intro, isi halaman di bawahnya inert (tidak bisa dijangkau Tab), tetapi elemen <main> sendiri tidak, supaya landmark main tetap ada.

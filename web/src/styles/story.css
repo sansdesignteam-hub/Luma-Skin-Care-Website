@@ -1,0 +1,92 @@
+/* D-071: About + One line formula. Satu panggung 100svh yang di-pin (story/story.ts). Ukuran desktop dari Figma 1440×778
+   (--u = piksel desain → layar, kanvas di tengah vertikal), HP dari kanvas 390×844 (adaptasi sendiri, lihat laporan).
+   Semua gerak hanya transform, opacity, dan clip-path (portal). Lapisan: latar + ring (1) → media/portal (2) → judul (3) → UI formula (4). */
+.story { position: relative; height: 100svh; min-height: 520px; }
+.story-stage { position: relative; height: 100%; overflow: hidden; background: var(--ivory); color: var(--espresso);
+  --u: min(calc(100vw / 390), calc(100svh / 844)); --cy: 50%; --R: calc(150 * var(--u)); --fs: calc(52 * var(--u)); }
+.about, .formula { position: absolute; inset: 0; }
+
+/* Ring (pola Hero, markup/hero.ts ring()): diam di tengah, berputar mengikuti scroll */
+.about-ring { position: absolute; z-index: 1; left: 50%; top: var(--ry, var(--cy)); width: var(--rs); height: var(--rs); margin: calc(var(--rs) / -2) 0 0 calc(var(--rs) / -2);
+  --rs: calc(var(--R) * 2 * 824 / 493); pointer-events: none; will-change: transform, opacity; }
+.about-ring .ring { width: 100%; height: 100%; fill: none; stroke: var(--espresso); overflow: visible; }
+
+/* Judul: Marcellus, baris ketiga Instrument Serif italic (D-030). Ukuran dari Figma: 112 px, tinggi baris 1,2 (134), margin −32 (jarak baris 102), celah kata 24. */
+.about-h { position: absolute; z-index: 3; left: 0; right: 0; top: calc(var(--cy) - var(--fs) * (3.6 - 64 / 112) / 2); margin: 0;
+  font: 400 var(--fs)/1.2 var(--serif); letter-spacing: -.017em; color: var(--espresso); pointer-events: none; }
+.ar { display: flex; justify-content: center; gap: calc(var(--fs) * 24 / 112); height: calc(var(--fs) * 1.2); margin-bottom: calc(var(--fs) * -32 / 112); white-space: nowrap; }
+.ar.it { font-family: var(--accent); font-style: italic; }
+.aw { display: block; will-change: transform; }
+
+/* Media: kotak video 16:9 menutup layar (story.ts mengatur ukuran dan geser), dipotong lingkaran sebagai portal */
+.f-media { position: absolute; z-index: 2; inset: 0; clip-path: circle(0px at 50% 50%); pointer-events: none; background: #E9C9C8; }
+.f-shift { position: absolute; inset: 0; will-change: transform; }
+.f-box { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: transform; }
+.f-box video, .f-box picture, .f-box img, .f-still { position: absolute; inset: 0; width: 100%; height: 100%; }
+.f-box video { object-fit: fill; opacity: 0; }
+.f-box video.on { opacity: 1; }
+.f-still { opacity: 0; transition: opacity .45s ease; }
+.f-still.on { opacity: 1; }
+.f-stills { display: none; }
+.story.fallback .f-stills { display: block; }
+.story.fallback video { display: none; }
+
+
+
+
+
+/* ---------- Panel "Inside the formula" ----------
+   Ukuran dasar = komponen hpanel di Figma tanpa skala; frame Figma memakai skala ±1,515 (--k, story.ts: menyesuaikan tinggi layar
+   di bawah navbar). HP: lembar dari bawah, skala 1. */
+.formula { z-index: 4; pointer-events: none; --k: 1; }
+.fp { position: absolute; pointer-events: auto; width: calc(340px * var(--k)); padding: calc(24px * var(--k)); border-radius: 24px;
+  background: rgba(252, 250, 247, .96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 calc(33px * var(--k)) calc(77px * var(--k)) calc(-33px * var(--k)) rgba(61, 39, 43, .55); color: var(--espresso);
+  font-size: calc(14px * var(--k)); opacity: 0; will-change: transform, opacity; }
+.fp[hidden] { display: none; }
+.fp-head { display: grid; grid-template-columns: calc(52px * var(--k)) 1fr; gap: calc(14px * var(--k)); align-items: center; padding-bottom: calc(22px * var(--k)); }
+.fp-photo { width: calc(52px * var(--k)); height: calc(52px * var(--k)); border-radius: 50%; object-fit: cover; margin-top: calc(6px * var(--k)); }
+.fp-kick { font: 400 calc(12px * var(--k))/1.5 var(--sans); letter-spacing: .02em; color: var(--pink); }
+.fp-t { font: 400 calc(22px * var(--k))/1.27 var(--serif); letter-spacing: -.01em; color: var(--espresso); outline: none; }
+.fp-vol { font: 400 calc(12px * var(--k))/1.5 var(--sans); color: var(--neutral-400); }
+.fp-list { border-top: 1px solid rgba(61, 39, 43, .1); }
+.fp-list li { position: relative; display: grid; align-content: center; height: calc(59px * var(--k)); border-bottom: 1px solid rgba(61, 39, 43, .1); }
+.fp-n { font: 500 calc(14px * var(--k))/1.43 var(--sans); color: var(--espresso); }
+.fp-d { font: 400 calc(12px * var(--k))/1.5 var(--sans); color: var(--neutral-800); opacity: .8; }
+.fp-pct { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font: italic 400 calc(22px * var(--k))/1.27 var(--accent); letter-spacing: -.01em; color: var(--pink); }
+.fp-howk { margin-top: calc(15px * var(--k)); }
+.fp-how { font: 400 calc(14px * var(--k))/1.57 var(--sans); color: var(--neutral-800); margin-top: calc(2px * var(--k)); }
+.fp-add { display: inline-grid; place-items: center; margin-top: calc(16px * var(--k)); height: calc(46px * var(--k)); padding: 0 calc(26px * var(--k));
+  border-radius: 999px; background: var(--espresso); color: var(--ivory); font: 400 calc(14px * var(--k))/1.43 var(--sans); transition: background-color .2s; }
+.fp-add:hover { background: var(--neutral-800); }
+.fp-add:focus-visible, .fx:focus-visible { outline: 2px solid var(--espresso); outline-offset: 3px; }
+.fp-grip { display: none; }
+
+/* tombol di dekat produk (Figma "Text" 48 px: #FFFAF2, cahaya hangat, tanda tambah tipis diputar 48° = ×) */
+.fx { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; display: grid; place-items: center; border-radius: 50%;
+  pointer-events: auto; opacity: 0; will-change: transform, opacity; color: var(--espresso); }
+.fx[hidden] { display: none; }
+.fx-core { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #FFFAF2;
+  box-shadow: 0 0 21.5px 5px rgba(255, 244, 228, .85), 0 1.6px 10px rgba(61, 39, 43, .3); transition: transform .3s var(--ease-out); }
+.fx svg { width: 26.5px; height: 26.5px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; transition: transform .45s cubic-bezier(.65, 0, .35, 1); }
+.fx[aria-expanded=true] svg { transform: rotate(48deg); }
+.fx:hover .fx-core { transform: scale(1.08); }
+/* garis penghubung putih 2 px dari tombol ke tepi panel */
+.fline { position: absolute; left: 0; top: 0; height: 2px; margin-top: -1px; background: #FFFFFF; transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+
+/* ---------- Desktop ---------- */
+@media (min-aspect-ratio: 6/5) and (min-width: 1000px) {
+  .story-stage { --u: min(calc(100vw / 1440), calc(100svh / 778)); --oy: calc((100svh - 778 * var(--u)) / 2);
+    --cy: calc(var(--oy) + 388.5 * var(--u)); --ry: calc(var(--oy) + 380.5 * var(--u)); --R: calc(246.5 * var(--u)); --fs: calc(112 * var(--u)); }
+  .about-h { top: calc(var(--oy) + 212 * var(--u)); }
+}
+
+/* ---------- HP: lembar dari bawah ---------- */
+@media not ((min-aspect-ratio: 6/5) and (min-width: 1000px)) {
+  .fp { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: auto; max-height: min(58svh, 520px); overflow: auto; overscroll-behavior: contain;
+    padding: 14px 20px 20px; border-radius: 24px; touch-action: pan-y; }
+  .fp-grip { display: block; width: 36px; height: 4px; border-radius: 2px; background: rgba(61, 39, 43, .2); margin: 0 auto 12px; }
+  .fp-head { padding-bottom: 14px; }
+  .fp-list li { height: 52px; }
+  .fline { display: none; }
+}
