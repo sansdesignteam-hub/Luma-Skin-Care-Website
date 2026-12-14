@@ -169,6 +169,8 @@ export function createFormulaModal(stage: HTMLElement, media: HTMLElement, hooks
 
   return {
     get open() { return open; },
+    /** gambar bulat di kartu daftar (D-103): dimuat bersama video formula, hanya bila kartunya dipakai */
+    warm() { if (portrait.matches) list.querySelectorAll<HTMLImageElement>('img[data-src]').forEach(i => { i.src = i.dataset.src!; i.removeAttribute('data-src'); }); },
     turntable,
     /** dipanggil saat ukuran atau orientasi layar berubah; modal yang terbuka tetap terbuka dalam ukuran barunya */
     layout() {
