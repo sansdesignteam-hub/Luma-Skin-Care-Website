@@ -13,6 +13,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HERO, ABOUT, F0, FORMULA, PLAY_AT, TOTAL } from './plan';
 import { createFormulaVideo } from './video';
 import { trackGestures } from './gesture';
+import { createFormulaModal } from './modal';
 import { navToneAt, type Tone } from './navtone';
 import { DESKTOP_MQ } from '../hero/glow';
 import { ABOUT_K } from '../markup/hero';
@@ -58,7 +59,8 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     g.ringY = ry - (ringEl.offsetTop + ringEl.offsetHeight / 2);
     g.ringK = ppu * 1200 / (ABOUT_K * ringEl.offsetWidth);
     g.drop = H * 1.06;
-    g.Rfull = Math.hypot(Math.max(g.cx, W - g.cx), Math.max(g.cy, H - g.cy)) + 2;
+    g.Rfull = Math.hypot(Math.max(g.cx, W - g.cx), Math.max(g.cy, media.clientHeight - g.cy)) + 2;
+    modal.layout();
   }
 
   // ---------- video (atau gambar diam) ----------
@@ -67,6 +69,12 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     onPhase: (p) => { story.dataset.phase = p; },
   });
   if (video.fallback) story.dataset.fallback = video.fallback;
+
+  // ---------- pembuka formula dan modal (D-093) ----------
+  const modal = createFormulaModal(stage, media, {
+    // dorongan yang masih tersisa dari dalam modal bukan niat untuk maju
+    onClose: () => { seenId = gesture.id; run = 0; },
+  });
 
   // ---------- timeline utama (satuan = tinggi layar) ----------
   const portal = { r: 0 };
@@ -161,6 +169,7 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     const dy = scrollY - y, now = posAt(scrollY);
     y = scrollY;
     if (Math.abs(y - quietY) < 2) { pos = now; return; } // pindahan sendiri, bukan pengguna
+    if (modal.open) { moveTo(pos); return; } // wheel, sentuhan, dan tombol sudah ditahan modal.ts; ini sisanya (scrollbar)
     quietY = -1;
     if (!dy) return;
     gesture.scrolled(dy);
@@ -201,12 +210,14 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
       }
       // pengguna berhenti: letak scroll disamakan dengan keadaan video, jadi dorongan berikutnya langsung berarti (tidak ada
       // jarak kosong di putih, naik dari diam langsung menutup portal, dan berbalik di tengah Maju punya ruang untuk mundur)
-      if (gesture.idle() > 300 && f < FORMULA.len && Math.abs(vel) < .05 && !video.busy) {
+      if (!modal.open && gesture.idle() > 300 && f < FORMULA.len && Math.abs(vel) < .05 && !video.busy) {
         const to = FORMULA.restIdle + (FORMULA.restWhite - FORMULA.restIdle) * video.along();
         if (Math.abs(f - to) > (video.phase === 'maju' || video.phase === 'mundur' ? .4 : .05) && (f > to || video.want === 'maju' || video.phase === 'mundur')) moveTo(F0 + to);
       }
     }
     video.step();
+    const ph = video.phase;
+    modal.update(video.want === 'diam' && s >= F0 - .02 && (ph === 'masuk' || ph === 'putaran'), ph === 'masuk' ? video.time() : null);
     // navbar (D-073): di atas video mengikuti nada hasil ukur (navtone.ts); di atas latar terang About tetap gelap
     const nt = s >= F0 - .05 && f < FORMULA.len ? navToneAt(video.phase, video.time()) : null;
     if (nt !== tone) { tone = nt; hooks.navTone(nt); }
@@ -239,5 +250,5 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
 
   // fon dimuat: lebar kata berubah, posisi belah dihitung ulang
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
-  return { st, tl, get s() { return s; }, get pos() { return pos; }, total: TOTAL, f0: F0, posOf, video };
+  return { st, tl, get s() { return s; }, get pos() { return pos; }, total: TOTAL, f0: F0, posOf, video, modal };
 }

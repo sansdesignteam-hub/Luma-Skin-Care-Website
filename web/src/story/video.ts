@@ -138,6 +138,8 @@ export function createFormulaVideo(root: HTMLElement, opts: { still: string | nu
       if (p !== phase) { if (phase === 'awal') place(layers[p === 'putih' ? 'akhir' : 'diam']); else bring(layers[p === 'putih' ? 'akhir' : 'diam'], FADE.still); setPhase(p); }
       return;
     }
+    // dihentikan dari luar (pin GSAP dipasang ulang saat ukuran layar berubah, gangguan sistem): lanjutkan
+    if (!seek && isVideo(cur) && cur.paused && !cur.ended) play(cur);
     if (seek) {
       const k = seek;
       if (!k.v.seeking && k.v.readyState >= 2) { seek = null; k.go(); }
