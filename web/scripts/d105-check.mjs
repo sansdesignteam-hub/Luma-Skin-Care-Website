@@ -46,6 +46,9 @@ if (on('riwayat')) {
   // Forward dari tempat lain: fade, halaman tidak berpindah
   await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await wait(900); await p.evaluate(() => history.forward()); await opened(p); const g = await look(p); await wait(400);
   await p.evaluate(() => history.back()); await closed(p); await wait(400); const h = await look(p); check('Forward dari Hero: halaman tetap di tempat', g.y === 0 && h.y === 0, [g.y, h.y]);
+  // Forward dari formula: videonya berhenti selagi Studio terbuka, lalu jalan lagi
+  await p.evaluate(() => scrollTo({ top: __story.posOf(__story.f0 + .3), behavior: 'instant' })); await wait(5000); const v0 = (await look(p)).video; await p.evaluate(() => history.forward()); await opened(p); await wait(400); const v1 = (await look(p)).video;
+  await p.evaluate(() => history.back()); await closed(p); await wait(800); const v2 = (await look(p)).video; check('Forward dari formula: video berhenti, lalu lanjut sesudah ditutup', v0 === 1 && v1 === 0 && v2 === 1, [v0, v1, v2]);
   // Add this ritual
   await toPortrait(p); await click(p); await opened(p); await p.evaluate(() => document.querySelector('.st-add').click()); await closed(p); await wait(2500);
   const c = await p.evaluate(() => [Math.round(document.getElementById('collection').getBoundingClientRect().top), location.pathname + location.hash, document.activeElement.id]); check('Add this ritual: menutup lalu ke #collection', Math.abs(c[0]) < 4 && c[1] === '/#collection', c);

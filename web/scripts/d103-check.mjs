@@ -72,7 +72,7 @@ for (const [tag, o] of [['reduced motion', { reduce: true }], ['video 404', { se
   if (n[0] === 'p') await usap(p, 200, VP[n]); else await wheel(p, 200, { steps: 4 }); await wait(4500); let s = await hm(p); check(`${tag} ${n}: kalimat tampil sesudah satu dorongan`, utuh(s), { ...s, v: await state(p) });
   await sharp(await p.screenshot()).webp({ quality: 70 }).toFile(`${OUT}/cadangan-${tag.replace(/ /g, '-')}-${n}-1.webp`);
   await p.evaluate(() => { const a = document.querySelector('.hm-ask'); const h = __human; scrollTo({ top: h.posOf ? h.posOf(h.full + .4) : a.getBoundingClientRect().top + scrollY - 200, behavior: 'instant' }); }); await wait(1800);
-  const a = await p.evaluate(() => { const a = document.querySelector('.hm-ask'), g = a.querySelector('a'), r = a.getBoundingClientRect(); return { tampak: g.checkVisibility({ opacityProperty: true, visibilityProperty: true }), atas: r.top, bawah: r.bottom, vh: innerHeight, href: g.getAttribute('href') }; }); check(`${tag} ${n}: ajakan tampil di atas potret`, a.tampak && a.atas >= 0 && a.bawah <= a.vh + 1 && a.href === '#collection', a);
+  const a = await p.evaluate(() => { const a = document.querySelector('.hm-ask'), g = a.querySelector('a'), r = a.getBoundingClientRect(); return { tampak: g.checkVisibility({ opacityProperty: true, visibilityProperty: true }), atas: r.top, bawah: r.bottom, vh: innerHeight, href: g.getAttribute('href') }; }); check(`${tag} ${n}: ajakan tampil di atas potret`, a.tampak && a.atas >= 0 && a.bawah <= a.vh + 1 && a.href === '/studio', a);
   await sharp(await p.screenshot()).webp({ quality: 70 }).toFile(`${OUT}/cadangan-${tag.replace(/ /g, '-')}-${n}-2.webp`); await p.close();
 }
 { // frame saat sambungan, CPU 4×
