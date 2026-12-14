@@ -2,7 +2,8 @@
 // produk lewat bersama katanya, lalu potret utama naik ke tengah dan membesar menutup layar. Section berikutnya (Collection)
 // naik di atas potret yang masih menempel. Isi dan panjang tiap bagian: human-data.ts; letak dasar: human.css.
 // Satu timeline berisi semuanya (satuan = tinggi layar; t = 0 saat section menyentuh tepi bawah layar, t = 1 saat panggung
-// mulai menempel), di-scrub; pin-nya satu ScrollTrigger terpisah tanpa animasi. Hanya transform, opacity, dan clip-path.
+// mulai menempel), di-scrub oleh satu ScrollTrigger. Panggung menempel lewat position: sticky (human.css), bukan pin GSAP: tidak ada
+// lompatan atau pergeseran layout saat mulai menempel, dan pin Hero → formula tidak terpengaruh. Hanya transform, opacity, clip-path.
 // prefers-reduced-motion: tidak ada timeline maupun pin, seluruhnya CSS (human.css).
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -20,13 +21,13 @@ const PHOTO: Record<Kind, Spot[]> = {
   phone: [{ x: -.04, w: .42, y: .82 }, { x: -.08, w: .4, y: .23 }, { x: -.04, w: .42, y: .23 }, { x: -.025, w: .4, y: .82 }],
 };
 const SMEAR: Record<Kind, Spot[]> = {
-  wide: [{ x: -.07, w: .27, y: .41, r: -8 }, { x: -.05, w: .25, y: .66, r: 12 }, { x: .04, w: .13, y: .62, r: 6 }, { x: -.085, w: .26, y: .36, r: -14 }],
+  wide: [{ x: -.07, w: .27, y: .41, r: -8 }, { x: -.05, w: .25, y: .66, r: 12 }, { x: .012, w: .125, y: .62, r: 6 }, { x: -.085, w: .26, y: .36, r: -14 }],
   tablet: [{ x: -.1, w: .42, y: .18, r: -8 }, { x: -.1, w: .38, y: .85, r: 12 }, { x: .06, w: .155, y: .86, r: 6 }, { x: -.1, w: .42, y: .18, r: -14 }],
   phone: [{ x: -.14, w: .54, y: .21, r: -8 }, { x: -.14, w: .48, y: .8, r: 12 }, { x: .05, w: .25, y: .8, r: 6 }, { x: -.14, w: .54, y: .21, r: -14 }],
 };
 /** Layar potret: kalimat hampir selebar layar, jadi benda yang melewatinya bergeser ke luar tepi dan mengitarinya.
  *  band = setengah tinggi blok kalimat (× tinggi layar), keep = lebar benda yang tetap terlihat di sana (× lebar layar) */
-const ROUND: Record<Kind, { band: number; keep: number } | null> = { wide: null, tablet: { band: .19, keep: .015 }, phone: { band: .13, keep: .015 } };
+const ROUND: Record<Kind, { band: number; keep: number } | null> = { wide: null, tablet: { band: .21, keep: .015 }, phone: { band: .15, keep: .015 } };
 /** Laju benda (tinggi layar per tinggi layar scroll): [pelan saat kata terbaca, tambahan kubik di antaranya] */
 const SPEED: Record<Kind, { photo: [number, number]; smear: [number, number] }> = {
   wide: { photo: [.5, 2.2], smear: [.8, 3] }, tablet: { photo: [.35, 3.4], smear: [.5, 4.4] }, phone: { photo: [.3, 4.6], smear: [.45, 5.6] },
@@ -63,10 +64,13 @@ export function initHuman(section: HTMLElement) {
 
   // ---------- ukuran ----------
   const g = { W: 0, H: 0, PH: 0, slotW: 0, wordW: [0, 0, 0, 0], w0: 0, h0: 0, s0: 1, x0: 0, y0: 0, r0: 0, bottle: 0 };
+  const height = () => stage.clientHeight; // 100svh: tidak berubah saat bilah browser HP menyusut
+  const resized = () => Math.abs(height() - g.H) > .5 || section.clientWidth !== g.W;
   let kind: Kind = kindNow(), P = PLAN[kind === 'phone' ? 'phone' : 'wide'];
   function measure() {
-    g.W = stage.clientWidth; g.H = stage.clientHeight; g.PH = portrait.offsetHeight;
-    const put = (els: HTMLElement[], spots: Spot[]) => els.forEach((e, i) => { e.style.setProperty('--x', `${spots[i].x * g.W}px`); e.style.setProperty('--w', `${spots[i].w * g.W}px`); });
+    g.W = section.clientWidth; g.H = height(); g.PH = portrait.offsetHeight;
+    const small = kind === 'phone' ? Math.min(1, g.H / (2 * g.W)) : 1; // HP pendek (375×667): benda mengecil, kalimat tidak
+    const put = (els: HTMLElement[], spots: Spot[]) => els.forEach((e, i) => { e.style.setProperty('--x', `${spots[i].x * g.W}px`); e.style.setProperty('--w', `${spots[i].w * g.W * small}px`); });
     put(photos, PHOTO[kind]); put(smears, SMEAR[kind]);
     g.slotW = slot.offsetWidth;
     const em = parseFloat(getComputedStyle(slot).fontSize);
@@ -160,33 +164,32 @@ export function initHuman(section: HTMLElement) {
   build();
 
   // ---------- scroll ----------
-  let pos = 0, live = false, lastH = g.H, lastW = g.W;
+  let pos = 0, live = false, keep: number | null = null; // keep = titik cerita yang dipertahankan selama ukuran layar berubah
   const at = (y: number) => (y - scrub.start) / g.H;
   const posOf = (t: number) => scrub.start + t * g.H;
   const head = { t: 0 };
   const render = () => { tl!.time(head.t); };
   const follow = (t: number) => gsap.to(head, { t, duration: .4, ease: 'power3', overwrite: true, onUpdate: render }); // = scrub .4
   const scrub = ScrollTrigger.create({
-    trigger: section, start: 'top bottom', end: () => `+=${(len + OVER) * stage.clientHeight}`,
-    onUpdate: (self) => { if (stage.clientHeight === g.H && stage.clientWidth === g.W) { pos = self.progress * (len + OVER); follow(pos); } },
+    trigger: section, start: 'top bottom', end: () => `+=${(len + OVER) * g.H}`,
+    onUpdate: (self) => { if (keep === null && !resized()) { pos = self.progress * (len + OVER); follow(pos); } },
     onToggle: (self) => { live = self.isActive; section.classList.toggle('live', live); },
   });
-  const pin = ScrollTrigger.create({ trigger: stage, start: 'top top', end: () => `+=${(len - 1 + OVER) * stage.clientHeight}`, pin: true, anticipatePin: 1 });
 
   // ukuran layar berubah: geometri dibangun ulang, lalu pembaca dikembalikan ke titik cerita yang sama
   ScrollTrigger.addEventListener('refreshInit', () => {
-    if (stage.clientHeight === g.H && stage.clientWidth === g.W && kind === kindNow()) { remeasure(); return; }
-    build();
+    const t = tl!.time();
+    if (resized()) keep = pos;
+    build(); // ukuran sama: fon baru siap, hanya lebar kata yang bisa berubah
+    tl!.time(t);
   });
   ScrollTrigger.addEventListener('refresh', () => {
-    const moved = g.H !== lastH || g.W !== lastW;
-    lastH = g.H; lastW = g.W;
-    if (moved && pos > 0 && pos < len + OVER) { const to = () => scrollTo({ top: posOf(pos), behavior: 'instant' }); to(); }
-    else pos = Math.min(len + OVER, Math.max(0, at(scrollY)));
+    if (keep !== null && keep > 0 && keep < len + OVER) {
+      const to = () => scrollTo({ top: posOf(pos), behavior: 'instant' });
+      pos = keep; to(); requestAnimationFrame(() => { to(); requestAnimationFrame(() => { keep = null; }); });
+    } else { keep = null; pos = Math.min(len + OVER, Math.max(0, at(scrollY))); }
     gsap.killTweensOf(head); head.t = pos; tl!.time(pos); fit(); grow();
   });
-  /** fon atau gambar baru siap: hanya lebar kata yang bisa berubah */
-  function remeasure() { const t = tl!.time(); build(); tl!.time(t); }
 
   // ---------- tautan #human: kalimat utuh dengan kata pertama (bukan tepi atas section yang masih kosong) ----------
   const HOME = 1 + .12;
@@ -196,6 +199,8 @@ export function initHuman(section: HTMLElement) {
     if (a) { e.preventDefault(); go(true); history.replaceState(null, '', '#human'); }
   });
   if (location.hash === '#human') requestAnimationFrame(() => go(false));
+  // section sesudah pin: browser menghitung letaknya sebelum pin dipasang, jadi diulang sekali
+  if (location.hash === '#collection') requestAnimationFrame(() => document.getElementById('collection')?.scrollIntoView({ behavior: 'instant' }));
 
-  return { still, scrub, pin, posOf, get plan() { return P; }, words: WORDS.map(w => w.id), get t() { return tl!.time(); }, get pos() { return pos; }, get len() { return len; }, get kind() { return kind; }, covered: () => tl!.time() > 1 + 4 * P.hold + 3 * P.roll + .1 };
+  return { still, scrub, posOf, get plan() { return P; }, words: WORDS.map(w => w.id), get t() { return tl!.time(); }, get pos() { return pos; }, get len() { return len; }, get kind() { return kind; }, covered: () => tl!.time() > 1 + 4 * P.hold + 3 * P.roll };
 }
