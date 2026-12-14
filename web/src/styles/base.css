@@ -36,10 +36,3 @@ main:focus { outline: none; }
 .round { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; transition: background-color .2s; }
 .glass { background: rgba(255, 255, 255, .5); border: 1px solid var(--line); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); color: var(--ink); }
 .glass .dot { background: var(--ink); color: var(--paper); }
-
-/* penanda section F3 */
-.ph { min-height: 60svh; padding: 96px max(24px, 4vw); border-top: 1px solid var(--line); display: grid; align-content: center; gap: 16px; }
-.ph h2 { font-size: clamp(40px, 6vw, 80px); line-height: 1.05; letter-spacing: -.01em; }
-.ph .micro, .ph-note { color: var(--neutral-700); }
-.ph-note { max-width: 46ch; font-size: 15px; }
-.ph-foot { min-height: 0; padding-block: 64px; }

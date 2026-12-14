@@ -6,7 +6,6 @@
 .hs > .hero { position: sticky; top: 0; }
 .hs .story { margin-top: calc(-1 * max(100svh, 560px)); }
 .hs > .pin-spacer { pointer-events: none; } /* wadah pin GSAP menutup Hero: klik tembus ke Hero */
-.hs ~ .ph { position: relative; background: var(--ivory); } /* menutup kelebihan tinggi video (100lvh) di bawah panggung */
 .hero.gone { visibility: hidden; } /* portal menutup layar: Hero tidak dilukis lagi */
 
 /* D-071: About + One line formula. Satu panggung 100svh yang di-pin (story/story.ts). Ukuran desktop dari Figma 1440×778

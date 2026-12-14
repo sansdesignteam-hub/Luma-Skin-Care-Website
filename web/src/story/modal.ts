@@ -30,7 +30,7 @@ export function createFormulaModal(stage: HTMLElement, media: HTMLElement, hooks
   const slots = [...dialog.querySelectorAll<HTMLElement>('.fm-slot')];
   const portrait = matchMedia('(orientation: portrait)'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
   /** di luar modal: tidak bisa difokus atau diklik selama terbuka */
-  const outside = [...document.querySelectorAll<HTMLElement>('.nav, .ph'), fxs, list];
+  const outside = [...document.querySelectorAll<HTMLElement>('.nav, .outro'), fxs, list];
   let open = false, which: FormulaId = 'cleanser', tl: gsap.core.Timeline | null = null, shown = false;
 
   // ---------- isi (D-099) ----------
