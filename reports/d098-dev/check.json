@@ -1,0 +1,1094 @@
+{
+ "lulus": 68,
+ "dari": 68,
+ "checks": [
+  {
+   "name": "d1440: empat kata tampil berurutan",
+   "ok": true,
+   "d": [
+    "Cleanse",
+    "Prep",
+    "Treat",
+    "Moisturize",
+    "Moisturize",
+    "Moisturize"
+   ]
+  },
+  {
+   "name": "d1440: naik = kebalikan turun",
+   "ok": true
+  },
+  {
+   "name": "d1440: panggung menempel di 0",
+   "ok": true,
+   "d": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "d1440: tanpa baris pecah atau halaman melebar",
+   "ok": true
+  },
+  {
+   "name": "d1440: potret selayar penuh tanpa potongan",
+   "ok": true,
+   "d": "none"
+  },
+  {
+   "name": "d1440: lompat cepat ke akhir: pin lepas, Collection di layar",
+   "ok": true,
+   "d": {
+    "t": 6.65,
+    "pos": 6.65,
+    "y": 13864,
+    "kata": "Moisturize",
+    "atas": -229,
+    "potret": "none",
+    "baris": true,
+    "meluber": 0
+   }
+  },
+  {
+   "name": "d1440: bolak-balik 12× cepat lalu berhenti di kata 3",
+   "ok": true
+  },
+  {
+   "name": "d1440: PageDown dan PageUp",
+   "ok": true,
+   "d": [
+    8703,
+    9563,
+    8703
+   ]
+  },
+  {
+   "name": "d1440: tidak ada elemen fokus tersembunyi di section",
+   "ok": true
+  },
+  {
+   "name": "d1440: muat ulang di kata 3",
+   "ok": true,
+   "d": [
+    2.41,
+    2.41,
+    "Treat"
+   ]
+  },
+  {
+   "name": "d1440: muat ulang di potret penuh",
+   "ok": true,
+   "d": [
+    4.85,
+    4.85,
+    "Moisturize"
+   ]
+  },
+  {
+   "name": "p390: empat kata tampil berurutan",
+   "ok": true,
+   "d": [
+    "Cleanse",
+    "Prep",
+    "Treat",
+    "Moisturize",
+    "Moisturize",
+    "Moisturize"
+   ]
+  },
+  {
+   "name": "p390: naik = kebalikan turun",
+   "ok": true
+  },
+  {
+   "name": "p390: panggung menempel di 0",
+   "ok": true,
+   "d": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "p390: tanpa baris pecah atau halaman melebar",
+   "ok": true
+  },
+  {
+   "name": "p390: potret selayar penuh tanpa potongan",
+   "ok": true,
+   "d": "none"
+  },
+  {
+   "name": "p390: lompat cepat ke akhir: pin lepas, Collection di layar",
+   "ok": true,
+   "d": {
+    "t": 6.12,
+    "pos": 6.12,
+    "y": 12568,
+    "kata": "Moisturize",
+    "atas": -229,
+    "potret": "none",
+    "baris": true,
+    "meluber": 0
+   }
+  },
+  {
+   "name": "p390: bolak-balik 12× cepat lalu berhenti di kata 3",
+   "ok": true
+  },
+  {
+   "name": "p390: PageDown dan PageUp",
+   "ok": true,
+   "d": [
+    8145,
+    8949,
+    8145
+   ]
+  },
+  {
+   "name": "p390: tidak ada elemen fokus tersembunyi di section",
+   "ok": true
+  },
+  {
+   "name": "p390: muat ulang di kata 3",
+   "ok": true,
+   "d": [
+    2.23,
+    2.23,
+    "Treat"
+   ]
+  },
+  {
+   "name": "p390: muat ulang di potret penuh",
+   "ok": true,
+   "d": [
+    4.37,
+    4.37,
+    "Moisturize"
+   ]
+  },
+  {
+   "name": "ubah ukuran jendela: tetap di kata 3",
+   "ok": true,
+   "d": [
+    [
+     2.41,
+     "Treat",
+     0
+    ],
+    [
+     2.41,
+     "Treat",
+     0
+    ],
+    [
+     2.41,
+     "Treat",
+     0
+    ],
+    [
+     2.41,
+     "Treat",
+     0
+    ]
+   ]
+  },
+  {
+   "name": "putar HP lalu kembali: tetap di sekitar kata 2",
+   "ok": true,
+   "d": [
+    1.69,
+    1.69,
+    1.69,
+    "Prep"
+   ]
+  },
+  {
+   "name": "d1440: buka langsung #human",
+   "ok": true,
+   "d": {
+    "pos": 1.12,
+    "c": 4977,
+    "s": 8.5,
+    "f": 6.12
+   }
+  },
+  {
+   "name": "d1440: buka langsung #collection",
+   "ok": true,
+   "d": {
+    "pos": 6.65,
+    "c": 0,
+    "s": 8.5,
+    "f": 11.65
+   }
+  },
+  {
+   "name": "d1440: buka langsung #boxes",
+   "ok": true,
+   "d": {
+    "pos": 0,
+    "c": 10215,
+    "s": 3.8,
+    "f": 0.3
+   }
+  },
+  {
+   "name": "d1440: buka langsung #about",
+   "ok": true,
+   "d": {
+    "pos": 0,
+    "c": 11498,
+    "s": 2.37,
+    "f": -1.13
+   }
+  },
+  {
+   "name": "d1440: klik tautan Collection mendarat tepat",
+   "ok": true
+  },
+  {
+   "name": "p390: buka langsung #human",
+   "ok": true,
+   "d": {
+    "pos": 1.12,
+    "c": 4220,
+    "s": 8.5,
+    "f": 6.12
+   }
+  },
+  {
+   "name": "p390: buka langsung #collection",
+   "ok": true,
+   "d": {
+    "pos": 6.12,
+    "c": 0,
+    "s": 8.5,
+    "f": 11.12
+   }
+  },
+  {
+   "name": "p390: buka langsung #boxes",
+   "ok": true,
+   "d": {
+    "pos": 0,
+    "c": 9132,
+    "s": 3.8,
+    "f": 0.3
+   }
+  },
+  {
+   "name": "p390: buka langsung #about",
+   "ok": true,
+   "d": {
+    "pos": 0,
+    "c": 10335,
+    "s": 2.37,
+    "f": -1.13
+   }
+  },
+  {
+   "name": "p390: klik tautan Collection mendarat tepat",
+   "ok": true
+  },
+  {
+   "name": "d1440 dengan Intro: tautan langsung: ikon mode gelap hilang",
+   "ok": true,
+   "d": {
+    "#about": {
+     "y": 2137,
+     "s": 2.4,
+     "ikon": false
+    },
+    "#boxes": {
+     "y": 3420,
+     "s": 3.8,
+     "ikon": false
+    },
+    "#human": {
+     "y": 8658,
+     "s": 8.5,
+     "ikon": false
+    },
+    "#collection": {
+     "y": 13635,
+     "s": 8.5,
+     "ikon": false
+    }
+   }
+  },
+  {
+   "name": "d1440 dengan Intro: muat ulang: letak sama, ikon mode gelap hilang",
+   "ok": true,
+   "d": [
+    [
+     3420,
+     3420,
+     false
+    ],
+    [
+     8370,
+     8370,
+     false
+    ],
+    [
+     10800,
+     10800,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "d1440 dengan Intro: kembali ke Hero: ikon muncul lagi",
+   "ok": true
+  },
+  {
+   "name": "d1440: tautan langsung: ikon mode gelap hilang",
+   "ok": true,
+   "d": {
+    "#about": {
+     "y": 2137,
+     "s": 2.4,
+     "ikon": false
+    },
+    "#boxes": {
+     "y": 3420,
+     "s": 3.8,
+     "ikon": false
+    },
+    "#human": {
+     "y": 8658,
+     "s": 8.5,
+     "ikon": false
+    },
+    "#collection": {
+     "y": 13635,
+     "s": 8.5,
+     "ikon": false
+    }
+   }
+  },
+  {
+   "name": "d1440: muat ulang: letak sama, ikon mode gelap hilang",
+   "ok": true,
+   "d": [
+    [
+     1350,
+     1350,
+     false
+    ],
+    [
+     2160,
+     2160,
+     false
+    ],
+    [
+     3420,
+     3420,
+     false
+    ],
+    [
+     8100,
+     8100,
+     false
+    ],
+    [
+     8550,
+     8550,
+     false
+    ],
+    [
+     10800,
+     10800,
+     false
+    ],
+    [
+     13500,
+     13500,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "d1440: kembali ke Hero: ikon muncul lagi",
+   "ok": true
+  },
+  {
+   "name": "p390 dengan Intro: tautan langsung: ikon mode gelap hilang",
+   "ok": true,
+   "d": {
+    "#about": {
+     "y": 2004,
+     "s": 2.4,
+     "ikon": false
+    },
+    "#boxes": {
+     "y": 3207,
+     "s": 3.8,
+     "ikon": false
+    },
+    "#human": {
+     "y": 8119,
+     "s": 8.5,
+     "ikon": false
+    },
+    "#collection": {
+     "y": 12339,
+     "s": 8.5,
+     "ikon": false
+    }
+   }
+  },
+  {
+   "name": "p390 dengan Intro: muat ulang: letak sama, ikon mode gelap hilang",
+   "ok": true,
+   "d": [
+    [
+     3207,
+     3207,
+     false
+    ],
+    [
+     7849,
+     7849,
+     false
+    ],
+    [
+     10128,
+     10128,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "p390 dengan Intro: kembali ke Hero: ikon muncul lagi",
+   "ok": true
+  },
+  {
+   "name": "p390: tautan langsung: ikon mode gelap hilang",
+   "ok": true,
+   "d": {
+    "#about": {
+     "y": 2004,
+     "s": 2.4,
+     "ikon": false
+    },
+    "#boxes": {
+     "y": 3207,
+     "s": 3.8,
+     "ikon": false
+    },
+    "#human": {
+     "y": 8119,
+     "s": 8.5,
+     "ikon": false
+    },
+    "#collection": {
+     "y": 12339,
+     "s": 8.5,
+     "ikon": false
+    }
+   }
+  },
+  {
+   "name": "p390: muat ulang: letak sama, ikon mode gelap hilang",
+   "ok": true,
+   "d": [
+    [
+     1266,
+     1266,
+     false
+    ],
+    [
+     2026,
+     2026,
+     false
+    ],
+    [
+     3207,
+     3207,
+     false
+    ],
+    [
+     7596,
+     7596,
+     false
+    ],
+    [
+     8018,
+     8018,
+     false
+    ],
+    [
+     10128,
+     10128,
+     false
+    ],
+    [
+     12568,
+     12568,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "p390: kembali ke Hero: ikon muncul lagi",
+   "ok": true
+  },
+  {
+   "name": "klik tautan: menggulir halus, bukan lompat",
+   "ok": true,
+   "d": {
+    "letakBerbeda": 91,
+    "akhir": 13635
+   }
+  },
+  {
+   "name": "d1440: reduced motion tanpa pin, empat kata terbaca",
+   "ok": true
+  },
+  {
+   "name": "p390: reduced motion tanpa pin, empat kata terbaca",
+   "ok": true
+  },
+  {
+   "name": "d1440: foto sejajar tepi isi navbar, utuh, tidak menyentuh kalimat",
+   "ok": true,
+   "d": [
+    [
+     0,
+     323,
+     262,
+     false
+    ],
+    [
+     0,
+     171,
+     423,
+     false
+    ],
+    [
+     0,
+     333,
+     261,
+     false
+    ],
+    [
+     0,
+     405,
+     189,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "d1920: foto sejajar tepi isi navbar, utuh, tidak menyentuh kalimat",
+   "ok": true,
+   "d": [
+    [
+     0,
+     367,
+     293,
+     false
+    ],
+    [
+     0,
+     185,
+     487,
+     false
+    ],
+    [
+     0,
+     379,
+     293,
+     false
+    ],
+    [
+     0,
+     466,
+     206,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "d1280: foto sejajar tepi isi navbar, utuh, tidak menyentuh kalimat",
+   "ok": true,
+   "d": [
+    [
+     0,
+     287,
+     233,
+     false
+    ],
+    [
+     0,
+     152,
+     376,
+     false
+    ],
+    [
+     0,
+     296,
+     232,
+     false
+    ],
+    [
+     0,
+     360,
+     168,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "p390: foto sejajar tepi isi navbar, utuh, tidak menyentuh kalimat",
+   "ok": true,
+   "d": [
+    [
+     0,
+     597,
+     74,
+     false
+    ],
+    [
+     0,
+     95,
+     576,
+     false
+    ],
+    [
+     0,
+     95,
+     576,
+     false
+    ],
+    [
+     0,
+     597,
+     74,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "p375: foto sejajar tepi isi navbar, utuh, tidak menyentuh kalimat",
+   "ok": true,
+   "d": [
+    [
+     0,
+     472,
+     58,
+     false
+    ],
+    [
+     0,
+     75,
+     455,
+     false
+    ],
+    [
+     0,
+     76,
+     455,
+     false
+    ],
+    [
+     0,
+     472,
+     58,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "t768: foto sejajar tepi isi navbar, utuh, tidak menyentuh kalimat",
+   "ok": true,
+   "d": [
+    [
+     0,
+     734,
+     79,
+     false
+    ],
+    [
+     0,
+     79,
+     734,
+     false
+    ],
+    [
+     0,
+     79,
+     734,
+     false
+    ],
+    [
+     0,
+     734,
+     79,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "d1440: gambar dimuat malas, anggaran",
+   "ok": true,
+   "d": {
+    "hero": [
+     0,
+     0
+    ],
+    "formulaDiam": [
+     0,
+     0
+    ],
+    "human": [
+     9,
+     159
+    ]
+   }
+  },
+  {
+   "name": "d1920: gambar dimuat malas, anggaran",
+   "ok": true,
+   "d": {
+    "hero": [
+     0,
+     0
+    ],
+    "formulaDiam": [
+     0,
+     0
+    ],
+    "human": [
+     9,
+     318
+    ]
+   }
+  },
+  {
+   "name": "d1280: gambar dimuat malas, anggaran",
+   "ok": true,
+   "d": {
+    "hero": [
+     0,
+     0
+    ],
+    "formulaDiam": [
+     0,
+     0
+    ],
+    "human": [
+     9,
+     159
+    ]
+   }
+  },
+  {
+   "name": "p390: gambar dimuat malas, anggaran",
+   "ok": true,
+   "d": {
+    "hero": [
+     0,
+     0
+    ],
+    "formulaDiam": [
+     0,
+     0
+    ],
+    "human": [
+     9,
+     202
+    ]
+   }
+  },
+  {
+   "name": "p375: gambar dimuat malas, anggaran",
+   "ok": true,
+   "d": {
+    "hero": [
+     0,
+     0
+    ],
+    "formulaDiam": [
+     0,
+     0
+    ],
+    "human": [
+     9,
+     202
+    ]
+   }
+  },
+  {
+   "name": "t768: gambar dimuat malas, anggaran",
+   "ok": true,
+   "d": {
+    "hero": [
+     0,
+     0
+    ],
+    "formulaDiam": [
+     0,
+     0
+    ],
+    "human": [
+     9,
+     237
+    ]
+   }
+  },
+  {
+   "name": "d1440: frame saat scrub, CPU 1×",
+   "ok": true,
+   "d": {
+    "frame": 540,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "maks": 16.8,
+    "lewat33": 0,
+    "tugasPanjang": [],
+    "cls": 0
+   }
+  },
+  {
+   "name": "d1440: frame saat scrub, CPU 4×",
+   "ok": true,
+   "d": {
+    "frame": 541,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "maks": 16.8,
+    "lewat33": 0,
+    "tugasPanjang": [],
+    "cls": 0
+   }
+  },
+  {
+   "name": "p390: frame saat scrub, CPU 1×",
+   "ok": true,
+   "d": {
+    "frame": 540,
+    "median": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "maks": 16.8,
+    "lewat33": 0,
+    "tugasPanjang": [],
+    "cls": 0
+   }
+  },
+  {
+   "name": "p390: frame saat scrub, CPU 4×",
+   "ok": true,
+   "d": {
+    "frame": 541,
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "maks": 16.8,
+    "lewat33": 0,
+    "tugasPanjang": [],
+    "cls": 0
+   }
+  },
+  {
+   "name": "d1440: tidak ada frame melompat",
+   "ok": true,
+   "d": {
+    "frame": 840,
+    "maksPer16ms": 9.33,
+    "sekitar": [
+     9.2,
+     8.5,
+     9.3,
+     9.2,
+     9.1
+    ],
+    "jarakFrameTerlama": 67
+   }
+  },
+  {
+   "name": "p390: tidak ada frame melompat",
+   "ok": true,
+   "d": {
+    "frame": 841,
+    "maksPer16ms": 10.44,
+    "sekitar": [
+     5.3,
+     8.7,
+     10.4,
+     7.4,
+     7
+    ],
+    "jarakFrameTerlama": 33
+   }
+  },
+  {
+   "name": "console tanpa galat",
+   "ok": true,
+   "d": []
+  }
+ ],
+ "info": {
+  "berat-d1440": {
+   "hero": [
+    0,
+    0
+   ],
+   "formulaDiam": [
+    0,
+    0
+   ],
+   "human": [
+    9,
+    159
+   ]
+  },
+  "berat-d1920": {
+   "hero": [
+    0,
+    0
+   ],
+   "formulaDiam": [
+    0,
+    0
+   ],
+   "human": [
+    9,
+    318
+   ]
+  },
+  "berat-d1280": {
+   "hero": [
+    0,
+    0
+   ],
+   "formulaDiam": [
+    0,
+    0
+   ],
+   "human": [
+    9,
+    159
+   ]
+  },
+  "berat-p390": {
+   "hero": [
+    0,
+    0
+   ],
+   "formulaDiam": [
+    0,
+    0
+   ],
+   "human": [
+    9,
+    202
+   ]
+  },
+  "berat-p375": {
+   "hero": [
+    0,
+    0
+   ],
+   "formulaDiam": [
+    0,
+    0
+   ],
+   "human": [
+    9,
+    202
+   ]
+  },
+  "berat-t768": {
+   "hero": [
+    0,
+    0
+   ],
+   "formulaDiam": [
+    0,
+    0
+   ],
+   "human": [
+    9,
+    237
+   ]
+  },
+  "frame-d1440-1x": {
+   "frame": 540,
+   "median": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "maks": 16.8,
+   "lewat33": 0,
+   "tugasPanjang": [],
+   "cls": 0
+  },
+  "frame-d1440-4x": {
+   "frame": 541,
+   "median": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "maks": 16.8,
+   "lewat33": 0,
+   "tugasPanjang": [],
+   "cls": 0
+  },
+  "frame-p390-1x": {
+   "frame": 540,
+   "median": 16.7,
+   "p95": 16.7,
+   "p99": 16.8,
+   "maks": 16.8,
+   "lewat33": 0,
+   "tugasPanjang": [],
+   "cls": 0
+  },
+  "frame-p390-4x": {
+   "frame": 541,
+   "median": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "maks": 16.8,
+   "lewat33": 0,
+   "tugasPanjang": [],
+   "cls": 0
+  },
+  "lompatan-d1440": {
+   "frame": 840,
+   "maksPer16ms": 9.33,
+   "sekitar": [
+    9.2,
+    8.5,
+    9.3,
+    9.2,
+    9.1
+   ],
+   "jarakFrameTerlama": 67
+  },
+  "lompatan-p390": {
+   "frame": 841,
+   "maksPer16ms": 10.44,
+   "sekitar": [
+    5.3,
+    8.7,
+    10.4,
+    7.4,
+    7
+   ],
+   "jarakFrameTerlama": 33
+  }
+ },
+ "errors": []
+}

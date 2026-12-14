@@ -192,6 +192,9 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
   gsap.ticker.add(() => {
     const now = performance.now(), dt = Math.min(.1, (now - was) / 1000); was = now;
     vel *= Math.exp(-6 * dt);
+    // halaman dibuka lewat tautan atau dimuat ulang di bawah cerita: refresh ScrollTrigger memajukan timeline tanpa onUpdate,
+    // jadi s disamakan di sini (D-072: sakelar mode gelap dan Hero ikut keadaan sebenarnya)
+    if (tl.time() !== s) { s = tl.time(); heroState(); }
     if (s >= PLAY_AT) video.open();
     else if (s <= ABOUT.portal[0] + .01 && pos < PLAY_AT) video.reset(); // portal tertutup penuh: Masuk diulang saat dibuka lagi (pos: refresh ScrollTrigger memutar s ke 0 sesaat)
     const f = pos - F0;

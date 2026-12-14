@@ -1,0 +1,87 @@
+/* D-098: section Human moment. Satu panggung 100svh yang menempel (sticky) selama section setinggi --len layar
+   digulir; story/human.ts menggerakkan isinya. Kalimat di tengah; foto dan olesan lewat di
+   belakangnya; potret utama naik ke tengah di depannya lalu membesar menutup layar. Gerak hanya transform, opacity, clip-path.
+   Latar #FFF9F1 = cahaya putih di akhir formula. */
+.human { position: relative; background: #FFF9F1; color: var(--espresso); height: calc(var(--len-w) * 100svh); }
+/* frame terakhir formula hampir putih di tengah dan krem di sudut, bukan satu warna: gradasi ini meleburkan batasnya */
+.human::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 48svh; pointer-events: none;
+  background: linear-gradient(rgba(255, 249, 241, 0), rgba(255, 249, 241, .2) 25%, rgba(255, 249, 241, .8) 75%, #FFF9F1); }
+.hm-stage { position: sticky; top: 0; height: 100svh; overflow-x: clip; isolation: isolate; --fs: min(7.78vw, 14.4svh); }
+.hm-bg { position: absolute; inset: 0; background: #F8F1E7; opacity: 0; }
+
+/* ---------- kalimat (Figma 40007413:987, D-100: 112 px di 1440×778) ---------- */
+.hm-h { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; pointer-events: none;
+  font: 400 var(--fs)/1.0536 var(--serif); letter-spacing: -.0257em; text-align: center; }
+.hm-lines { display: grid; justify-items: center; }
+.hm-l { display: block; height: 1.0536em; white-space: nowrap; }
+.hm-l.it { font: italic 400 1em/1.1071 var(--accent); height: 1.1071em; letter-spacing: -.032em; }
+.hm-l.hm-slotline { height: 1.0893em; }
+
+/* Pil: lebarnya = kata terlebar; yang terlihat dipotong clip-path selebar kata yang aktif, jadi tidak ada layout saat bergulir.
+   Tiap kata satu lembar warna chapter (ink, teks = surface) yang naik dari bawah. */
+.hm-slot { position: relative; display: grid; height: 1.0536em; margin-top: .0357em; overflow: hidden; border-radius: 1em; }
+.hm-w { grid-area: 1 / 1; display: grid; place-items: center; height: 100%; padding: 0 .417em; background: var(--c); color: var(--t); box-shadow: 0 1px var(--c); } /* bayangan 1 px: tanpa garis rambut di antara dua lembar */
+.hm-w:not(:first-child) { transform: translateY(100%); }
+.hm-w > span { display: block; }
+.hm-w.low > span { font-size: .92em; translate: 0 -.075em; }
+
+/* ---------- foto dan olesan ---------- */
+.hm-back { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+/* benda larut ke latar saat mencapai navbar, supaya teksnya selalu terbaca (D-073); potret utama lewat di atasnya */
+.hm-back::after { content: ''; position: absolute; inset: 0 0 auto; height: calc(env(safe-area-inset-top, 0px) + 88px);
+  background: linear-gradient(rgba(255, 249, 241, .97) 58%, rgba(255, 249, 241, 0)); }
+.hm-ph, .hm-sm { position: absolute; top: 0; width: var(--w); visibility: hidden; }
+.hm-ph img, .hm-sm img { width: 100%; height: 100%; object-fit: cover; }
+.hm-ph { aspect-ratio: 4 / 5; --x: var(--pad); border-radius: 16px; overflow: hidden; background: var(--primary-100); }
+.hm-sm { aspect-ratio: var(--ar); }
+.side-l { left: var(--x); }
+.side-r { right: var(--x); }
+.live :is(.hm-ph, .hm-sm, .hm-portrait, .hm-portrait img) { will-change: transform; }
+
+/* ---------- potret utama ---------- */
+.hm-portrait { position: absolute; z-index: 3; inset: 0 0 auto; height: 100lvh; visibility: hidden; overflow: hidden; background: #B4776B; }
+.hm-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--px, 50%) var(--py, 50%); transform-origin: 0 0; }
+/* cahaya di tepi atas potret: dinding di foto berwarna tengah, jadi teks navbar gelap butuh latar yang sedikit lebih terang (D-073) */
+.hm-light { position: absolute; inset: 0 0 auto; height: 26svh; background: linear-gradient(rgba(255, 236, 222, .5), rgba(255, 236, 222, .42) 34%, rgba(255, 236, 222, 0)); }
+
+/* ---------- sambungan ke section berikutnya ---------- */
+/* Section sesudah Human naik di atas potret yang masih menempel (OVER di human-data.ts), diawali gradasi cahaya. Ritual Studio nanti
+   disisipkan di antara #human dan #collection: cukup beri kelas .over kepadanya, dan lepaskan dari Collection. */
+.over { position: relative; margin-top: -100svh; }
+.ph.over { min-height: 100lvh; border-top: 0; }
+.over::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 60svh; pointer-events: none;
+  background: linear-gradient(rgba(248, 241, 231, 0), rgba(248, 241, 231, .12) 22%, rgba(248, 241, 231, .5) 55%, rgba(248, 241, 231, .88) 82%, #F8F1E7); }
+
+@media (orientation: portrait) { .hm-stage { --fs: min(11vw, 14.4svh); } }
+@media (orientation: portrait) and (max-width: 600px) { .human { height: calc(var(--len-p) * 100svh); } .hm-stage { --fs: min(13.4vw, 14.4svh); } .hm-ph { border-radius: 12px; } }
+
+@media (min-aspect-ratio: 6/5) and (min-width: 1000px) { .hm-back::after { height: 150px; } }
+
+/* ---------- reduced motion: tanpa pin; empat kata terbaca, foto diam, lalu potret penuh ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .human { height: auto; background: linear-gradient(#FFF9F1, #F8F1E7 70svh); }
+  .hm-bg { display: none; }
+  .hm-stage { position: relative; height: auto; display: flex; flex-direction: column; --fs: min(7.78vw, 13svh); }
+  .hm-h { position: relative; inset: auto; padding: 22svh 0 12svh; }
+  /* isi lewat di bawah navbar transparan: tirai cahaya yang menempel menjaga teks navbar tetap terbaca */
+  .hm-stage::before { content: ''; position: sticky; top: 0; z-index: 4; flex: none; height: 112px; margin-bottom: -112px; pointer-events: none;
+    background: linear-gradient(rgba(255, 249, 241, .95) 70%, rgba(255, 249, 241, 0)); }
+  .hm-l.hm-slotline { height: auto; white-space: normal; }
+  .hm-slot { display: flex; flex-wrap: wrap; justify-content: center; gap: .1em .12em; height: auto; max-width: 8.6em; margin: .08em 0 .14em; border-radius: 0; overflow: visible; }
+  .hm-w, .hm-w:not(:first-child) { height: 1.0536em; border-radius: 1em; transform: none; }
+  .hm-back { position: relative; inset: auto; order: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4vw; padding: 0 var(--pad) 14svh; }
+  .hm-back::after { content: none; }
+  .hm-back > * { position: relative; left: auto; right: auto; visibility: visible; grid-row: 1; width: 100%; }
+  .hm-back > .hm-sm { z-index: 1; width: 62%; align-self: end; justify-self: center; translate: 0 34%; }
+  .hm-back > .hm-sm[data-w=serum] { width: 34%; }
+  .hm-back > [data-w=cleanser] { grid-column: 1; } .hm-back > [data-w=toner] { grid-column: 2; } .hm-back > [data-w=serum] { grid-column: 3; } .hm-back > [data-w=moisturizer] { grid-column: 4; }
+  .hm-portrait { position: relative; inset: auto; order: 2; height: 100svh; visibility: visible; }
+  .over { margin-top: 0; } .over::before { height: 30svh; }
+}
+@media (prefers-reduced-motion: reduce) and (orientation: portrait) {
+  .hm-stage { --fs: min(12vw, 13svh); }
+  .hm-slot { max-width: 8em; }
+  .hm-back { grid-template-columns: 1fr 1fr; gap: 14vw 5vw; padding-bottom: 14svh; }
+  .hm-back > :is([data-w=serum], [data-w=moisturizer]) { grid-row: 2; }
+  .hm-back > [data-w=serum] { grid-column: 1; } .hm-back > [data-w=moisturizer] { grid-column: 2; }
+}
