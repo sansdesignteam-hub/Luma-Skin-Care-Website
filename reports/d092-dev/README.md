@@ -67,7 +67,7 @@ Gambar diam menambah ± 195 KB (desktop) atau ± 157 KB (HP) dalam AVIF. SSIM te
 - **Cleanser terpotong tepi atas layar** di titik tertingginya pada desktop. Ini ada di render: situs menampilkan tinggi video penuh, jadi navbar tidak menutup lebih banyak dari itu. Di layar potret Cleanser utuh.
 - **Toner melewati tulisan "Add to ritual"** sesaat di titik tertingginya (`shots/d1280-2-masuk.webp`).
 - **WebKit menampilkan video 4–8 tingkat (dari 255) lebih terang** daripada gambar diam. Karena itu awal Masuk dibaurkan 0,3 dtk, tidak dipotong.
-- Di WebKit sempat ditemukan video yang mulai beberapa detik terlambat. Sudah diperbaiki: setiap bagian kini dicari ke frame awalnya sebelum tampil (7 putaran ulang, semuanya benar).
+- Di WebKit sempat ditemukan video yang mulai beberapa detik terlambat. Sudah diperbaiki: setiap bagian kini dicari ke frame awalnya sebelum tampil (10 putaran ulang, semuanya benar).
 
 ## Belum terbukti
 - Safari asli, iPhone, iPad, dan Android. WKWebView memakai mesin yang sama dengan Safari, tetapi tidak menguji mode hemat daya atau bilah alamat iOS.
