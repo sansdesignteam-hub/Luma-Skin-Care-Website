@@ -10,7 +10,7 @@
 // Gerak hanya transform, opacity, dan clip-path. Geometri desktop dari Figma 1440×778 (story.css).
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { HERO, ABOUT, F0, FORMULA, PLAY_AT, TOTAL } from './plan';
+import { HERO, ABOUT, F0, FORMULA, PLAY_AT, TOTAL, reloaded } from './plan';
 import { createFormulaVideo } from './video';
 import { trackGestures } from './gesture';
 import { createFormulaModal } from './modal';
@@ -24,6 +24,20 @@ gsap.registerPlugin(ScrollTrigger);
 const SPLIT_L = [233, 295, 286], SPLIT_R = [1155, 1158, 1147];
 /** tautan yang menuju state diam formula: The ritual dan CTA Hero "Meet the …" */
 const IDLE_HASH = ['#boxes', '#cleanse', '#prep', '#treat', '#moisturize'];
+
+/** Human moment (human.ts): panggungnya menempel di atas panggung ini sejak portal penuh dan baru tampil saat cahaya tercapai */
+export interface Moment {
+  readonly still: boolean;
+  /** titik cerita yang ditunjukkan scroll (1 = kalimat baru muncul), titik potret selayar penuh, dan akhir pin */
+  readonly pos: number; readonly full: number; readonly len: number;
+  /** tinggi panggungnya = satuan scroll-nya */
+  readonly unit: number;
+  readonly tone: Tone;
+  load(): void;
+  show(on: boolean): void;
+  /** letak scroll atau jangkarnya berubah */
+  sync(): void;
+}
 
 export interface StoryHooks {
   navTone(tone: Tone | null): void;
@@ -156,6 +170,10 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
   // pos = letak scroll sebenarnya dalam tinggi layar (s tertinggal sedikit karena scrub). Semua jarak dihitung dari F0.
   const gesture = trackGestures();
   let y = scrollY, pos = 0, seenId = 0, run = 0, vel = 0, quietY = -1;
+  // D-103: Human moment muncul dengan waktu begitu cahaya tercapai, di mana pun letak scroll saat itu. base = letak itu (dari F0):
+  // dorongan berikutnya langsung menggerakkan Human moment. Sesudah pengguna berhenti, letak scroll disamakan lagi (settle).
+  const WHITE = FORMULA.restWhite;
+  let moment: Moment | null = null, lit = false, base: number = WHITE;
   const posOf = (u: number) => st0 + u * g.H;
   /** memindahkan letak scroll selagi panggung di-pin dan tidak ada masukan: gambar di layar tidak berubah sama sekali */
   function moveTo(u: number) {
@@ -172,7 +190,7 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     vel += (dy / g.H) * 6; // dihaluskan di tick (± 1/6 dtk)
     pos = now;
     const f = pos - F0;
-    if (f < 0 || f > FORMULA.len) { run = 0; if (f < 0) { seenId = gesture.id; video.set('diam'); } else video.set('maju'); return; }
+    if (f < 0 || f > (lit ? base : WHITE)) { run = 0; if (f < 0) { seenId = gesture.id; video.set('diam'); } else video.set('maju'); return; }
     if (dy > 0) {
       // portal belum penuh di layar: dorongan ini masih dorongan yang membukanya
       if (s < F0 - .02 && f < FORMULA.force) { seenId = gesture.id; return; }
@@ -188,6 +206,27 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
   // halaman dimuat ulang di tengah section: letak scroll mungkin sudah dipulihkan browser
   pos = posAt(y); if (pos - F0 >= FORMULA.force) video.set('maju');
 
+  /** menyamakan letak scroll dengan titik cerita Human moment yang sedang tampil: gambar di layar tidak berubah */
+  function settle() {
+    const m = moment!, start = posOf(F0 + WHITE), there = 1 + (y - start) / m.unit;
+    if (base === WHITE && pos - F0 >= WHITE - 1 / g.H) return;
+    const t = Math.min(m.pos, m.len);
+    base = WHITE;
+    if (there < m.full) moveTo(posAt(start + (t - 1) * m.unit)); // di potret penuh gambarnya diam, jadi cukup jangkarnya
+    m.sync();
+  }
+  function momentState(f: number) {
+    const m = moment;
+    if (!m) return;
+    if (video.want === 'maju') m.load();
+    const white = video.want === 'maju' && f > 0 && (video.phase === 'putih' || video.soon() <= FORMULA.melt || f >= FORMULA.white);
+    // reduced motion: Human moment halaman biasa yang tepi atasnya tepat di WHITE; letaknya disamakan selagi masih putih
+    if (m.still && white && video.phase === 'putih' && f < WHITE && !lit && gesture.idle() > 120) { moveTo(F0 + WHITE); f = WHITE; }
+    const on = white && (!m.still || f >= WHITE - .05);
+    if (on !== lit) { lit = on; base = on && !m.still && f < FORMULA.white ? f : WHITE; m.show(on); }
+    if (lit && !m.still && !modal.open && (m.pos >= m.full || (gesture.idle() > 300 && Math.abs(vel) < .05))) settle();
+  }
+
   let was = performance.now();
   gsap.ticker.add(() => {
     const now = performance.now(), dt = Math.min(.1, (now - was) / 1000); was = now;
@@ -198,7 +237,7 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     if (s >= PLAY_AT) video.open();
     else if (s <= ABOUT.portal[0] + .01 && pos < PLAY_AT) video.reset(); // portal tertutup penuh: Masuk diulang saat dibuka lagi (pos: refresh ScrollTrigger memutar s ke 0 sesaat)
     const f = pos - F0;
-    if (pos > .02 && f < FORMULA.len + 1) video.load(); // muat malas: begitu pengguna mulai meninggalkan Hero
+    if (pos > .02 && f < FORMULA.len + 1) { video.load(); modal.warm(); } // muat malas: begitu pengguna mulai meninggalkan Hero
     video.active(!document.hidden && s > ABOUT.portal[0] && f < FORMULA.len + 1);
     if (f > 0) {
       if (video.want === 'maju' && f > FORMULA.white) video.force();
@@ -213,16 +252,17 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
       }
       // pengguna berhenti: letak scroll disamakan dengan keadaan video, jadi dorongan berikutnya langsung berarti (tidak ada
       // jarak kosong di putih, naik dari diam langsung menutup portal, dan berbalik di tengah Maju punya ruang untuk mundur)
-      if (!modal.open && gesture.idle() > 300 && f < FORMULA.len && Math.abs(vel) < .05 && !video.busy) {
+      if (!lit && !modal.open && gesture.idle() > 300 && f < WHITE + .3 && Math.abs(vel) < .05 && !video.busy) {
         const to = FORMULA.restIdle + (FORMULA.restWhite - FORMULA.restIdle) * video.along();
         if (Math.abs(f - to) > (video.phase === 'maju' || video.phase === 'mundur' ? .4 : .05) && (f > to || video.want === 'maju' || video.phase === 'mundur')) moveTo(F0 + to);
       }
     }
     video.step();
+    momentState(f);
     const ph = video.phase;
     modal.update(video.want === 'diam' && s >= F0 - .02 && (ph === 'masuk' || ph === 'putaran'), ph === 'masuk' ? video.time() : null);
     // navbar (D-073): di atas video mengikuti nada hasil ukur (navtone.ts); di atas latar terang About tetap gelap
-    const nt = s >= F0 - .05 && f < FORMULA.len ? navToneAt(video.phase, video.time()) : null;
+    const nt = lit ? moment!.tone : s >= F0 - .05 && f < FORMULA.len ? navToneAt(video.phase, video.time()) : null;
     if (nt !== tone) { tone = nt; hooks.navTone(nt); }
   });
 
@@ -233,7 +273,7 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     oldH = g.H;
     if (first) return; // dipanggil sekali saat ScrollTrigger dibuat
     const f = pos - F0;
-    if (f < 0 || f > FORMULA.len) return;
+    if (f < 0 || (lit ? moment!.still || moment!.pos > 1 : f > WHITE)) return; // Human moment menjaga letaknya sendiri
     hold = performance.now() + 400; // scroll yang digeser browser dan ScrollTrigger sesudah ini bukan dari pengguna
     const to = () => moveTo(F0 + (video.want === 'maju' ? FORMULA.restWhite : FORMULA.restIdle));
     to(); requestAnimationFrame(to);
@@ -251,9 +291,17 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     const a = (e.target as Element).closest?.('a[href^="#"]') as HTMLAnchorElement | null;
     if (a && go(a.getAttribute('href')!)) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); }
   });
-  if (location.hash in HASH) requestAnimationFrame(() => go(location.hash, false));
+  // muat ulang: browser mengembalikan letak scroll terakhir, jadi tautan lama di alamat tidak dijalankan lagi (D-103)
+  if (!reloaded() && location.hash in HASH) requestAnimationFrame(() => go(location.hash, false));
 
   // fon dimuat: lebar kata berubah, posisi belah dihitung ulang
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
-  return { st, tl, get s() { return s; }, get pos() { return pos; }, total: TOTAL, f0: F0, posOf, video, modal };
+  return { st, tl, get s() { return s; }, get pos() { return pos; }, total: TOTAL, f0: F0, posOf, video, modal,
+    /** D-103 */
+    attach(m: Moment) { moment = m; },
+    get lit() { return lit; },
+    /** letak scroll titik 1 Human moment; anchor = kembali ke letak tetapnya */
+    momentY: () => posOf(F0 + base), anchor() { base = WHITE; },
+  };
 }
+export type Story = ReturnType<typeof initStory>;
