@@ -20,15 +20,15 @@ export const SECTIONS: [string, string, string][] = [
 
 const LINKS: [string, string][] = [['The ritual', '#boxes'], ['Studio', STUDIO_HREF], ['Collection', '#collection'], ['About', '#about']];
 
-/** Navbar (D-052, acuan Atelier Aesthetica): satu baris tanpa latar, garis, atau pil. Desktop: empat tautan teks di kiri (Studio: D-107, dibuka studio/gate.ts), logo tepat
+/** Navbar (D-052, acuan Atelier Aesthetica): satu baris tanpa latar, garis, atau pil. Desktop: tiga tautan teks di kiri; Studio (D-107, dibuka studio/gate.ts) di kanan sesudah Add to ritual (D-109), logo tepat
  *  di tengah halaman (grid 1fr auto 1fr), "Add to ritual" sebagai tautan teks (D-040: tampilan saja, membawa ke Collection) dan
  *  tombol menu di kanan. HP (D-063): sakelar tema di kiri, logo di tengah, menu di kanan; tautan dan Add to ritual ada di menu. Urutan DOM = urutan baca. */
 function nav() {
   return `<header class="nav">`
-    + `<nav class="links" aria-label="Main">${LINKS.map(([t, h]) => `<a class="nl" href="${h}">${t}</a>`).join('')}</nav>`
+    + `<nav class="links" aria-label="Main">${LINKS.filter(([, h]) => h !== STUDIO_HREF).map(([t, h]) => `<a class="nl" href="${h}">${t}</a>`).join('')}</nav>`
     + themeBtn('theme-m')
     + `<a class="logo" href="#top" aria-label="Luma Beauté, back to top">${logoSvg('logo-svg')}</a>`
-    + `<div class="nav-end"><a class="nl add" href="#collection">Add to ritual</a>`
+    + `<div class="nav-end"><a class="nl add" href="#collection">Add to ritual</a><a class="nl add" href="${STUDIO_HREF}">Studio</a>`
     + themeBtn('theme-d')
     + `<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">${MENU_ICON}</button></div>`
     + `</header>`
