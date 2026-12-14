@@ -220,6 +220,8 @@ export function createFormulaVideo(root: HTMLElement, opts: { still: string | nu
     time: () => isVideo(cur) ? cur.currentTime : 0,
     /** detik video yang tersisa sampai keadaan yang dituju */
     left: () => isVideo(cur) && !cur.loop && cur.duration ? cur.duration - cur.currentTime : 0,
+    /** detik nyata (menurut kecepatan putar) sampai Maju habis di cahaya terang */
+    soon: () => phase === 'maju' && isVideo(cur) && cur.duration ? (cur.duration - cur.currentTime) / cur.playbackRate : Infinity,
     /** kemajuan dari diam (0) ke cahaya putih (1) */
     along: () => phase === 'putih' ? 1 : phase === 'maju' && isVideo(cur) ? cur.currentTime / (cur.duration || 10) : phase === 'mundur' && isVideo(cur) ? 1 - cur.currentTime / (cur.duration || 5) : 0,
     step,

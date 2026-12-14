@@ -45,8 +45,8 @@ if (on('cases')) {
     await wheel(p, 120, { steps: 4 }); await wait(60); s = await state(p);
     check('scroll saat Masuk: Masuk dipercepat, tidak dilompati', s.phase === 'masuk' && s.want === 'maju', { ...s, rate: await p.evaluate(() => window.__story.video.el().playbackRate) });
     await phase(p, 'maju'); const l = await p.evaluate(() => window.__story.video.log.slice(-3).map((x) => [x.phase, x.t])); check('sesudah Masuk selesai langsung Maju', l.map((x) => x[0]).join() === 'masuk,putaran,maju' && l[2][1] - l[1][1] < 300, l);
-    await phase(p, 'putih'); await wait(700); s = await state(p); check('putih: pin masih terpasang, letak scroll dekat akhir', s.f < 5 && s.f > 4.5, s);
-    await wheel(p, 500); await wait(500); s = await state(p); check('scroll berikutnya melepas pin', s.f > 5, s);
+    await phase(p, 'putih'); await wait(700); s = await state(p); check('putih: letak scroll di awal Human moment, kalimat tampil (D-103)', Math.abs(s.f - 4.7) < .02 && await p.evaluate(() => __human.lit && Math.abs(__human.pos - 1) < .01 && [...document.querySelectorAll('.hm-l')][0].checkVisibility({ opacityProperty: true })), s);
+    await wheel(p, 500); await wait(500); s = await state(p); check('scroll berikutnya langsung menggerakkan Human moment (D-103)', s.f > 5 && await p.evaluate(() => __human.pos > 1.4), s);
     await wheel(p, -700); await phase(p, 'putaran'); await wait(900); s = await state(p); check('scroll naik: mundur lalu Putaran', s.want === 'diam' && s.playing.join() === 'putaran', s);
     await wheelTo(p, 2.9); await wait(700); s = await state(p); check('portal setengah menutup: produk tetap berdiri', s.phase === 'putaran', s);
     await wheelTo(p, F0 + .1); await wait(700); s = await state(p); check('dibuka lagi tanpa tertutup penuh: Masuk tidak diulang', s.phase === 'putaran', s);
@@ -56,7 +56,7 @@ if (on('cases')) {
   }
   { // scroll cepat sekaligus dari Hero sampai akhir
     const p = await open(b, VP.d1440, { errors, tag: 'cepat' }); await wait(1500);
-    await p.evaluate(() => { window.__w = null; const t = () => { const S = window.__story; if (!window.__w && S.pos - S.f0 > 5) window.__w = { phase: S.video.phase, busy: S.video.busy }; requestAnimationFrame(t); }; t(); });
+    await p.evaluate(() => { window.__w = null; const t = () => { const S = window.__story; if (!window.__w && S.pos - S.f0 > 6.2) window.__w = { phase: S.video.phase, busy: S.video.busy, latar: getComputedStyle(document.querySelector('.hm-bg')).opacity }; requestAnimationFrame(t); }; t(); });
     for (let i = 0; i < 90; i++) { await p.mouse.wheel({ deltaY: 110 }); await wait(16); }
     await wait(900); const w = await p.evaluate(() => window.__w), s = await state(p);
     check('scroll sekaligus Hero → akhir (9.900 px dalam ± 2 dtk): putih sudah tampil saat pin lepas', w?.phase === 'putih', { saatLepas: w, s }); await p.close();
@@ -64,7 +64,7 @@ if (on('cases')) {
   { // terus di-scroll dengan kecepatan wajar
     const p = await open(b, VP.d1440, { errors, tag: 'wajar' }); await wait(1000); await idle(p);
     const log = []; const t0 = Date.now(); for (let i = 0; i < 400; i++) { await p.mouse.wheel({ deltaY: 16 }); await wait(12); if (i % 25 === 0) log.push(await p.evaluate(() => [+(window.__story.pos - 3.5).toFixed(2), window.__story.video.phase, +(window.__story.video.el().playbackRate ?? 0).toFixed(2)])); if ((await state(p)).phase === 'putih') break; }
-    const s = await state(p); const L = await p.evaluate(() => window.__story.video.log.at(-1)); check('terus di-scroll: video dipercepat, putih tiba sebelum pin lepas', s.phase === 'putih' && s.f < 5, { detik: (Date.now() - t0) / 1000, s, log, L }); await p.close();
+    const s = await state(p); const L = await p.evaluate(() => window.__story.video.log.at(-1)); check('terus di-scroll: video dipercepat, putih tiba sebelum pin lepas', s.phase === 'putih' && s.f < 6.2, { detik: (Date.now() - t0) / 1000, s, log, L }); await p.close();
   }
   { // bolak-balik cepat
     const p = await open(b, VP.d1440, { errors, tag: 'bolak-balik' }); await wait(1000); await idle(p);
