@@ -15,7 +15,8 @@ type Part = 'masuk' | 'putaran' | 'maju' | 'mundur';
 type Still = 'awal' | 'diam' | 'akhir';
 
 const FPS = 24, MAJU_LAST = 240;       // frame terakhir Maju; Mundur berisi frame 240, 238, … 0 (prepare-formula.mjs)
-const FADE = { maju: .32, diam: .32, cut: 0, white: .35, still: .6 };
+// masuk: gambar diam dan video berbeda nada sedikit di WebKit (4–8 dari 255), jadi dibaurkan, bukan dipotong
+const FADE = { masuk: .3, maju: .32, diam: .32, cut: 0, white: .35, still: .6 };
 const MAX_RATE = 4;
 const PORTRAIT = '(orientation: portrait)';
 const TYPES = [['av1', 'video/mp4; codecs="av01.0.08M.10"'], ['h264', 'video/mp4; codecs="avc1.640028"']] as const;
@@ -39,7 +40,8 @@ export function createFormulaVideo(root: HTMLElement, opts: { still: string | nu
   let fallback = opts.still;          // alasan memakai gambar diam saja; null = video
   let loaded = false, opened = false, active = false, busy = false;
   let phase: Phase = 'awal', want: Want = 'diam';
-  let z = 1, gen = 0, sw = 0;       // gen = kelompok video, sw = pergantian lapisan terakhir
+  let z = 1, gen = 0, sw = 0, rateAt = 0; // gen = kelompok video, sw = pergantian lapisan terakhir
+  let prep: HTMLVideoElement | null = null; // Putaran yang frame 0-nya sudah disiapkan
   let cur: HTMLElement | null = null; // lapisan teratas
   let seek: { v: HTMLVideoElement; at: number; go(): void; miss(): void } | null = null;
   const log: { t: number; phase: Phase; note?: string }[] = [];
@@ -70,8 +72,10 @@ export function createFormulaVideo(root: HTMLElement, opts: { still: string | nu
     el.style.zIndex = String(++z); gsap.killTweensOf(el); el.style.opacity = '1'; cur = el;
     hideOthers(el);
   }
+  /** video yang tidak tampil menunggu di frame 0, siap untuk pemakaian berikutnya */
+  function rewind(v: HTMLVideoElement) { if (!v.paused) v.pause(); if (v.currentTime && !v.seeking) v.currentTime = 0; }
   function hideOthers(el: HTMLElement) {
-    for (const o of root.children as unknown as Iterable<HTMLElement>) if (o !== el) { gsap.killTweensOf(o); o.style.opacity = '0'; if (isVideo(o) && !o.paused) o.pause(); }
+    for (const o of root.children as unknown as Iterable<HTMLElement>) if (o !== el) { gsap.killTweensOf(o); o.style.opacity = '0'; if (isVideo(o)) rewind(o); }
   }
   /** lapisan baru naik di atas yang lama: langsung (fade 0) atau dibaurkan */
   function bring(el: HTMLElement, fade: number) {
@@ -99,7 +103,8 @@ export function createFormulaVideo(root: HTMLElement, opts: { still: string | nu
     v.addEventListener('canplay', () => setTimeout(on, 4000), { once: true });
     vids[part] = v; root.append(v);
     // iOS baru mengunduh setelah play(): diputar sesaat lalu dikembalikan ke frame 0, kecuali sudah dipakai
-    v.play().then(() => { if (cur !== v) { v.pause(); if (seek?.v !== v) v.currentTime = 0; } })
+    // (selalu dicari ulang walau masih di 0: tanpa itu jam video WebKit terus berjalan selagi dijeda)
+    v.play().then(() => { if (cur !== v && seek?.v !== v) { v.pause(); v.currentTime = 0; } })
       .catch((e: DOMException) => { if (e.name === 'NotAllowedError' && g === gen) fail('autoplay'); });
   }
   /** satu per satu: yang dibutuhkan lebih dulu tidak berbagi jaringan dengan yang menyusul */
@@ -117,15 +122,22 @@ export function createFormulaVideo(root: HTMLElement, opts: { still: string | nu
   // ---------- perpindahan ----------
   function startPutaran(fade: number) {
     const v = vids.putaran!;
-    if (cur !== v) v.currentTime = 0;
+    if (cur !== v && v.currentTime) v.currentTime = 0;
     v.playbackRate = 1; play(v); bring(v, fade); setPhase('putaran');
   }
-  /** pindah arah di tengah jalan: cari frame yang sama di berkas lawan, tampilkan setelah siap */
+  /** Putaran menyusul tanpa jeda: frame 0-nya disiapkan setengah detik sebelum bagian ini habis */
+  function ahead(v: HTMLVideoElement, next?: HTMLVideoElement) {
+    if (!next || next === prep || v.duration - v.currentTime > .5 * v.playbackRate) return;
+    prep = next; next.currentTime = 0;
+  }
+  /** mulai sebuah bagian dari detik t: dicari dulu, tampil setelah siap. Selalu lewat sini, juga untuk t = 0: jam video
+   *  WebKit bisa tetap berjalan selagi dijeda, dan tanpa pencarian ulang bagian itu mulai beberapa detik terlambat */
   function turn(v: HTMLVideoElement, t: number, p: Phase, fade: number) {
-    if (isVideo(cur)) cur.pause();
+    if (!fade && isVideo(cur)) cur.pause(); // dibaurkan: yang lama terus bergerak di bawahnya
     v.currentTime = t;
+    prep = null;
     const go = () => { v.playbackRate = 1; play(v); bring(v, fade); setPhase(p); };
-    seek = { v, at: performance.now(), go, miss: () => p === 'mundur' ? startPutaran(FADE.diam) : white(FADE.white) };
+    seek = { v, at: performance.now(), go, miss: () => p === 'maju' ? white(FADE.white) : startPutaran(FADE.diam) };
   }
   function white(fade: number) { seek = null; bring(layers.akhir, fade); setPhase('putih'); }
 
@@ -149,17 +161,19 @@ export function createFormulaVideo(root: HTMLElement, opts: { still: string | nu
     const { masuk, putaran, maju, mundur } = vids;
     switch (phase) {
       case 'awal':
-        if (opened && ready(masuk)) { masuk!.playbackRate = 1; play(masuk!); bring(masuk!, 0); setPhase('masuk'); }
+        if (masuk?.currentTime) { if (opened) rewind(masuk); } // masih dipancing (add): mulai dari karton tertutup
+        else if (opened && ready(masuk)) turn(masuk!, 0, 'masuk', FADE.masuk);
         break;
       case 'masuk':
+        ahead(masuk!, putaran);
         if (masuk!.ended && ready(putaran)) startPutaran(0);
         break;
       case 'putaran':
         // sesudah layar diputar: gambar diam ditahan sampai Putaran versi baru siap
         if (cur !== putaran) { if (ready(putaran)) startPutaran(FADE.diam); }
-        else if (maju && maju.currentTime && !maju.seeking) maju.currentTime = 0; // siap dari awal untuk berikutnya
+        else if (maju?.currentTime) rewind(maju);
         else if (want === 'maju') {
-          if (ready(maju)) { maju!.playbackRate = 1; play(maju!); bring(maju!, FADE.maju); setPhase('maju'); }
+          if (ready(maju)) turn(maju!, 0, 'maju', FADE.maju);
           else if (broken.has('maju')) white(FADE.still);
         }
         break;
@@ -177,6 +191,7 @@ export function createFormulaVideo(root: HTMLElement, opts: { still: string | nu
         }
         break;
       case 'mundur':
+        ahead(mundur!, putaran);
         if (want === 'maju' && ready(maju)) {
           const n = Math.max(0, MAJU_LAST - 2 * Math.floor(mundur!.currentTime * FPS + .01));
           turn(maju!, (n + .25) / FPS, 'maju', FADE.cut);
@@ -226,7 +241,6 @@ export function createFormulaVideo(root: HTMLElement, opts: { still: string | nu
       opened = false; want = 'diam';
       if (!loaded || phase === 'awal') return;
       place(layers[fallback ? 'diam' : 'awal']); setPhase('awal');
-      for (const v of Object.values(vids)) if (v.currentTime) v.currentTime = 0;
     },
     /** pengguna sudah sampai di batas: keadaan yang dituju langsung dibaurkan masuk */
     force() {
@@ -245,10 +259,13 @@ export function createFormulaVideo(root: HTMLElement, opts: { still: string | nu
       if (!on) { for (const v of Object.values(vids)) v.pause(); }
       else if (isVideo(cur) && !cur.ended && !seek) play(cur);
     },
+    /** kecepatan putar bagian yang berjalan sekali. Bertingkat 0,5 dan jarang diganti: tiap pergantian membuat WebKit
+     *  menyetel ulang jam videonya, dan di awal putar bisa melompat */
     rate(r: number) {
-      if (!isVideo(cur) || cur.loop) return;
-      const k = Math.min(MAX_RATE, Math.max(1, r));
-      if (Math.abs(cur.playbackRate - k) > .15 || (k === 1 && cur.playbackRate !== 1)) cur.playbackRate = k;
+      if (!isVideo(cur) || cur.loop || busy || seek || cur.currentTime < .2) return;
+      const k = Math.min(MAX_RATE, Math.max(1, Math.ceil(r * 2 - .2) / 2)), now = performance.now();
+      if (cur.playbackRate === k || now - rateAt < 300) return;
+      cur.playbackRate = k; rateAt = now;
     },
     get playing() { return Object.values(vids).filter(v => !v.paused).map(v => v.dataset.part); },
     el: () => cur,

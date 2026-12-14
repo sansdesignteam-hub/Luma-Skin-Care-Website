@@ -29,13 +29,11 @@ export async function wheel(p, px, { steps = 10, tail = 0, gap = 14 } = {}) {
   if (tail) { let d = body / steps, left = px * tail; const k = Math.max(.8, 1 - Math.abs(d / left)); while (Math.abs(left) > 1 && Math.abs(d) > 1) { d *= k; ds.push(d); left -= d; } }
   for (const d of ds) { await p.mouse.wheel({ deltaY: d }); await wait(gap); }
 }
-/** gulir dengan wheel sampai letak u (satuan layar dari puncak) */
+/** satu dorongan wheel tanpa jeda sampai letak u (satuan layar dari puncak) */
 export async function wheelTo(p, u, per = 60) {
-  for (let i = 0; i < 600; i++) {
-    const d = await p.evaluate((u) => window.__story.posOf(u) - scrollY, u);
-    if (Math.abs(d) < 3) return;
-    await p.mouse.wheel({ deltaY: Math.sign(d) * Math.min(Math.abs(d), per) }); await wait(12);
-  }
+  const d = await p.evaluate((u) => window.__story.posOf(u) - scrollY, u), n = Math.max(1, Math.round(Math.abs(d) / per));
+  for (let i = 0; i < n; i++) { await p.mouse.wheel({ deltaY: d / n }); await wait(12); }
+  await wait(250);
 }
 export const phase = (p, ph, timeout = 20000) => p.waitForFunction((x) => window.__story.video.phase === x && !window.__story.video.busy, { timeout, polling: 30 }, ph).catch(async (e) => { console.log("MACET", JSON.stringify(await state(p)), await p.evaluate(() => JSON.stringify({ log: window.__story.video.log, ids: [...document.querySelectorAll(".f-media video")].map((v) => [v.dataset.part, v.readyState, v.paused, v.ended, v.currentTime, v.seeking, v.networkState, v.style.opacity]) }))); throw e; });
 /** rekam layar (frame yang benar-benar ditampilkan compositor) lewat CDP */

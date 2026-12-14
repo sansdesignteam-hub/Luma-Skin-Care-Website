@@ -1,7 +1,8 @@
 /* D-074: Hero dan panggung About bertumpuk. Hero lengket (sticky) di bawah panggung selama seluruh pin, supaya transisi
    Hero → About terjadi di tempat (story.ts): .hs membatasi lengketnya sampai pin selesai. Panggung transparan di atas Hero;
    latar Warm Ivory About = .hero-fade di dalam Hero (di bawah ring Hero yang menjadi ring About). */
-.hs { position: relative; isolation: isolate; }
+.hs { position: relative; isolation: isolate;
+  min-height: calc(var(--len) * max(100svh, 560px)); } /* tinggi akhir sesudah pin, supaya letak scroll bisa dipulihkan saat muat ulang sebelum JS berjalan */
 .hs > .hero { position: sticky; top: 0; }
 .hs .story { margin-top: calc(-1 * max(100svh, 560px)); }
 .hs > .pin-spacer { pointer-events: none; } /* wadah pin GSAP menutup Hero: klik tembus ke Hero */

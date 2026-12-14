@@ -1,0 +1,910 @@
+{
+ "lulus": 59,
+ "total": 59,
+ "checks": [
+  {
+   "name": "inersia yang membuka portal tidak memicu Maju",
+   "ok": true,
+   "d": {
+    "f": 0.3,
+    "s": 3.8,
+    "phase": "masuk",
+    "want": "diam",
+    "t": 5.52,
+    "playing": [
+     "masuk"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 3420
+   }
+  },
+  {
+   "name": "scroll saat Masuk: Masuk dipercepat, tidak dilompati",
+   "ok": true,
+   "d": {
+    "f": 0.43,
+    "s": 3.91,
+    "phase": "masuk",
+    "want": "maju",
+    "t": 5.99,
+    "playing": [
+     "masuk"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 3540,
+    "rate": 2
+   }
+  },
+  {
+   "name": "sesudah Masuk selesai langsung Maju",
+   "ok": true,
+   "d": [
+    [
+     "masuk",
+     4228
+    ],
+    [
+     "putaran",
+     10693
+    ],
+    [
+     "maju",
+     10760
+    ]
+   ]
+  },
+  {
+   "name": "putih: pin masih terpasang, letak scroll dekat akhir",
+   "ok": true,
+   "d": {
+    "f": 4.7,
+    "s": 8.2,
+    "phase": "putih",
+    "want": "maju",
+    "t": 10.04,
+    "playing": [],
+    "busy": false,
+    "fallback": null,
+    "y": 7380
+   }
+  },
+  {
+   "name": "scroll berikutnya melepas pin",
+   "ok": true,
+   "d": {
+    "f": 5.26,
+    "s": 8.5,
+    "phase": "putih",
+    "want": "maju",
+    "t": 10.04,
+    "playing": [],
+    "busy": false,
+    "fallback": null,
+    "y": 7880
+   }
+  },
+  {
+   "name": "scroll naik: mundur lalu Putaran",
+   "ok": true,
+   "d": {
+    "f": 0.3,
+    "s": 3.8,
+    "phase": "putaran",
+    "want": "diam",
+    "t": 1.25,
+    "playing": [
+     "putaran"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 3420
+   }
+  },
+  {
+   "name": "portal setengah menutup: produk tetap berdiri",
+   "ok": true,
+   "d": {
+    "f": -0.6,
+    "s": 2.9,
+    "phase": "putaran",
+    "want": "diam",
+    "t": 2.92,
+    "playing": [
+     "putaran"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 2610
+   }
+  },
+  {
+   "name": "dibuka lagi tanpa tertutup penuh: Masuk tidak diulang",
+   "ok": true,
+   "d": {
+    "f": 0.1,
+    "s": 3.6,
+    "phase": "putaran",
+    "want": "diam",
+    "t": 4.4,
+    "playing": [
+     "putaran"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 3240
+   }
+  },
+  {
+   "name": "portal tertutup penuh: kembali ke awal, video berhenti",
+   "ok": true,
+   "d": {
+    "f": -1.8,
+    "s": 1.7,
+    "phase": "awal",
+    "want": "diam",
+    "t": 0,
+    "playing": [],
+    "busy": false,
+    "fallback": null,
+    "y": 1530
+   }
+  },
+  {
+   "name": "dibuka lagi: Masuk dari awal",
+   "ok": true,
+   "d": {
+    "f": 0.1,
+    "s": 3.6,
+    "phase": "masuk",
+    "want": "diam",
+    "t": 0.83,
+    "playing": [
+     "masuk"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 3240
+   }
+  },
+  {
+   "name": "scroll sekaligus Hero → akhir (9.900 px dalam ± 2 dtk): putih sudah tampil saat pin lepas",
+   "ok": true,
+   "d": {
+    "saatLepas": {
+     "phase": "putih",
+     "busy": true
+    },
+    "s": {
+     "f": 6.45,
+     "s": 8.5,
+     "phase": "putih",
+     "want": "maju",
+     "t": 0,
+     "playing": [],
+     "busy": false,
+     "fallback": null,
+     "y": 8959
+    }
+   }
+  },
+  {
+   "name": "terus di-scroll: video dipercepat, putih tiba sebelum pin lepas",
+   "ok": true,
+   "d": {
+    "detik": 8.118,
+    "s": {
+     "f": 4.07,
+     "s": 7.55,
+     "phase": "putih",
+     "want": "maju",
+     "t": 10.04,
+     "playing": [],
+     "busy": false,
+     "fallback": null,
+     "y": 6812
+    },
+    "log": [
+     [
+      0.3,
+      "putaran",
+      1
+     ],
+     [
+      0.74,
+      "maju",
+      1.5
+     ],
+     [
+      1.19,
+      "maju",
+      1
+     ],
+     [
+      1.63,
+      "maju",
+      1.5
+     ],
+     [
+      2.08,
+      "maju",
+      1.5
+     ],
+     [
+      2.52,
+      "maju",
+      1
+     ],
+     [
+      2.97,
+      "maju",
+      1.5
+     ],
+     [
+      3.41,
+      "maju",
+      1
+     ],
+     [
+      3.86,
+      "maju",
+      1.5
+     ]
+    ],
+    "L": {
+     "t": 17588,
+     "phase": "putih"
+    }
+   }
+  },
+  {
+   "name": "bolak-balik cepat berakhir di Putaran yang berjalan",
+   "ok": true,
+   "d": {
+    "s": {
+     "f": 0.23,
+     "s": 3.73,
+     "phase": "putaran",
+     "want": "diam",
+     "t": 1.13,
+     "playing": [
+      "putaran"
+     ],
+     "busy": false,
+     "fallback": null,
+     "y": 3360
+    },
+    "log": "masuk putaran maju mundur putaran maju mundur putaran maju mundur putaran maju mundur putaran maju mundur putaran maju mundur maju mundur putaran"
+   }
+  },
+  {
+   "name": "keyboard: tekan berikutnya sesudah portal penuh memicu Maju",
+   "ok": true,
+   "d": {
+    "f": 0.3,
+    "s": 3.84,
+    "phase": "masuk",
+    "want": "maju",
+    "t": 2.61,
+    "playing": [
+     "masuk"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 3420
+   }
+  },
+  {
+   "name": "keyboard: PageUp kembali ke diam",
+   "ok": true
+  },
+  {
+   "name": "muat ulang di state diam",
+   "ok": true,
+   "d": {
+    "f": 0.2,
+    "s": 3.7,
+    "phase": "masuk",
+    "want": "diam",
+    "t": 0.99,
+    "playing": [
+     "masuk"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 3330
+   }
+  },
+  {
+   "name": "muat ulang di putih",
+   "ok": true,
+   "d": {
+    "f": 4.7,
+    "s": 8.2,
+    "phase": "putih",
+    "want": "maju",
+    "t": 0,
+    "playing": [],
+    "busy": false,
+    "fallback": null,
+    "y": 7380
+   }
+  },
+  {
+   "name": "#cleanse menuju state diam",
+   "ok": true,
+   "d": {
+    "f": 0.3,
+    "s": 3.8,
+    "phase": "putaran",
+    "want": "diam",
+    "t": 1.24,
+    "playing": [
+     "putaran"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 3420
+   }
+  },
+  {
+   "name": "#prep menuju state diam",
+   "ok": true,
+   "d": {
+    "f": 0.3,
+    "s": 3.8,
+    "phase": "putaran",
+    "want": "diam",
+    "t": 1.27,
+    "playing": [
+     "putaran"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 3420
+   }
+  },
+  {
+   "name": "#treat menuju state diam",
+   "ok": true,
+   "d": {
+    "f": 0.3,
+    "s": 3.8,
+    "phase": "putaran",
+    "want": "diam",
+    "t": 1.25,
+    "playing": [
+     "putaran"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 3420
+   }
+  },
+  {
+   "name": "#moisturize menuju state diam",
+   "ok": true,
+   "d": {
+    "f": 0.3,
+    "s": 3.8,
+    "phase": "putaran",
+    "want": "diam",
+    "t": 1.25,
+    "playing": [
+     "putaran"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 3420
+   }
+  },
+  {
+   "name": "ukuran jendela berubah: tetap diam, video berjalan",
+   "ok": true,
+   "d": {
+    "f": 0.3,
+    "s": 3.8,
+    "phase": "putaran",
+    "want": "diam",
+    "t": 2.47,
+    "playing": [
+     "putaran"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 2660
+   }
+  },
+  {
+   "name": "tab tersembunyi: video berhenti",
+   "ok": true,
+   "d": {
+    "f": 0.3,
+    "s": 3.8,
+    "phase": "putaran",
+    "want": "diam",
+    "t": 2.48,
+    "playing": [],
+    "busy": false,
+    "fallback": null,
+    "y": 2660
+   }
+  },
+  {
+   "name": "tab kembali: video lanjut",
+   "ok": true
+  },
+  {
+   "name": "diputar saat diam: berkas mendatar, tetap diam",
+   "ok": true,
+   "d": {
+    "a": "hp-putaran-av1.mp4",
+    "c": "desktop-putaran-av1.mp4",
+    "s": {
+     "f": 0.3,
+     "s": 3.8,
+     "phase": "putaran",
+     "want": "diam",
+     "t": 1.66,
+     "playing": [
+      "putaran"
+     ],
+     "busy": false,
+     "fallback": null,
+     "y": 2918
+    }
+   }
+  },
+  {
+   "name": "diputar saat modal terbuka: modal tetap terbuka, fokus di dalam",
+   "ok": true,
+   "d": {
+    "open": true,
+    "hidden": false,
+    "label": "Hydrating Essence Toner",
+    "focus": "round fm-x"
+   }
+  },
+  {
+   "name": "ditutup: kembali ke kartu daftar, fokus ke baris Toner",
+   "ok": true,
+   "d": {
+    "open": false,
+    "hidden": true,
+    "label": "Hydrating Essence Toner",
+    "focus": "toner"
+   }
+  },
+  {
+   "name": "diputar saat Maju: berakhir di putih",
+   "ok": true,
+   "d": {
+    "f": 4.7,
+    "s": 8.2,
+    "phase": "putih",
+    "want": "maju",
+    "t": 0,
+    "playing": [],
+    "busy": false,
+    "fallback": null,
+    "y": 6298
+   }
+  },
+  {
+   "name": "d1440 modal: Enter membuka, label nama produk, fokus di ×",
+   "ok": true,
+   "d": {
+    "open": true,
+    "hidden": false,
+    "label": "Brightening Serum",
+    "focus": "round fm-x"
+   }
+  },
+  {
+   "name": "d1440 modal: Tab tetap di dalam",
+   "ok": true
+  },
+  {
+   "name": "d1440 modal: tidak ada teks terlihat",
+   "ok": true
+  },
+  {
+   "name": "d1440 modal: halaman tidak menggulir, Maju tidak terpicu, air bergerak",
+   "ok": true,
+   "d": {
+    "f": 0.3,
+    "s": 3.8,
+    "phase": "putaran",
+    "want": "diam",
+    "t": 2.62,
+    "playing": [
+     "putaran"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 3420
+   }
+  },
+  {
+   "name": "d1440 modal: sisa dorongan sesudah ditutup tidak memicu Maju",
+   "ok": true,
+   "d": {
+    "f": 0.3,
+    "s": 3.8,
+    "phase": "putaran",
+    "want": "diam",
+    "t": 5.83,
+    "playing": [
+     "putaran"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 3420
+   }
+  },
+  {
+   "name": "d1440 modal: Esc menutup, fokus kembali ke pembuka",
+   "ok": true,
+   "d": {
+    "open": false,
+    "hidden": true,
+    "label": "Brightening Serum",
+    "focus": "serum"
+   }
+  },
+  {
+   "name": "d1440 modal: buka-tutup cepat",
+   "ok": true,
+   "d": {
+    "open": true,
+    "hidden": false,
+    "label": "Brightening Serum",
+    "focus": "round fm-x"
+   }
+  },
+  {
+   "name": "d1440 modal: klik di luar menutup",
+   "ok": true,
+   "d": {
+    "open": false,
+    "hidden": true,
+    "label": "Brightening Serum",
+    "focus": "serum"
+   }
+  },
+  {
+   "name": "d1440: scroll sesudah menutup memicu Maju, pembuka hilang",
+   "ok": true,
+   "d": {
+    "s": {
+     "f": 0.43,
+     "s": 3.93,
+     "phase": "maju",
+     "want": "maju",
+     "t": 0.65,
+     "playing": [
+      "maju"
+     ],
+     "busy": false,
+     "fallback": null,
+     "y": 3540
+    },
+    "vis": "hidden"
+   }
+  },
+  {
+   "name": "d1440: pembuka muncul lagi di state diam",
+   "ok": true
+  },
+  {
+   "name": "p390 modal: Enter membuka, label nama produk, fokus di ×",
+   "ok": true,
+   "d": {
+    "open": true,
+    "hidden": false,
+    "label": "Brightening Serum",
+    "focus": "round fm-x"
+   }
+  },
+  {
+   "name": "p390 modal: Tab tetap di dalam",
+   "ok": true
+  },
+  {
+   "name": "p390 modal: tidak ada teks terlihat",
+   "ok": true
+  },
+  {
+   "name": "p390 modal: halaman tidak menggulir, Maju tidak terpicu, air bergerak",
+   "ok": true,
+   "d": {
+    "f": 0.3,
+    "s": 3.8,
+    "phase": "putaran",
+    "want": "diam",
+    "t": 2.61,
+    "playing": [
+     "putaran"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 3207
+   }
+  },
+  {
+   "name": "p390 modal: sisa dorongan sesudah ditutup tidak memicu Maju",
+   "ok": true,
+   "d": {
+    "f": 0.3,
+    "s": 3.8,
+    "phase": "putaran",
+    "want": "diam",
+    "t": 5.83,
+    "playing": [
+     "putaran"
+    ],
+    "busy": false,
+    "fallback": null,
+    "y": 3207
+   }
+  },
+  {
+   "name": "p390 modal: Esc menutup, fokus kembali ke pembuka",
+   "ok": true,
+   "d": {
+    "open": false,
+    "hidden": true,
+    "label": "Brightening Serum",
+    "focus": "serum"
+   }
+  },
+  {
+   "name": "p390 modal: buka-tutup cepat",
+   "ok": true,
+   "d": {
+    "open": true,
+    "hidden": false,
+    "label": "Brightening Serum",
+    "focus": "round fm-x"
+   }
+  },
+  {
+   "name": "p390 modal: klik di luar menutup",
+   "ok": true,
+   "d": {
+    "open": false,
+    "hidden": true,
+    "label": "Brightening Serum",
+    "focus": "serum"
+   }
+  },
+  {
+   "name": "p390: scroll sesudah menutup memicu Maju, pembuka hilang",
+   "ok": true,
+   "d": {
+    "s": {
+     "f": 0.44,
+     "s": 3.94,
+     "phase": "maju",
+     "want": "maju",
+     "t": 0.65,
+     "playing": [
+      "maju"
+     ],
+     "busy": false,
+     "fallback": null,
+     "y": 3327
+    },
+    "vis": "hidden"
+   }
+  },
+  {
+   "name": "p390: pembuka muncul lagi di state diam",
+   "ok": true
+  },
+  {
+   "name": "mengusap kartu menggulir halaman dan memicu Maju",
+   "ok": true,
+   "d": {
+    "y0": 3207,
+    "s": {
+     "f": 0.66,
+     "s": 4.16,
+     "phase": "maju",
+     "want": "maju",
+     "t": 1.39,
+     "playing": [
+      "maju"
+     ],
+     "busy": false,
+     "fallback": null,
+     "y": 3509
+    }
+   }
+  },
+  {
+   "name": "375×560: kartu tidak menutupi batu Cleanser",
+   "ok": true,
+   "d": {
+    "batu": 338.6196666666667,
+    "kartu": 350.453125,
+    "baris": 44
+   }
+  },
+  {
+   "name": "cadangan reduced motion (d1440): gambar diam → putih → diam, modal bisa dibuka",
+   "ok": true,
+   "d": {
+    "s": {
+     "f": 0.3,
+     "s": 3.8,
+     "phase": "putaran",
+     "want": "diam",
+     "t": 0,
+     "playing": [],
+     "busy": false,
+     "fallback": "reduced motion",
+     "y": 3420
+    },
+    "pic": "desktop-diam-1920.avif",
+    "e": "putih",
+    "f": "putaran",
+    "vids": 0
+   }
+  },
+  {
+   "name": "cadangan reduced motion (p390): gambar diam → putih → diam, modal bisa dibuka",
+   "ok": true,
+   "d": {
+    "s": {
+     "f": 0.3,
+     "s": 3.8,
+     "phase": "putaran",
+     "want": "diam",
+     "t": 0,
+     "playing": [],
+     "busy": false,
+     "fallback": "reduced motion",
+     "y": 3207
+    },
+    "pic": "hp-diam-1080.avif",
+    "e": "putih",
+    "f": "putaran",
+    "vids": 0
+   }
+  },
+  {
+   "name": "cadangan video 404 (d1440): gambar diam → putih → diam, modal bisa dibuka",
+   "ok": true,
+   "d": {
+    "s": {
+     "f": 0.3,
+     "s": 3.8,
+     "phase": "putaran",
+     "want": "diam",
+     "t": 0,
+     "playing": [],
+     "busy": false,
+     "fallback": "video",
+     "y": 3420
+    },
+    "pic": "desktop-diam-1920.avif",
+    "e": "putih",
+    "f": "putaran",
+    "vids": 0
+   }
+  },
+  {
+   "name": "cadangan video 404 (p390): gambar diam → putih → diam, modal bisa dibuka",
+   "ok": true,
+   "d": {
+    "s": {
+     "f": 0.3,
+     "s": 3.8,
+     "phase": "putaran",
+     "want": "diam",
+     "t": 0,
+     "playing": [],
+     "busy": false,
+     "fallback": "video",
+     "y": 3207
+    },
+    "pic": "hp-diam-1080.avif",
+    "e": "putih",
+    "f": "putaran",
+    "vids": 0
+   }
+  },
+  {
+   "name": "cadangan autoplay ditolak (d1440): gambar diam → putih → diam, modal bisa dibuka",
+   "ok": true,
+   "d": {
+    "s": {
+     "f": 0.3,
+     "s": 3.8,
+     "phase": "putaran",
+     "want": "diam",
+     "t": 0,
+     "playing": [],
+     "busy": false,
+     "fallback": "autoplay",
+     "y": 3420
+    },
+    "pic": "desktop-diam-1920.avif",
+    "e": "putih",
+    "f": "putaran",
+    "vids": 0
+   }
+  },
+  {
+   "name": "cadangan autoplay ditolak (p390): gambar diam → putih → diam, modal bisa dibuka",
+   "ok": true,
+   "d": {
+    "s": {
+     "f": 0.3,
+     "s": 3.8,
+     "phase": "putaran",
+     "want": "diam",
+     "t": 0,
+     "playing": [],
+     "busy": false,
+     "fallback": "autoplay",
+     "y": 3207
+    },
+    "pic": "hp-diam-1080.avif",
+    "e": "putih",
+    "f": "putaran",
+    "vids": 0
+   }
+  },
+  {
+   "name": "cadangan Save-Data (d1440): gambar diam → putih → diam, modal bisa dibuka",
+   "ok": true,
+   "d": {
+    "s": {
+     "f": 0.3,
+     "s": 3.8,
+     "phase": "putaran",
+     "want": "diam",
+     "t": 0,
+     "playing": [],
+     "busy": false,
+     "fallback": "save-data",
+     "y": 3420
+    },
+    "pic": "desktop-diam-1920.avif",
+    "e": "putih",
+    "f": "putaran",
+    "vids": 0
+   }
+  },
+  {
+   "name": "cadangan Save-Data (p390): gambar diam → putih → diam, modal bisa dibuka",
+   "ok": true,
+   "d": {
+    "s": {
+     "f": 0.3,
+     "s": 3.8,
+     "phase": "putaran",
+     "want": "diam",
+     "t": 0,
+     "playing": [],
+     "busy": false,
+     "fallback": "save-data",
+     "y": 3207
+    },
+    "pic": "hp-diam-1080.avif",
+    "e": "putih",
+    "f": "putaran",
+    "vids": 0
+   }
+  },
+  {
+   "name": "console 0 galat",
+   "ok": true,
+   "d": []
+  }
+ ],
+ "info": {}
+}

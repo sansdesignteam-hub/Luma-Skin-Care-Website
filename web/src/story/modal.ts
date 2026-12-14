@@ -82,7 +82,7 @@ export function createFormulaModal(stage: HTMLElement, media: HTMLElement, hooks
   function show(id: FormulaId) {
     if (open || !shown) return;
     open = true;
-    if (!tl || id !== which) { tl?.kill(); which = id; reset(); tl = build(); }
+    if (!tl || id !== which) { tl?.kill(); gsap.killTweensOf(card); which = id; reset(); tl = build(); }
     const row = rows.find(b => b.dataset.p === id)!;
     dialog.setAttribute('aria-label', row.textContent!.trim());
     slots.forEach(s => { s.hidden = s.dataset.p !== id; s.scrollTop = 0; });

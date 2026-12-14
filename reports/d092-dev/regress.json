@@ -1,0 +1,434 @@
+[
+ {
+  "vn": "d1440",
+  "theme": "light",
+  "reduce": false,
+  "s": 0,
+  "rata": 0,
+  "maks": 0,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "light",
+  "reduce": false,
+  "s": 0.25,
+  "rata": 0,
+  "maks": 2,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "light",
+  "reduce": false,
+  "s": 0.5,
+  "rata": 0,
+  "maks": 2,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "light",
+  "reduce": false,
+  "s": 1,
+  "rata": 0,
+  "maks": 1,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "light",
+  "reduce": false,
+  "s": 1.6,
+  "rata": 0,
+  "maks": 0,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "light",
+  "reduce": false,
+  "s": 1.94,
+  "rata": 0.007,
+  "maks": 2,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "dark",
+  "reduce": false,
+  "s": 0,
+  "rata": 0,
+  "maks": 0,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "dark",
+  "reduce": false,
+  "s": 0.25,
+  "rata": 0,
+  "maks": 2,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "dark",
+  "reduce": false,
+  "s": 0.5,
+  "rata": 0,
+  "maks": 2,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "dark",
+  "reduce": false,
+  "s": 1,
+  "rata": 0,
+  "maks": 1,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "dark",
+  "reduce": false,
+  "s": 1.6,
+  "rata": 0,
+  "maks": 0,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "dark",
+  "reduce": false,
+  "s": 1.94,
+  "rata": 0.007,
+  "maks": 2,
+  "navSama": true
+ },
+ {
+  "vn": "d1280",
+  "theme": "light",
+  "reduce": false,
+  "s": 0,
+  "rata": 0,
+  "maks": 0,
+  "navSama": true
+ },
+ {
+  "vn": "d1280",
+  "theme": "light",
+  "reduce": false,
+  "s": 0.25,
+  "rata": 0.003,
+  "maks": 2,
+  "navSama": true
+ },
+ {
+  "vn": "d1280",
+  "theme": "light",
+  "reduce": false,
+  "s": 0.5,
+  "rata": 0,
+  "maks": 1,
+  "navSama": true
+ },
+ {
+  "vn": "d1280",
+  "theme": "light",
+  "reduce": false,
+  "s": 1,
+  "rata": 0,
+  "maks": 1,
+  "navSama": true
+ },
+ {
+  "vn": "d1280",
+  "theme": "light",
+  "reduce": false,
+  "s": 1.6,
+  "rata": 0,
+  "maks": 0,
+  "navSama": true
+ },
+ {
+  "vn": "d1280",
+  "theme": "light",
+  "reduce": false,
+  "s": 1.94,
+  "rata": 0.006,
+  "maks": 2,
+  "navSama": true
+ },
+ {
+  "vn": "p390",
+  "theme": "light",
+  "reduce": false,
+  "s": 0,
+  "rata": 0,
+  "maks": 0,
+  "navSama": true
+ },
+ {
+  "vn": "p390",
+  "theme": "light",
+  "reduce": false,
+  "s": 0.25,
+  "rata": 0.01,
+  "maks": 5,
+  "navSama": true
+ },
+ {
+  "vn": "p390",
+  "theme": "light",
+  "reduce": false,
+  "s": 0.5,
+  "rata": 0.003,
+  "maks": 9,
+  "navSama": true
+ },
+ {
+  "vn": "p390",
+  "theme": "light",
+  "reduce": false,
+  "s": 1,
+  "rata": 0.002,
+  "maks": 1,
+  "navSama": true
+ },
+ {
+  "vn": "p390",
+  "theme": "light",
+  "reduce": false,
+  "s": 1.6,
+  "rata": 0.004,
+  "maks": 1,
+  "navSama": true
+ },
+ {
+  "vn": "p390",
+  "theme": "light",
+  "reduce": false,
+  "s": 1.94,
+  "rata": 0.004,
+  "maks": 1,
+  "navSama": true
+ },
+ {
+  "vn": "p390",
+  "theme": "dark",
+  "reduce": false,
+  "s": 0,
+  "rata": 0,
+  "maks": 0,
+  "navSama": true
+ },
+ {
+  "vn": "p390",
+  "theme": "dark",
+  "reduce": false,
+  "s": 0.25,
+  "rata": 0.006,
+  "maks": 4,
+  "navSama": true
+ },
+ {
+  "vn": "p390",
+  "theme": "dark",
+  "reduce": false,
+  "s": 0.5,
+  "rata": 0.003,
+  "maks": 7,
+  "navSama": true
+ },
+ {
+  "vn": "p390",
+  "theme": "dark",
+  "reduce": false,
+  "s": 1,
+  "rata": 0.002,
+  "maks": 1,
+  "navSama": true
+ },
+ {
+  "vn": "p390",
+  "theme": "dark",
+  "reduce": false,
+  "s": 1.6,
+  "rata": 0.004,
+  "maks": 1,
+  "navSama": true
+ },
+ {
+  "vn": "p390",
+  "theme": "dark",
+  "reduce": false,
+  "s": 1.94,
+  "rata": 0.005,
+  "maks": 9,
+  "navSama": true
+ },
+ {
+  "vn": "p375",
+  "theme": "light",
+  "reduce": false,
+  "s": 0,
+  "rata": 0,
+  "maks": 0,
+  "navSama": true
+ },
+ {
+  "vn": "p375",
+  "theme": "light",
+  "reduce": false,
+  "s": 0.25,
+  "rata": 0.016,
+  "maks": 9,
+  "navSama": true
+ },
+ {
+  "vn": "p375",
+  "theme": "light",
+  "reduce": false,
+  "s": 0.5,
+  "rata": 0.011,
+  "maks": 23,
+  "navSama": true
+ },
+ {
+  "vn": "p375",
+  "theme": "light",
+  "reduce": false,
+  "s": 1,
+  "rata": 0.006,
+  "maks": 1,
+  "navSama": true
+ },
+ {
+  "vn": "p375",
+  "theme": "light",
+  "reduce": false,
+  "s": 1.6,
+  "rata": 0.011,
+  "maks": 2,
+  "navSama": true
+ },
+ {
+  "vn": "p375",
+  "theme": "light",
+  "reduce": false,
+  "s": 1.94,
+  "rata": 0.013,
+  "maks": 2,
+  "navSama": true
+ },
+ {
+  "vn": "t768",
+  "theme": "light",
+  "reduce": false,
+  "s": 0,
+  "rata": 0,
+  "maks": 0,
+  "navSama": true
+ },
+ {
+  "vn": "t768",
+  "theme": "light",
+  "reduce": false,
+  "s": 0.25,
+  "rata": 0.006,
+  "maks": 3,
+  "navSama": true
+ },
+ {
+  "vn": "t768",
+  "theme": "light",
+  "reduce": false,
+  "s": 0.5,
+  "rata": 0.003,
+  "maks": 5,
+  "navSama": true
+ },
+ {
+  "vn": "t768",
+  "theme": "light",
+  "reduce": false,
+  "s": 1,
+  "rata": 0.002,
+  "maks": 1,
+  "navSama": true
+ },
+ {
+  "vn": "t768",
+  "theme": "light",
+  "reduce": false,
+  "s": 1.6,
+  "rata": 0.009,
+  "maks": 3,
+  "navSama": true
+ },
+ {
+  "vn": "t768",
+  "theme": "light",
+  "reduce": false,
+  "s": 1.94,
+  "rata": 0.019,
+  "maks": 6,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "light",
+  "reduce": true,
+  "s": 0,
+  "rata": 0,
+  "maks": 0,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "light",
+  "reduce": true,
+  "s": 0.25,
+  "rata": 0,
+  "maks": 1,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "light",
+  "reduce": true,
+  "s": 0.5,
+  "rata": 0,
+  "maks": 0,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "light",
+  "reduce": true,
+  "s": 1,
+  "rata": 0,
+  "maks": 0,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "light",
+  "reduce": true,
+  "s": 1.6,
+  "rata": 0,
+  "maks": 0,
+  "navSama": true
+ },
+ {
+  "vn": "d1440",
+  "theme": "light",
+  "reduce": true,
+  "s": 1.94,
+  "rata": 0,
+  "maks": 0,
+  "navSama": true
+ }
+]

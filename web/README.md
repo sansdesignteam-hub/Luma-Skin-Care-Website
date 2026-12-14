@@ -15,6 +15,7 @@ npm run preview    # sajikan dist/ di http://localhost:4173
 Parameter URL untuk pengujian:
 - `?intro=1` memaksa Intro tampil, `?intro=0` melewatinya.
 - Tanpa parameter, Intro tampil setiap kali halaman dimuat (D-066) dan tidak pernah tampil bila `prefers-reduced-motion: reduce`.
+- `?video=still` memakai gambar diam di section formula (cadangan D-092).
 - `?3d=0` mematikan produk Hero 3D (gambar diam saja). `HERO_3D_PHONE` di `src/flags.ts` mematikan 3D khusus HP.
 
 ## Lighthouse (build lokal)
@@ -45,6 +46,16 @@ node scripts/intro-seams.mjs                               # Intro: sambungan kl
 node scripts/hero3d-check.mjs ../reports/d070-dev            # produk Hero 3D (D-070): empat produk, drag, keyboard, cadangan, unduhan
 ```
 
+Section formula (D-092, D-093), dengan `BASE` menunjuk ke preview:
+
+```sh
+node scripts/prepare-formula.mjs video|stills|check|all     # video dan gambar diam dari master D-091 (tidak di git)
+node scripts/d092-check.mjs ../reports/d092-dev cases|shots|idle
+node scripts/d092-strips.mjs ../reports/d092-dev            # strip frame di tiap pergantian video + selisih antarframe
+node scripts/d092-navtone.mjs                               # kontras navbar di atas video
+OLD=<url build lama> node scripts/d092-regress.mjs <out.json> # Hero, About, navbar dibandingkan build lama
+```
+
 `shots.mjs` memakai Chrome terpasang lewat `puppeteer-core` (variabel `CHROME` untuk path lain) dan mencatat error/warning console ke `console.json`.
 
 ## Pilihan teknologi
@@ -69,6 +80,13 @@ src/hero/glow*.ts          cahaya panggung ber-dither (worker)
 src/intro/media.ts         titik pemasangan klip logo 3D (CLIPS) dan semua angka waktu Intro (TIMING)
 src/intro/copy.ts          teks dua sudut bawah Intro (D-047)
 src/intro/intro.ts         Intro D-046: loading empat sudut, logo, wordmark, garis, dua belahan membuka
+src/story/plan.ts          panjang pin dan ambang scroll section formula (D-092)
+src/story/story.ts         timeline Hero → About → portal, dan niat pengguna (diam atau maju) untuk video
+src/story/gesture.ts       membedakan scroll baru dari sisa inersia
+src/story/video.ts         mesin keadaan empat video: masuk, putaran, maju, mundur; gambar cadangan
+src/story/modal.ts         modal kosong, tombol + (desktop), kartu daftar (potret) (D-093)
+src/story/data.ts          data bahan empat formula, belum ditampilkan (D-090)
+public/video/formula/      {desktop,hp}-{masuk,putaran,maju,mundur}-{av1,h264}.mp4, 24 fps
 src/styles/                token (style guide + koreksi Q-14), dasar, navbar, Hero, Intro
 public/fonts/              font subset (scripts/subset-fonts.sh, scripts/fallback-metrics.py)
 public/img/                gambar AVIF + WebP hasil scripts/prepare-assets.mjs

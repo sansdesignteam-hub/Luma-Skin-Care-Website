@@ -139,19 +139,16 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     const m = s > .002; // ScrollTrigger mulai di -0,001 px: s di puncak halaman sedikit di atas 0
     if (m !== moving) { moving = m; hero.classList.toggle('moving', m); }
   }
-  function update() {
-    heroState();
-    if (s >= PLAY_AT) video.open();
-    else if (s <= ABOUT.portal[0] + .01) video.reset(); // portal tertutup penuh: Masuk diulang saat dibuka lagi
-  }
-  tl.eventCallback('onUpdate', () => { s = tl.time(); update(); });
+  tl.eventCallback('onUpdate', () => { s = tl.time(); heroState(); });
 
-  let oldH = 0;
+  let oldH = 0, hold = 0, iw = innerWidth;
+  const posAt = (top: number) => (top - st0) / g.H;
+  let st0 = 0; // = st.start
   const st = ScrollTrigger.create({
     trigger: story, start: 'top top', end: () => `+=${TOTAL * stage.clientHeight}`,
     pin: true, scrub: reduce ? true : .4, animation: tl, invalidateOnRefresh: true, anticipatePin: 1,
     onRefreshInit: () => { gsap.set([...lefts, ...rights], { x: 0, y: 0 }); },
-    onRefresh: () => { measure(); clip(); update(); keepPlace(); },
+    onRefresh: (self) => { st0 = self.start; iw = innerWidth; measure(); clip(); heroState(); keepPlace(); },
   });
   measure(); clip();
 
@@ -159,8 +156,7 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
   // pos = letak scroll sebenarnya dalam tinggi layar (s tertinggal sedikit karena scrub). Semua jarak dihitung dari F0.
   const gesture = trackGestures();
   let y = scrollY, pos = 0, seenId = 0, run = 0, vel = 0, quietY = -1;
-  const posAt = (top: number) => (top - st.start) / g.H;
-  const posOf = (u: number) => st.start + u * g.H;
+  const posOf = (u: number) => st0 + u * g.H;
   /** memindahkan letak scroll selagi panggung di-pin dan tidak ada masukan: gambar di layar tidak berubah sama sekali */
   function moveTo(u: number) {
     quietY = Math.round(posOf(u)); scrollTo({ top: quietY, behavior: 'instant' }); y = scrollY; pos = posAt(y); run = 0; vel = 0;
@@ -171,7 +167,7 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     if (Math.abs(y - quietY) < 2) { pos = now; return; } // pindahan sendiri, bukan pengguna
     if (modal.open) { moveTo(pos); return; } // wheel, sentuhan, dan tombol sudah ditahan modal.ts; ini sisanya (scrollbar)
     quietY = -1;
-    if (!dy) return;
+    if (!dy || performance.now() < hold || stage.clientHeight !== g.H || innerWidth !== iw) return; // ukuran layar baru berubah: tunggu keepPlace
     gesture.scrolled(dy);
     vel += (dy / g.H) * 6; // dihaluskan di tick (± 1/6 dtk)
     pos = now;
@@ -189,11 +185,15 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     }
   }
   addEventListener('scroll', onScroll, { passive: true });
+  // halaman dimuat ulang di tengah section: letak scroll mungkin sudah dipulihkan browser
+  pos = posAt(y); if (pos - F0 >= FORMULA.force) video.set('maju');
 
   let was = performance.now();
   gsap.ticker.add(() => {
     const now = performance.now(), dt = Math.min(.1, (now - was) / 1000); was = now;
     vel *= Math.exp(-6 * dt);
+    if (s >= PLAY_AT) video.open();
+    else if (s <= ABOUT.portal[0] + .01 && pos < PLAY_AT) video.reset(); // portal tertutup penuh: Masuk diulang saat dibuka lagi (pos: refresh ScrollTrigger memutar s ke 0 sesaat)
     const f = pos - F0;
     if (pos > .02 && f < FORMULA.len + 1) video.load(); // muat malas: begitu pengguna mulai meninggalkan Hero
     video.active(!document.hidden && s > ABOUT.portal[0] && f < FORMULA.len + 1);
@@ -231,7 +231,9 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     if (first) return; // dipanggil sekali saat ScrollTrigger dibuat
     const f = pos - F0;
     if (f < 0 || f > FORMULA.len) return;
-    moveTo(F0 + (video.want === 'maju' ? FORMULA.restWhite : FORMULA.restIdle));
+    hold = performance.now() + 400; // scroll yang digeser browser dan ScrollTrigger sesudah ini bukan dari pengguna
+    const to = () => moveTo(F0 + (video.want === 'maju' ? FORMULA.restWhite : FORMULA.restIdle));
+    to(); requestAnimationFrame(to);
   }
 
   // ---------- tautan hash: About, The ritual, dan CTA Hero "Meet the …" ----------
