@@ -1,59 +1,63 @@
-// D-071: aset One line formula dari video sumber (tidak di-commit) dan foto panel dari Figma.
-// Pakai: LUMA_FORMULA_SRC="/path/Luma Skincare Portal.mp4" node scripts/prepare-formula.mjs [stills|video|all]
-//   stills: poster (frame pertama), gambar diam per perhentian dan akhir → public/img/formula/<nama>-{960,1920}.{avif,webp}
-//           foto bulat panel (Figma, 104 px) dari LUMA_FORMULA_PHOTOS → public/img/formula/photo-<produk>.webp
-//   video:  dua versi (D-071) → public/video/formula/. Isi video tidak diedit: hanya encode ulang, audio dibuang, dan frame
-//           duplikat dibuang (sumber 30 fps berisi gambar 25 fps: tiap frame ke-6 kembar, decimate=cycle=6).
+// D-092: aset One line formula dari master PNG render final D-091 (24 fps, tidak di-commit, hanya dibaca).
+// Pakai: LUMA_FORMULA_SRC="/path/d091-final" node scripts/prepare-formula.mjs [stills|video|check|all]
+//   video:  desktop 1920×1080 dan hp 1080×1920 → public/video/formula/<layar>-<bagian>-{av1,h264}.mp4
+//           bagian: masuk, putaran, maju, mundur. Mundur = maju terbalik, tiap frame kedua: 24 fps yang tampil dua kali
+//           lebih cepat (5 dtk) dengan separuh frame. Maju dan mundur memakai keyframe tiap 2 dtk supaya pindah arah cepat.
+//   stills: public/img/formula/<layar>-{awal,diam,akhir}-<lebar>.{avif,webp} dari master yang sama
+//           (frame pertama Masuk, frame pertama Putaran, frame terakhir Maju).
+//   check:  ukuran dan SSIM tiap berkas terhadap master.
+// Warna: RGB → BT.709 rentang TV, matriks, primaries, dan transfer ditandai bt709.
+// Foto bulat produk (photo-*.webp) berasal dari Figma (D-071) dan tidak dibuat ulang di sini; dipakai modal (D-090).
 import sharp from 'sharp';
-import { execFileSync } from 'node:child_process';
-import { mkdir, readFile, stat } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdir, stat } from 'node:fs/promises';
 import path from 'node:path';
-import os from 'node:os';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const SRC = process.env.LUMA_FORMULA_SRC || '/Users/zaimmaulana/Sans Brothers/Luma/Luma Skincare Portal.mp4';
-const PHOTOS = process.env.LUMA_FORMULA_PHOTOS;
+const SRC = process.env.LUMA_FORMULA_SRC || '/Users/zaimmaulana/orca/workspaces/Luma/_render-masters/d091-final';
 const what = process.argv[2] || 'all';
 const IMG = path.join(ROOT, 'public/img/formula'), VID = path.join(ROOT, 'public/video/formula');
 await mkdir(IMG, { recursive: true }); await mkdir(VID, { recursive: true });
-const ff = (...a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: 'inherit' });
 
-// waktu harus sama dengan src/story/data.ts (STOPS[].t, VIDEO_END)
-const STILLS = { env: 0, cleanser: 6.9, toner: 14.2, serum: 21.7, moisturizer: 29.0, end: 34.3 };
+const FPS = 24;
+const LAST = { masuk: 168, maju: 240 };
+// CRF per berkas: [AV1, H.264]. Anggaran (D-008): Masuk + Putaran ≤ 2,5 MB desktop dan ≤ 1 MB HP; Maju sama.
+const CRF = {
+  desktop: { masuk: [24, 21], putaran: [24, 21], maju: [25, 24], mundur: [28, 26] },
+  hp: { masuk: [33, 25], putaran: [33, 25], maju: [37, 31], mundur: [38, 32] },
+};
+const env = { ...process.env, SVT_LOG: '1' };
+const TO709 = 'scale=in_range=pc:out_color_matrix=bt709:out_range=tv:flags=lanczos+accurate_rnd+full_chroma_int';
+const TAG = 'setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709';
+const input = (s, p) => ['-framerate', String(FPS), '-i', path.join(SRC, s, p === 'mundur' ? 'maju' : p, 'f%04d.png')];
+const order = (p) => p === 'mundur' ? `reverse,select='not(mod(n,2))',setpts=N/(${FPS}*TB),` : '';
 
-if (what === 'stills' || what === 'all') {
-  const tmp = path.join(os.tmpdir(), 'luma-formula-still.png');
-  for (const [name, t] of Object.entries(STILLS)) {
-    ff('-ss', String(t), '-i', SRC, '-frames:v', '1', tmp);
-    const buf = await readFile(tmp);
-    for (const w of [960, 1920]) {
-      const img = sharp(buf).resize({ width: w });
-      await img.clone().avif({ quality: 52, effort: 6 }).toFile(path.join(IMG, `${name}-${w}.avif`));
-      await img.clone().webp({ quality: 78, effort: 6 }).toFile(path.join(IMG, `${name}-${w}.webp`));
+if (what === 'stills' || what === 'all') for (const [s, widths] of [['desktop', [960, 1920]], ['hp', [720, 1080]]])
+  for (const [name, f] of [['awal', 'masuk/f0000.png'], ['diam', 'putaran/f0000.png'], ['akhir', `maju/f0${LAST.maju}.png`]]) for (const w of widths) {
+    const img = sharp(path.join(SRC, s, f)).resize({ width: w }), q = name === 'akhir' ? -6 : 0;
+    await img.clone().avif({ quality: 58 + q, effort: 6 }).toFile(path.join(IMG, `${s}-${name}-${w}.avif`));
+    await img.clone().webp({ quality: 80 + q, effort: 6 }).toFile(path.join(IMG, `${s}-${name}-${w}.webp`));
+  }
+
+if (what === 'video' || what === 'all') for (const s of ['desktop', 'hp']) for (const p of ['masuk', 'putaran', 'maju', 'mundur']) {
+  const [a, h] = CRF[s][p], g = p === 'maju' || p === 'mundur' ? 48 : 240;
+  const enc = (fmt, codec, out) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...input(s, p), '-an', '-vf', `${order(p)}${TO709},format=${fmt},${TAG}`, '-r', String(FPS),
+    ...codec, '-g', String(g), '-movflags', '+faststart', path.join(VID, `${s}-${p}-${out}.mp4`)], { stdio: 'inherit', env });
+  enc('yuv420p10le', ['-c:v', 'libsvtav1', '-preset', '3', '-crf', String(a), '-svtav1-params', 'tune=0'], 'av1');
+  enc('yuv420p', ['-c:v', 'libx264', '-preset', 'veryslow', '-profile:v', 'high', '-tune', 'animation', '-crf', String(h)], 'h264');
+}
+
+for (const s of ['desktop', 'hp']) for (const c of ['av1', 'h264']) {
+  const kb = {};
+  for (const p of ['masuk', 'putaran', 'maju', 'mundur']) {
+    const f = path.join(VID, `${s}-${p}-${c}.mp4`);
+    kb[p] = (await stat(f)).size / 1024;
+    let q = '';
+    if (what === 'check') {
+      const r = spawnSync('ffmpeg', ['-i', f, ...input(s, p), '-lavfi', `[1]${order(p)}${TO709},format=yuv420p10le[r];[0]format=yuv420p10le[d];[d][r]ssim`, '-f', 'null', '-'], { encoding: 'utf8', env, maxBuffer: 1e8 });
+      q = ' SSIM ' + (/All:([\d.]+)/.exec(r.stderr)?.[1] ?? '?');
     }
+    console.log(path.basename(f), kb[p].toFixed(0), 'KB' + q);
   }
-  if (PHOTOS && existsSync(PHOTOS)) for (const p of ['cleanser', 'toner', 'serum', 'moisturizer'])
-    await sharp(path.join(PHOTOS, `photo-${p}.png`)).webp({ quality: 86, alphaQuality: 90 }).toFile(path.join(IMG, `photo-${p}.webp`));
-}
-
-if (what === 'video' || what === 'all') {
-  const base = ['-i', SRC, '-an', '-movflags', '+faststart'];
-  const av1 = (vf, crf, out) => ff(...base, '-vf', `decimate=cycle=6,${vf}`, '-c:v', 'libsvtav1', '-preset', '4', '-crf', String(crf), '-g', '125', '-pix_fmt', 'yuv420p10le', path.join(VID, out));
-  const h264 = (vf, crf, g, out) => ff(...base, '-vf', `decimate=cycle=6,${vf}`, '-c:v', 'libx264', '-preset', 'veryslow', '-profile:v', 'high', '-crf', String(crf),
-    '-g', String(g), ...(g <= 10 ? ['-bf', '0'] : []), '-pix_fmt', 'yuv420p', path.join(VID, out));
-  // B. putar per segmen: GOP biasa (5 dtk), AV1 + H.264 cadangan, maju dan terbalik
-  for (const [dir, rv] of [['', ''], ['-rev', ',reverse']]) {
-    av1(`scale=1920:1080${rv}`, 48, `seg-desktop${dir}-av1.mp4`);
-    av1(`scale=1280:720${rv}`, 52, `seg-mobile${dir}-av1.mp4`);
-    h264(`scale=1280:720${rv}`, 33, 50, `seg-desktop${dir}-h264.mp4`);
-    h264(`scale=960:540${rv}`, 34, 50, `seg-mobile${dir}-h264.mp4`);
-  }
-  // A. scrub penuh: H.264, keyframe tiap 5 frame (0,2 dtk), tanpa B-frame: seek cepat dan mulus di Chrome dan Safari
-  h264('scale=1280:720', 34, 5, 'scrub-desktop-h264.mp4');
-  h264('scale=960:540', 34, 5, 'scrub-mobile-h264.mp4');
-}
-for (const d of [IMG, VID]) if (existsSync(d)) {
-  const { readdirSync } = await import('node:fs');
-  for (const f of readdirSync(d)) console.log(path.relative(ROOT, path.join(d, f)), ((await stat(path.join(d, f))).size / 1024).toFixed(0), 'KB');
+  console.log(`  ${s} ${c}: sampai diam ${(kb.masuk + kb.putaran).toFixed(0)} KB, semua ${Object.values(kb).reduce((x, y) => x + y).toFixed(0)} KB`);
 }

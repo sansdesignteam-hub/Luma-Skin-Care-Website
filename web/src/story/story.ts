@@ -1,20 +1,19 @@
-// D-071: About + One line formula dalam satu panggung yang di-pin ScrollTrigger dan di-scrub (plan.ts = peta scroll).
-// About: ring berputar mengikuti scroll, judul muncul dari tengah lalu membelah (desktop kiri-kanan, HP atas-bawah), portal
-// lingkaran berisi frame pertama video muncul lalu melebar menutup layar (clip-path). Formula: video (video.ts, versi A/B)
-// dan panel per produk (panel.ts). Sesudah cahaya putih akhir pin dilepas.
-// Cadangan (prefers-reduced-motion, Save-Data, video gagal): gambar diam per perhentian (crossfade), panel tetap bisa dibuka;
-// reduced motion juga mengganti gerak judul dan portal dengan fade.
-// Gerak hanya transform, opacity, dan clip-path. Geometri desktop dari Figma 1440×778 (story.css).
+// Hero → About → One line formula dalam satu panggung yang di-pin ScrollTrigger (plan.ts = peta scroll).
+// About (D-071): judul membelah (desktop kiri-kanan, HP atas-bawah), portal lingkaran melebar menutup layar (clip-path); di-scrub.
 // D-074: timeline dimulai di Hero. Hero lengket di bawah panggung (story.css .hs) dan berubah di tempat menjadi About:
 // produk 3D, dok, "+" dan CTA turun keluar (variabel --drop, hero.css), judul Hero lebur ke judul About, ring Hero pindah dan
 // mengecil menjadi ring About (satu elemen ring; tidak ada ring kedua), cahaya Hero lebur ke Warm Ivory (.hero-fade).
+// Formula (D-092): empat video yang berjalan sendiri (video.ts). Scroll hanya menyatakan niat: dorongan baru ke bawah sesudah
+// portal penuh = Maju, dorongan ke atas = kembali ke state diam (gesture.ts membedakannya dari inersia).
+// Cadangan (prefers-reduced-motion, Save-Data, video gagal, autoplay ditolak): gambar diam produk berdiri, lalu cahaya putih
+// dengan fade; reduced motion juga mengganti gerak judul dan portal dengan fade.
+// Gerak hanya transform, opacity, dan clip-path. Geometri desktop dari Figma 1440×778 (story.css).
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { STOPS, NAV_TONE } from './data';
-import { HERO, ABOUT, F0, TOTAL, TIMES, VIDEO_END, videoTimeAt, dwellAt, segmentTarget, dwellMid, zoneAt } from './plan';
-import { createVideo, DEFAULT_MODE, type Mode } from './video';
-import { createPanels } from './panel';
-import { still } from '../markup/story';
+import { HERO, ABOUT, F0, FORMULA, PLAY_AT, TOTAL } from './plan';
+import { createFormulaVideo } from './video';
+import { trackGestures } from './gesture';
+import { navToneAt, type Tone } from './navtone';
 import { DESKTOP_MQ } from '../hero/glow';
 import { ABOUT_K } from '../markup/hero';
 
@@ -22,11 +21,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 /** Figma 40007401:1629 (1440×778): tepi kanan kata kiri dan tepi kiri kata kanan setelah membelah */
 const SPLIT_L = [233, 295, 286], SPLIT_R = [1155, 1158, 1147];
-/** navbar desktop: atas 24 + tinggi 66 (nav.css); panel formula mulai di bawahnya */
-const NAV_BOTTOM = 90, PANEL_K = 1.515, PANEL_GAP = 24;
+/** tautan yang menuju state diam formula: The ritual dan CTA Hero "Meet the …" */
+const IDLE_HASH = ['#boxes', '#cleanse', '#prep', '#treat', '#moisturize'];
 
 export interface StoryHooks {
-  navTone(tone: 'dark' | 'light' | null): void;
+  navTone(tone: Tone | null): void;
   /** D-072: true = Hero (tema pilihan pengguna), false = About dan seterusnya (terang) */
   theme(inHero: boolean): void;
 }
@@ -34,9 +33,6 @@ export interface StoryHooks {
 export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHooks) {
   const stage = story.querySelector<HTMLElement>('.story-stage')!;
   const media = stage.querySelector<HTMLElement>('.f-media')!;
-  const shift = stage.querySelector<HTMLElement>('.f-shift')!;
-  const box = stage.querySelector<HTMLElement>('.f-box')!;
-  const poster = stage.querySelector<HTMLElement>('.f-poster')!;
   const title = stage.querySelector<HTMLElement>('.about-h')!;
   // D-074: ring Hero yang sama menjadi ring About
   const ringEl = hero.querySelector<HTMLElement>('.ring-move')!;
@@ -44,21 +40,12 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
   const heroFade = hero.querySelector<HTMLElement>('.hero-fade')!;
   const heroPanel = hero.querySelector<HTMLElement>('.hero-panel')!, dock = hero.querySelector<HTMLElement>('.dock')!;
   const lefts = [...stage.querySelectorAll<HTMLElement>('.al')], rights = [...stage.querySelectorAll<HTMLElement>('.aright')];
-  const formula = stage.querySelector<HTMLElement>('.formula')!;
-  const stills = [...stage.querySelectorAll<HTMLElement>('.f-still')];
-
-  const q = new URLSearchParams(location.search).get('video');
-  const mode: Mode = q === 'scrub' || q === 'segment' ? q : DEFAULT_MODE;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveData = !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
   const desk = () => matchMedia(DESKTOP_MQ).matches;
-  const phoneFiles = !desk();
-  let fallback = reduce || saveData || q === 'still';
-  story.dataset.video = mode;
 
   // ---------- geometri ----------
-  const g = { W: 0, H: 0, u: 1, cx: 0, cy: 0, R: 0, Rfull: 0, ringY: 0, ringK: 1, drop: 0, mw: 0, mh: 0, x0: 0, y0: 0, k: 1, shiftY: 0 };
-  const panelH1: number[] = [];
+  const g = { W: 0, H: 0, u: 1, cx: 0, cy: 0, R: 0, Rfull: 0, ringY: 0, ringK: 1, drop: 0 };
   function measure() {
     const W = stage.clientWidth, H = stage.clientHeight, d = desk();
     g.W = W; g.H = H;
@@ -72,93 +59,14 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     g.ringK = ppu * 1200 / (ABOUT_K * ringEl.offsetWidth);
     g.drop = H * 1.06;
     g.Rfull = Math.hypot(Math.max(g.cx, W - g.cx), Math.max(g.cy, H - g.cy)) + 2;
-    g.mw = Math.max(W, H * 16 / 9); g.mh = g.mw * 9 / 16;
-    g.y0 = (H - g.mh) / 2;
-    box.style.width = `${g.mw}px`; box.style.height = `${g.mh}px`;
-    // panel: skala Figma (±1,515 × u), diperkecil bila tidak muat di bawah navbar
-    formula.style.setProperty('--k', '1');
-    panelH1.length = 0;
-    for (const p of panels.panels) { const was = p.hidden; p.hidden = false; panelH1.push(p.offsetHeight); p.hidden = was; }
-    if (d) {
-      const avail = H - NAV_BOTTOM - PANEL_GAP * 2, hmax = Math.max(...panelH1);
-      g.k = Math.max(.7, Math.min(PANEL_K * g.u, avail / hmax));
-      formula.style.setProperty('--k', String(g.k));
-    } else g.k = 1;
-    placePanels();
-  }
-  /** HP: titik tengah potongan horizontal mengikuti waktu video (produk dan kartonnya tetap terlihat) */
-  const FX: [number, number][] = [[0, .5], ...STOPS.map(s => [s.t, s.fx] as [number, number]), [VIDEO_END, .5]];
-  function focusX(t: number) {
-    for (let i = 1; i < FX.length; i++) if (t <= FX[i][0]) { const [t0, a] = FX[i - 1], [t1, b] = FX[i]; return a + (b - a) * ((t - t0) / (t1 - t0)); }
-    return .5;
-  }
-  let lastT = 0;
-  function placeMedia(t: number) {
-    lastT = t;
-    if (desk()) g.x0 = (g.W - g.mw) / 2;
-    else g.x0 = Math.min(0, Math.max(g.W - g.mw, g.W / 2 - focusX(t) * g.mw));
-    box.style.transform = `translate3d(${g.x0.toFixed(1)}px, ${g.y0.toFixed(1)}px, 0)`;
-  }
-  function placePanels() {
-    const d = desk();
-    STOPS.forEach((s, i) => {
-      const b = panels.btns[i], p = panels.panels[i], l = panels.lines[i];
-      const x = g.x0 + s.ax * g.mw, y = g.y0 + s.ay * g.mh - g.shiftY;
-      b.style.left = `${x}px`; b.style.top = `${y}px`;
-      if (!d) { p.style.left = p.style.right = p.style.top = ''; return; }
-      const w = 340 * g.k, h = panelH1[i] * g.k, m = 28 * g.u;
-      const top = NAV_BOTTOM + Math.max(PANEL_GAP, (g.H - NAV_BOTTOM - h) / 2 - 6);
-      const left = s.side === 'right' ? g.W - m - w : m;
-      p.style.left = `${left}px`; p.style.top = `${top}px`; p.style.right = 'auto';
-      const x1 = s.side === 'right' ? x + 24 : left + w, x2 = s.side === 'right' ? left : x - 24;
-      l.style.left = `${Math.min(x1, x2)}px`; l.style.top = `${y}px`; l.style.width = `${Math.max(0, Math.abs(x2 - x1))}px`;
-      l.style.transformOrigin = s.side === 'right' ? '0 50%' : '100% 50%';
-    });
   }
 
-  // ---------- panel ----------
-  const panels = createPanels(formula, {
-    desk,
-    onOpenChange(i, open) {
-      // HP: lembar menutup bagian bawah; video digeser naik supaya produk tetap terlihat di atas lembar
-      if (desk()) return;
-      let to = 0;
-      if (open) {
-        const sheet = panels.panels[i].offsetHeight + 16, y = g.y0 + STOPS[i].ay * g.mh;
-        to = Math.max(0, Math.min(y - (g.H - sheet) * .55, sheet));
-      }
-      gsap.to(g, { shiftY: to, duration: reduce ? 0 : .55, ease: 'power3.out', overwrite: true, onUpdate: () => { shift.style.transform = `translate3d(0, ${-g.shiftY}px, 0)`; placePanels(); } });
-    },
+  // ---------- video (atau gambar diam) ----------
+  const video = createFormulaVideo(media, { still: reduce ? 'reduced motion' : saveData ? 'save-data' : new URLSearchParams(location.search).get('video') === 'still' ? 'still' : null }, {
+    onFail: (why) => { story.dataset.fallback = why; },
+    onPhase: (p) => { story.dataset.phase = p; },
   });
-
-  // ---------- video atau gambar diam ----------
-  let video: ReturnType<typeof createVideo> | null = null;
-  function useStills(why: string) {
-    fallback = true; story.classList.add('fallback'); story.dataset.fallback = why;
-    stills.forEach(s => { if (!s.firstChild) s.innerHTML = still(s.dataset.still!); });
-    update(true);
-  }
-  function startMedia() {
-  if (fallback) useStills(reduce ? 'reduced motion' : saveData ? 'save-data' : 'still');
-  else {
-    video = createVideo(box, mode, phoneFiles, {
-      onFail: (why) => useStills(why),
-      onFirstFrame: () => { poster.style.visibility = 'hidden'; },
-      onArrive: () => update(true),
-    });
-    // dimuat malas: saat About mendekati viewport (satu layar sebelum)
-    const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); video!.load(); } }, { rootMargin: '0px 0px 100% 0px' });
-    io.observe(story);
-  }
-  }
-  function stillAt(s: number) {
-    if (s < F0) return 0;
-    const z = zoneAt(s);
-    if (z.kind === 'tail' || (z.kind === 'end' && s > (z.a + z.b) / 2)) return stills.length - 1;
-    if (z.kind === 'end') return STOPS.length;
-    // perjalanan: berganti ke produk berikutnya di tengah jalan
-    return z.kind === 'dwell' ? z.stop + 1 : (s > (z.a + z.b) / 2 ? z.stop + 1 : z.stop);
-  }
+  if (video.fallback) story.dataset.fallback = video.fallback;
 
   // ---------- timeline utama (satuan = tinggi layar) ----------
   const portal = { r: 0 };
@@ -212,7 +120,7 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
   tl.to({}, { duration: TOTAL - tl.duration() }, tl.duration());
 
   // ---------- tiap perubahan posisi ----------
-  let s = 0, lastStill = -1, tone: 'dark' | 'light' | null = null, inHero = true, away = false, gone = false, moving = false;
+  let s = 0, tone: Tone | null = null, inHero = true, away = false, gone = false, moving = false;
   function heroState() {
     // D-072: tema terang setelah Ivory menutup Hero; D-074: Hero tidak menerima keyboard/fokus setelah mulai pergi, dan tidak
     // dilukis lagi setelah portal menutup layar (produk 3D sudah di luar layar sejak HERO.out, loop render-nya berhenti sendiri)
@@ -223,51 +131,101 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     const m = s > .002; // ScrollTrigger mulai di -0,001 px: s di puncak halaman sedikit di atas 0
     if (m !== moving) { moving = m; hero.classList.toggle('moving', m); }
   }
-  function update(force = false) {
+  function update() {
     heroState();
-    const d = dwellAt(s);
-    let t = 0;
-    if (fallback) {
-      const i = stillAt(s);
-      if (i !== lastStill || force) { stills.forEach((el, j) => el.classList.toggle('on', j === i)); lastStill = i; }
-      t = TIMES[Math.min(i, TIMES.length - 1)];
-      panels.update(d, true);
-    } else if (video) {
-      if (mode === 'scrub') { t = videoTimeAt(s); video.scrub(t); panels.update(d, true); }
-      else {
-        video.segment(s < F0 ? 0 : segmentTarget(s));
-        t = video.time();
-        panels.update(d, d >= 0 && video.arrived && video.target === d + 1);
-      }
-    }
-    if (!desk() && (Math.abs(t - lastT) > .01 || force)) { placeMedia(t); placePanels(); }
-    // navbar (D-073): di atas video mengikuti tabel nada (data.ts); di atas latar terang About tetap gelap
-    const over = s >= F0 - .05 && s < TOTAL;
-    let nt: 'dark' | 'light' | null = null;
-    if (over) { nt = 'dark'; for (const [t0, v] of NAV_TONE) if (t >= t0) nt = v; }
-    if (nt !== tone) { tone = nt; hooks.navTone(nt); }
+    if (s >= PLAY_AT) video.open();
+    else if (s <= ABOUT.portal[0] + .01) video.reset(); // portal tertutup penuh: Masuk diulang saat dibuka lagi
   }
   tl.eventCallback('onUpdate', () => { s = tl.time(); update(); });
-  // HP versi B: video berjalan sendiri di antara perhentian, potongan horizontal ikut bergerak tiap frame
-  gsap.ticker.add(() => {
-    if (fallback || !video || mode !== 'segment' || desk()) return;
-    const t = video.time();
-    if (Math.abs(t - lastT) > .005) { placeMedia(t); placePanels(); }
-  });
 
+  let oldH = 0;
   const st = ScrollTrigger.create({
     trigger: story, start: 'top top', end: () => `+=${TOTAL * stage.clientHeight}`,
     pin: true, scrub: reduce ? true : .4, animation: tl, invalidateOnRefresh: true, anticipatePin: 1,
     onRefreshInit: () => { gsap.set([...lefts, ...rights], { x: 0, y: 0 }); },
-    onRefresh: () => { measure(); placeMedia(lastT); clip(); update(true); },
+    onRefresh: () => { measure(); clip(); update(); keepPlace(); },
   });
-  measure(); placeMedia(0); clip();
-  startMedia();
+  measure(); clip();
+
+  // ---------- niat pengguna di formula (D-092) ----------
+  // pos = letak scroll sebenarnya dalam tinggi layar (s tertinggal sedikit karena scrub). Semua jarak dihitung dari F0.
+  const gesture = trackGestures();
+  let y = scrollY, pos = 0, seenId = 0, run = 0, vel = 0, quietY = -1;
+  const posAt = (top: number) => (top - st.start) / g.H;
+  const posOf = (u: number) => st.start + u * g.H;
+  /** memindahkan letak scroll selagi panggung di-pin dan tidak ada masukan: gambar di layar tidak berubah sama sekali */
+  function moveTo(u: number) {
+    quietY = Math.round(posOf(u)); scrollTo({ top: quietY, behavior: 'instant' }); y = scrollY; pos = posAt(y); run = 0; vel = 0;
+  }
+  function onScroll() {
+    const dy = scrollY - y, now = posAt(scrollY);
+    y = scrollY;
+    if (Math.abs(y - quietY) < 2) { pos = now; return; } // pindahan sendiri, bukan pengguna
+    quietY = -1;
+    if (!dy) return;
+    gesture.scrolled(dy);
+    vel += (dy / g.H) * 6; // dihaluskan di tick (± 1/6 dtk)
+    pos = now;
+    const f = pos - F0;
+    if (f < 0 || f > FORMULA.len) { run = 0; if (f < 0) { seenId = gesture.id; video.set('diam'); } else video.set('maju'); return; }
+    if (dy > 0) {
+      // portal belum penuh di layar: dorongan ini masih dorongan yang membukanya
+      if (s < F0 - .02 && f < FORMULA.force) { seenId = gesture.id; return; }
+      if (video.want === 'maju') { run = 0; return; }
+      if (gesture.id !== seenId || f >= FORMULA.force) { run = Math.max(0, run) + dy; if (run >= 6) { video.set('maju'); run = 0; } }
+    } else {
+      if (video.want === 'diam') { run = 0; return; }
+      run = Math.min(0, run) + dy;
+      if (run <= -24) { video.set('diam'); seenId = gesture.id; run = 0; }
+    }
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+
+  let was = performance.now();
+  gsap.ticker.add(() => {
+    const now = performance.now(), dt = Math.min(.1, (now - was) / 1000); was = now;
+    vel *= Math.exp(-6 * dt);
+    const f = pos - F0;
+    if (pos > .02 && f < FORMULA.len + 1) video.load(); // muat malas: begitu pengguna mulai meninggalkan Hero
+    video.active(!document.hidden && s > ABOUT.portal[0] && f < FORMULA.len + 1);
+    if (f > 0) {
+      if (video.want === 'maju' && f > FORMULA.white) video.force();
+      else if (video.want === 'diam' && f < FORMULA.idle) video.force();
+      // terus di-scroll: percepat supaya keadaan akhir tiba sebelum pengguna sampai di batasnya
+      const left = video.left();
+      if (left) {
+        const room = video.want === 'maju' ? FORMULA.white - .3 - f : f - FORMULA.idle;
+        let r = vel * (video.want === 'maju' ? 1 : -1) > .12 ? left / Math.max(.05, room / Math.abs(vel)) : 1;
+        if (video.phase === 'masuk') r = video.want === 'maju' ? Math.max(1.6, left / .8) : 1; // produk berdiri dulu, lalu Maju
+        video.rate(r);
+      }
+      // pengguna berhenti: letak scroll disamakan dengan keadaan video, jadi dorongan berikutnya langsung berarti (tidak ada
+      // jarak kosong di putih, naik dari diam langsung menutup portal, dan berbalik di tengah Maju punya ruang untuk mundur)
+      if (gesture.idle() > 300 && f < FORMULA.len && Math.abs(vel) < .05 && !video.busy) {
+        const to = FORMULA.restIdle + (FORMULA.restWhite - FORMULA.restIdle) * video.along();
+        if (Math.abs(f - to) > (video.phase === 'maju' || video.phase === 'mundur' ? .4 : .05) && (f > to || video.want === 'maju' || video.phase === 'mundur')) moveTo(F0 + to);
+      }
+    }
+    video.step();
+    // navbar (D-073): di atas video mengikuti nada hasil ukur (navtone.ts); di atas latar terang About tetap gelap
+    const nt = s >= F0 - .05 && f < FORMULA.len ? navToneAt(video.phase, video.time()) : null;
+    if (nt !== tone) { tone = nt; hooks.navTone(nt); }
+  });
+
+  /** ukuran layar berubah (jendela, orientasi): tetap di keadaan formula yang sama, karena tinggi layar = satuan scroll */
+  function keepPlace() {
+    if (g.H === oldH) return;
+    const first = !oldH;
+    oldH = g.H;
+    if (first) return; // dipanggil sekali saat ScrollTrigger dibuat
+    const f = pos - F0;
+    if (f < 0 || f > FORMULA.len) return;
+    moveTo(F0 + (video.want === 'maju' ? FORMULA.restWhite : FORMULA.restIdle));
+  }
 
   // ---------- tautan hash: About, The ritual, dan CTA Hero "Meet the …" ----------
-  const posOf = (u: number) => st.start + (u / TOTAL) * (st.end - st.start);
-  const HASH: Record<string, number> = { '#about': (ABOUT.split[1] + ABOUT.portal[1]) / 2, '#boxes': F0 + .02 };
-  STOPS.forEach((x, k) => { HASH[x.hash] = dwellMid(k); });
+  const HASH: Record<string, number> = { '#about': (ABOUT.split[1] + ABOUT.portal[1]) / 2 };
+  IDLE_HASH.forEach(h => { HASH[h] = F0 + FORMULA.restIdle; });
   const go = (hash: string, smooth = true) => {
     if (!(hash in HASH)) return false;
     scrollTo({ top: posOf(HASH[hash]), behavior: smooth && !reduce ? 'smooth' : 'auto' });
@@ -281,5 +239,5 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
 
   // fon dimuat: lebar kata berubah, posisi belah dihitung ulang
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
-  return { st, tl, get s() { return s; }, mode, get fallback() { return fallback; }, total: TOTAL, posOf, video: () => video, panels };
+  return { st, tl, get s() { return s; }, get pos() { return pos; }, total: TOTAL, f0: F0, posOf, video };
 }

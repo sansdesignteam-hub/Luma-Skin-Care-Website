@@ -1,0 +1,32 @@
+{
+ "desktop-masuk": {
+  "gelapTerendah": "8.02 (frame 6, kanan)",
+  "putihTerendah": "1.37 (frame 120, tautan)",
+  "putihTertinggi": "1.63 (frame 6, kanan)"
+ },
+ "desktop-putaran": {
+  "gelapTerendah": "8.10 (frame 6, kanan)",
+  "putihTerendah": "1.37 (frame 108, tautan)",
+  "putihTertinggi": "1.62 (frame 150, kanan)"
+ },
+ "desktop-maju": {
+  "gelapTerendah": "8.10 (frame 6, kanan)",
+  "putihTerendah": "1.01 (frame 240, logo)",
+  "putihTertinggi": "1.61 (frame 6, kanan)"
+ },
+ "hp-masuk": {
+  "gelapTerendah": "6.99 (frame 2, menu)",
+  "putihTerendah": "1.71 (frame 120, logo)",
+  "putihTertinggi": "1.93 (frame 2, menu)"
+ },
+ "hp-putaran": {
+  "gelapTerendah": "7.28 (frame 26, menu)",
+  "putihTerendah": "1.71 (frame 52, logo)",
+  "putihTertinggi": "1.86 (frame 24, menu)"
+ },
+ "hp-maju": {
+  "gelapTerendah": "7.29 (frame 0, menu)",
+  "putihTerendah": "1.15 (frame 240, logo)",
+  "putihTertinggi": "1.85 (frame 6, menu)"
+ }
+}
