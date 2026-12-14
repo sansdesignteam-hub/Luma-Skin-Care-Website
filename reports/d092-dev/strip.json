@@ -1,0 +1,117 @@
+{
+ "res": {
+  "d1440 1-masuk-putaran": {
+   "frames": 24,
+   "selisihMedian": 0.33,
+   "selisihMaks": 0.95,
+   "terangMin": 189.1,
+   "terangMaks": 189.4,
+   "jedaMaksMs": 50
+  },
+  "d1440 2-titik-ulang": {
+   "frames": 21,
+   "selisihMedian": 0.34,
+   "selisihMaks": 0.68,
+   "terangMin": 189.2,
+   "terangMaks": 189.4,
+   "jedaMaksMs": 116
+  },
+  "d1440 3-putaran-maju": {
+   "frames": 36,
+   "selisihMedian": 0.36,
+   "selisihMaks": 0.85,
+   "terangMin": 188.9,
+   "terangMaks": 189.2,
+   "jedaMaksMs": 50
+  },
+  "d1440 4-maju-mundur": {
+   "frames": 24,
+   "selisihMedian": 8.54,
+   "selisihMaks": 9.33,
+   "terangMin": 187.4,
+   "terangMaks": 193.4,
+   "jedaMaksMs": 50
+  },
+  "d1440 5-mundur-putaran": {
+   "frames": 28,
+   "selisihMedian": 0.38,
+   "selisihMaks": 0.82,
+   "terangMin": 188.8,
+   "terangMaks": 189.4,
+   "jedaMaksMs": 83
+  },
+  "d1440 6-maju-putih": {
+   "frames": 58,
+   "selisihMedian": 3.71,
+   "selisihMaks": 5.87,
+   "terangMin": 190.5,
+   "terangMaks": 249.6,
+   "jedaMaksMs": 50
+  },
+  "d1440 7-putih-mundur": {
+   "frames": 33,
+   "selisihMedian": 2.18,
+   "selisihMaks": 6.91,
+   "terangMin": 191,
+   "terangMaks": 249.6,
+   "jedaMaksMs": 50
+  },
+  "p390 1-masuk-putaran": {
+   "frames": 23,
+   "selisihMedian": 0.14,
+   "selisihMaks": 0.65,
+   "terangMin": 211.1,
+   "terangMaks": 211.2,
+   "jedaMaksMs": 50
+  },
+  "p390 2-titik-ulang": {
+   "frames": 21,
+   "selisihMedian": 0.14,
+   "selisihMaks": 0.37,
+   "terangMin": 211.1,
+   "terangMaks": 211.2,
+   "jedaMaksMs": 83
+  },
+  "p390 3-putaran-maju": {
+   "frames": 33,
+   "selisihMedian": 2.27,
+   "selisihMaks": 3.13,
+   "terangMin": 193.7,
+   "terangMaks": 211.2,
+   "jedaMaksMs": 50
+  },
+  "p390 4-maju-mundur": {
+   "frames": 24,
+   "selisihMedian": 6.48,
+   "selisihMaks": 10.25,
+   "terangMin": 181,
+   "terangMaks": 196.1,
+   "jedaMaksMs": 50
+  },
+  "p390 5-mundur-putaran": {
+   "frames": 29,
+   "selisihMedian": 2.07,
+   "selisihMaks": 3.33,
+   "terangMin": 193.3,
+   "terangMaks": 211.2,
+   "jedaMaksMs": 67
+  },
+  "p390 6-maju-putih": {
+   "frames": 59,
+   "selisihMedian": 4.07,
+   "selisihMaks": 6.04,
+   "terangMin": 178.5,
+   "terangMaks": 248.4,
+   "jedaMaksMs": 50
+  },
+  "p390 7-putih-mundur": {
+   "frames": 33,
+   "selisihMedian": 1.99,
+   "selisihMaks": 8.58,
+   "terangMin": 184.3,
+   "terangMaks": 248.4,
+   "jedaMaksMs": 50
+  }
+ },
+ "errors": []
+}

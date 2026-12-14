@@ -7,6 +7,7 @@ import assets from '../generated/assets.json';
 import { CLIPS, INERT_SEL, PHONE_MQ, TIMING_PHONE } from '../intro/media';
 import { CORNERS } from '../intro/copy';
 import { story } from './story';
+import { TOTAL } from '../story/plan';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -110,7 +111,7 @@ function introScript() {
 }
 
 export function body() {
-  return `<div id="app">${nav()}<main id="main" tabindex="-1"><div class="hs">${hero(DEFAULT_PRODUCT)}${story()}</div>${placeholders()}</main>`
+  return `<div id="app">${nav()}<main id="main" tabindex="-1"><div class="hs" style="--len:${1 + TOTAL}">${hero(DEFAULT_PRODUCT)}${story()}</div>${placeholders()}</main>`
     + `<footer class="ph ph-foot" id="footer" data-section="10"><p class="micro"><span class="ix">(10)</span>Footer placeholder</p><p class="ph-note">Luma is a design exploration for a portfolio, not a real brand or shop. Prices and products shown on this site are illustrative.</p></footer></div>`
     + intro()
     // Selama Intro, isi halaman di bawahnya inert (tidak bisa dijangkau Tab), tetapi elemen <main> sendiri tidak, supaya landmark main tetap ada.

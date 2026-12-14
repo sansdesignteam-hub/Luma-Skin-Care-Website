@@ -1,0 +1,415 @@
+{
+ "lulus": 13,
+ "total": 13,
+ "checks": [
+  {
+   "name": "d1440: produk dan karton utuh di state diam",
+   "ok": true,
+   "d": {
+    "produk": [
+     228,
+     218,
+     1245,
+     652
+    ],
+    "layar": [
+     1440,
+     900
+    ],
+    "plus": [
+     [
+      514.3,
+      469.3,
+      562.3,
+      517.3
+     ],
+     [
+      989.3,
+      392.7,
+      1037.3,
+      440.7
+     ],
+     [
+      677.7,
+      366,
+      725.7,
+      414
+     ],
+     [
+      779.3,
+      342.7,
+      827.3,
+      390.7
+     ]
+    ]
+   }
+  },
+  {
+   "name": "d1440: tombol + tidak bertumpuk",
+   "ok": true
+  },
+  {
+   "name": "d1920: produk dan karton utuh di state diam",
+   "ok": true,
+   "d": {
+    "produk": [
+     370,
+     262,
+     1590,
+     782
+    ],
+    "layar": [
+     1920,
+     1080
+    ],
+    "plus": [
+     [
+      718,
+      568,
+      766,
+      616
+     ],
+     [
+      1288,
+      476,
+      1336,
+      524
+     ],
+     [
+      914,
+      444,
+      962,
+      492
+     ],
+     [
+      1036,
+      416,
+      1084,
+      464
+     ]
+    ]
+   }
+  },
+  {
+   "name": "d1920: tombol + tidak bertumpuk",
+   "ok": true
+  },
+  {
+   "name": "d1280: produk dan karton utuh di state diam",
+   "ok": true,
+   "d": {
+    "produk": [
+     203,
+     194,
+     1107,
+     579
+    ],
+    "layar": [
+     1280,
+     800
+    ],
+    "plus": [
+     [
+      455,
+      415,
+      502,
+      462
+     ],
+     [
+      877.2,
+      346.9,
+      924.2,
+      393.9
+     ],
+     [
+      600.2,
+      323.2,
+      647.2,
+      370.2
+     ],
+     [
+      690.6,
+      302.4,
+      737.6,
+      349.4
+     ]
+    ]
+   }
+  },
+  {
+   "name": "d1280: tombol + tidak bertumpuk",
+   "ok": true
+  },
+  {
+   "name": "p390: produk dan karton utuh di state diam",
+   "ok": true,
+   "d": {
+    "produk": [
+     43,
+     358,
+     353,
+     528
+    ],
+    "layar": [
+     390,
+     844
+    ],
+    "batuBawah": 558,
+    "daftar": [
+     17.5,
+     579.1,
+     372.5,
+     822.1
+    ],
+    "baris": 56
+   }
+  },
+  {
+   "name": "p390: kartu di bawah batu Cleanser, baris ≥ 44 px",
+   "ok": true
+  },
+  {
+   "name": "p375: produk dan karton utuh di state diam",
+   "ok": true,
+   "d": {
+    "produk": [
+     68,
+     283,
+     313,
+     417
+    ],
+    "layar": [
+     375,
+     667
+    ],
+    "batuBawah": 441,
+    "daftar": [
+     16.9,
+     454.7,
+     358.1,
+     649.7
+    ],
+    "baris": 44
+   }
+  },
+  {
+   "name": "p375: kartu di bawah batu Cleanser, baris ≥ 44 px",
+   "ok": true
+  },
+  {
+   "name": "t768: produk dan karton utuh di state diam",
+   "ok": true,
+   "d": {
+    "produk": [
+     139,
+     409,
+     640,
+     683
+    ],
+    "layar": [
+     768,
+     1024
+    ],
+    "batuBawah": 732,
+    "daftar": [
+     34.5,
+     754.4,
+     733.5,
+     997.4
+    ],
+    "baris": 56
+   }
+  },
+  {
+   "name": "t768: kartu di bawah batu Cleanser, baris ≥ 44 px",
+   "ok": true
+  },
+  {
+   "name": "console 0 galat",
+   "ok": true,
+   "d": []
+  }
+ ],
+ "info": {
+  "d1440": [
+   [
+    "desktop-awal-1920.avif",
+    92
+   ],
+   [
+    "desktop-diam-1920.avif",
+    96
+   ],
+   [
+    "desktop-akhir-1920.avif",
+    3
+   ],
+   [
+    "desktop-masuk-av1.mp4",
+    1356
+   ],
+   [
+    "desktop-putaran-av1.mp4",
+    962
+   ],
+   [
+    "desktop-maju-av1.mp4",
+    1996
+   ],
+   [
+    "desktop-mundur-av1.mp4",
+    1165
+   ]
+  ],
+  "d1920": [
+   [
+    "desktop-awal-1920.avif",
+    92
+   ],
+   [
+    "desktop-diam-1920.avif",
+    96
+   ],
+   [
+    "desktop-akhir-1920.avif",
+    3
+   ],
+   [
+    "desktop-masuk-av1.mp4",
+    1356
+   ],
+   [
+    "desktop-putaran-av1.mp4",
+    962
+   ],
+   [
+    "desktop-maju-av1.mp4",
+    1996
+   ],
+   [
+    "desktop-mundur-av1.mp4",
+    1165
+   ]
+  ],
+  "d1280": [
+   [
+    "desktop-awal-1920.avif",
+    92
+   ],
+   [
+    "desktop-diam-1920.avif",
+    96
+   ],
+   [
+    "desktop-akhir-1920.avif",
+    3
+   ],
+   [
+    "desktop-masuk-av1.mp4",
+    1356
+   ],
+   [
+    "desktop-putaran-av1.mp4",
+    962
+   ],
+   [
+    "desktop-maju-av1.mp4",
+    1996
+   ],
+   [
+    "desktop-mundur-av1.mp4",
+    1165
+   ]
+  ],
+  "p390": [
+   [
+    "hp-awal-1080.avif",
+    73
+   ],
+   [
+    "hp-diam-1080.avif",
+    78
+   ],
+   [
+    "hp-akhir-1080.avif",
+    3
+   ],
+   [
+    "hp-masuk-av1.mp4",
+    506
+   ],
+   [
+    "hp-putaran-av1.mp4",
+    371
+   ],
+   [
+    "hp-maju-av1.mp4",
+    905
+   ],
+   [
+    "hp-mundur-av1.mp4",
+    561
+   ]
+  ],
+  "p375": [
+   [
+    "hp-awal-1080.avif",
+    73
+   ],
+   [
+    "hp-diam-1080.avif",
+    78
+   ],
+   [
+    "hp-akhir-1080.avif",
+    3
+   ],
+   [
+    "hp-masuk-av1.mp4",
+    506
+   ],
+   [
+    "hp-putaran-av1.mp4",
+    371
+   ],
+   [
+    "hp-maju-av1.mp4",
+    905
+   ],
+   [
+    "hp-mundur-av1.mp4",
+    561
+   ]
+  ],
+  "t768": [
+   [
+    "hp-awal-1080.avif",
+    73
+   ],
+   [
+    "hp-diam-1080.avif",
+    78
+   ],
+   [
+    "hp-akhir-1080.avif",
+    3
+   ],
+   [
+    "hp-masuk-av1.mp4",
+    506
+   ],
+   [
+    "hp-putaran-av1.mp4",
+    371
+   ],
+   [
+    "hp-maju-av1.mp4",
+    905
+   ],
+   [
+    "hp-mundur-av1.mp4",
+    561
+   ]
+  ]
+ }
+}

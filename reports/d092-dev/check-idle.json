@@ -1,0 +1,27 @@
+{
+ "lulus": 2,
+ "total": 2,
+ "checks": [
+  {
+   "name": "diam 60 detik: Putaran terus, Maju tidak terpicu, 3D Hero tidak dirender",
+   "ok": true,
+   "d": {
+    "detik": 60,
+    "putaran": 9,
+    "terlamaDiamMs": 150,
+    "fase": "putaran",
+    "niat": "diam",
+    "perubahanFase": 0,
+    "draw3D": 0,
+    "frame": 3588,
+    "frameLambat": 8
+   }
+  },
+  {
+   "name": "console 0 galat",
+   "ok": true,
+   "d": []
+  }
+ ],
+ "info": {}
+}

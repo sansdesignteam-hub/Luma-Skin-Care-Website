@@ -1,17 +1,19 @@
 /* D-074: Hero dan panggung About bertumpuk. Hero lengket (sticky) di bawah panggung selama seluruh pin, supaya transisi
    Hero → About terjadi di tempat (story.ts): .hs membatasi lengketnya sampai pin selesai. Panggung transparan di atas Hero;
    latar Warm Ivory About = .hero-fade di dalam Hero (di bawah ring Hero yang menjadi ring About). */
-.hs { position: relative; }
+.hs { position: relative; isolation: isolate;
+  min-height: calc(var(--len) * max(100svh, 560px)); } /* tinggi akhir sesudah pin, supaya letak scroll bisa dipulihkan saat muat ulang sebelum JS berjalan */
 .hs > .hero { position: sticky; top: 0; }
 .hs .story { margin-top: calc(-1 * max(100svh, 560px)); }
 .hs > .pin-spacer { pointer-events: none; } /* wadah pin GSAP menutup Hero: klik tembus ke Hero */
+.hs ~ .ph { position: relative; background: var(--ivory); } /* menutup kelebihan tinggi video (100lvh) di bawah panggung */
 .hero.gone { visibility: hidden; } /* portal menutup layar: Hero tidak dilukis lagi */
 
 /* D-071: About + One line formula. Satu panggung 100svh yang di-pin (story/story.ts). Ukuran desktop dari Figma 1440×778
    (--u = piksel desain → layar, kanvas di tengah vertikal), HP dari kanvas 390×844 (adaptasi sendiri, lihat laporan).
    Semua gerak hanya transform, opacity, dan clip-path (portal). Lapisan: latar + ring (1) → media/portal (2) → judul (3) → UI formula (4). */
-.story { position: relative; height: 100svh; min-height: 560px; pointer-events: none; } /* D-074: Hero di bawahnya tetap bisa diklik; .fp dan .fx menyalakan pointer sendiri */
-.story-stage { position: relative; height: 100%; overflow: hidden; color: var(--espresso); pointer-events: none;
+.story { position: relative; height: 100svh; min-height: 560px; pointer-events: none; } /* D-074: Hero di bawahnya tetap bisa diklik */
+.story-stage { position: relative; height: 100%; overflow-x: clip; color: var(--espresso); pointer-events: none;
   --u: min(calc(100vw / 390), calc(100svh / 844)); --cy: 50%; --R: calc(150 * var(--u)); --fs: calc(52 * var(--u)); }
 .about, .formula { position: absolute; inset: 0; }
 
@@ -22,75 +24,53 @@
 .ar.it { font-family: var(--accent); font-style: italic; }
 .aw { display: block; will-change: transform; }
 
-/* Media: kotak video 16:9 menutup layar (story.ts mengatur ukuran dan geser), dipotong lingkaran sebagai portal */
-.f-media { position: absolute; z-index: 2; inset: 0; clip-path: circle(0px at 50% 50%); pointer-events: none; background: #E9C9C8; }
-.f-shift { position: absolute; inset: 0; will-change: transform; }
-.f-box { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: transform; }
-.f-box video, .f-box picture, .f-box img, .f-still { position: absolute; inset: 0; width: 100%; height: 100%; }
-.f-box video { object-fit: fill; opacity: 0; }
-.f-box video.on { opacity: 1; }
-.f-still { opacity: 0; transition: opacity .45s ease; }
-.f-still.on { opacity: 1; }
-.f-stills { display: none; }
-.story.fallback .f-stills { display: block; }
-.story.fallback video { display: none; }
+/* Media (D-092): gambar diam dan video bertumpuk menutup layar (story/video.ts mengatur urutan dan opacity), dipotong lingkaran
+   sebagai portal. Berkas mendatar atau potret mengikuti orientasi layar; cover hanya memotong tepi (--vy: modal.ts). Tingginya
+   100lvh: saat bilah browser HP menyusut, video tetap menutup layar sampai bawah walau panggungnya 100svh. */
+.f-media { position: absolute; z-index: 2; inset: 0 0 auto; height: max(100lvh, 100%); clip-path: circle(0px at 50% 50%); pointer-events: none; background: #E9C9C8; isolation: isolate; }
+.f-media video, .f-still, .f-still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--vy, 50%); }
+.f-media video, .f-still { will-change: opacity; }
+.formula { z-index: 4; pointer-events: none; }
 
-
-
-
-
-/* ---------- Panel "Inside the formula" ----------
-   Ukuran dasar = komponen hpanel di Figma tanpa skala; frame Figma memakai skala ±1,515 (--k, story.ts: menyesuaikan tinggi layar
-   di bawah navbar). HP: lembar dari bawah, skala 1. */
-.formula { z-index: 4; pointer-events: none; --k: 1; }
-.fp { position: absolute; pointer-events: auto; width: calc(340px * var(--k)); padding: calc(24px * var(--k)); border-radius: 24px;
-  background: rgba(252, 250, 247, .96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  box-shadow: 0 calc(33px * var(--k)) calc(77px * var(--k)) calc(-33px * var(--k)) rgba(61, 39, 43, .55); color: var(--espresso);
-  font-size: calc(14px * var(--k)); opacity: 0; will-change: transform, opacity; }
-.fp[hidden] { display: none; }
-.fp-head { display: grid; grid-template-columns: calc(52px * var(--k)) 1fr; gap: calc(14px * var(--k)); align-items: center; padding-bottom: calc(22px * var(--k)); }
-.fp-photo { width: calc(52px * var(--k)); height: calc(52px * var(--k)); border-radius: 50%; object-fit: cover; margin-top: calc(6px * var(--k)); }
-.fp-kick { font: 400 calc(12px * var(--k))/1.5 var(--sans); letter-spacing: .02em; color: var(--pink); }
-.fp-t { font: 400 calc(22px * var(--k))/1.27 var(--serif); letter-spacing: -.01em; color: var(--espresso); outline: none; }
-.fp-vol { font: 400 calc(12px * var(--k))/1.5 var(--sans); color: var(--neutral-400); }
-.fp-list { border-top: 1px solid rgba(61, 39, 43, .1); }
-.fp-list li { position: relative; display: grid; align-content: center; height: calc(59px * var(--k)); border-bottom: 1px solid rgba(61, 39, 43, .1); }
-.fp-n { font: 500 calc(14px * var(--k))/1.43 var(--sans); color: var(--espresso); }
-.fp-d { font: 400 calc(12px * var(--k))/1.5 var(--sans); color: var(--neutral-800); opacity: .8; }
-.fp-pct { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font: italic 400 calc(22px * var(--k))/1.27 var(--accent); letter-spacing: -.01em; color: var(--pink); }
-.fp-howk { margin-top: calc(15px * var(--k)); }
-.fp-how { font: 400 calc(14px * var(--k))/1.57 var(--sans); color: var(--neutral-800); margin-top: calc(2px * var(--k)); }
-.fp-add { display: inline-grid; place-items: center; margin-top: calc(16px * var(--k)); height: calc(46px * var(--k)); padding: 0 calc(26px * var(--k));
-  border-radius: 999px; background: var(--espresso); color: var(--ivory); font: 400 calc(14px * var(--k))/1.43 var(--sans); transition: background-color .2s; }
-.fp-add:hover { background: var(--neutral-800); }
-.fp-add:focus-visible, .fx:focus-visible { outline: 2px solid var(--espresso); outline-offset: 3px; }
-.fp-grip { display: none; }
-
-/* tombol di dekat produk (Figma "Text" 48 px: #FFFAF2, cahaya hangat, tanda tambah tipis diputar 48° = ×) */
-.fx { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; display: grid; place-items: center; border-radius: 50%;
-  pointer-events: auto; opacity: 0; will-change: transform, opacity; color: var(--espresso); }
-.fx[hidden] { display: none; }
-.fx-core { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #FFFAF2;
+/* D-093: tombol "+" di dekat produk (layar mendatar). Letak dan ukuran inti (--fx) dari story/modal.ts mengikuti potongan video. */
+.fx { position: absolute; left: 0; top: 0; width: max(44px, calc(var(--fx, 48px) + 8px)); height: max(44px, calc(var(--fx, 48px) + 8px)); display: grid; place-items: center;
+  border-radius: 50%; translate: -50% -50%; color: var(--espresso); pointer-events: auto; opacity: 0; visibility: hidden; scale: .7;
+  transition: opacity .45s ease, scale .6s var(--ease-out), visibility 0s linear .45s; }
+.fx.on { opacity: 1; visibility: visible; scale: 1; transition-delay: 0s; }
+.fx-core { width: var(--fx, 48px); height: var(--fx, 48px); border-radius: 50%; display: grid; place-items: center; background: #FFFAF2;
   box-shadow: 0 0 21.5px 5px rgba(255, 244, 228, .85), 0 1.6px 10px rgba(61, 39, 43, .3); transition: transform .3s var(--ease-out); }
-.fx svg { width: 26.5px; height: 26.5px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; transition: transform .45s cubic-bezier(.65, 0, .35, 1); }
-.fx[aria-expanded=true] svg { transform: rotate(48deg); }
-.fx:hover .fx-core { transform: scale(1.08); }
-/* garis penghubung putih 2 px dari tombol ke tepi panel */
-.fline { position: absolute; left: 0; top: 0; height: 2px; margin-top: -1px; background: #FFFFFF; transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+.fx svg { width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+@media (hover: hover) { .fx:hover .fx-core { transform: scale(1.08); } }
+.fx:focus-visible, .fm button:focus-visible { outline: 2px solid var(--espresso); outline-offset: 2px; }
+
+/* Modal formula (D-093). .fm-sheet selalu seukuran modal penuh; saat tertutup dipotong (clip-path, modal.ts) menjadi kartu daftar di
+   bawah (potret) atau lingkaran di tombol "+" (mendatar). Bagian yang terpotong tidak menerima sentuhan, jadi halaman di atasnya
+   tetap bisa digulir. Atas modal berhenti di bawah navbar, yang tetap terlihat (D-073). */
+.fm { position: absolute; inset: 0; --pad-x: 4.5%; --top: calc(env(safe-area-inset-top, 0px) + 68px); --bottom: max(12px, 2.6%); }
+.fm-out { position: absolute; inset: 0; }
+.fm.open .fm-out { pointer-events: auto; }
+.fm-card { position: absolute; inset: var(--top) var(--pad-x) var(--bottom); visibility: hidden; filter: drop-shadow(0 14px 26px rgba(61, 39, 43, .2)); }
+.fm-card.on { visibility: visible; }
+.fm-sheet { position: absolute; inset: 0; border-radius: var(--r-card); background: #FFFFFF; color: var(--espresso); pointer-events: auto; }
+.fm-list { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 20px; list-style: none; }
+.fm-list li + li { border-top: 1px solid rgba(61, 39, 43, .1); }
+.fm-list button { width: 100%; height: var(--row, 52px); display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font: 400 17px/1.2 var(--serif); letter-spacing: -.01em; border-radius: 8px; }
+.fm-list svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
+.fm-dialog { position: absolute; inset: 0; border-radius: inherit; outline: none; }
+.fm-dialog[hidden], .fm-slot[hidden] { display: none; }
+.fm-slot { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; border-radius: inherit; }
+.fm-x { position: absolute; top: 12px; right: 12px; border: 1px solid var(--line); }
+.fm-x:hover { background: rgba(61, 39, 43, .06); }
+@media (orientation: portrait) { .fxs { display: none; } }
+@media (orientation: landscape) {
+  .fm-list { display: none; }
+  .fm { --pad-x: max(24px, 3.2%); --bottom: max(20px, 4%); }
+}
+@media (min-aspect-ratio: 6/5) and (min-width: 1000px) { .fm { --top: 104px; } .fm-x { top: 20px; right: 20px; } }
 
 /* ---------- Desktop ---------- */
 @media (min-aspect-ratio: 6/5) and (min-width: 1000px) {
   .story-stage { --u: min(calc(100vw / 1440), calc(100svh / 778)); --oy: calc((100svh - 778 * var(--u)) / 2);
     --cy: calc(var(--oy) + 388.5 * var(--u)); --R: calc(246.5 * var(--u)); --fs: calc(112 * var(--u)); }
   .about-h { top: calc(var(--oy) + 212 * var(--u)); }
-}
-
-/* ---------- HP: lembar dari bawah ---------- */
-@media not ((min-aspect-ratio: 6/5) and (min-width: 1000px)) {
-  .fp { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: auto; max-height: min(58svh, 520px); overflow: auto; overscroll-behavior: contain;
-    padding: 14px 20px 20px; border-radius: 24px; touch-action: pan-y; }
-  .fp-grip { display: block; width: 36px; height: 4px; border-radius: 2px; background: rgba(61, 39, 43, .2); margin: 0 auto 12px; }
-  .fp-head { padding-bottom: 14px; }
-  .fp-list li { height: 52px; }
-  .fline { display: none; }
 }
