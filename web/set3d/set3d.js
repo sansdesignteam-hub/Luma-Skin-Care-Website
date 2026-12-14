@@ -1,6 +1,7 @@
 // D-108: empat produk dan empat karton dalam satu kanvas, untuk Collection, penutup, dan footer. Digambar atas permintaan halaman:
 // modul ini tidak tahu apa-apa tentang scroll, kartu, atau waktu. Halaman memberi letak tiap benda dalam piksel CSS kanvas.
 //   const set = createSet({ canvas, assets, light, cartons, quality, onLost })
+//   pause()                         ditunggu sebelum tiap langkah berat (urai model, shader, tekstur): halaman menahannya selagi digulir
 //   await set.ready                 semua model di GPU, satu frame sudah digambar tanpa terlihat
 //   set.size(w, h, ratio)           ukuran kanvas (CSS px)
 //   set.draw([{ id, x, y, k, az, roll, product, carton }, …])
@@ -48,7 +49,7 @@ function smoothWall(map, [from, to]) {
   return tex;
 }
 
-export function createSet({ canvas, assets, light, cartons, quality, onLost = () => {} }) {
+export function createSet({ canvas, assets, light, cartons, quality, pause = () => new Promise((r) => setTimeout(r, 0)), onLost = () => {} }) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: quality.antialias, stencil: false, powerPreference: 'high-performance', premultipliedAlpha: true });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -190,7 +191,6 @@ export function createSet({ canvas, assets, light, cartons, quality, onLost = ()
     for (const d of list) pass(d);
   }
 
-  const breathe = () => new Promise((r) => setTimeout(r, 0));
   async function load(id, meta) {
     const e = stage(id);
     const [buffer, map, carton] = await Promise.all([
@@ -198,9 +198,10 @@ export function createSet({ canvas, assets, light, cartons, quality, onLost = ()
       new THREE.TextureLoader().loadAsync(`${light}${id}.png`),
       meta.then((m) => loadCarton({ id, carton: { model: `${cartons}${id}.glb`, meta: m[id], outlines: [] } }, renderer)),
     ]);
+    await pause();
     const gltf = await loader.parseAsync(buffer, assets);
     if (disposed) throw Object.assign(new Error('set3d: dilepas'), { name: 'AbortError' });
-    await breathe();
+    await pause();
     build(e, gltf, map);
     e.carton = carton; e.scene.add(carton.root); poseCarton(carton, 1);
     // letak duduk di karton: tengah lantai, menghitung pompa yang menjorok ke samping
@@ -210,15 +211,15 @@ export function createSet({ canvas, assets, light, cartons, quality, onLost = ()
   }
   const ready = (async () => {
     const meta = fetch(`${cartons}cartons.json`, { signal: net.signal }).then((r) => { if (!r.ok) throw new Error(`cartons.json: ${r.status}`); return r.json(); });
-    await Promise.all(IDS.map((id) => load(id, meta)));
+    for (const id of IDS) await load(id, meta); // berkasnya sudah diunduh bersama-sama oleh halaman; mengurainya satu per satu
     // shader dan tekstur ke GPU satu per satu, dengan jeda, supaya tidak menjadi satu tugas panjang selagi pengguna menggulir
     for (const e of items.values()) {
-      e.root.visible = true; e.carton.root.visible = true;
+      await pause(); e.root.visible = true; e.carton.root.visible = true;
       await renderer.compileAsync(e.scene, e.camera);
       if (disposed) throw Object.assign(new Error('set3d: dilepas'), { name: 'AbortError' });
-      const seen = new Set(); e.scene.traverse((o) => { for (const t of [o.material?.map, o.material?.normalMap]) if (t?.image && !seen.has(t)) seen.add(t); });
-      for (const t of seen) { renderer.initTexture(t); await breathe(); }
-      draw([{ id: e.id, x: W / 2, y: H / 2, k: 400, product: {}, carton: { open: 1 } }]); await breathe();
+      await pause(); const seen = new Set(); e.scene.traverse((o) => { for (const t of [o.material?.map, o.material?.normalMap]) if (t?.image && !seen.has(t)) seen.add(t); });
+      for (const t of seen) { renderer.initTexture(t); await pause(); }
+      draw([{ id: e.id, x: W / 2, y: H / 2, k: 400, product: {}, carton: { open: 1 } }]); await pause();
     }
     renderer.setScissor(0, 0, W, H); renderer.clear();
     return api;

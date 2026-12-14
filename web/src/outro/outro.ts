@@ -19,7 +19,7 @@ interface Set3D {
   slosh(id: FormulaId, dt: number, pose: Product): boolean; calm(id: FormulaId): void; bench(n?: number): number; dispose(): void;
 }
 type Quality = { pixelRatio: number };
-interface Module { createSet(o: { canvas: HTMLCanvasElement; assets: string; light: string; cartons: string; quality: Quality; onLost(): void }): Set3D; QUALITY: Record<'desktop' | 'phone' | 'low', Quality> }
+interface Module { createSet(o: { canvas: HTMLCanvasElement; assets: string; light: string; cartons: string; quality: Quality; pause(): Promise<void>; onLost(): void }): Set3D; QUALITY: Record<'desktop' | 'phone' | 'low', Quality> }
 
 const cl = (v: number) => Math.max(0, Math.min(1, v));
 /** naik halus 0 → 1 di antara a dan b */
@@ -144,20 +144,31 @@ export function createOutro(section: HTMLElement) {
   // ---------- 3D ----------
   let set: Set3D | null = null, canvas: HTMLCanvasElement | null = null, ratio = 1, live = false, loading = false, why: string[] = [], far = 0, inRow = false;
   const setLive = (on: boolean) => { if (live === on) return; live = on; section.classList.toggle('live', on); if (canvas) canvas.style.visibility = on ? '' : 'hidden'; wake(); };
+  // Kerja berat 3D (GPU, urai model) hanya selagi scroll diam, supaya Human moment dan gulir ke sini tidak tersendat. Berkasnya diunduh
+  // lebih dulu. Selama menunggu, gambar diam yang tampil.
+  let moved = 0, nearby = false;
+  /** Ritual Studio menutup layar (D-105): tidak ada yang diunduh atau disiapkan di baliknya */
+  const studio = () => /studio-(on|direct|full)/.test(document.documentElement.className);
+  addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
+  const pause = async () => { do await new Promise(r => setTimeout(r, 30)); while (performance.now() - moved < 220 || document.hidden || studio()); };
+  const files = () => Promise.all([`${BASE}carton/cartons.json`, ...ITEMS.flatMap(i => [`${BASE}webp/${i.id}.glb`, `${BASE}light/${i.id}.png`, `${BASE}carton/${i.id}.glb`])].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.blob(); })));
   async function start3d() {
-    if (set || loading || !pinned()) return;
+    if (set || loading || !nearby || !pinned() || studio()) return;
     why = gate(); if (verdict.slow) why.push('terlalu lambat di Hero');
     if (why.length) return;
     loading = true;
     try {
+      await files(); await pause();
       const mod = await import(/* @vite-ignore */ `${BASE}set3d.js`) as Module;
+      await pause(); if (!pinned()) return;
       const small = innerWidth <= 720 || !fine.matches, q = small ? mod.QUALITY.phone : mod.QUALITY.desktop;
       canvas = document.createElement('canvas'); canvas.className = 'ot-gl'; canvas.setAttribute('aria-hidden', 'true'); canvas.style.visibility = 'hidden';
       stage.append(canvas); inRow = false;
-      const made = mod.createSet({ canvas, assets: `${BASE}webp/`, light: `${BASE}light/`, cartons: `${BASE}carton/`, quality: q, onLost: () => { why.push('konteks hilang'); stop3d(); } });
+      const made = mod.createSet({ canvas, assets: `${BASE}webp/`, light: `${BASE}light/`, cartons: `${BASE}carton/`, quality: q, pause, onLost: () => { why.push('konteks hilang'); stop3d(); } });
       set = made; ratio = Math.min(devicePixelRatio || 1, q.pixelRatio); measure(); made.size(g.W, g.H, ratio);
       await made.ready;
       if (set !== made) return;
+      await pause(); if (set !== made) return;
       let ms = made.bench(3);
       if (ms > SLOW * .5) { ratio = Math.min(ratio, 1); made.size(g.W, g.H, ratio); ms = made.bench(3); }
       if (ms > SLOW) { why.push(`${ms.toFixed(0)} ms per frame`); verdict.slow = true; stop3d(); return; }
@@ -298,10 +309,11 @@ export function createOutro(section: HTMLElement) {
   new IntersectionObserver((es) => { close = es[es.length - 1].isIntersecting; if (close) { textures(); place(); wake(); } }, { rootMargin: '60% 0px' }).observe(section);
   new IntersectionObserver((es) => {
     clearTimeout(far);
-    if (es[es.length - 1].isIntersecting) void start3d(); else far = window.setTimeout(stop3d, 8000); // jauh: memori GPU dikembalikan
+    nearby = es[es.length - 1].isIntersecting;
+    if (nearby) void start3d(); else far = window.setTimeout(stop3d, 8000); // jauh: memori GPU dikembalikan
   }, { rootMargin: '220% 0px' }).observe(section);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
-  new MutationObserver(() => wake()).observe(document.documentElement, { attributeFilter: ['class'] }); // Studio ditutup
+  new MutationObserver(() => { wake(); void start3d(); }).observe(document.documentElement, { attributeFilter: ['class'] }); // Studio ditutup
 
   function relayout() {
     drawn = -1;
@@ -310,7 +322,7 @@ export function createOutro(section: HTMLElement) {
       [...fades, ...footers, row, fin, foot, wash, ...cards.flatMap(c => [c.el, c.box, c.box.firstElementChild as HTMLElement, c.box.querySelector('img')!])].forEach(e => { for (const n of ['opacity', 'transform', 'visibility', 'width', 'height', 'left', 'top', 'transform-origin']) e.style.removeProperty(n); });
       return;
     }
-    measure(); goal = read(); gsap.killTweensOf(head); head.p = goal; render(performance.now()); wake(); if (close) void start3d();
+    measure(); goal = read(); gsap.killTweensOf(head); head.p = goal; render(performance.now()); wake(); void start3d();
   }
   let sized = 0;
   new ResizeObserver(() => { cancelAnimationFrame(sized); sized = requestAnimationFrame(relayout); }).observe(stage);
