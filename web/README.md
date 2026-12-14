@@ -50,6 +50,9 @@ Section formula (D-092, D-093), dengan `BASE` menunjuk ke preview:
 
 ```sh
 node scripts/prepare-formula.mjs video|stills|check|all     # video dan gambar diam dari master D-091 (tidak di git)
+node scripts/build-set3d.mjs [cartons]                     # D-108: bundel public/hero3d/ (dan model karton); butuh branch 3d di git
+node scripts/d108-stills.mjs                                # D-108: gambar diam karton tertutup
+BASE=http://localhost:4185/ node scripts/d108-check.mjs [layout,kartu,tautan,diam,perf,aset]   # Collection, penutup, footer (lewat scripts/d105-serve.mjs)
 node scripts/d092-check.mjs ../reports/d092-dev cases|shots|idle
 node scripts/d092-strips.mjs ../reports/d092-dev            # strip frame di tiap pergantian video + selisih antarframe
 node scripts/d092-navtone.mjs                               # kontras navbar di atas video
@@ -72,7 +75,7 @@ index.html                 kerangka + skrip sebaris yang memutuskan Intro sebelu
 vite.config.ts             menyuntikkan markup halaman saat build
 src/main.ts                titik masuk
 src/hero/stage3d.ts        produk Hero 3D (D-068, D-070): gerbang, muat saat Intro, tukar gambar diam ↔ kanvas, cadangan
-public/hero3d/             modul 3D (bundle prototipe branch 3d @21708cd, three.js 0.170) dan model WebP; disalin apa adanya
+public/hero3d/             modul 3D: hero3d.js (Hero, modal) dan set3d.js (Collection, D-108), satu three.js 0.170 bersama; model WebP; karton terkompres di carton/. Dibangun ulang scripts/build-set3d.mjs dari branch 3d @71055f2 + set3d/
 src/markup/                markup HTML (logo, navbar, Hero, Intro, penanda section)
 src/hero/products.ts       data empat produk: copy, tata letak desktop/mobile, render, warna glow
 src/hero/hero.ts           pergantian produk (klik, panah, keyboard, geser) dan angka gerak (MOTION)

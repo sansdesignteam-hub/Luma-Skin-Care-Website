@@ -68,10 +68,8 @@
 .hm-ask .gcta:focus-visible .gdot { outline: 2px solid #FFFFFF; outline-offset: 4px; }
 
 /* ---------- sambungan ke section berikutnya ---------- */
-/* Section sesudah Human naik di atas potret yang masih menempel (OVER di human-data.ts), diawali gradasi cahaya. Ritual Studio nanti
-   disisipkan di antara #human dan #collection: cukup beri kelas .over kepadanya, dan lepaskan dari Collection. */
+/* Section sesudah Human naik di atas potret yang masih menempel (OVER di human-data.ts), diawali gradasi cahaya. Sekarang: #collection (outro.css). */
 .over { position: relative; margin-top: -100svh; }
-.ph.over { min-height: 100lvh; border-top: 0; }
 .over::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 60svh; pointer-events: none;
   background: linear-gradient(rgba(248, 241, 231, 0), rgba(248, 241, 231, .12) 22%, rgba(248, 241, 231, .5) 55%, rgba(248, 241, 231, .88) 82%, #F8F1E7); }
 

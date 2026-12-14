@@ -5,6 +5,7 @@ import './styles/hero.css';
 import './styles/intro.css';
 import './styles/story.css';
 import './styles/human.css';
+import './styles/outro.css';
 import { initNav } from './nav';
 import { initTheme } from './theme';
 import { initHero } from './hero/hero';
@@ -12,6 +13,7 @@ import { runIntro } from './intro/intro';
 import { initStory } from './story/story';
 import { initHuman } from './story/human';
 import { initStudio } from './studio/gate';
+import { initOutro } from './outro/gate';
 
 // Halaman sudah lengkap tanpa JS (markup dirender saat build). Inisialisasi dipecah menjadi beberapa tugas pendek
 // setelah paint pertama, supaya perhitungan style awal dan kerja JS tidak menumpuk menjadi satu tugas panjang (TBT).
@@ -46,6 +48,7 @@ document.addEventListener('click', (e) => {
   (window as unknown as { __story: unknown }).__story = cerita;
   // D-098: sesudah initStory, supaya ScrollTrigger di-refresh dari atas ke bawah
   const human = (window as unknown as { __human: unknown }).__human = initHuman(document.getElementById('human')!, cerita);
+  initOutro(document.getElementById('collection')!); // D-108
   // di /studio keduanya menunggu Studio ditutup
   studio.page(human, () => {
     runIntro(hero);

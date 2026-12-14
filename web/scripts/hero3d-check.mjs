@@ -6,7 +6,7 @@
 import puppeteer from 'puppeteer-core';
 import sharp from 'sharp';
 import zlib from 'node:zlib';
-import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, readdir } from 'node:fs/promises';
 
 const BASE = process.env.BASE || 'http://localhost:4173/';
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -260,7 +260,7 @@ for (const flag of ['--disable-3d-apis', '--disable-webgl2']) {
 
 // 9. ukuran: berkas 3D (mentah dan brotli) dan gambar diam baru vs lama
 const files = {};
-for (const f of ['hero3d/hero3d.js', 'hero3d/chunks/chunk-J5WIAWRL.js', 'hero3d/chunks/chunk-MYXIFIOD.js', ...PRODUCTS.map((p) => `hero3d/webp/${p}.glb`), ...PRODUCTS.map((p) => `hero3d/light/${p}.png`)]) {
+for (const f of ['hero3d/hero3d.js', ...(await readdir('public/hero3d/chunks')).map((f) => `hero3d/chunks/${f}`), ...PRODUCTS.map((p) => `hero3d/webp/${p}.glb`), ...PRODUCTS.map((p) => `hero3d/light/${p}.png`)]) {
   const buf = await readFile(`public/${f}`);
   files[f] = { bytes: buf.length, brotli: zlib.brotliCompressSync(buf).length, gzip: zlib.gzipSync(buf, { level: 9 }).length };
 }

@@ -280,7 +280,8 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
   }
 
   // ---------- tautan hash: About, The ritual, dan CTA Hero "Meet the …" ----------
-  const HASH: Record<string, number> = { '#about': (ABOUT.split[1] + ABOUT.portal[1]) / 2 };
+  // #top (Hero) sticky: di bawah cerita, browser mengira letaknya di ujung cerita, jadi puncak disebut di sini (D-108)
+  const HASH: Record<string, number> = { '#about': (ABOUT.split[1] + ABOUT.portal[1]) / 2, '#top': 0 };
   IDLE_HASH.forEach(h => { HASH[h] = F0 + FORMULA.restIdle; });
   const go = (hash: string, smooth = true) => {
     if (!(hash in HASH)) return false;

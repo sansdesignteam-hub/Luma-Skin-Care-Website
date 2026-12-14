@@ -1,5 +1,5 @@
 // Markup halaman yang disuntikkan ke index.html saat build (lihat vite.config.ts).
-// Urutan (D-071): 00 Intro, 01 Hero, About + One line formula (story.ts), Human moment (human.ts, D-098), lalu penanda Collection, footer.
+// Urutan (D-071): 00 Intro, 01 Hero, About + One line formula (story.ts), Human moment (human.ts, D-098), lalu Collection, penutup, dan footer dalam satu panggung (outro.ts, D-108).
 import { DEFAULT_PRODUCT } from '../hero/products';
 import { hero, ctaInner, ICON } from './hero';
 import { logoSvg, wordSvg } from './logo';
@@ -8,15 +8,11 @@ import { CLIPS, INERT_SEL, PHONE_MQ, TIMING_PHONE } from '../intro/media';
 import { CORNERS } from '../intro/copy';
 import { story } from './story';
 import { human } from './human';
+import { outro } from './outro';
 import { STUDIO_HREF } from '../story/human-data';
 import { TOTAL } from '../story/plan';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-/** Section setelah About + formula (D-071: storyboard 02–07 diganti story.ts): id dipakai navbar. Isi menyusul. */
-export const SECTIONS: [string, string, string][] = [
-  ['09', 'collection', 'Collection'],
-];
 
 const LINKS: [string, string][] = [['The ritual', '#boxes'], ['Studio', STUDIO_HREF], ['Collection', '#collection'], ['About', '#about']];
 
@@ -48,11 +44,6 @@ const THEME_ICONS = '<svg class="moon" viewBox="0 0 20 20" aria-hidden="true" fo
   + '<svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"/></svg>';
 /** Ikon menu: tiga garis tipis (acuan), 22 px, garis 1,2 */
 const MENU_ICON = '<svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M2 6h18M2 11h18M2 16h18"/></svg>';
-
-function placeholders() {
-  return SECTIONS.map(([n, id, title], i) =>
-    `<section class="ph${i ? '' : ' over'}" id="${id}" data-section="${n}" aria-labelledby="ph-${id}"><p class="micro"><span class="ix">(${n})</span>Section placeholder</p><h2 id="ph-${id}">${title}</h2><p class="ph-note">This section is built in a later phase.</p></section>`).join('');
-}
 
 // Intro (D-046): dua belahan Espresso (masing-masing membawa separuh wordmark besar), garis pembelah, logo 3D, empat sudut.
 // Logo 3D: klip video (CLIPS di media.ts) dibuat skrip sebaris di akhir body hanya bila Intro aktif, jadi reduced motion
@@ -112,8 +103,7 @@ function introScript() {
 }
 
 export function body() {
-  return `<div id="app">${nav()}<main id="main" tabindex="-1"><div class="hs" style="--len:${1 + TOTAL}">${hero(DEFAULT_PRODUCT)}${story()}</div>${human()}${placeholders()}</main>`
-    + `<footer class="ph ph-foot" id="footer" data-section="10"><p class="micro"><span class="ix">(10)</span>Footer placeholder</p><p class="ph-note">Luma is a design exploration for a portfolio, not a real brand or shop. Prices and products shown on this site are illustrative.</p></footer></div>`
+  return `<div id="app">${nav()}<main id="main" tabindex="-1"><div class="hs" style="--len:${1 + TOTAL}">${hero(DEFAULT_PRODUCT)}${story()}</div>${human()}${outro()}</main></div>`
     + intro()
     // Selama Intro, isi halaman di bawahnya inert (tidak bisa dijangkau Tab), tetapi elemen <main> sendiri tidak, supaya landmark main tetap ada.
     + `<script>(function(){if(!document.documentElement.classList.contains('intro-on'))return;`
