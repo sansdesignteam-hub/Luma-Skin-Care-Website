@@ -39,7 +39,7 @@ export function createSky(root: HTMLElement, onInk: () => void) {
       if (!duration) { go.t = to; show(); return; }
       gsap.to(go, { t: to, duration: duration * Math.max(.35, Math.abs(to - go.t)), ease: 'sine.inOut', onUpdate: show });
     },
-    get t() { return go.t; },
+    hold(t: number) { gsap.killTweensOf(go); go.t = t; tl.time(t); paint(); },
     meta: () => (ink === 'light' || ink === 'night' ? META.night : META.day),
   };
 }

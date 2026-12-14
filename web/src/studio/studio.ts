@@ -179,7 +179,7 @@ export function createStudio(hooks: StudioHooks) {
   text(); paintCut();
 
   return {
-    root, ready, get opened() { return opened; },
+    root, ready, /** untuk pengujian: langit ditahan di t */ sky: (t: number) => sky.hold(t), get opened() { return opened; },
     /** direct: dibuka dari alamat /studio, tanpa tirai; isi masuk dengan fade singkat */
     async open(direct = false) {
       if (opened) return;

@@ -28,7 +28,7 @@ export const studioMarkup = (time: Time, skin: Skin) => `
   <header class="st-head">${logoSvg('logo-svg')}<button class="st-close" type="button"><span>Close</span>${svg('<path d="M6 6l12 12M18 6L6 18"/>')}</button></header>
   <div class="st-l">
     <div class="st-intro"><p class="st-label">${TEXT.label}</p><h2 id="st-title">Try the ritual <em>on you.</em></h2><p class="st-lead">${TEXT.lead}</p></div>
-    <fieldset class="st-time"><legend>Time of day</legend><div class="seg-st"><i aria-hidden="true"></i>${radio('st-time', 'am', TIMES.am.name, time === 'am', SUN)}${radio('st-time', 'pm', TIMES.pm.name, time === 'pm', MOON)}</div></fieldset>
+    <fieldset class="st-time"><legend>Time of day</legend><div class="seg-st">${radio('st-time', 'am', TIMES.am.name, time === 'am', SUN)}${radio('st-time', 'pm', TIMES.pm.name, time === 'pm', MOON)}<i aria-hidden="true"><b><span>${SUN}${TIMES.am.name}</span><span>${MOON}${TIMES.pm.name}</span></b></i></div></fieldset>
     <fieldset class="st-skin"><legend>Skin type</legend><div class="chips">${(Object.keys(SKINS) as Skin[]).map(k => radio('st-skin', k, SKINS[k].name, k === skin)).join('')}</div></fieldset>
     <ol class="st-steps" aria-label="Steps">${STEPS.map(step).join('')}</ol>
   </div>

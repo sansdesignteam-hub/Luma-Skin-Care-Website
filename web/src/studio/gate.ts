@@ -16,7 +16,7 @@ export function initStudio() {
   let human: Human | null = null, reveal: (() => void) | null = null, pageReady!: () => void;
   const page = new Promise<void>(r => { pageReady = r; });
 
-  const load = () => mod ??= import('./studio').then(m => m.createStudio({ close: leave, add, portrait })).catch((e) => { mod = null; console.warn('Ritual Studio', e); throw e; });
+  const load = () => mod ??= import('./studio').then(m => ((window as unknown as { __studio: Studio }).__studio = m.createStudio({ close: leave, add, portrait }))).catch((e) => { mod = null; console.warn('Ritual Studio', e); throw e; });
 
   /** potret Human moment bila sedang menutup layar penuh dan belum tertutup Collection */
   function portrait() {
@@ -47,7 +47,7 @@ export function initStudio() {
     const on = here();
     document.title = on ? TITLE : home;
     if (on) {
-      history.scrollRestoration = 'manual'; // hanya entri ini: Studio tidak pernah menggeser halaman di belakangnya
+      history.scrollRestoration = 'manual';
       const s = await load().catch(() => null);
       if (!here()) return;
       if (!s) { if (fresh) { history.replaceState(null, '', '/'); document.title = home; fresh = false; html.classList.remove('studio-direct'); } return; }
@@ -67,6 +67,7 @@ export function initStudio() {
       fresh = false; reveal?.(); reveal = null;
     }
     if (!await s.close()) return;
+    history.scrollRestoration = 'auto';
     const go = then; then = null;
     if (go) go(); else (from?.isConnected ? from : $('.hm-portrait a, #main'))?.focus({ preventScroll: true });
   }
@@ -75,7 +76,11 @@ export function initStudio() {
     const a = (e.target as Element).closest?.('a[href="/studio"]') as HTMLElement | null;
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault(); if (here()) return;
-    from = a; history.pushState({ studio: 'pushed' }, '', '/studio'); void sync();
+    from = a;
+    // entri ini dan entri Studio tidak dipulihkan browser: Studio tidak pernah menggeser halaman, dan bila layar diputar selagi
+    // terbuka letak lama (piksel) bukan lagi titik cerita yang sama. Kembali 'auto' saat Studio ditutup.
+    history.scrollRestoration = 'manual';
+    history.pushState({ studio: 'pushed' }, '', '/studio'); void sync();
   });
 
   // dipanaskan saat potret mendekat: Collection (section sesudah potret) tinggal ± 2,5 layar
