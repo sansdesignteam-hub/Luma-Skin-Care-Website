@@ -1,0 +1,550 @@
+{
+ "lulus": 50,
+ "dari": 50,
+ "checks": [
+  {
+   "name": "d1440: terbuka di /studio, judul, halaman inert dan tidak dilukis, fokus di Studio",
+   "ok": true,
+   "d": {
+    "y": 11025,
+    "path": "/studio",
+    "judul": "Ritual Studio · Luma Beauté",
+    "studio": true,
+    "n": 3,
+    "inert": true,
+    "kelas": "theme-off studio-on studio-full",
+    "fokus": "studio",
+    "app": "hidden",
+    "video": 0,
+    "t": 5.0500011
+   }
+  },
+  {
+   "name": "d1440: halaman di belakang tidak bergulir",
+   "ok": true
+  },
+  {
+   "name": "d1440: tutup lewat tombol: titik scroll sama, alamat dan fokus kembali",
+   "ok": true,
+   "d": [
+    11025,
+    11025,
+    "/studio",
+    3
+   ]
+  },
+  {
+   "name": "d1440: terbuka di /studio, judul, halaman inert dan tidak dilukis, fokus di Studio",
+   "ok": true,
+   "d": {
+    "y": 11025,
+    "path": "/studio",
+    "judul": "Ritual Studio · Luma Beauté",
+    "studio": true,
+    "n": 3,
+    "inert": true,
+    "kelas": "theme-off studio-on studio-full",
+    "fokus": "studio",
+    "app": "hidden",
+    "video": 0,
+    "t": 5.0500011
+   }
+  },
+  {
+   "name": "d1440: tutup lewat Esc: titik scroll sama, alamat dan fokus kembali",
+   "ok": true,
+   "d": [
+    11025,
+    11025,
+    "/studio",
+    3
+   ]
+  },
+  {
+   "name": "d1440: terbuka di /studio, judul, halaman inert dan tidak dilukis, fokus di Studio",
+   "ok": true,
+   "d": {
+    "y": 11025,
+    "path": "/studio",
+    "judul": "Ritual Studio · Luma Beauté",
+    "studio": true,
+    "n": 3,
+    "inert": true,
+    "kelas": "theme-off studio-on studio-full",
+    "fokus": "studio",
+    "app": "hidden",
+    "video": 0,
+    "t": 5.0500011
+   }
+  },
+  {
+   "name": "d1440: tutup lewat Back: titik scroll sama, alamat dan fokus kembali",
+   "ok": true,
+   "d": [
+    11025,
+    11025,
+    "/studio",
+    3
+   ]
+  },
+  {
+   "name": "d1440: gambar sesudah ditutup sama dengan sebelum dibuka",
+   "ok": true,
+   "d": {
+    "rata": 0.022,
+    "maks": 90
+   }
+  },
+  {
+   "name": "p390: terbuka di /studio, judul, halaman inert dan tidak dilukis, fokus di Studio",
+   "ok": true,
+   "d": {
+    "y": 10238,
+    "path": "/studio",
+    "judul": "Ritual Studio · Luma Beauté",
+    "studio": true,
+    "n": 3,
+    "inert": true,
+    "kelas": "theme-off studio-on studio-full",
+    "fokus": "studio",
+    "app": "hidden",
+    "video": 0,
+    "t": 4.9303329
+   }
+  },
+  {
+   "name": "p390: halaman di belakang tidak bergulir",
+   "ok": true
+  },
+  {
+   "name": "p390: tutup lewat tombol: titik scroll sama, alamat dan fokus kembali",
+   "ok": true,
+   "d": [
+    10238,
+    10238,
+    "/studio",
+    3
+   ]
+  },
+  {
+   "name": "p390: terbuka di /studio, judul, halaman inert dan tidak dilukis, fokus di Studio",
+   "ok": true,
+   "d": {
+    "y": 10238,
+    "path": "/studio",
+    "judul": "Ritual Studio · Luma Beauté",
+    "studio": true,
+    "n": 3,
+    "inert": true,
+    "kelas": "theme-off studio-on studio-full",
+    "fokus": "studio",
+    "app": "hidden",
+    "video": 0,
+    "t": 4.9303329
+   }
+  },
+  {
+   "name": "p390: tutup lewat Esc: titik scroll sama, alamat dan fokus kembali",
+   "ok": true,
+   "d": [
+    10238,
+    10238,
+    "/studio",
+    3
+   ]
+  },
+  {
+   "name": "p390: terbuka di /studio, judul, halaman inert dan tidak dilukis, fokus di Studio",
+   "ok": true,
+   "d": {
+    "y": 10238,
+    "path": "/studio",
+    "judul": "Ritual Studio · Luma Beauté",
+    "studio": true,
+    "n": 3,
+    "inert": true,
+    "kelas": "theme-off studio-on studio-full",
+    "fokus": "studio",
+    "app": "hidden",
+    "video": 0,
+    "t": 4.9303329
+   }
+  },
+  {
+   "name": "p390: tutup lewat Back: titik scroll sama, alamat dan fokus kembali",
+   "ok": true,
+   "d": [
+    10238,
+    10238,
+    "/studio",
+    3
+   ]
+  },
+  {
+   "name": "p390: gambar sesudah ditutup sama dengan sebelum dibuka",
+   "ok": true,
+   "d": {
+    "rata": 0,
+    "maks": 0
+   }
+  },
+  {
+   "name": "riwayat tidak menumpuk (4× buka-tutup)",
+   "ok": true,
+   "d": [
+    2,
+    [
+     3,
+     3,
+     3,
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Forward membuka lagi",
+   "ok": true,
+   "d": {
+    "y": 11025,
+    "path": "/studio",
+    "judul": "Ritual Studio · Luma Beauté",
+    "studio": true,
+    "n": 3,
+    "inert": true,
+    "kelas": "theme-off studio-on studio-full",
+    "fokus": "studio",
+    "app": "hidden",
+    "video": 0,
+    "t": 5.0500011
+   }
+  },
+  {
+   "name": "Back menutup lagi",
+   "ok": true
+  },
+  {
+   "name": "Forward dari Hero: halaman tetap di tempat",
+   "ok": true,
+   "d": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Add this ritual: menutup lalu ke #collection",
+   "ok": true,
+   "d": [
+    0,
+    "/#collection",
+    "collection"
+   ]
+  },
+  {
+   "name": "d1440: buka langsung: Studio tampil tanpa Intro, 3D, atau video",
+   "ok": true,
+   "d": {
+    "ms": 92,
+    "heavy": []
+   }
+  },
+  {
+   "name": "d1440: muat ulang tetap di Studio",
+   "ok": true
+  },
+  {
+   "name": "d1440: ditutup: halaman utama di potret Human moment",
+   "ok": true,
+   "d": [
+    "/",
+    11025,
+    [
+     "none",
+     0,
+     true
+    ],
+    "/studio"
+   ]
+  },
+  {
+   "name": "d1440: dibuka dari halaman, dimuat ulang, lalu ditutup",
+   "ok": true,
+   "d": [
+    "/",
+    11025,
+    3
+   ]
+  },
+  {
+   "name": "d1440: /studio/ juga terbuka",
+   "ok": true
+  },
+  {
+   "name": "p390: buka langsung: Studio tampil tanpa Intro, 3D, atau video",
+   "ok": true,
+   "d": {
+    "ms": 83,
+    "heavy": []
+   }
+  },
+  {
+   "name": "p390: muat ulang tetap di Studio",
+   "ok": true
+  },
+  {
+   "name": "p390: ditutup: halaman utama di potret Human moment",
+   "ok": true,
+   "d": [
+    "/",
+    10238,
+    [
+     "none",
+     0,
+     true
+    ],
+    "/studio"
+   ]
+  },
+  {
+   "name": "p390: dibuka dari halaman, dimuat ulang, lalu ditutup",
+   "ok": true,
+   "d": [
+    "/",
+    10238,
+    3
+   ]
+  },
+  {
+   "name": "p390: /studio/ juga terbuka",
+   "ok": true
+  },
+  {
+   "name": "d1440: buka-tutup cepat 18×: kembali bersih",
+   "ok": true,
+   "d": {
+    "y": 11025,
+    "path": "/",
+    "judul": "Luma Beauté · Skincare in four steps (design concept)",
+    "studio": false,
+    "n": 3,
+    "inert": false,
+    "kelas": "theme-off",
+    "fokus": "/studio",
+    "app": "visible",
+    "video": 0,
+    "t": 5.0500011
+   }
+  },
+  {
+   "name": "d1440: masih bisa dibuka",
+   "ok": true
+  },
+  {
+   "name": "p390: buka-tutup cepat 18×: kembali bersih",
+   "ok": true,
+   "d": {
+    "y": 10238,
+    "path": "/",
+    "judul": "Luma Beauté · Skincare in four steps (design concept)",
+    "studio": false,
+    "n": 3,
+    "inert": false,
+    "kelas": "theme-off",
+    "fokus": "/studio",
+    "app": "visible",
+    "video": 0,
+    "t": 4.9303329
+   }
+  },
+  {
+   "name": "p390: masih bisa dibuka",
+   "ok": true
+  },
+  {
+   "name": "layar diputar: isi bisa digulir sampai tombol terakhir",
+   "ok": true,
+   "d": {
+    "gulir": 310,
+    "add": 367
+   }
+  },
+  {
+   "name": "ditutup mendatar: masih di potret",
+   "ok": true,
+   "d": [
+    0,
+    4.9303329
+   ]
+  },
+  {
+   "name": "diputar kembali lalu ditutup: titik cerita sama",
+   "ok": true,
+   "d": [
+    4.9303329,
+    4.9303329,
+    10238,
+    10238
+   ]
+  },
+  {
+   "name": "Tab berputar di dalam Studio",
+   "ok": true,
+   "d": [
+    "Close",
+    "am",
+    "combination",
+    "CleanseGel",
+    "PrepEssence",
+    "MoisturizeCrea",
+    "Compare bare skin with the active step",
+    "Play the ritua",
+    "Add this ritual",
+    "Close",
+    "am",
+    "combination",
+    "CleanseGel",
+    "PrepEssence"
+   ]
+  },
+  {
+   "name": "garis: panah, Home, End",
+   "ok": true,
+   "d": [
+    "55",
+    "50",
+    "0",
+    "100"
+   ]
+  },
+  {
+   "name": "panah di Time of day: malam, empat langkah",
+   "ok": true,
+   "d": [
+    true,
+    "night",
+    "Four steps",
+    0
+   ]
+  },
+  {
+   "name": "Enter di langkah: aktif dan petunjuk diumumkan",
+   "ok": true,
+   "d": [
+    "true",
+    "Apply two to three drops to cl",
+    "Treat"
+   ]
+  },
+  {
+   "name": "Play: empat langkah berurutan",
+   "ok": true,
+   "d": [
+    "Cleanse",
+    "Prep",
+    "Treat",
+    "Moisturize"
+   ]
+  },
+  {
+   "name": "pilihan baru menghentikan Play",
+   "ok": true,
+   "d": [
+    "Play the ritual",
+    "Cleanse",
+    "Night, dry skin"
+   ]
+  },
+  {
+   "name": "geser mouse ke 30 %",
+   "ok": true,
+   "d": [
+    "30",
+    "30% bare skin, 70% Cleanse"
+   ]
+  },
+  {
+   "name": "geser sentuh ke 78 %, halaman diam",
+   "ok": true,
+   "d": [
+    78
+   ]
+  },
+  {
+   "name": "reduced motion: fade, tanpa tirai dan busa, malam ≤ 0,7 dtk, scroll sama",
+   "ok": true,
+   "d": {
+    "cur": false,
+    "f": false,
+    "ink": "night",
+    "y": [
+     8821,
+     8821
+    ]
+   }
+  },
+  {
+   "name": "d1440: gambar Studio tampilan pertama ≤ 350 KB",
+   "ok": true
+  },
+  {
+   "name": "p390: gambar Studio tampilan pertama ≤ 350 KB",
+   "ok": true
+  },
+  {
+   "name": "console 0 galat",
+   "ok": true,
+   "d": []
+  }
+ ],
+ "info": {
+  "d1440": {
+   "tombol": 0,
+   "Esc": 0,
+   "Back": 0
+  },
+  "p390": {
+   "tombol": 0,
+   "Esc": 0,
+   "Back": 0
+  },
+  "berat-d1440": {
+   "tampilanPertama": {
+    "potret": 13.6,
+    "tekstur": 12.6,
+    "jsCssStudio": 13.5,
+    "gambarHero": 18.7
+   },
+   "sesudahnya": {
+    "potret": 100.1
+   },
+   "berkas": [
+    "/img/studio/face-base-640.avif",
+    "/img/studio/face-base-night-640.avif",
+    "/img/studio/face-cleanse-640.avif",
+    "/img/studio/face-moisturize-640.avif",
+    "/img/studio/face-prep-640.avif",
+    "/img/studio/face-treat-640.avif",
+    "/img/studio/face-final-night-640.avif"
+   ]
+  },
+  "berat-p390": {
+   "tampilanPertama": {
+    "potret": 13.6,
+    "tekstur": 12.6,
+    "jsCssStudio": 13.5,
+    "gambarHero": 18.7
+   },
+   "sesudahnya": {
+    "potret": 100.1
+   },
+   "berkas": [
+    "/img/studio/face-base-640.avif",
+    "/img/studio/face-prep-640.avif",
+    "/img/studio/face-base-night-640.avif",
+    "/img/studio/face-cleanse-640.avif",
+    "/img/studio/face-treat-640.avif",
+    "/img/studio/face-final-night-640.avif",
+    "/img/studio/face-moisturize-640.avif"
+   ]
+  }
+ }
+}

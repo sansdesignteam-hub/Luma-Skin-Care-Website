@@ -238,7 +238,7 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     else if (s <= ABOUT.portal[0] + .01 && pos < PLAY_AT) video.reset(); // portal tertutup penuh: Masuk diulang saat dibuka lagi (pos: refresh ScrollTrigger memutar s ke 0 sesaat)
     const f = pos - F0;
     if (pos > .02 && f < FORMULA.len + 1) { video.load(); modal.warm(); } // muat malas: begitu pengguna mulai meninggalkan Hero
-    video.active(!document.hidden && s > ABOUT.portal[0] && f < FORMULA.len + 1);
+    video.active(!document.hidden && !document.documentElement.classList.contains('studio-on') && s > ABOUT.portal[0] && f < FORMULA.len + 1); // studio-on: Ritual Studio menutup layar (D-105)
     if (f > 0) {
       if (video.want === 'maju' && f > FORMULA.white) video.force();
       else if (video.want === 'diam' && f < FORMULA.idle) video.force();

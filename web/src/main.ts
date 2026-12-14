@@ -11,6 +11,7 @@ import { initHero } from './hero/hero';
 import { runIntro } from './intro/intro';
 import { initStory } from './story/story';
 import { initHuman } from './story/human';
+import { initStudio } from './studio/gate';
 
 // Halaman sudah lengkap tanpa JS (markup dirender saat build). Inisialisasi dipecah menjadi beberapa tugas pendek
 // setelah paint pertama, supaya perhitungan style awal dan kerja JS tidak menumpuk menjadi satu tugas panjang (TBT).
@@ -26,6 +27,9 @@ document.addEventListener('click', (e) => {
 }, true);
 
 (async () => {
+  // D-105: dibuka langsung di /studio: Studio dulu, halaman di belakangnya menyusul
+  const studio = initStudio();
+  await studio.direct;
   await afterPaint();
   initNav();
   const hero = initHero(document.querySelector<HTMLElement>('.hero')!);
@@ -41,7 +45,10 @@ document.addEventListener('click', (e) => {
   });
   (window as unknown as { __story: unknown }).__story = cerita;
   // D-098: sesudah initStory, supaya ScrollTrigger di-refresh dari atas ke bawah
-  (window as unknown as { __human: unknown }).__human = initHuman(document.getElementById('human')!, cerita);
-  runIntro(hero);
-  hero.start3d(); // D-068, D-070: 3D dimuat selama Intro berjalan (stage3d.ts)
+  const human = (window as unknown as { __human: unknown }).__human = initHuman(document.getElementById('human')!, cerita);
+  // di /studio keduanya menunggu Studio ditutup
+  studio.page(human, () => {
+    runIntro(hero);
+    hero.start3d(); // D-068, D-070: 3D dimuat selama Intro berjalan (stage3d.ts)
+  });
 })();

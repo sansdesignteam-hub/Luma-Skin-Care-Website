@@ -1,0 +1,248 @@
+{
+ "1440x900": {
+  "frameBuka": 72,
+  "selisihSesudahTutup": 0.2,
+  "cpu4": {
+   "buka": {
+    "n": 72,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 33.4,
+    "lebih50": 0
+   },
+   "geser": {
+    "n": 131,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "busa": {
+    "n": 119,
+    "median": 16.7,
+    "p95": 16.8,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "malam": {
+    "n": 161,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "tutup": {
+    "n": 64,
+    "median": 16.7,
+    "p95": 16.8,
+    "maks": 16.8,
+    "lebih50": 0
+   }
+  }
+ },
+ "1280x720": {
+  "frameBuka": 70,
+  "selisihSesudahTutup": 0.206,
+  "cpu4": {
+   "buka": {
+    "n": 71,
+    "median": 16.7,
+    "p95": 16.8,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "geser": {
+    "n": 113,
+    "median": 16.7,
+    "p95": 16.8,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "busa": {
+    "n": 120,
+    "median": 16.7,
+    "p95": 16.8,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "malam": {
+    "n": 161,
+    "median": 16.7,
+    "p95": 16.8,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "tutup": {
+    "n": 64,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   }
+  }
+ },
+ "1920x1080": {
+  "frameBuka": 72,
+  "selisihSesudahTutup": 0.128,
+  "cpu4": {
+   "buka": {
+    "n": 70,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "geser": {
+    "n": 111,
+    "median": 16.7,
+    "p95": 16.8,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "busa": {
+    "n": 120,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "malam": {
+    "n": 161,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "tutup": {
+    "n": 64,
+    "median": 16.7,
+    "p95": 16.8,
+    "maks": 16.8,
+    "lebih50": 0
+   }
+  }
+ },
+ "768x1024": {
+  "frameBuka": 71,
+  "selisihSesudahTutup": 0.325,
+  "cpu4": {
+   "buka": {
+    "n": 72,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "geser": {
+    "n": 110,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "busa": {
+    "n": 119,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "malam": {
+    "n": 162,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "tutup": {
+    "n": 63,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   }
+  }
+ },
+ "390x844": {
+  "frameBuka": 72,
+  "selisihSesudahTutup": 0.606,
+  "cpu4": {
+   "buka": {
+    "n": 71,
+    "median": 16.7,
+    "p95": 16.8,
+    "maks": 33.4,
+    "lebih50": 0
+   },
+   "geser": {
+    "n": 187,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "busa": {
+    "n": 119,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "malam": {
+    "n": 161,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "tutup": {
+    "n": 65,
+    "median": 16.7,
+    "p95": 16.8,
+    "maks": 16.8,
+    "lebih50": 0
+   }
+  }
+ },
+ "375x667": {
+  "frameBuka": 71,
+  "selisihSesudahTutup": 0.831,
+  "cpu4": {
+   "buka": {
+    "n": 69,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "geser": {
+    "n": 104,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "busa": {
+    "n": 119,
+    "median": 16.7,
+    "p95": 16.8,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "malam": {
+    "n": 162,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   },
+   "tutup": {
+    "n": 63,
+    "median": 16.7,
+    "p95": 16.7,
+    "maks": 16.8,
+    "lebih50": 0
+   }
+  }
+ }
+}

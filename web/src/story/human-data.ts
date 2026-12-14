@@ -10,8 +10,8 @@ export const SENTENCE = 'A moment to cleanse, prep, treat and moisturize for you
 /** Alt potret utama: jujur, tanpa nama orang (D-096, D-097: potret sintetis) */
 export const PORTRAIT_ALT = 'A woman in a cream hijab, eyes closed, applying Luma Brightening Serum to her cheek with a dropper.';
 
-/** Ajakan di atas potret penuh (D-104). Ritual Studio belum ada di situs (Q-21): ganti STUDIO_HREF saat sudah dibangun. */
-export const STUDIO_HREF = '#collection';
+/** Ajakan di atas potret penuh (D-104). Alamat Ritual Studio (D-105): klik pada tautan ini ditangani studio/gate.ts. */
+export const STUDIO_HREF = '/studio';
 export const ASK = { label: 'Ritual Studio', title: ['Now, try it', 'on you.'], text: 'Morning or night, for your skin type.', cta: 'Open the studio' };
 
 /** Satu kata = satu produk: foto dan olesannya lewat bersama kata itu.
