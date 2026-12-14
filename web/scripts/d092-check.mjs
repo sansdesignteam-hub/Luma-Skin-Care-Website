@@ -102,8 +102,8 @@ if (on('cases')) {
   for (const n of ['d1440', 'p390']) { // modal
     const p = await open(b, VP[n], { errors, tag: `modal ${n}` }), sel = VP[n].mobile ? '.fm-list [data-p=serum]' : '.fx[data-p=serum]'; await wait(1000); await idle(p);
     await p.focus(sel); await p.keyboard.press('Enter'); await wait(900); let m = await modal(p); check(`${n} modal: Enter membuka, label nama produk, fokus di ×`, m.open && m.label === 'Brightening Serum' && /fm-x/.test(m.focus), m);
-    for (let i = 0; i < 3; i++) await p.keyboard.press('Tab'); m = await modal(p); check(`${n} modal: Tab tetap di dalam`, /fm-x/.test(m.focus));
-    check(`${n} modal: tidak ada teks terlihat`, (await p.evaluate(() => document.querySelector('.fm-dialog').innerText.trim())) === '');
+    { const seen = []; for (let i = 0; i < 12; i++) { await p.keyboard.press('Tab'); seen.push(await p.evaluate(() => document.querySelector('.fm-dialog').contains(document.activeElement) && !document.activeElement.closest('[inert]') && document.activeElement.className)); } check(`${n} modal: Tab tetap di dalam dan kembali ke ×`, !seen.includes(false) && seen.some((c) => /fm-x/.test(c)), seen); }
+    check(`${n} modal: hanya isi Serum yang tampil (D-099)`, await p.evaluate(() => { const t = document.querySelector('.fm-dialog').innerText; return /Niacinamide/.test(t) && !/Centella|Betaine|Squalane/.test(t); }));
     const y0 = (await state(p)).y; await wheel(p, 900); await p.keyboard.press('PageDown'); await p.keyboard.press('ArrowDown'); await wait(500); let s = await state(p); check(`${n} modal: halaman tidak menggulir, Maju tidak terpicu, air bergerak`, s.y === y0 && s.want === 'diam' && s.playing.join() === 'putaran', s);
     await wheel(p, 700, { steps: 6, tail: .8, gap: 8 }); await p.keyboard.press('Escape'); await wheel(p, 30, { steps: 6 }); await wait(250); s = await state(p); check(`${n} modal: sisa dorongan sesudah ditutup tidak memicu Maju`, s.want === 'diam', s);
     await wait(700); m = await modal(p); check(`${n} modal: Esc menutup, fokus kembali ke pembuka`, !m.open && m.hidden && m.focus === 'serum', m);

@@ -14,65 +14,13 @@ import { ORDER, PRODUCTS, type ProductId } from './products';
 import { mobVars, placement } from '../markup/hero';
 import { DESKTOP_MQ } from './glow';
 import { HERO_3D_PHONE } from '../flags';
+import { BASE, SLOW, gate, loadModule, phone, qualityFor, verdict, type Hero3D, type Hero3DModule, type State } from './gate3d';
 
-type Quality = { pixelRatio: number; transmission: number; shadows: boolean; antialias: boolean };
-type State = 'ready' | 'enter' | 'exit' | 'idle' | 'still' | 'lost';
-interface Hero3D {
-  ready: Promise<Hero3D>;
-  show(id: ProductId): Promise<void>;
-  enter(): void;
-  appear(): void;
-  layout(): void;
-  preload(ids?: ProductId[]): Promise<unknown>;
-  bench(n?: number): { ms: number };
-  setQuality(q: Partial<Quality>): void;
-  dispose(): void;
-  readonly product: ProductId | undefined;
-  readonly mode: string;
-  readonly quality: Quality;
-  readonly frameTimes: number[];
-}
-interface Hero3DModule {
-  QUALITY: Record<'full' | 'desktop' | 'phone' | 'low', Quality>;
-  createHero3D(o: {
-    canvas: HTMLCanvasElement; assets: string; light: string; product: ProductId; quality: Quality; start: 'hidden' | 'rest';
-    frameOf: (id: ProductId) => { left: number; top: number; width: number; height: number };
-    onState: (state: State, id: ProductId) => void;
-  }): Hero3D;
-}
 declare global { interface Window { __h3d?: { state: string; why?: string; marks: Record<string, number>; api?: Hero3D | null } } }
 
-const BASE = '/hero3d/';
-/** ms per frame: lebih lambat dari ini (36 per detik) tidak ditampilkan (angka prototipe, page.js) */
-const SLOW = 28;
 const LABEL = (id: ProductId) => `${PRODUCTS[id].name}, ${PRODUCTS[id].size}. Drag sideways or use the left and right arrow keys to turn it.`;
 
-const phone = () => !matchMedia(DESKTOP_MQ).matches;
 const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 3000 }) : setTimeout(f, 600));
-
-/** Perangkat yang tetap memakai gambar diam dan tidak mengunduh 3D sama sekali. */
-function gate(): string[] {
-  const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }, why: string[] = [];
-  if (/[?&]3d=0/.test(location.search)) why.push('?3d=0');
-  if (!HERO_3D_PHONE && phone()) why.push('3D off on phones (HERO_3D_PHONE)');
-  if (n.deviceMemory && n.deviceMemory <= 2) why.push(`${n.deviceMemory} GB memory`);
-  if (n.hardwareConcurrency && n.hardwareConcurrency <= 3) why.push(`${n.hardwareConcurrency} cores`);
-  if (n.connection?.saveData) why.push('Save-Data');
-  if (matchMedia('(prefers-reduced-data: reduce)').matches) why.push('prefers-reduced-data');
-  if (!why.length && !webgl2()) why.push('no WebGL 2');
-  return why;
-}
-
-/** WebGL 2 benar-benar bisa dibuat (bukan hanya ada di window): dimatikan lewat kebijakan atau flag browser, atau GPU
- *  diblokir. Konteks uji langsung dilepas. */
-function webgl2() {
-  if (!('WebGL2RenderingContext' in window)) return false;
-  try {
-    const gl = document.createElement('canvas').getContext('webgl2');
-    gl?.getExtension('WEBGL_lose_context')?.loseContext();
-    return !!gl;
-  } catch { return false; }
-}
 
 /** Kotak ukur per produk: geometri .prod yang sama dengan gambar diam (CSS hero.css), tanpa gambar dan tanpa transform GSAP. */
 function probe(id: ProductId) {
@@ -172,7 +120,7 @@ export function createStage(hero: HTMLElement, hooks: StageHooks) {
     if (failed) return;
     info.state = 'loading'; mark('fetch');
     let mod: Hero3DModule;
-    try { mod = await import(/* @vite-ignore */ `${BASE}hero3d.js`) as Hero3DModule; } catch (e) { stay(`module: ${(e as Error).message}`); return; }
+    try { mod = await loadModule(); } catch (e) { stay(`module: ${(e as Error).message}`); return; }
     mark('module');
     if (failed) return;
     canvas = document.createElement('canvas');
@@ -182,7 +130,7 @@ export function createStage(hero: HTMLElement, hooks: StageHooks) {
     canvas.setAttribute('aria-label', LABEL(hooks.current()));
     bottles.append(canvas);
     place();
-    const quality = innerWidth <= 720 || matchMedia('(pointer: coarse)').matches ? mod.QUALITY.phone : mod.QUALITY.desktop;
+    const quality = qualityFor(mod);
     let watched = false;
     try {
       h3d = mod.createHero3D({
@@ -212,7 +160,7 @@ export function createStage(hero: HTMLElement, hooks: StageHooks) {
     let b = h3d.bench(8);
     marks.probeMs = Math.round(b.ms * 10) / 10;
     if (b.ms > SLOW) { h3d.setQuality(mod.QUALITY.low); b = h3d.bench(8); marks.probeLowMs = Math.round(b.ms * 10) / 10; }
-    if (b.ms > SLOW) { stay(`a frame takes ${b.ms.toFixed(0)} ms`); return; }
+    if (b.ms > SLOW) { verdict.slow = true; stay(`a frame takes ${b.ms.toFixed(0)} ms`); return; }
     ready = true; info.state = 'ready';
     takeOverAtRest();
   }

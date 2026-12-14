@@ -1,0 +1,686 @@
+{
+ "lulus": 55,
+ "total": 55,
+ "checks": [
+  {
+   "name": "d1440: unduhan modal sebelum dibuka = 0",
+   "ok": true,
+   "d": []
+  },
+  {
+   "name": "d1440: carousel mulai di slide 1, satu konteks tambahan",
+   "ok": true,
+   "d": {
+    "c0": 1,
+    "c": 2
+   }
+  },
+  {
+   "name": "d1440: diam = 0 gambar",
+   "ok": true
+  },
+  {
+   "name": "d1440: kanvas menggantikan gambar diam tanpa lompatan (selisih < 3)",
+   "ok": true,
+   "d": 0.91
+  },
+  {
+   "name": "d1440: seret memutar, slide tetap, petunjuk hilang",
+   "ok": true,
+   "d": {
+    "state": "live",
+    "why": "",
+    "product": "cleanser",
+    "yaw": 110,
+    "omega": 0,
+    "still": true
+   }
+  },
+  {
+   "name": "d1440: berhenti di tempat dilepas (belakang)",
+   "ok": true,
+   "d": {
+    "at": 182,
+    "t": {
+     "state": "live",
+     "why": "",
+     "product": "cleanser",
+     "yaw": 182,
+     "omega": 0,
+     "still": true
+    }
+   }
+  },
+  {
+   "name": "d1440: inersia dan lebih dari satu putaran penuh",
+   "ok": true,
+   "d": {
+    "state": "live",
+    "why": "",
+    "product": "cleanser",
+    "yaw": 778,
+    "omega": 0,
+    "still": true
+   }
+  },
+  {
+   "name": "d1440: balik arah lewat 360°",
+   "ok": true,
+   "d": {
+    "dari": 778,
+    "ke": -123
+   }
+  },
+  {
+   "name": "d1440: panah keyboard memutar, slide tetap",
+   "ok": true,
+   "d": {
+    "back": -123,
+    "k": -93
+   }
+  },
+  {
+   "name": "d1440: panah berputar 1 → 3 → 1",
+   "ok": true,
+   "d": {
+    "s3": 3,
+    "s1": 1
+   }
+  },
+  {
+   "name": "d1440: sudut putar bertahan saat kembali ke slide 1",
+   "ok": true
+  },
+  {
+   "name": "d1440: titik ke slide 2, kanvas berhenti menggambar",
+   "ok": true,
+   "d": {
+    "gambar": 0
+   }
+  },
+  {
+   "name": "d1440: geser foto 2 → 3 → 2, geser kecil kembali",
+   "ok": true,
+   "d": {
+    "g3": 3,
+    "g2": 2
+   }
+  },
+  {
+   "name": "d1440: slide lain inert, status diumumkan, area tekan cukup",
+   "ok": true,
+   "d": {
+    "inert": [
+     true,
+     false,
+     true
+    ],
+    "vis": [
+     "hidden",
+     "",
+     "hidden"
+    ],
+    "say": "Picture 2 of 3: In use",
+    "dot": [
+     [
+      24,
+      24,
+      null
+     ],
+     [
+      24,
+      24,
+      "true"
+     ],
+     [
+      24,
+      24,
+      null
+     ]
+    ],
+    "arrow": 56
+   }
+  },
+  {
+   "name": "d1440: halaman tidak bergeser",
+   "ok": true
+  },
+  {
+   "name": "d1440: produk lain mulai dari slide 1, menghadap depan",
+   "ok": true,
+   "d": {
+    "state": "live",
+    "why": "",
+    "product": "toner",
+    "yaw": 0,
+    "omega": 0,
+    "still": true
+   }
+  },
+  {
+   "name": "d1440: 20 kali ganti produk, memori dan konteks tetap",
+   "ok": true,
+   "d": {
+    "m0": {
+     "geometries": 37,
+     "textures": 19,
+     "programs": 24
+    },
+    "m1": {
+     "geometries": 37,
+     "textures": 19,
+     "programs": 24
+    },
+    "cA": 2,
+    "cB": 2
+   }
+  },
+  {
+   "name": "d1440: buka-tutup cepat lalu Serum",
+   "ok": true,
+   "d": {
+    "state": "live",
+    "why": "",
+    "product": "serum",
+    "yaw": 0,
+    "omega": 0,
+    "still": true
+   }
+  },
+  {
+   "name": "d1440: orientasi diputar saat terbuka",
+   "ok": true,
+   "d": {
+    "before": 55,
+    "t": {
+     "state": "live",
+     "why": "",
+     "product": "serum",
+     "yaw": 55,
+     "omega": 0,
+     "still": true
+    },
+    "fit": [
+     [
+      304,
+      131,
+      596,
+      617
+     ],
+     [
+      304,
+      131,
+      596,
+      617
+     ]
+    ]
+   }
+  },
+  {
+   "name": "d1440: konteks dilepas setelah tertutup",
+   "ok": true,
+   "d": {
+    "c": 1,
+    "c0": 1
+   }
+  },
+  {
+   "name": "d1440: dibuka lagi setelah dilepas",
+   "ok": true
+  },
+  {
+   "name": "d1440: Add to ritual menutup modal dan sampai di Collection",
+   "ok": true,
+   "d": {
+    "top": 131,
+    "focus": "collection",
+    "open": false,
+    "max": 0
+   }
+  },
+  {
+   "name": "p390: unduhan modal sebelum dibuka = 0",
+   "ok": true,
+   "d": []
+  },
+  {
+   "name": "p390: carousel mulai di slide 1, satu konteks tambahan",
+   "ok": true,
+   "d": {
+    "c0": 1,
+    "c": 2
+   }
+  },
+  {
+   "name": "p390: diam = 0 gambar",
+   "ok": true
+  },
+  {
+   "name": "p390: kanvas menggantikan gambar diam tanpa lompatan (selisih < 3)",
+   "ok": true,
+   "d": 1.71
+  },
+  {
+   "name": "p390: seret memutar, slide tetap, petunjuk hilang",
+   "ok": true,
+   "d": {
+    "state": "live",
+    "why": "",
+    "product": "cleanser",
+    "yaw": 110,
+    "omega": 0,
+    "still": true
+   }
+  },
+  {
+   "name": "p390: berhenti di tempat dilepas (belakang)",
+   "ok": true,
+   "d": {
+    "at": 182,
+    "t": {
+     "state": "live",
+     "why": "",
+     "product": "cleanser",
+     "yaw": 182,
+     "omega": 0,
+     "still": true
+    }
+   }
+  },
+  {
+   "name": "p390: inersia dan lebih dari satu putaran penuh",
+   "ok": true,
+   "d": {
+    "state": "live",
+    "why": "",
+    "product": "cleanser",
+    "yaw": 790,
+    "omega": 0,
+    "still": true
+   }
+  },
+  {
+   "name": "p390: balik arah lewat 360°",
+   "ok": true,
+   "d": {
+    "dari": 790,
+    "ke": -114
+   }
+  },
+  {
+   "name": "p390: panah keyboard memutar, slide tetap",
+   "ok": true,
+   "d": {
+    "back": -114,
+    "k": -84
+   }
+  },
+  {
+   "name": "p390: panah berputar 1 → 3 → 1",
+   "ok": true,
+   "d": {
+    "s3": 3,
+    "s1": 1
+   }
+  },
+  {
+   "name": "p390: sudut putar bertahan saat kembali ke slide 1",
+   "ok": true
+  },
+  {
+   "name": "p390: titik ke slide 2, kanvas berhenti menggambar",
+   "ok": true,
+   "d": {
+    "gambar": 0
+   }
+  },
+  {
+   "name": "p390: geser foto 2 → 3 → 2, geser kecil kembali",
+   "ok": true,
+   "d": {
+    "g3": 3,
+    "g2": 2
+   }
+  },
+  {
+   "name": "p390: slide lain inert, status diumumkan, area tekan cukup",
+   "ok": true,
+   "d": {
+    "inert": [
+     true,
+     false,
+     true
+    ],
+    "vis": [
+     "hidden",
+     "",
+     "hidden"
+    ],
+    "say": "Picture 2 of 3: In use",
+    "dot": [
+     [
+      24,
+      24,
+      null
+     ],
+     [
+      24,
+      24,
+      "true"
+     ],
+     [
+      24,
+      24,
+      null
+     ]
+    ],
+    "arrow": 44
+   }
+  },
+  {
+   "name": "p390: halaman tidak bergeser",
+   "ok": true
+  },
+  {
+   "name": "p390: produk lain mulai dari slide 1, menghadap depan",
+   "ok": true,
+   "d": {
+    "state": "live",
+    "why": "",
+    "product": "toner",
+    "yaw": 0,
+    "omega": 0,
+    "still": true
+   }
+  },
+  {
+   "name": "p390: usap tegak di atas 3D menggulir isi, usap mendatar memutar",
+   "ok": true,
+   "d": {
+    "st": 158,
+    "yw": 0,
+    "sesudah": {
+     "state": "live",
+     "why": "",
+     "product": "toner",
+     "yaw": 85,
+     "omega": 0,
+     "still": true
+    }
+   }
+  },
+  {
+   "name": "p390: × tetap terjangkau setelah digulir",
+   "ok": true
+  },
+  {
+   "name": "p390: 20 kali ganti produk, memori dan konteks tetap",
+   "ok": true,
+   "d": {
+    "m0": {
+     "geometries": 38,
+     "textures": 19,
+     "programs": 24
+    },
+    "m1": {
+     "geometries": 38,
+     "textures": 19,
+     "programs": 24
+    },
+    "cA": 2,
+    "cB": 2
+   }
+  },
+  {
+   "name": "p390: buka-tutup cepat lalu Serum",
+   "ok": true,
+   "d": {
+    "state": "live",
+    "why": "",
+    "product": "serum",
+    "yaw": 0,
+    "omega": 0,
+    "still": true
+   }
+  },
+  {
+   "name": "p390: orientasi diputar saat terbuka",
+   "ok": true,
+   "d": {
+    "before": 55,
+    "t": {
+     "state": "live",
+     "why": "",
+     "product": "serum",
+     "yaw": 55,
+     "omega": 0,
+     "still": true
+    },
+    "fit": [
+     [
+      170,
+      107,
+      305,
+      332
+     ],
+     [
+      170,
+      107,
+      305,
+      332
+     ]
+    ]
+   }
+  },
+  {
+   "name": "p390: konteks dilepas setelah tertutup",
+   "ok": true,
+   "d": {
+    "c": 1,
+    "c0": 1
+   }
+  },
+  {
+   "name": "p390: dibuka lagi setelah dilepas",
+   "ok": true
+  },
+  {
+   "name": "p390: Add to ritual menutup modal dan sampai di Collection",
+   "ok": true,
+   "d": {
+    "top": 109,
+    "focus": "collection",
+    "open": false,
+    "max": 0
+   }
+  },
+  {
+   "name": "3D gagal dimuat: gambar diam, tanpa petunjuk, slide 1 bisa digeser",
+   "ok": true,
+   "d": {
+    "t": {
+     "state": "still",
+     "why": "load: toner.glb: 404",
+     "yaw": null
+    },
+    "h": {
+     "hint": false,
+     "canvas": 0,
+     "img": true
+    }
+   }
+  },
+  {
+   "name": "Save-Data: gambar diam, tanpa petunjuk, slide 1 bisa digeser",
+   "ok": true,
+   "d": {
+    "t": {
+     "state": "still",
+     "why": "Save-Data",
+     "yaw": null
+    },
+    "h": {
+     "hint": false,
+     "canvas": 0,
+     "img": true
+    }
+   }
+  },
+  {
+   "name": "tanpa WebGL 2: gambar diam, tanpa petunjuk, slide 1 bisa digeser",
+   "ok": true,
+   "d": {
+    "t": {
+     "state": "still",
+     "why": "no WebGL 2",
+     "yaw": null
+    },
+    "h": {
+     "hint": false,
+     "canvas": 0,
+     "img": true
+    }
+   }
+  },
+  {
+   "name": "reduced motion: slide berganti dengan pudar, tanpa geser",
+   "ok": true,
+   "d": [
+    [
+     "",
+     0.8
+    ],
+    [
+     "",
+     0.2
+    ],
+    [
+     "",
+     0
+    ]
+   ]
+  },
+  {
+   "name": "reduced motion: memutar tanpa inersia",
+   "ok": true,
+   "d": 110
+  },
+  {
+   "name": "waktu frame saat memutar, desktop: p95 < 34 ms",
+   "ok": true,
+   "d": {
+    "median": 16.7,
+    "p95": 16.8,
+    "maks": 16.8,
+    "videoFrame": 94,
+    "videoHilang": 0
+   }
+  },
+  {
+   "name": "waktu frame saat memutar, desktop CPU 4×: p95 < 34 ms",
+   "ok": true,
+   "d": {
+    "median": 16.7,
+    "p95": 16.8,
+    "maks": 33.3,
+    "videoFrame": 95,
+    "videoHilang": 0
+   }
+  },
+  {
+   "name": "waktu frame saat memutar, HP CPU 4×: p95 < 34 ms",
+   "ok": true,
+   "d": {
+    "median": 16.7,
+    "p95": 16.8,
+    "maks": 50,
+    "videoFrame": 96,
+    "videoHilang": 0
+   }
+  },
+  {
+   "name": "console 0 galat",
+   "ok": true,
+   "d": []
+  }
+ ],
+ "info": {
+  "d1440-3D siap sesudah diklik (ms)": 953,
+  "d1440-unduhan saat dibuka": [
+   [
+    "modal/front-cleanser-576.avif",
+    13942
+   ],
+   [
+    "modal/use-cleanser-1254.avif",
+    35450
+   ],
+   [
+    "formula/floor-ring.svg",
+    3084
+   ],
+   [
+    "formula/photo-cleanser.webp",
+    3420
+   ],
+   [
+    "modal/tex-cleanser-1254.avif",
+    98539
+   ],
+   [
+    "webp/cleanser.glb",
+    300
+   ]
+  ],
+  "d1440-selisih gambar diam vs kanvas": 0.91,
+  "p390-3D siap sesudah diklik (ms)": 834,
+  "p390-unduhan saat dibuka": [
+   [
+    "formula/photo-cleanser.webp",
+    300
+   ],
+   [
+    "modal/use-cleanser-1254.avif",
+    300
+   ],
+   [
+    "modal/tex-cleanser-1254.avif",
+    300
+   ],
+   [
+    "formula/floor-ring.svg",
+    300
+   ],
+   [
+    "modal/front-cleanser-576.avif",
+    300
+   ],
+   [
+    "webp/cleanser.glb",
+    300
+   ]
+  ],
+  "p390-selisih gambar diam vs kanvas": 1.71,
+  "frame desktop": {
+   "median": 16.7,
+   "p95": 16.8,
+   "maks": 16.8,
+   "videoFrame": 94,
+   "videoHilang": 0
+  },
+  "frame desktop CPU 4×": {
+   "median": 16.7,
+   "p95": 16.8,
+   "maks": 33.3,
+   "videoFrame": 95,
+   "videoHilang": 0
+  },
+  "frame HP CPU 4×": {
+   "median": 16.7,
+   "p95": 16.8,
+   "maks": 50,
+   "videoFrame": 96,
+   "videoHilang": 0
+  }
+ }
+}

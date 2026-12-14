@@ -260,7 +260,7 @@ for (const flag of ['--disable-3d-apis', '--disable-webgl2']) {
 
 // 9. ukuran: berkas 3D (mentah dan brotli) dan gambar diam baru vs lama
 const files = {};
-for (const f of ['hero3d/hero3d.js', 'hero3d/chunks/chunk-J5WIAWRL.js', 'hero3d/chunks/chunk-YU4OJYZK.js', ...PRODUCTS.map((p) => `hero3d/webp/${p}.glb`), ...PRODUCTS.map((p) => `hero3d/light/${p}.png`)]) {
+for (const f of ['hero3d/hero3d.js', 'hero3d/chunks/chunk-J5WIAWRL.js', 'hero3d/chunks/chunk-MYXIFIOD.js', ...PRODUCTS.map((p) => `hero3d/webp/${p}.glb`), ...PRODUCTS.map((p) => `hero3d/light/${p}.png`)]) {
   const buf = await readFile(`public/${f}`);
   files[f] = { bytes: buf.length, brotli: zlib.brotliCompressSync(buf).length, gzip: zlib.gzipSync(buf, { level: 9 }).length };
 }
