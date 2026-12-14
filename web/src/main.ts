@@ -17,6 +17,14 @@ import { initHuman } from './story/human';
 const nextTask = () => new Promise<void>(r => setTimeout(r, 0));
 const afterPaint = () => new Promise<void>(r => requestAnimationFrame(() => setTimeout(r, 0)));
 
+// Tautan # menggulir halus. Hanya selama klik: scroll-behavior: smooth yang tetap membuat pemulihan letak scroll oleh browser
+// dan ScrollTrigger ikut teranimasi lalu terputus, sehingga muat ulang mendarat di puncak halaman.
+document.addEventListener('click', (e) => {
+  if (!(e.target as Element).closest?.('a[href^="#"]') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.style.scrollBehavior = 'smooth';
+  setTimeout(() => { document.documentElement.style.scrollBehavior = ''; }, 100);
+}, true);
+
 (async () => {
   await afterPaint();
   initNav();

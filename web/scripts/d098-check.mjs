@@ -71,6 +71,21 @@ if (on('tautan')) for (const n of ['d1440', 'p390']) {
   await p.evaluate(() => document.querySelector('.nl.add, a[href="#collection"]').click()); await p.waitForFunction(() => Math.abs(document.getElementById('collection').getBoundingClientRect().top) < 3, { timeout: 15000 }).then(() => check(`${n}: klik tautan Collection mendarat tepat`, true)).catch(() => check(`${n}: klik tautan Collection mendarat tepat`, false));
   await p.close();
 }
+if (on('muat')) for (const n of ['d1440', 'p390']) for (const q of ['', '?intro=0']) { // D-072: sakelar mode gelap hanya di Hero, juga saat dibuka langsung atau dimuat ulang; letak scroll kembali tepat
+  const lama = q ? 2200 : 6000, N = n + (q ? '' : ' dengan Intro');
+  const st = (p) => p.evaluate(() => { const e = [...document.querySelectorAll('.theme-btn')].find((x) => getComputedStyle(x).display !== 'none'); return { y: Math.round(scrollY), s: +__story.s.toFixed(1), ikon: getComputedStyle(e).visibility === 'visible' }; });
+  const r = {}; for (const h of ['#about', '#boxes', '#human', '#collection']) { const p = await open(b, VP[n], { errors, tag: N + h, query: q + h }); await wait(lama); r[h] = await st(p); await p.close(); }
+  check(`${N}: tautan langsung: ikon mode gelap hilang`, Object.values(r).every((x) => !x.ikon && x.s > 1), r);
+  const p = await open(b, VP[n], { errors, tag: N + 'muat', query: q }), m = []; await wait(lama);
+  for (const u of q ? [1.5, 2.4, 4.5, 9, 9.5, 12, 15] : [4.5, 9.3, 12]) { await p.evaluate((u) => scrollTo({ top: __story.posOf(u), behavior: 'instant' }), u); await wait(1500); const y = (await st(p)).y; await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => window.__story); await wait(lama); const x = await st(p); m.push([y, x.y, x.ikon]); }
+  check(`${N}: muat ulang: letak sama, ikon mode gelap hilang`, m.every(([a, z, i]) => Math.abs(a - z) < 3 && !i), m);
+  await p.evaluate(() => scrollTo(0, 0)); await wait(1500); check(`${N}: kembali ke Hero: ikon muncul lagi`, (await st(p)).ikon); await p.close();
+}
+if (on('muat')) { // tautan tetap menggulir halus
+  const p = await open(b, VP.d1440, { errors, tag: 'halus' }); await wait(800);
+  const v = await p.evaluate(() => new Promise((res) => { const a = [], t0 = performance.now(), f = () => { a.push(Math.round(scrollY)); performance.now() - t0 < 2500 ? requestAnimationFrame(f) : res([...new Set(a)]); }; document.querySelector('.nav a[href="#collection"], a[href="#collection"]').click(); f(); }));
+  check('klik tautan: menggulir halus, bukan lompat', v.length > 20, { letakBerbeda: v.length, akhir: v.at(-1) }); await p.close();
+}
 if (on('reduce')) for (const n of ['d1440', 'p390']) {
   const p = await open(b, VP[n], { errors, tag: n + 'reduce', reduce: true }); await wait(600);
   const top = await p.evaluate(() => { const e = document.getElementById('human'); return [e.getBoundingClientRect().top + scrollY, e.offsetHeight]; });

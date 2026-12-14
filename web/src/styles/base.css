@@ -1,6 +1,8 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--ivory); scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--ivory); }
+/* Letak scroll saat halaman dimuat ulang: pin ScrollTrigger dilepas dan dipasang lagi setiap refresh, jadi browser tidak boleh
+   ikut mengoreksinya (overflow-anchor) atau menganimasikannya (scroll-behavior: smooth dipasang main.ts hanya saat tautan diklik) */
+html { overflow-anchor: none; }
 body { background: var(--ivory); color: var(--ink); font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
 html.intro-on body { overflow: hidden; }
 img, svg, picture, canvas, video { display: block; }
