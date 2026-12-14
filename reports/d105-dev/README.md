@@ -81,7 +81,7 @@ Ritual Studio jadi dan tersambung. Tombol "Open the studio" di potret Human mome
 - HP mendatar (844×390) menggulir di dalam Studio; semua tombol tetap terjangkau.
 - Gambar Hero (18,7 KB) masih diunduh saat `/studio` dibuka langsung, karena ada di HTML yang sama.
 
-**Usul untuk PM:** tautan "Studio" di navbar atau menu. Saat ini satu-satunya jalan masuk adalah potret, jauh di bawah halaman.
+**Usul untuk PM:** tautan "Studio" di navbar atau menu. Sudah disetujui dan dikerjakan, lihat D-107 di bawah.
 
 ## Cara menjalankan
 ```
@@ -93,3 +93,57 @@ node scripts/d105-contrast.mjs <out>   # kontras
 node scripts/d105-shots.mjs <out>      # screenshot
 ```
 `vite preview` juga melayani `/studio`, tetapi tidak membuktikan rewrite-nya.
+
+---
+
+# D-107: tautan "Studio" di navbar dan menu
+
+Branch: `MZaimM/dev-d105-ritual-studio` @ `f632149` (dasar `dev@438b3ed`) · Tanggal: 2026-12-14
+
+## Ringkasan
+Tautan "Studio" ada di navbar desktop dan panel menu, dengan urutan The ritual, Studio, Collection, About. Klik membuka Ritual Studio tanpa muat ulang dari bagian mana pun di halaman, dan menutupnya kembali ke titik scroll yang sama. Semua skenario baru lulus di Chrome.
+
+## Perubahan
+| Bagian | Perubahan | File (`web/`) |
+| --- | --- | --- |
+| Tautan | `<a href="/studio">` di navbar dan menu, dari satu daftar yang sama | `src/markup/page.ts` |
+| Transisi | Fade 0,4 dtk. Tirai hanya bila potret Human moment sedang memenuhi layar | (perilaku D-105) |
+| Menu | Panel menutup dulu, baru Studio terbuka. Sesudah Studio ditutup, fokus ke tombol menu | `src/studio/gate.ts` |
+| Pemuatan | Studio mulai dimuat saat tautannya didekati atau difokus, dan menunggu potret siap paling lama 0,8 dtk, supaya tidak terbuka dengan potret kosong | `src/studio/gate.ts` |
+| Fokus | Navbar langsung terlihat lagi saat Studio ditutup, supaya fokus bisa kembali ke tautannya | `src/styles/nav.css` |
+
+## Hasil cek
+| Cek | Hasil |
+| --- | --- |
+| Build | lulus |
+| `d105-check` bagian `nav` (baru) | 21 / 21, console 0 galat |
+| `d105-check` bagian buka, riwayat, langsung | 33 / 33 |
+| `keys.mjs` (urutan Tab disesuaikan) | 20 / 21 ¹ |
+| JS awal (gzip) | 78,49 → 78,62 KB (+0,13 KB) |
+
+¹ Yang gagal: "Hero: dua tekanan cepat berakhir di produk yang benar tanpa botol tertinggal" (`pics: 5`). Hasilnya sama di `dev@438b3ed`, jadi bukan dari perubahan ini. Saya tidak memperbaikinya karena di luar lingkup.
+
+- **Navbar (1440×900):** dibuka dari Hero, About, formula, potret, dan Collection. Selisih scroll sesudah ditutup 0 px, dan fokus kembali ke tautan.
+- **Menu (390×844 dan 1440×900):** panel hilang ± 0,46 dtk sesudah tautan dipilih, lalu Studio muncul. Keduanya tidak pernah tampil bersamaan.
+- **Kasus lain:** Enter di keyboard, alamat `/#about` yang kembali utuh, Cmd+klik tidak membuka Studio di halaman ini, Back sebelum Studio sempat terbuka, dan reduced motion.
+- **Letak:** tidak ada yang bertabrakan atau keluar layar di 1920, 1440, 1280, 1024, 390, dan 375. Logo tetap tepat di tengah. Paling sempit di 1024: 162 px antara "About" dan logo.
+
+### Kontras tautan "Studio", dari piksel (1440×900 kecuali disebut)
+| Hero terang | Hero gelap | About | Formula | Potret | Collection | Menu terang (HP dan desktop) | Menu gelap |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 12,30 | 16,96 | 12,29 | 9,51 | 8,21 | 12,29 | 12,29 | 15,73 |
+
+## Gambar
+`d107-navbar.webp` (Hero, About, formula, potret, Collection) · `d107-navbar-gelap.webp` · `d107-menu.webp` (390, 375, 1440, 1440 gelap, 1024) · data `d107-cek.json`
+
+## Tidak diulang (D-106)
+Bagian lain `d105-check` (cepat, putar layar, keyboard di dalam Studio, reduced motion dari potret, berat), kontras dan waktu frame Studio, WebKit, serta cek `d074`, `d092`, `d098`, `d099`, dan `d103`.
+
+## Belum terbukti
+- HP sungguhan dan Safari untuk jalur baru ini.
+- Jaringan lambat: bila Studio belum termuat, klik menunggu tanpa tanda apa pun sampai berkasnya tiba. Waktunya belum diukur.
+- Tab baru dan tanpa JS: tautannya biasa, dan Cmd+klik dibiarkan ke browser, tetapi keduanya tidak diuji sampai selesai. Tanpa JS, `/studio` menampilkan halaman utama, bukan Studio.
+
+## Keputusan kecil yang diambil worker
+- Di desktop, membuka Studio lewat panel menu juga mengembalikan fokus ke tombol menu, sama seperti di HP.
+- Dari navbar saat potret memenuhi layar, yang dipakai tirai, bukan fade, supaya sama dengan tombol "Open the studio".

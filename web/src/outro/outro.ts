@@ -123,6 +123,7 @@ export function createOutro(section: HTMLElement) {
   // ---------- ukuran ----------
   const g = { W: 0, H: 0, u: 1, x0: 0, yk: 1, cw: 0, rw: 0, rh: 0, rx: 0, ry: 0, tall: false, row: false };
   function measure() {
+    row.style.transform = '';
     const s = stage.getBoundingClientRect(), r = row.getBoundingClientRect();
     g.W = stage.clientWidth; g.H = stage.clientHeight; g.row = rowMq.matches; g.tall = g.W / g.H < 1;
     const F = g.tall ? TALL : WIDE;
@@ -205,7 +206,8 @@ export function createOutro(section: HTMLElement) {
   }
 
   // ---------- DOM ----------
-  const cardY = (k: number, p: number) => R(p, .1 + k * .01, .24 + k * .01) * .13 * g.H;
+  // baris geser memotong isinya, jadi di sana barisnya yang turun, bukan tiap kartu
+  const cardY = (k: number, p: number) => { const d = g.row ? 0 : k * .01; return R(p, .1 + d, .24 + d) * .13 * g.H; };
   const free = () => !pinned() || goal < .06;
   const fades = [col.querySelector('h2')!, $('.ot-cta'), $('.ot-dots')] as HTMLElement[], footers = [...foot.children] as HTMLElement[];
   const css = (e: HTMLElement, o: number, y: number) => { e.style.opacity = o >= 1 ? '' : o.toFixed(3); e.style.transform = y ? `translateY(${y.toFixed(1)}px)` : ''; };
@@ -214,7 +216,8 @@ export function createOutro(section: HTMLElement) {
     if (p === drawn) return;
     drawn = p;
     fades.forEach((e, i) => css(e, 1 - R(p, .08 + i * .01, .17 + i * .01), -R(p, .08 + i * .01, .22 + i * .01) * 30));
-    cards.forEach((c) => css(c.el, 1 - R(p, .1 + c.k * .01, .2 + c.k * .01), cardY(c.k, p)));
+    cards.forEach((c) => css(c.el, 1 - R(p, .1 + c.k * .01, .2 + c.k * .01), g.row ? 0 : cardY(c.k, p)));
+    css(row, 1, g.row ? cardY(0, p) : 0);
     col.classList.toggle('off', p > .12);
     wash.style.opacity = (R(p, .48, .64) * .65 + R(p, .68, .84) * .35).toFixed(3);
     const inn = R(p, .57, .65), off = R(p, .68, .74);
@@ -304,7 +307,7 @@ export function createOutro(section: HTMLElement) {
     drawn = -1;
     if (!pinned()) { // mengalir: lepas semua yang ditulis di sini
       stop3d();
-      [...fades, ...footers, fin, foot, wash, ...cards.flatMap(c => [c.el, c.box, c.box.firstElementChild as HTMLElement, c.box.querySelector('img')!])].forEach(e => { for (const n of ['opacity', 'transform', 'visibility', 'width', 'height', 'left', 'top', 'transform-origin']) e.style.removeProperty(n); });
+      [...fades, ...footers, row, fin, foot, wash, ...cards.flatMap(c => [c.el, c.box, c.box.firstElementChild as HTMLElement, c.box.querySelector('img')!])].forEach(e => { for (const n of ['opacity', 'transform', 'visibility', 'width', 'height', 'left', 'top', 'transform-origin']) e.style.removeProperty(n); });
       return;
     }
     measure(); goal = read(); gsap.killTweensOf(head); head.p = goal; render(performance.now()); wake(); if (close) void start3d();

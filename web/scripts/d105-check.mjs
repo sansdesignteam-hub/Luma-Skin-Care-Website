@@ -1,5 +1,5 @@
 // D-105: cek skenario Ritual Studio (tanpa Lighthouse, D-055). Butuh `node scripts/d105-serve.mjs` (meniru rewrites Vercel).
-// Pakai: node scripts/d105-check.mjs <out-dir> [bagian,…]   bagian: buka, riwayat, langsung, cepat, putar, papan, kurang, berat
+// Pakai: node scripts/d105-check.mjs <out-dir> [bagian,…]   bagian: buka, riwayat, langsung, cepat, putar, papan, kurang, berat, nav (D-107)
 import { mkdir, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import { launch, wait } from './d092-lib.mjs';
@@ -13,9 +13,9 @@ const newPage = async (v, { reduce } = {}) => { const ctx = await b.createBrowse
 const look = (p) => p.evaluate(() => ({ y: Math.round(scrollY * 10) / 10, path: location.pathname + location.hash, judul: document.title, studio: !!document.querySelector('.studio.show'), n: history.length, inert: document.getElementById('app').inert, kelas: document.documentElement.className, fokus: (document.activeElement.getAttribute('href') || document.activeElement.id || document.activeElement.className || document.activeElement.tagName), app: getComputedStyle(document.getElementById('app')).visibility, video: [...document.querySelectorAll('#app video')].filter((v) => !v.paused).length, t: window.__human?.t }));
 /** halaman utama di potret selayar penuh; tombol dari D-104, atau tombol uji bila belum ada */
 const home = async (v, o) => { const p = await newPage(v, o); await p.goto(`${BASE}/?intro=0`, { waitUntil: 'load' }); await p.waitForFunction(() => window.__human); await wait(700); await toPortrait(p); return p; };
-const toPortrait = async (p) => { await p.evaluate(() => { const h = window.__human, k = h.plan; if (!document.querySelector('a[href="/studio"]')) { const a = document.createElement('a'); a.href = '/studio'; a.textContent = 'Open the studio'; a.style.cssText = 'position:absolute;z-index:9;right:10%;bottom:20%'; document.querySelector('.hm-portrait').append(a); }
+const toPortrait = async (p) => { await p.evaluate(() => { const h = window.__human, k = h.plan; if (!document.querySelector('.hm-ask a[href="/studio"]')) { const a = document.createElement('a'); a.href = '/studio'; a.textContent = 'Open the studio'; a.style.cssText = 'position:absolute;z-index:9;right:10%;bottom:20%'; document.querySelector('.hm-portrait').append(a); }
   if (h.posOf) scrollTo({ top: h.posOf(h.full + .3), behavior: 'instant' }); else document.querySelector('.hm-portrait').scrollIntoView({ behavior: 'instant' }); }); await wait(1600); };
-const click = (p) => p.evaluate(() => { const a = document.querySelector('a[href="/studio"]'); a.focus({ preventScroll: true }); a.click(); });
+const click = (p) => p.evaluate(() => { const a = document.querySelector('.hm-ask a[href="/studio"]'); a.focus({ preventScroll: true }); a.click(); });
 const opened = (p) => p.waitForFunction(() => document.documentElement.classList.contains('studio-full') && document.querySelector('.studio.show') && !document.querySelector('.curtain'), { timeout: 8000 });
 const closed = (p) => p.waitForFunction(() => !document.documentElement.classList.contains('studio-on') && !document.querySelector('.studio.show'), { timeout: 8000 });
 const diff = async (a, c) => { const [x, y] = await Promise.all([a, c].map((s) => sharp(s).removeAlpha().raw().toBuffer())); let m = 0, s = 0; for (let i = 0; i < x.length; i++) { const d = Math.abs(x[i] - y[i]); s += d; if (d > m) m = d; } return { rata: +(s / x.length).toFixed(3), maks: m }; };
@@ -85,7 +85,7 @@ if (on('putar')) {
   check('diputar kembali lalu ditutup: titik cerita sama', Math.abs(c.t - a.t) < .03, [a.t, c.t, a.y, c.y]); await p.close();
 }
 if (on('papan')) {
-  const p = await home('d1440'); await p.evaluate(() => document.querySelector('a[href="/studio"]').focus({ preventScroll: true })); await p.keyboard.press('Enter'); await opened(p);
+  const p = await home('d1440'); await p.evaluate(() => document.querySelector('.hm-ask a[href="/studio"]').focus({ preventScroll: true })); await p.keyboard.press('Enter'); await opened(p);
   const seq = []; for (let i = 0; i < 14; i++) { await p.keyboard.press('Tab'); seq.push(await p.evaluate(() => { const e = document.activeElement; return document.querySelector('#studio').contains(e) ? (e.value || e.getAttribute('aria-label') || e.textContent.trim().slice(0, 14)) : 'LUAR'; })); }
   check('Tab berputar di dalam Studio', !seq.includes('LUAR') && seq.filter((x) => x === seq[0]).length >= 2, seq);
   await p.focus('.line b'); const v = [], now = () => p.evaluate(() => [document.querySelector('.line b').getAttribute('aria-valuenow'), document.querySelector('.line b').getAttribute('aria-valuetext')]);
@@ -112,6 +112,53 @@ if (on('berat')) for (const v of ['d1440', 'p390']) {
   let first = null; await p.goto(`${BASE}/studio`); await p.waitForSelector('.studio.show'); first = [...got]; await wait(4500); const sum = (l, r) => +(l.filter(([u]) => r.test(u)).reduce((s, [, n]) => s + n, 0) / 1024).toFixed(1);
   info[`berat-${v}`] = { tampilanPertama: { potret: sum(first, /img\/studio/), tekstur: sum(first, /img\/tex/), jsCssStudio: sum(first, /assets\/studio/), gambarHero: sum(first, /img\/hero/) }, sesudahnya: { potret: sum([...got], /img\/studio/) }, berkas: [...got.keys()].filter((u) => /img\/studio/.test(u)) };
   console.log(v, JSON.stringify(info[`berat-${v}`])); check(`${v}: gambar Studio tampilan pertama ≤ 350 KB`, sum(first, /img\/(studio|tex)/) <= 350); await p.close();
+}
+if (on('nav')) { // D-107: tautan Studio di navbar dan menu
+  const at = { hero: () => 0, about: () => __story.posOf(1.3), formula: () => __story.posOf(__story.f0 + .3), potret: () => __human.posOf(__human.full + .3), collection: () => document.querySelector('#collection').getBoundingClientRect().top + scrollY };
+  const lin = (c) => ((c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4), lum = ([r, g, b]) => .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b);
+  /** kontras terburuk (persentil 1) teks di q terhadap latar yang difoto tanpa teks */
+  const contrast = async (p, q) => { const m = await p.evaluate((q) => { const e = document.querySelector(q), r = e.getBoundingClientRect(), x = document.createElement('canvas').getContext('2d'); x.fillStyle = getComputedStyle(e).color; x.fillRect(0, 0, 1, 1); const c = [...x.getImageData(0, 0, 1, 1).data].slice(0, 3); e.style.visibility = 'hidden'; return { c, clip: ((d) => ({ left: Math.floor(r.x * d), top: Math.floor(r.y * d), width: Math.ceil(r.width * d), height: Math.ceil(r.height * d) }))(devicePixelRatio) }; }, q);
+    const { data } = await sharp(await p.screenshot()).extract(m.clip).removeAlpha().raw().toBuffer({ resolveWithObject: true }); await p.evaluate((q) => { document.querySelector(q).style.visibility = ''; }, q);
+    const L = lum(m.c), k = []; for (let i = 0; i < data.length; i += 3) { const b = lum([data[i], data[i + 1], data[i + 2]]); k.push((Math.max(L, b) + .05) / (Math.min(L, b) + .05)); } k.sort((a, b) => a - b); return +k[Math.floor(k.length * .01)].toFixed(2); };
+  const fresh = async (v, hash = '', o) => { const p = await newPage(v, o); await p.goto(`${BASE}/?intro=0${hash}`, { waitUntil: 'load' }); await p.waitForFunction(() => window.__human); await wait(1500); return p; };
+  const go = async (p, k) => { await p.evaluate((f) => scrollTo({ top: eval(f)(), behavior: 'instant' }), String(at[k])); await wait(k === 'formula' ? 5000 : 2200); };
+  const LINK = '.links a[href="/studio"]';
+  const p = await fresh('d1440'), kontras = {};
+  for (const [i, k] of Object.keys(at).entries()) {
+    await go(p, k); kontras[k] = await contrast(p, LINK); await sharp(await p.screenshot()).extract({ left: 0, top: 0, width: 1440, height: 130 }).webp({ quality: 84 }).toFile(`${OUT}/navbar-1440-${k}.webp`);
+    const a = await look(p), how = ['tombol', 'Esc', 'Back'][i % 3];
+    const gerak = await p.evaluate((q) => new Promise((r) => { const o = []; document.querySelector(q).click(); const t0 = performance.now(), f = () => { o.push(!!document.querySelector('.curtain')); performance.now() - t0 < 1500 ? requestAnimationFrame(f) : r(o.includes(true)); }; f(); }), LINK);
+    await opened(p); const o = await look(p);
+    if (how === 'tombol') await p.evaluate(() => document.querySelector('.st-close').click()); else if (how === 'Esc') await p.keyboard.press('Escape'); else await p.evaluate(() => history.back());
+    await closed(p); const c = await look(p); await wait(400); const d = await look(p);
+    check(`navbar dari ${k}, tutup lewat ${how}: /studio, ${k === 'potret' ? 'tirai' : 'fade'}, scroll dan fokus kembali`, o.path === '/studio' && o.n <= a.n + 1 && gerak === (k === 'potret') && c.y === a.y && d.y === a.y && c.path === '/' && c.fokus === '/studio' && await p.evaluate((q) => document.activeElement === document.querySelector(q), LINK), { y: [a.y, o.y, d.y], tirai: gerak, n: [a.n, o.n] });
+  }
+  await p.close();
+  const D = await newPage('d1440'); await D.evaluateOnNewDocument(() => localStorage.setItem('luma-theme', 'dark')); await D.goto(`${BASE}/?intro=0`, { waitUntil: 'load' }); await D.waitForFunction(() => window.__human); await wait(1500);
+  kontras['hero gelap'] = await contrast(D, LINK); await sharp(await D.screenshot()).webp({ quality: 80 }).toFile(`${OUT}/navbar-1440-gelap.webp`); await D.click('.menu-btn'); await wait(900); kontras['menu gelap'] = await contrast(D, '#menu a[href="/studio"]'); await sharp(await D.screenshot()).webp({ quality: 80 }).toFile(`${OUT}/menu-1440-gelap.webp`); await D.close();
+  // keyboard, tautan # di alamat, klik dengan Cmd, buka pertama dengan jaringan lambat
+  const q = await fresh('d1440', '#about'), a = await look(q); await q.focus(LINK); await q.keyboard.press('Enter'); await opened(q); await q.keyboard.press('Escape'); await closed(q); await wait(900); const c = await look(q);
+  check('navbar: Enter, dari alamat /#about: kembali ke titik dan alamat semula', c.y === a.y && c.path === '/#about' && c.fokus === '/studio', [a.y, c.y, c.path]);
+  const tabs = (await b.pages()).length; await q.keyboard.down('Meta'); await q.click(LINK); await q.keyboard.up('Meta'); await wait(1200); const s = await look(q); check('navbar: Cmd+klik tidak membuka Studio di halaman ini', !s.studio && s.path === '/#about', s.path); info.tabBaru = (await b.pages()).length - tabs; for (const x of await q.browserContext().pages()) await x.close();
+  // menu, HP dan desktop
+  for (const v of ['p390', 'd1440']) for (const k of ['hero', 'about']) {
+    const m = await fresh(v); await go(m, k); const a = await look(m);
+    await m.focus('.menu-btn'); await m.keyboard.press('Enter'); await wait(900); if (k === 'hero') { kontras[`menu ${v}`] = await contrast(m, '#menu a[href="/studio"]'); await sharp(await m.screenshot()).webp({ quality: 80 }).toFile(`${OUT}/menu-${v}.webp`); }
+    const r = await m.evaluate(() => new Promise((r) => { const t0 = performance.now(), o = { menu: null, studio: null, bareng: false }; document.querySelector('#menu a[href="/studio"]').click(); const f = () => { const h = document.getElementById('menu').hidden, s = !!document.querySelector('.studio.show'), t = Math.round(performance.now() - t0); if (h && o.menu === null) o.menu = t; if (s && o.studio === null) o.studio = t; if (s && !h) o.bareng = true; t < 2500 ? requestAnimationFrame(f) : r(o); }; f(); }));
+    await opened(m); const o = await look(m); if (k === 'hero') await m.evaluate(() => document.querySelector('.st-close').click()); else await m.evaluate(() => history.back()); await closed(m); await wait(500); const c = await look(m);
+    check(`menu ${v} dari ${k}: panel tertutup dulu, Studio terbuka, scroll kembali, fokus di tombol menu`, o.studio && o.path === '/studio' && !r.bareng && r.menu !== null && c.y === a.y && await m.evaluate(() => document.activeElement.matches('.menu-btn') && document.getElementById('menu').hidden && !document.querySelector('main').inert), { ...r, y: [a.y, c.y], fokus: c.fokus }); await m.close();
+  }
+  { const m = await fresh('p390'); await m.click('.menu-btn'); await wait(900); await m.evaluate(() => { document.querySelector('#menu a[href="/studio"]').click(); setTimeout(() => history.back(), 150); }); await wait(2500); const c = await look(m); check('menu: Back sebelum Studio sempat terbuka: kembali bersih', !c.studio && c.path === '/' && !/studio-/.test(c.kelas) && !c.inert, [c.path, c.kelas]); await m.close(); }
+  { const m = await fresh('d1440', '', { reduce: true }), a = await look(m); await m.evaluate((q) => document.querySelector(q).click(), LINK); await opened(m); await m.keyboard.press('Escape'); await closed(m); const c = await look(m); check('navbar, reduced motion', c.y === a.y && c.fokus === '/studio', [a.y, c.y]); await m.close(); }
+  // letak: tidak ada tautan yang bertabrakan atau keluar layar
+  for (const [width, height, mob] of [[1920, 1080], [1440, 900], [1280, 720], [1024, 768], [390, 844, 1], [375, 667, 1]]) {
+    const m = await fresh({ width, height, isMobile: !!mob, hasTouch: !!mob }); const r = await m.evaluate(() => { const R = [...document.querySelectorAll('.links a, .logo-svg, .nav-end > *, .theme-btn')].filter((e) => e.checkVisibility({ visibilityProperty: true }) && e.getBoundingClientRect().width).map((e) => [e.textContent.trim() || e.classList[0], e.getBoundingClientRect()]).sort((a, b) => a[1].left - b[1].left);
+      return { isi: R.map(([t, r]) => [t, Math.round(r.left), Math.round(r.right)]), celah: Math.min(...R.slice(1).map(([, r], i) => r.left - R[i][1].right)), luar: R.some(([, r]) => r.left < 0 || r.right > innerWidth), logo: (() => { const l = document.querySelector('.logo-svg').getBoundingClientRect(); return Math.round((l.left + l.width / 2 - innerWidth / 2) * 10) / 10; })() }; });
+    await m.click('.menu-btn'); await wait(900); const n = await m.evaluate(() => { const s = document.querySelector('.menu-sheet').getBoundingClientRect(); return { tautan: [...document.querySelectorAll('#menu nav a')].map((e) => e.textContent), muat: s.bottom <= innerHeight && s.left >= 0, tinggi: Math.round(Math.min(...[...document.querySelectorAll('#menu nav a')].map((e) => e.getBoundingClientRect().height))) }; });
+    check(`letak ${width}×${height}: navbar dan menu tanpa tabrakan`, r.celah >= 0 && !r.luar && Math.abs(r.logo) <= 1 && n.muat && n.tautan.join() === 'The ritual,Studio,Collection,About', { ...r, ...n });
+    if ([1024, 375].includes(width)) await sharp(await m.screenshot()).webp({ quality: 78 }).toFile(`${OUT}/menu-${width}.webp`); await m.close();
+  }
+  info.kontras = kontras; check('kontras tautan Studio ≥ 4,5', Object.values(kontras).every((k) => k >= 4.5), kontras);
 }
 check('console 0 galat', !errors.length, [...new Set(errors)].slice(0, 5));
 await writeFile(`${OUT}/cek${only ? '-' + only.join('-') : ''}.json`, JSON.stringify({ lulus: checks.filter((c) => c.ok).length, dari: checks.length, checks, info }, null, 1));

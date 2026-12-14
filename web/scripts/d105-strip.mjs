@@ -11,8 +11,8 @@ for (const [n, [width, height, mob]] of Object.entries(V)) {
   if (only?.length && !only.includes(n)) continue;
   const p = await b.newPage(); await p.setViewport({ width, height, deviceScaleFactor: 1, isMobile: !!mob, hasTouch: !!mob });
   await p.goto(`${BASE}/?intro=0`, { waitUntil: 'load' }); await p.waitForFunction(() => window.__human); await wait(700);
-  await p.evaluate(() => { const h = window.__human, k = h.plan; if (!document.querySelector('a[href="/studio"]')) { const a = document.createElement('a'); a.href = '/studio'; a.className = 'uji'; a.textContent = ' '; document.querySelector('.hm-portrait').append(a); } scrollTo({ top: h.posOf(h.full + .3), behavior: 'instant' }); }); await wait(2200);
-  const click = () => p.evaluate(() => document.querySelector('a[href="/studio"]').click()), full = () => p.waitForFunction(() => document.documentElement.classList.contains('studio-full') && !document.querySelector('.curtain')), shut = () => p.waitForFunction(() => !document.documentElement.classList.contains('studio-on'));
+  await p.evaluate(() => { const h = window.__human, k = h.plan; if (!document.querySelector('.hm-ask a[href="/studio"]')) { const a = document.createElement('a'); a.href = '/studio'; a.className = 'uji'; a.textContent = ' '; document.querySelector('.hm-portrait').append(a); } scrollTo({ top: h.posOf(h.full + .3), behavior: 'instant' }); }); await wait(2200);
+  const click = () => p.evaluate(() => document.querySelector('.hm-ask a[href="/studio"]').click()), full = () => p.waitForFunction(() => document.documentElement.classList.contains('studio-full') && !document.querySelector('.curtain')), shut = () => p.waitForFunction(() => !document.documentElement.classList.contains('studio-on'));
   if (what.includes('strip')) {
     // frame pertama tirai: timeline ditahan di 0 begitu salinan potret terpasang (navbar diabaikan: ia memudar sendiri)
     const A = await p.screenshot();

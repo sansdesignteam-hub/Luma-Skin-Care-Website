@@ -9,13 +9,14 @@ import { CORNERS } from '../intro/copy';
 import { story } from './story';
 import { human } from './human';
 import { outro } from './outro';
+import { STUDIO_HREF } from '../story/human-data';
 import { TOTAL } from '../story/plan';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const LINKS: [string, string][] = [['The ritual', '#boxes'], ['Collection', '#collection'], ['About', '#about']];
+const LINKS: [string, string][] = [['The ritual', '#boxes'], ['Studio', STUDIO_HREF], ['Collection', '#collection'], ['About', '#about']];
 
-/** Navbar (D-052, acuan Atelier Aesthetica): satu baris tanpa latar, garis, atau pil. Desktop: tiga tautan teks di kiri, logo tepat
+/** Navbar (D-052, acuan Atelier Aesthetica): satu baris tanpa latar, garis, atau pil. Desktop: empat tautan teks di kiri (Studio: D-107, dibuka studio/gate.ts), logo tepat
  *  di tengah halaman (grid 1fr auto 1fr), "Add to ritual" sebagai tautan teks (D-040: tampilan saja, membawa ke Collection) dan
  *  tombol menu di kanan. HP (D-063): sakelar tema di kiri, logo di tengah, menu di kanan; tautan dan Add to ritual ada di menu. Urutan DOM = urutan baca. */
 function nav() {
