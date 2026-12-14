@@ -4,11 +4,13 @@ import './styles/nav.css';
 import './styles/hero.css';
 import './styles/intro.css';
 import './styles/story.css';
+import './styles/human.css';
 import { initNav } from './nav';
 import { initTheme } from './theme';
 import { initHero } from './hero/hero';
 import { runIntro } from './intro/intro';
 import { initStory } from './story/story';
+import { initHuman } from './story/human';
 
 // Halaman sudah lengkap tanpa JS (markup dirender saat build). Inisialisasi dipecah menjadi beberapa tugas pendek
 // setelah paint pertama, supaya perhitungan style awal dan kerja JS tidak menumpuk menjadi satu tugas panjang (TBT).
@@ -29,6 +31,8 @@ const afterPaint = () => new Promise<void>(r => requestAnimationFrame(() => setT
     navTone: (tone) => { if (tone === 'light') nav.dataset.tone = 'light'; else delete nav.dataset.tone; },
     theme: (inHero) => theme?.hero(inHero),
   });
+  // D-098: sesudah initStory, supaya ScrollTrigger di-refresh dari atas ke bawah
+  (window as unknown as { __human: unknown }).__human = initHuman(document.getElementById('human')!);
   runIntro(hero);
   hero.start3d(); // D-068, D-070: 3D dimuat selama Intro berjalan (stage3d.ts)
 })();
