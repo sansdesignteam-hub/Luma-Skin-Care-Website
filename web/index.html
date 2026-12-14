@@ -19,6 +19,8 @@
    ?intro=1 memaksa Intro, ?intro=0 melewatinya (untuk pengujian). Diputuskan sebelum render pertama agar tidak berkedip. */
 (function () {
   var d = document.documentElement, q = location.search;
+  /* Ritual Studio dibuka langsung (D-105): tanpa Intro; halaman di belakangnya menunggu sampai Studio ditutup (studio/gate.ts) */
+  if (/^\/studio\/?$/.test(location.pathname)) { d.classList.add('studio-direct'); d.dataset.title = document.title; document.title = 'Ritual Studio · Luma Beauté'; return; }
   var force = /[?&]intro=1/.test(q), off = /[?&]intro=0/.test(q);
   var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (force || (!off && !rm)) {
