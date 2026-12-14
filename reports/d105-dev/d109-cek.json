@@ -1,0 +1,510 @@
+{
+ "lulus": 21,
+ "dari": 21,
+ "checks": [
+  {
+   "name": "navbar dari hero, tutup lewat tombol: /studio, fade, scroll dan fokus kembali",
+   "ok": true,
+   "d": {
+    "y": [
+     0,
+     0,
+     0
+    ],
+    "tirai": false,
+    "n": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "navbar dari about, tutup lewat Esc: /studio, fade, scroll dan fokus kembali",
+   "ok": true,
+   "d": {
+    "y": [
+     1170,
+     1170,
+     1170
+    ],
+    "tirai": false,
+    "n": [
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "name": "navbar dari formula, tutup lewat Back: /studio, fade, scroll dan fokus kembali",
+   "ok": true,
+   "d": {
+    "y": [
+     3420,
+     3420,
+     3420
+    ],
+    "tirai": false,
+    "n": [
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "name": "navbar dari potret, tutup lewat tombol: /studio, tirai, scroll dan fokus kembali",
+   "ok": true,
+   "d": {
+    "y": [
+     11025,
+     11025,
+     11025
+    ],
+    "tirai": true,
+    "n": [
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "name": "navbar dari collection, tutup lewat Esc: /studio, fade, scroll dan fokus kembali",
+   "ok": true,
+   "d": {
+    "y": [
+     13050,
+     13050,
+     13050
+    ],
+    "tirai": false,
+    "n": [
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "name": "navbar: Enter, dari alamat /#about: kembali ke titik dan alamat semula",
+   "ok": true,
+   "d": [
+    2137,
+    2137,
+    "/#about"
+   ]
+  },
+  {
+   "name": "navbar: Cmd+klik tidak membuka Studio di halaman ini",
+   "ok": true,
+   "d": "/#about"
+  },
+  {
+   "name": "menu p390 dari hero: panel tertutup dulu, Studio terbuka, scroll kembali, fokus di tombol menu",
+   "ok": true,
+   "d": {
+    "menu": 469,
+    "studio": 469,
+    "bareng": false,
+    "y": [
+     0,
+     0
+    ],
+    "fokus": "menu-btn"
+   }
+  },
+  {
+   "name": "menu p390 dari about: panel tertutup dulu, Studio terbuka, scroll kembali, fokus di tombol menu",
+   "ok": true,
+   "d": {
+    "menu": 455,
+    "studio": 455,
+    "bareng": false,
+    "y": [
+     1097,
+     1097
+    ],
+    "fokus": "menu-btn"
+   }
+  },
+  {
+   "name": "menu d1440 dari hero: panel tertutup dulu, Studio terbuka, scroll kembali, fokus di tombol menu",
+   "ok": true,
+   "d": {
+    "menu": 458,
+    "studio": 458,
+    "bareng": false,
+    "y": [
+     0,
+     0
+    ],
+    "fokus": "menu-btn"
+   }
+  },
+  {
+   "name": "menu d1440 dari about: panel tertutup dulu, Studio terbuka, scroll kembali, fokus di tombol menu",
+   "ok": true,
+   "d": {
+    "menu": 453,
+    "studio": 453,
+    "bareng": false,
+    "y": [
+     1170,
+     1170
+    ],
+    "fokus": "menu-btn"
+   }
+  },
+  {
+   "name": "menu: Back sebelum Studio sempat terbuka: kembali bersih",
+   "ok": true,
+   "d": [
+    "/",
+    ""
+   ]
+  },
+  {
+   "name": "navbar, reduced motion",
+   "ok": true,
+   "d": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "letak 1920×1080: navbar dan menu tanpa tabrakan",
+   "ok": true,
+   "d": {
+    "isi": [
+     [
+      "The ritual",
+      49,
+      111
+     ],
+     [
+      "Collection",
+      137,
+      203
+     ],
+     [
+      "About",
+      229,
+      269
+     ],
+     [
+      "logo-svg",
+      924,
+      996
+     ],
+     [
+      "Add to ritual",
+      1620,
+      1700
+     ],
+     [
+      "Studio",
+      1726,
+      1768
+     ],
+     [
+      "theme-btn",
+      1790,
+      1834
+     ],
+     [
+      "menu-btn",
+      1838,
+      1882
+     ]
+    ],
+    "celah": 4,
+    "luar": false,
+    "logo": 0,
+    "tautan": [
+     "The ritual",
+     "Studio",
+     "Collection",
+     "About"
+    ],
+    "muat": true,
+    "tinggi": 51
+   }
+  },
+  {
+   "name": "letak 1440×900: navbar dan menu tanpa tabrakan",
+   "ok": true,
+   "d": {
+    "isi": [
+     [
+      "The ritual",
+      37,
+      99
+     ],
+     [
+      "Collection",
+      125,
+      191
+     ],
+     [
+      "About",
+      217,
+      257
+     ],
+     [
+      "logo-svg",
+      684,
+      756
+     ],
+     [
+      "Add to ritual",
+      1152,
+      1232
+     ],
+     [
+      "Studio",
+      1258,
+      1301
+     ],
+     [
+      "theme-btn",
+      1323,
+      1367
+     ],
+     [
+      "menu-btn",
+      1371,
+      1415
+     ]
+    ],
+    "celah": 4,
+    "luar": false,
+    "logo": 0,
+    "tautan": [
+     "The ritual",
+     "Studio",
+     "Collection",
+     "About"
+    ],
+    "muat": true,
+    "tinggi": 51
+   }
+  },
+  {
+   "name": "letak 1280×720: navbar dan menu tanpa tabrakan",
+   "ok": true,
+   "d": {
+    "isi": [
+     [
+      "The ritual",
+      32,
+      95
+     ],
+     [
+      "Collection",
+      121,
+      187
+     ],
+     [
+      "About",
+      213,
+      252
+     ],
+     [
+      "logo-svg",
+      604,
+      676
+     ],
+     [
+      "Add to ritual",
+      996,
+      1076
+     ],
+     [
+      "Studio",
+      1102,
+      1145
+     ],
+     [
+      "theme-btn",
+      1167,
+      1211
+     ],
+     [
+      "menu-btn",
+      1215,
+      1259
+     ]
+    ],
+    "celah": 4,
+    "luar": false,
+    "logo": 0,
+    "tautan": [
+     "The ritual",
+     "Studio",
+     "Collection",
+     "About"
+    ],
+    "muat": true,
+    "tinggi": 51
+   }
+  },
+  {
+   "name": "letak 1024×768: navbar dan menu tanpa tabrakan",
+   "ok": true,
+   "d": {
+    "isi": [
+     [
+      "The ritual",
+      26,
+      88
+     ],
+     [
+      "Collection",
+      114,
+      180
+     ],
+     [
+      "About",
+      206,
+      246
+     ],
+     [
+      "logo-svg",
+      476,
+      548
+     ],
+     [
+      "Add to ritual",
+      746,
+      827
+     ],
+     [
+      "Studio",
+      853,
+      895
+     ],
+     [
+      "theme-btn",
+      917,
+      961
+     ],
+     [
+      "menu-btn",
+      965,
+      1009
+     ]
+    ],
+    "celah": 4,
+    "luar": false,
+    "logo": 0,
+    "tautan": [
+     "The ritual",
+     "Studio",
+     "Collection",
+     "About"
+    ],
+    "muat": true,
+    "tinggi": 51
+   }
+  },
+  {
+   "name": "letak 390×844: navbar dan menu tanpa tabrakan",
+   "ok": true,
+   "d": {
+    "isi": [
+     [
+      "theme-btn",
+      8,
+      52
+     ],
+     [
+      "logo-svg",
+      175,
+      215
+     ],
+     [
+      "menu-btn",
+      337,
+      381
+     ]
+    ],
+    "celah": 121.546875,
+    "luar": false,
+    "logo": 0,
+    "tautan": [
+     "The ritual",
+     "Studio",
+     "Collection",
+     "About"
+    ],
+    "muat": true,
+    "tinggi": 51
+   }
+  },
+  {
+   "name": "letak 375×667: navbar dan menu tanpa tabrakan",
+   "ok": true,
+   "d": {
+    "isi": [
+     [
+      "theme-btn",
+      8,
+      52
+     ],
+     [
+      "logo-svg",
+      167,
+      208
+     ],
+     [
+      "menu-btn",
+      322,
+      366
+     ]
+    ],
+    "celah": 114.046875,
+    "luar": false,
+    "logo": 0,
+    "tautan": [
+     "The ritual",
+     "Studio",
+     "Collection",
+     "About"
+    ],
+    "muat": true,
+    "tinggi": 51
+   }
+  },
+  {
+   "name": "kontras tautan Studio ≥ 4,5",
+   "ok": true,
+   "d": {
+    "hero": 12.3,
+    "about": 12.29,
+    "formula": 8.14,
+    "potret": 9.33,
+    "collection": 12.29,
+    "hero gelap": 16.92,
+    "menu gelap": 15.73,
+    "menu p390": 12.29,
+    "menu d1440": 12.29
+   }
+  },
+  {
+   "name": "console 0 galat",
+   "ok": true,
+   "d": []
+  }
+ ],
+ "info": {
+  "tabBaru": 1,
+  "kontras": {
+   "hero": 12.3,
+   "about": 12.29,
+   "formula": 8.14,
+   "potret": 9.33,
+   "collection": 12.29,
+   "hero gelap": 16.92,
+   "menu gelap": 15.73,
+   "menu p390": 12.29,
+   "menu d1440": 12.29
+  }
+ }
+}
