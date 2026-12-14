@@ -226,7 +226,8 @@ export function createOutro(section: HTMLElement) {
   function dom(p: number) {
     if (p === drawn) return;
     drawn = p;
-    fades.forEach((e, i) => css(e, 1 - R(p, .08 + i * .01, .17 + i * .01), -R(p, .08 + i * .01, .22 + i * .01) * 30));
+    // titik indikator turun bersama baris kartu: bila naik seperti judul, ia menimpa caption
+    fades.forEach((e, i) => css(e, 1 - R(p, .08 + i * .01, .17 + i * .01), i === 2 ? cardY(0, p) : -R(p, .08 + i * .01, .22 + i * .01) * 30));
     cards.forEach((c) => css(c.el, 1 - R(p, .1 + c.k * .01, .2 + c.k * .01), g.row ? 0 : cardY(c.k, p)));
     css(row, 1, g.row ? cardY(0, p) : 0);
     col.classList.toggle('off', p > .12);
