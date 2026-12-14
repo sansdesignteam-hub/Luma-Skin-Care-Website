@@ -19,12 +19,12 @@ function portrait() {
 
 function slot() {
   return `<span class="hm-l hm-slotline"><span class="hm-slot">`
-    + WORDS.map(w => `<span class="hm-w" style="--c:var(--${w.chapter}-ink);--t:var(--${w.chapter}-surface)"><span>${w.word}</span></span>`).join('') + `</span></span>`;
+    + WORDS.map(w => `<span class="hm-w${w.low ? ' low' : ''}" style="--c:var(--${w.chapter}-ink);--t:var(--${w.chapter}-surface)"><span>${w.word}</span></span>`).join('') + `</span></span>`;
 }
 
 export function human() {
   const len = (k: 'wide' | 'phone') => (1 + pinOf(PLAN[k]) + OVER).toFixed(2);
-  return `<section class="human" id="human" aria-labelledby="human-title" style="--len-w:${len('wide')};--len-p:${len('phone')}"><div class="hm-stage">`
+  return `<section class="human" id="human" aria-labelledby="human-title" style="--len-w:${len('wide')};--len-p:${len('phone')}"><div class="hm-stage"><div class="hm-bg"></div>`
     + `<div class="hm-back" aria-hidden="true">${WORDS.map(w => photo(w) + smear(w)).join('')}</div>`
     + `<h2 class="hm-h" id="human-title"><span class="sr">${SENTENCE}</span><span class="hm-lines" aria-hidden="true">`
     + LINES.map(l => l === 'slot' ? slot() : `<span class="hm-l${l.it ? ' it' : ''}">${l.text}</span>`).join('')

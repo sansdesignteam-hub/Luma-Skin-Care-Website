@@ -12,25 +12,26 @@ import { OVER, PLAN, WORDS, pinOf } from './human-data';
 gsap.registerPlugin(ScrollTrigger);
 
 type Kind = 'wide' | 'tablet' | 'phone';
-/** Letak benda saat katanya terbaca. x = jarak dari tepi layar sisinya dan w = lebar (keduanya × lebar layar, negatif = terpotong
- *  tepi), y = pusat (× tinggi layar), r = putaran olesan (derajat). */
-interface Spot { x: number; w: number; y: number; r?: number }
+/** Letak benda saat katanya terbaca (layar lebar: Figma 40007413:987, 1440×778, D-100). w = lebar (× lebar layar), y = pusat
+ *  (× tinggi layar), x = jarak olesan dari tepi layar sisinya (× lebar layar, negatif = terpotong tepi), r = putaran olesan.
+ *  Foto tidak punya x: selalu sejajar tepi isi navbar (--pad). */
+interface Spot { x?: number; w: number; y: number; r?: number }
 const PHOTO: Record<Kind, Spot[]> = {
-  wide: [{ x: -.04, w: .175, y: .64 }, { x: -.045, w: .17, y: .36 }, { x: -.032, w: .155, y: .5 }, { x: -.012, w: .165, y: .66 }],
-  tablet: [{ x: -.03, w: .28, y: .865 }, { x: -.05, w: .27, y: .18 }, { x: -.03, w: .28, y: .18 }, { x: -.02, w: .28, y: .865 }],
-  phone: [{ x: -.04, w: .42, y: .82 }, { x: -.08, w: .4, y: .23 }, { x: -.04, w: .42, y: .23 }, { x: -.025, w: .4, y: .82 }],
+  wide: [{ w: .175, y: .534 }, { w: .17, y: .36 }, { w: .17, y: .54 }, { w: .17, y: .62 }],
+  tablet: [{ w: .22, y: .82 }, { w: .22, y: .18 }, { w: .22, y: .18 }, { w: .22, y: .82 }],
+  phone: [{ w: .36, y: .81 }, { w: .36, y: .215 }, { w: .36, y: .215 }, { w: .36, y: .81 }],
 };
 const SMEAR: Record<Kind, Spot[]> = {
-  wide: [{ x: -.07, w: .27, y: .41, r: -8 }, { x: -.05, w: .25, y: .66, r: 12 }, { x: .012, w: .125, y: .62, r: 6 }, { x: -.085, w: .26, y: .36, r: -14 }],
+  wide: [{ x: -.07, w: .27, y: .312, r: -8.76 }, { x: -.05, w: .25, y: .66, r: 12 }, { x: .012, w: .125, y: .62, r: 6 }, { x: -.085, w: .26, y: .43, r: -14 }],
   tablet: [{ x: -.1, w: .42, y: .18, r: -8 }, { x: -.1, w: .38, y: .85, r: 12 }, { x: .06, w: .155, y: .86, r: 6 }, { x: -.1, w: .42, y: .18, r: -14 }],
   phone: [{ x: -.14, w: .54, y: .21, r: -8 }, { x: -.14, w: .48, y: .8, r: 12 }, { x: .05, w: .25, y: .8, r: 6 }, { x: -.14, w: .54, y: .21, r: -14 }],
 };
-/** Layar potret: kalimat hampir selebar layar, jadi benda yang melewatinya bergeser ke luar tepi dan mengitarinya.
- *  band = setengah tinggi blok kalimat (× tinggi layar), keep = lebar benda yang tetap terlihat di sana (× lebar layar) */
-const ROUND: Record<Kind, { band: number; keep: number } | null> = { wide: null, tablet: { band: .21, keep: .015 }, phone: { band: .15, keep: .015 } };
+/** Layar potret: kalimat hampir selebar layar, jadi benda yang melewatinya bergeser ke luar tepi dan mengitarinya; di titik
+ *  katanya terbaca foto tetap berjarak --pad. KEEP = lebar benda yang tetap terlihat di samping kalimat (× lebar layar) */
+const KEEP = .015;
 /** Laju benda (tinggi layar per tinggi layar scroll): [pelan saat kata terbaca, tambahan kubik di antaranya] */
 const SPEED: Record<Kind, { photo: [number, number]; smear: [number, number] }> = {
-  wide: { photo: [.5, 2.2], smear: [.8, 3] }, tablet: { photo: [.35, 3.4], smear: [.5, 4.4] }, phone: { photo: [.3, 4.6], smear: [.45, 5.6] },
+  wide: { photo: [.5, .67], smear: [.8, 3] }, tablet: { photo: [.35, 3.4], smear: [.5, 4.4] }, phone: { photo: [.3, 4.6], smear: [.45, 5.6] },
 };
 /** Potret di tengah: h = tinggi (× tinggi layar), ar = lebar ÷ tinggi, cx dan cy = titik foto (pecahan kotak layar) yang jatuh di
  *  tengah jendela, show = bagian tinggi foto yang terlihat di dalamnya */
@@ -63,18 +64,19 @@ export function initHuman(section: HTMLElement) {
   if (still) return { still, t: 0 };
 
   // ---------- ukuran ----------
-  const g = { W: 0, H: 0, PH: 0, slotW: 0, wordW: [0, 0, 0, 0], w0: 0, h0: 0, s0: 1, x0: 0, y0: 0, r0: 0, bottle: 0 };
+  const g = { W: 0, H: 0, PH: 0, slotW: 0, wordW: [0, 0, 0, 0], pad: 0, w0: 0, h0: 0, s0: 1, x0: 0, y0: 0, r0: 0, bottle: 0 };
   const height = () => stage.clientHeight; // 100svh: tidak berubah saat bilah browser HP menyusut
   const resized = () => Math.abs(height() - g.H) > .5 || section.clientWidth !== g.W;
   let kind: Kind = kindNow(), P = PLAN[kind === 'phone' ? 'phone' : 'wide'];
   function measure() {
     g.W = section.clientWidth; g.H = height(); g.PH = portrait.offsetHeight;
-    const small = kind === 'phone' ? Math.min(1, g.H / (2 * g.W)) : 1; // HP pendek (375×667): benda mengecil, kalimat tidak
-    const put = (els: HTMLElement[], spots: Spot[]) => els.forEach((e, i) => { e.style.setProperty('--x', `${spots[i].x * g.W}px`); e.style.setProperty('--w', `${spots[i].w * g.W * small}px`); });
+    const small = kind === 'phone' ? Math.min(1, g.H / (2.2 * g.W)) : kind === 'wide' ? Math.min(1, g.H / (.5 * g.W)) : 1; // layar pendek: benda mengecil, kalimat tidak
+    const put = (els: HTMLElement[], spots: Spot[]) => els.forEach((e, i) => { if (spots[i].x !== undefined) e.style.setProperty('--x', `${spots[i].x! * g.W}px`); e.style.setProperty('--w', `${spots[i].w * g.W * small}px`); });
     put(photos, PHOTO[kind]); put(smears, SMEAR[kind]);
+    g.pad = parseFloat(getComputedStyle(photos[0]).right);
     g.slotW = slot.offsetWidth;
-    const em = parseFloat(getComputedStyle(slot).fontSize);
-    g.wordW = words.map(w => Math.min(g.slotW, (w.firstElementChild as HTMLElement).offsetWidth + .72 * em));
+    const side = 2 * parseFloat(getComputedStyle(words[0]).paddingLeft);
+    g.wordW = words.map(w => Math.min(g.slotW, (w.firstElementChild as HTMLElement).offsetWidth + side));
     // Bagian foto yang tampil saat selayar penuh. HP: wajah dan label botol (tinggi foto .04–.83) tetap masuk di layar yang lebih
     // pendek daripada foto; tablet: sisi kiri foto (wajah dan botol).
     if (kind === 'phone') {
@@ -125,6 +127,8 @@ export function initHuman(section: HTMLElement) {
       t.fromTo(l, { y: () => g.H * (.22 + .07 * i) }, { y: 0, duration: .62, ease: 'power2.out' }, at)
         .fromTo(l, { opacity: 0 }, { opacity: 1, duration: .22 }, at);
     });
+    // latar: cahaya putih formula (#FFF9F1) saat masuk, menjadi #F8F1E7 begitu panggung menempel; tirai navbar menutup tepi atasnya
+    t.fromTo(stage.querySelector('.hm-bg'), { opacity: 0 }, { opacity: 1, duration: .15 }, 1);
     // 2. kata bergulir: lembar lama naik keluar, lembar baru naik masuk, lebar pil ikut
     for (let i = 1; i < words.length; i++) {
       const at = 1 + i * P.hold + (i - 1) * P.roll, v = { duration: P.roll, ease: 'power2.inOut' };
@@ -140,11 +144,11 @@ export function initHuman(section: HTMLElement) {
       const { D, ease } = path(a, b, U), y = s.y * g.H - h / 2, r = s.r ?? 0, tilt = r ? 7 : 0, at = Math.max(0, mid(i) - U), duration = 2 * U;
       t.set(e, { visibility: 'visible' }, at).set(e, { visibility: 'hidden' }, at + duration)
         .fromTo(e, { y: y + D * g.H, rotation: r + tilt }, { y: y - D * g.H, rotation: r - tilt, duration, ease }, at);
-      const R = ROUND[kind];
-      if (!R) return;
-      const half = h / g.H / 2, far = R.band + half + .03, near = R.band + half * .35;
-      const aside = (p: number) => { const d = Math.abs(s.y + D * (1 - 2 * ease(p)) - .52), q = Math.min(1, Math.max(0, (far - d) / (far - near))); return q * q * (3 - 2 * q); };
-      t.fromTo(e, { x: 0 }, { x: (left ? -1 : 1) * Math.max(0, s.w + s.x - R.keep) * g.W, duration, ease: aside }, at);
+      if (kind === 'wide') return;
+      // far = mulai bergeser (sesudah titik terbaca), near = sudah di luar saat tepinya mencapai huruf
+      const touch = (lines[0].parentElement!.offsetHeight + h) / g.H / 2, near = touch - .022, far = Math.max(near + .03, Math.min(touch + .04, Math.abs(s.y - .5) - .002));
+      const aside = (p: number) => { const d = Math.abs(s.y + D * (1 - 2 * ease(p)) - .5), q = Math.min(1, Math.max(0, (far - d) / (far - near))); return q * q * (3 - 2 * q); };
+      t.fromTo(e, { x: 0 }, { x: (left ? -1 : 1) * Math.max(0, e.offsetWidth + (s.x === undefined ? g.pad : s.x * g.W) - KEEP * g.W), duration, ease: aside }, at);
     };
     photos.forEach((e, i) => fly(e, PHOTO[kind][i], i, SPEED[kind].photo, e.classList.contains('side-l')));
     smears.forEach((e, i) => fly(e, SMEAR[kind][i], i, SPEED[kind].smear, e.classList.contains('side-l')));

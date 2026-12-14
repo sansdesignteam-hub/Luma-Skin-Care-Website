@@ -3,7 +3,7 @@ import type { ProductId } from '../hero/products';
 
 /** Baris kalimat dari atas ke bawah. 'slot' = pil berisi kata yang berganti; it = Instrument Serif italic (D-030). */
 export const LINES: ({ text: string; it?: boolean } | 'slot')[] = [
-  { text: 'A moment to' }, 'slot', { text: 'for yourself,', it: true }, { text: 'twice a day.' },
+  { text: 'A Moment to' }, 'slot', { text: 'for yourself,', it: true }, { text: 'Twice A Day.' },
 ];
 /** Kalimat utuh untuk pembaca layar (h2) */
 export const SENTENCE = 'A moment to cleanse, prep, treat and moisturize for yourself, twice a day.';
@@ -12,10 +12,11 @@ export const PORTRAIT_ALT = 'A woman in a cream hijab, eyes closed, applying Lum
 
 /** Satu kata = satu produk: foto dan olesannya lewat bersama kata itu.
  *  side: sisi foto (olesan di sisi seberang). smear: lebar dan tinggi berkas 1200. */
-export interface Word { word: string; id: ProductId; chapter: string; side: 'l' | 'r'; smear: [number, number] }
+export interface Word { word: string; id: ProductId; chapter: string; side: 'l' | 'r'; smear: [number, number];
+  /** ada huruf berekor (p, y): sedikit lebih kecil dan naik supaya ekornya tidak terpotong tepi pil */ low?: boolean }
 export const WORDS: Word[] = [
   { word: 'Cleanse', id: 'cleanser', chapter: 'cleanse', side: 'r', smear: [1200, 824] },
-  { word: 'Prep', id: 'toner', chapter: 'prep', side: 'l', smear: [1200, 830] },
+  { word: 'Prep', id: 'toner', chapter: 'prep', side: 'l', smear: [1200, 830], low: true },
   { word: 'Treat', id: 'serum', chapter: 'treat', side: 'r', smear: [766, 1200] },
   { word: 'Moisturize', id: 'moisturizer', chapter: 'moisturize', side: 'l', smear: [1200, 836] },
 ];
