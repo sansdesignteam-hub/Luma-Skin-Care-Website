@@ -19,7 +19,7 @@ const WORDS = ['Cleanse', 'Prep', 'Treat', 'Moisturize'];
 
 if (on('alur')) for (const n of ['d1440', 'p390']) {
   const p = await open(b, VP[n], { errors, tag: n }); await wait(600);
-  const K = await ptsOf(p); await jump(p, .1); await wait(1200);
+  const K = await ptsOf(p); await jump(p, 1); await wait(1200);
   // bolak-balik: keadaan di titik yang sama harus identik saat turun dan naik
   const down = [], up = [], T = [...K.kata, K.tengah, K.penuh];
   for (const t of T) { await jump(p, t); await wait(700); down.push(await look(p)); }
@@ -30,7 +30,7 @@ if (on('alur')) for (const n of ['d1440', 'p390']) {
   check(`${n}: tanpa baris pecah atau halaman melebar`, down.every((x) => x.baris && x.meluber <= 0));
   check(`${n}: potret selayar penuh tanpa potongan`, down[5].potret === 'none', down[5].potret);
   // sekali dorong dari awal ke akhir, lalu balik
-  await jump(p, .2); await wait(500); await jump(p, K.akhir + .3); await wait(900); const e = await look(p);
+  await jump(p, 1); await wait(500); await jump(p, K.akhir + .3); await wait(900); const e = await look(p);
   check(`${n}: lompat cepat ke akhir: pin lepas, Collection di layar`, e.atas < 0 && await p.evaluate(() => Math.abs(document.elementFromPoint(innerWidth / 2, innerHeight / 2).closest('section,footer')?.id.length) > 0 && document.elementFromPoint(innerWidth / 2, innerHeight * .4).closest('section')?.id === 'collection'), e);
   for (let i = 0; i < 12; i++) { await jump(p, i % 2 ? K.kata[0] : K.tengah); await wait(40); } await jump(p, K.kata[2]); await wait(900);
   check(`${n}: bolak-balik 12× cepat lalu berhenti di kata 3`, (await look(p)).kata === 'Treat');
@@ -38,8 +38,11 @@ if (on('alur')) for (const n of ['d1440', 'p390']) {
   await jump(p, K.kata[0]); await wait(500); const y0 = (await look(p)).y; await p.evaluate(() => document.getElementById('main').focus({ preventScroll: true }));
   await p.keyboard.press('PageDown'); await wait(900); const k1 = await look(p); await p.keyboard.press('PageUp'); await wait(900); const k2 = await look(p);
   check(`${n}: PageDown dan PageUp`, k1.y > y0 && Math.abs(k2.y - y0) < 3, [y0, k1.y, k2.y]);
-  // Tab tidak tersangkut di section (tidak ada elemen fokus di dalamnya)
-  check(`${n}: tidak ada elemen fokus tersembunyi di section`, await p.evaluate(() => !document.querySelector('#human :is(a,button,input,[tabindex])')));
+  // D-104: tombol ajakan hanya bisa difokus selagi terlihat
+  const fokus = () => p.evaluate(() => { const a = document.querySelector('.hm-ask a'); a.focus({ preventScroll: true }); const ok = document.activeElement === a; a.blur(); return ok; });
+  const f0 = await fokus(); await jump(p, K.penuh + .2); await wait(1600); const f1 = await fokus(), o1 = await p.evaluate(() => [...document.querySelectorAll('.hm-ask > *')].every((e) => +getComputedStyle(e).opacity > .98));
+  await p.screenshot(); await jump(p, K.tengah); await wait(900); const f2 = await fokus(); await jump(p, K.akhir + .2); await wait(900); const f3 = await fokus();
+  check(`${n}: tombol ajakan: tidak bisa difokus saat tersembunyi, bisa saat potret penuh`, !f0 && f1 && o1 && !f2 && !f3, { f0, f1, o1, f2, f3 });
   // muat ulang di tengah
   for (const [k, t] of [['kata 3', K.kata[2]], ['potret penuh', K.penuh]]) {
     await jump(p, t); await wait(700); const a = await look(p); await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => window.__human); await wait(1500); const c = await look(p);
@@ -96,7 +99,7 @@ if (on('reduce')) for (const n of ['d1440', 'p390']) {
   await p.close();
 }
 if (on('tepi')) for (const n of Object.keys(VP)) { // D-100: foto berjarak --pad dari tepi dan tidak menyentuh kalimat saat katanya terbaca
-  const p = await open(b, VP[n], { errors, tag: n }); await wait(600); const K = await ptsOf(p), r = []; await jump(p, .5); await wait(1500);
+  const p = await open(b, VP[n], { errors, tag: n }); await wait(600); const K = await ptsOf(p), r = []; await jump(p, 1); await wait(1500);
   for (let i = 0; i < 4; i++) { await jump(p, K.kata[i]); await wait(900); r.push(await p.evaluate((i) => {
     const e = document.querySelectorAll('.hm-ph')[i], a = e.getBoundingClientRect(), v = document.querySelector('.nav').getBoundingClientRect(), L = e.classList.contains('side-l');
     const kena = [...document.querySelectorAll('.hm-l')].some((l) => { const q = l.getBoundingClientRect(); return a.left < q.right && q.left < a.right && a.top < q.bottom && q.top < a.bottom; });
@@ -108,16 +111,16 @@ if (on('berat')) for (const n of Object.keys(VP)) { // berat gambar section, dan
   const p = await open(b, VP[n], { errors, tag: n }); await wait(2500);
   const kb = () => p.evaluate(() => { const r = performance.getEntriesByType('resource').filter((x) => x.name.includes('/img/human/')); return [r.length, Math.round(r.reduce((s, x) => s + x.encodedBodySize, 0) / 1024)]; });
   const a = await kb(); await p.evaluate(() => scrollTo({ top: __story.posOf(__story.f0 + .3), behavior: 'instant' })); await wait(1200); const d = await kb();
-  await jump(p, .5); await wait(2000); const c = await kb();
+  await jump(p, 1); await wait(2000); const c = await kb();
   info['berat-' + n] = { hero: a, formulaDiam: d, human: c }; check(`${n}: gambar dimuat malas, anggaran`, !a[0] && !d[0] && c[0] === 9 && c[1] <= (VP[n].w < 600 ? 350 : 700), info['berat-' + n]); await p.close();
 }
 if (on('frame')) for (const [n, cpu] of [['d1440', 1], ['d1440', 4], ['p390', 1], ['p390', 4]]) {
-  const p = await open(b, VP[n], { errors, tag: n }), c = await p.createCDPSession(); await wait(600); await jump(p, .1); await wait(2500);
+  const p = await open(b, VP[n], { errors, tag: n }), c = await p.createCDPSession(); await wait(600); await jump(p, 1); await wait(2500);
   if (cpu > 1) await c.send('Emulation.setCPUThrottlingRate', { rate: cpu });
   const r = await p.evaluate(async () => {
     const lt = []; new PerformanceObserver((l) => l.getEntries().forEach((e) => lt.push(Math.round(e.duration)))).observe({ type: 'longtask' });
     const cls = []; new PerformanceObserver((l) => l.getEntries().forEach((e) => cls.push(e.value))).observe({ type: 'layout-shift' });
-    const a = __human.posOf(.1), z = __human.posOf(__human.len + 1.6), T = 9000, d = []; let was;
+    const a = __human.posOf(1), z = __human.posOf(__human.len + 1.6), T = 9000, d = []; let was;
     await new Promise((res) => { const t0 = performance.now(); const f = (t) => { if (was) d.push(t - was); was = t; const k = (t - t0) / T; scrollTo({ top: a + (z - a) * Math.max(0, Math.min(1, k)), behavior: 'instant' }); k < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
     d.sort((x, y) => x - y); const q = (x) => +d[Math.floor(d.length * x)].toFixed(1);
     return { frame: d.length, median: q(.5), p95: q(.95), p99: q(.99), maks: +d.at(-1).toFixed(1), lewat33: d.filter((x) => x > 33.4).length, tugasPanjang: lt, cls: +cls.reduce((s, v) => s + v, 0).toFixed(4) };
@@ -125,8 +128,8 @@ if (on('frame')) for (const [n, cpu] of [['d1440', 1], ['d1440', 4], ['p390', 1]
   info[`frame-${n}-${cpu}x`] = r; check(`${n}: frame saat scrub, CPU ${cpu}×`, r.p95 < (cpu > 1 ? 34 : 20) && r.tugasPanjang.length === 0 && r.cls <= .05, r); await p.close();
 }
 if (on('strip')) for (const n of ['d1440', 'p390']) { // strip gerak: 24 frame merata, direkam saat scroll halus
-  const p = await open(b, VP[n], { errors, tag: n }); await wait(600); await jump(p, .1); await wait(1800);
-  const run = () => p.evaluate(() => new Promise((res) => { const a = __human.posOf(.3), z = __human.posOf(__human.len + 1.6), T = 14000, t0 = performance.now(); const f = (t) => { const k = Math.min(1, (t - t0) / T); scrollTo({ top: a + (z - a) * Math.max(0, k), behavior: 'instant' }); k < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); }));
+  const p = await open(b, VP[n], { errors, tag: n }); await wait(600); await jump(p, 1); await wait(1800);
+  const run = () => p.evaluate(() => new Promise((res) => { const a = __human.posOf(1), z = __human.posOf(__human.len + 1.6), T = 14000, t0 = performance.now(); const f = (t) => { const k = Math.min(1, (t - t0) / T); scrollTo({ top: a + (z - a) * Math.max(0, k), behavior: 'instant' }); k < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); }));
   const fr = await record(p, run, { w: n[0] === 'p' ? 390 : 960, q: 88 }), N = 24, pick = Array.from({ length: N }, (_, i) => fr[Math.round(i * (fr.length - 1) / (N - 1))]);
   await sheet(pick.map((f) => f.data), `${OUT}/strip-${n}.webp`, { w: n[0] === 'p' ? 200 : 400, cols: n[0] === 'p' ? 12 : 6 });
   // selisih antarframe per 16,7 ms: perekam kadang melewatkan satu frame, jadi dua langkah tercatat sebagai satu
