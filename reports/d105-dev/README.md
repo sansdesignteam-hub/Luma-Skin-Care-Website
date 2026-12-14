@@ -147,3 +147,22 @@ Bagian lain `d105-check` (cepat, putar layar, keyboard di dalam Studio, reduced 
 ## Keputusan kecil yang diambil worker
 - Di desktop, membuka Studio lewat panel menu juga mengembalikan fokus ke tombol menu, sama seperti di HP.
 - Dari navbar saat potret memenuhi layar, yang dipakai tirai, bukan fade, supaya sama dengan tombol "Open the studio".
+
+---
+
+# D-109: tautan "Studio" di sisi kanan navbar
+
+Branch: `MZaimM/dev-d105-ritual-studio` @ `083f837` (dasar `dev@f1447a7`) · Tanggal: 2026-12-14
+
+Di navbar desktop, kiri sekarang The ritual, Collection, About; kanan Add to ritual, Studio, tombol tema, menu. Jarak Add to ritual ke Studio 26 px, sama dengan jarak tautan kiri. Panel menu dan perilaku klik tidak berubah. Berkas: `web/src/markup/page.ts`, `web/src/styles/nav.css`.
+
+| Cek | Hasil |
+| --- | --- |
+| Build | lulus |
+| `d105-check` bagian `nav` | 21 / 21, console 0 galat |
+| Letak di 1920, 1440, 1280, 1024 | tidak ada tabrakan, logo tetap tepat di tengah; paling sempit di 1024: 198 px dari logo ke "Add to ritual" |
+| Kontras tautan "Studio" | Hero terang 12,30 · Hero gelap 16,92 · About 12,29 · formula 8,14 · potret 9,33 · Collection 12,29 |
+
+Gambar: `d109-navbar.webp` (Hero, About, formula, potret, Collection) · `d109-navbar-gelap.webp` · data `d109-cek.json`. Letak tautan di `d107-navbar*.webp` sudah tidak berlaku.
+
+Cek lain tidak diulang (D-106). Urutan Tab di `keys.mjs` sudah disesuaikan, tetapi skripnya belum dijalankan lagi. Cek dijalankan di port 4195 karena 4185 sedang dipakai worker D-108.
