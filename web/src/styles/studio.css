@@ -16,8 +16,8 @@
 /* melebur hanya menuju keadaan diam; pertukaran hitam ↔ putih di tengah jalan seketika */
 .studio:is([data-ink=day], [data-ink=night]) { transition: --si .5s, --s2 .5s, --sa .5s; }
 .studio :focus-visible { outline: 2px solid var(--si); outline-offset: 3px; }
-.studio p, .studio h2, .studio h3 { text-wrap: pretty; }
-.studio em { font: italic 400 1.04em/1 var(--accent); letter-spacing: -.02em; }
+.studio :is(p, h2, h3):where(:not(.curtain *)) { text-wrap: pretty; } /* salinan potret di tirai tetap bergaya human.css */
+.studio em:where(:not(.curtain *)) { font: italic 400 1.04em/1 var(--accent); letter-spacing: -.02em; }
 
 /* ---------- langit ---------- */
 .st-sky, .st-sky i { position: absolute; inset: 0; }

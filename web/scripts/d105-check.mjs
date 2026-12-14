@@ -33,6 +33,7 @@ if (on('buka')) for (const v of ['d1440', 'p390']) {
     await closed(p); await wait(500); const c = await look(p); out[how] = c.y - a.y;
     check(`${v}: tutup lewat ${how}: titik scroll sama, alamat dan fokus kembali`, c.y === a.y && c.path === '/' && c.judul === a.judul && c.fokus === '/studio' && !c.inert && c.app === 'visible', [a.y, c.y, c.fokus, c.n]);
   }
+  await p.evaluate(() => document.activeElement.blur()); await wait(1300); // cincin fokus keyboard bukan bagian gambar
   const d = await diff(before, await p.screenshot()); check(`${v}: gambar sesudah ditutup sama dengan sebelum dibuka`, d.rata < .6, d); info[v] = out;
   await p.close();
 }
@@ -59,7 +60,7 @@ if (on('langsung')) for (const v of ['d1440', 'p390']) {
   await p.evaluate(() => document.querySelector('.st-close').click()); await closed(p); await wait(900); const c = await look(p);
   const full = await p.evaluate(() => { const q = document.querySelector('.hm-portrait'), r = q.getBoundingClientRect(), i = q.querySelector('img'); return [getComputedStyle(q).clipPath, Math.round(r.top), i.complete && i.naturalWidth > 0]; });
   await sharp(await p.screenshot()).webp({ quality: 76 }).toFile(`${OUT}/langsung-tutup-${v}.webp`);
-  check(`${v}: ditutup: halaman utama di potret Human moment`, c.path === '/' && c.app === 'visible' && full[0] === 'none' && full[1] === 0 && full[2], [c.path, c.y, full, c.fokus]);
+  check(`${v}: ditutup: halaman utama di potret Human moment`, c.path === '/' && c.app === 'visible' && full[0] === 'none' && full[1] === 0 && full[2] && c.fokus === '/studio', [c.path, c.y, full, c.fokus]);
   await toPortrait(p); await click(p); await opened(p); await p.reload({ waitUntil: 'load' }); await p.waitForSelector('.studio.show'); await wait(1500);
   await p.keyboard.press('Escape'); await closed(p); await wait(900); const e = await look(p); check(`${v}: dibuka dari halaman, dimuat ulang, lalu ditutup`, e.path === '/' && e.app === 'visible', [e.path, e.y, e.n]);
   await p.goto(`${BASE}/studio/`, { waitUntil: 'load' }); await p.waitForSelector('.studio.show'); check(`${v}: /studio/ juga terbuka`, true); await p.close();

@@ -71,7 +71,7 @@ export function initStudio() {
     if (!await s.close()) return;
     history.scrollRestoration = 'auto';
     const go = then; then = null;
-    if (go) go(); else (from?.isConnected ? from : $('.hm-portrait a, #main'))?.focus({ preventScroll: true });
+    if (go) go(); else (from?.isConnected ? from : $('.hm-portrait a') ?? $('#main'))?.focus({ preventScroll: true });
   }
   addEventListener('popstate', () => { leaving = false; void sync(); });
   document.addEventListener('click', (e) => {

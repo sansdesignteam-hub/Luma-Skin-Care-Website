@@ -15,7 +15,8 @@ export function createCurtain(root: HTMLElement, portrait: () => HTMLElement | n
 
   function halves(p: HTMLElement) {
     const r = p.getBoundingClientRect(), H = root.clientHeight, mid = Math.round(H / 2);
-    box = document.createElement('div'); box.className = 'curtain'; box.setAttribute('aria-hidden', 'true'); box.inert = true;
+    box = document.createElement('div'); box.className = 'curtain live'; /* live: gambar dilukis lewat lapisan yang sama dengan aslinya (human.css) */ box.setAttribute('aria-hidden', 'true'); box.inert = true;
+    box.style.opacity = '0'; // sampai gambarnya siap dan timeline terpasang: saat menutup, potret tidak boleh berkedip di atas Studio
     // tombol sedang di-hover: teks melingkar dan panahnya disalin di posisi yang sama, bukan di posisi diam
     const live = [...p.querySelectorAll('.hm-ask a *')].map(e => { const c = getComputedStyle(e); return [c.transform, c.translate, c.opacity]; });
     const make = (cls: string, top: number, h: number) => {
@@ -43,6 +44,7 @@ export function createCurtain(root: HTMLElement, portrait: () => HTMLElement | n
     } else {
       const { a, b, seam, images, asks } = halves(p);
       await Promise.race([Promise.all(images.map(i => i.decode().catch(() => { /* tetap tampil */ }))), new Promise(r => setTimeout(r, 400))]);
+      if (box) box.style.opacity = '';
       const v = { duration: OPEN * .86, ease: 'power3.inOut' };
       t.fromTo(asks, { opacity: 1 }, { opacity: 0, duration: OPEN * .2, ease: 'power1.inOut' }, 0)
         .fromTo(seam, { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: .22, ease: 'power2.out' }, 0)
