@@ -38,7 +38,7 @@ const SPEED = { photo: [.5, .67], smear: [.8, 3] } as const;
 /** Layar potret (D-103): benda naik lurus di belakang kalimat dengan laju tetap. min = laju terendah (dinaikkan bila perlu supaya
  *  hanya satu foto dan satu olesan di belakang kalimat), dim = opacity selama di belakang huruf (latar polos di bawahnya, jadi
  *  foto melunak ke warna latar), gap = jarak ke kalimat saat katanya terbaca, ease = panjang peralihan opacity (× tinggi layar) */
-const PASS = { photo: { min: .95, dim: .33 }, smear: { min: 1.1, dim: .5 }, gap: .045, ease: .045 };
+const PASS = { photo: { min: .95, dim: .33 }, smear: { min: 1.1, dim: .42 }, gap: .045, ease: .045 };
 /** Potret di tengah: h = tinggi (× tinggi layar), ar = lebar ÷ tinggi, cx dan cy = titik foto (pecahan kotak layar) yang jatuh di
  *  tengah jendela, show = bagian tinggi foto yang terlihat di dalamnya */
 const CARD: Record<Kind, { h: number; ar: number; cx: number; cy: number; show: number }> = {

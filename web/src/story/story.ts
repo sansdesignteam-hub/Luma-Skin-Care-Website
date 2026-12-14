@@ -258,7 +258,7 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
       }
     }
     video.step();
-    momentState(f);
+    momentState(pos - F0); // bukan f: letak scroll bisa baru saja disamakan di frame ini
     const ph = video.phase;
     modal.update(video.want === 'diam' && s >= F0 - .02 && (ph === 'masuk' || ph === 'putaran'), ph === 'masuk' ? video.time() : null);
     // navbar (D-073): di atas video mengikuti nada hasil ukur (navtone.ts); di atas latar terang About tetap gelap
