@@ -1,13 +1,14 @@
-/* D-098: section Human moment. Satu panggung 100svh yang menempel (sticky) selama section setinggi --len layar
-   digulir; story/human.ts menggerakkan isinya. Kalimat di tengah; foto dan olesan lewat di
-   belakangnya; potret utama naik ke tengah di depannya lalu membesar menutup layar. Gerak hanya transform, opacity, clip-path.
-   Latar #FFF9F1 = cahaya putih di akhir formula. */
-.human { position: relative; background: #FFF9F1; color: var(--espresso); height: calc(var(--len-w) * 100svh); }
-/* frame terakhir formula hampir putih di tengah dan krem di sudut, bukan satu warna: gradasi ini meleburkan batasnya */
-.human::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 48svh; pointer-events: none;
-  background: linear-gradient(rgba(255, 249, 241, 0), rgba(255, 249, 241, .2) 25%, rgba(255, 249, 241, .8) 75%, #FFF9F1); }
+/* D-098, D-103: section Human moment. Satu panggung 100svh yang menempel (sticky) di atas panggung formula sejak portal penuh: --pin =
+   panjang pin formula, --at = letak cahaya putih di dalamnya (plan.ts), --len = panjang section sesudahnya. Tidak terlihat sampai
+   formula mencapai cahaya terang, lalu latar dan kalimat muncul di tempat (story/human.ts). Kalimat di tengah; foto dan olesan lewat
+   di belakangnya; potret utama naik ke tengah di depannya lalu membesar menutup layar. Gerak hanya transform, opacity, clip-path. */
+.human { --U: max(100svh, 560px); /* = tinggi panggung formula */ position: relative; pointer-events: none; color: var(--espresso);
+  margin-top: calc(-1 * (var(--pin) + 1) * var(--U)); height: calc(var(--at) * var(--U) + var(--len-w) * 100svh); }
 .hm-stage { position: sticky; top: 0; height: 100svh; overflow-x: clip; isolation: isolate; --fs: min(7.78vw, 14.4svh); }
-.hm-bg { position: absolute; inset: 0; background: #F8F1E7; opacity: 0; }
+/* satu warna sampai tepi bawah layar, juga saat bilah browser HP menyusut dan layar lebih tinggi daripada panggung */
+.hm-bg { position: absolute; inset: 0 0 auto; height: calc(100lvh + 120px); background: #F8F1E7; }
+.hm-bg, .hm-l, .hm-back { opacity: 0; }
+@media (scripting: none) { .hm-bg, .hm-l, .hm-back { opacity: 1; } }
 
 /* ---------- kalimat (Figma 40007413:987, D-100: 112 px di 1440×778) ---------- */
 .hm-h { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; pointer-events: none;
@@ -29,7 +30,7 @@
 .hm-back { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 /* benda larut ke latar saat mencapai navbar, supaya teksnya selalu terbaca (D-073); potret utama lewat di atasnya */
 .hm-back::after { content: ''; position: absolute; inset: 0 0 auto; height: calc(env(safe-area-inset-top, 0px) + 88px);
-  background: linear-gradient(rgba(255, 249, 241, .97) 58%, rgba(255, 249, 241, 0)); }
+  background: linear-gradient(rgba(248, 241, 231, .97) 58%, rgba(248, 241, 231, 0)); }
 .hm-ph, .hm-sm { position: absolute; top: 0; width: var(--w); visibility: hidden; }
 .hm-ph img, .hm-sm img { width: 100%; height: 100%; object-fit: cover; }
 .hm-ph { aspect-ratio: 4 / 5; --x: var(--pad); border-radius: 16px; overflow: hidden; background: var(--primary-100); }
@@ -42,7 +43,29 @@
 .hm-portrait { position: absolute; z-index: 3; inset: 0 0 auto; height: 100lvh; visibility: hidden; overflow: hidden; background: #B4776B; }
 .hm-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--px, 50%) var(--py, 50%); transform-origin: 0 0; }
 /* cahaya di tepi atas potret: dinding di foto berwarna tengah, jadi teks navbar gelap butuh latar yang sedikit lebih terang (D-073) */
-.hm-light { position: absolute; inset: 0 0 auto; height: 26svh; background: linear-gradient(rgba(255, 236, 222, .5), rgba(255, 236, 222, .42) 34%, rgba(255, 236, 222, 0)); }
+.hm-light { position: absolute; inset: 0 0 auto; height: 26svh; }
+.hm-light i { position: absolute; inset: 0; background: linear-gradient(rgba(255, 236, 222, .5), rgba(255, 236, 222, .42) 34%, rgba(255, 236, 222, 0)); }
+
+/* selayar penuh: cahaya itu diganti gradasi gelap, navbar putih (human.ts, swap) */
+.hm-top, .hm-shade { position: absolute; inset: 0; opacity: 0; }
+.hm-top { bottom: auto; height: 30svh; background: linear-gradient(rgba(62, 30, 28, .52), rgba(62, 30, 28, .47) 38%, rgba(62, 30, 28, 0)); }
+
+/* ---------- ajakan Ritual Studio di atas potret penuh (D-104, acuan Prototype v3 .ed2 pada 1440×900) ---------- */
+/* dinding digelapkan cokelat rose; wajah, tangan, dan botol di kiri tetap */
+.hm-shade { background: linear-gradient(90deg, rgba(66, 33, 30, 0) 36%, rgba(66, 33, 30, .58) 52%, rgba(66, 33, 30, .6)), rgba(66, 33, 30, .08); }
+.hm-ask { --h: min(5vw, 9svh); position: absolute; left: 69%; top: 39svh; translate: -50% 0; width: max-content; display: grid; justify-items: center; text-align: center; visibility: hidden; color: #FFFFFF; }
+.hm-ask-l { font-size: 14px; line-height: 1.5; color: #F3E6DF; }
+.hm-ask h3 { margin-top: calc(var(--h) * .12); font: 400 var(--h)/1.18 var(--serif); letter-spacing: -.015em; white-space: nowrap; }
+.hm-ask em { font: italic 400 1.04em/1 var(--accent); letter-spacing: -.02em; color: #F3D9CC; }
+.hm-ask-p { margin-top: calc(var(--h) * .22); font-size: 16px; line-height: 1.5; color: #EFE2DC; }
+.hm-ask .gcta { margin-top: calc(var(--h) * .6); pointer-events: auto; border-radius: 50%; --ink: var(--espresso); --glass-sheen: rgba(255, 255, 255, .95); }
+.hm-ask .gdot { --d: clamp(76px, 10.9svh, 98px); width: var(--d); height: var(--d); background: #F6ECE3; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 14px 34px rgba(40, 18, 18, .22); }
+.hm-ask .gdot > svg:not(.hm-ring) { width: 24px; height: 24px; stroke-width: 1.1; }
+.hm-ask .gdot .hm-ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; stroke: none; transition: transform 1.1s var(--ease-out); }
+.hm-ring text { font: 500 9.6px/1 var(--sans); }
+.hm-ask .gcta:is(:hover, :focus-visible) .gdot .hm-ring { transform: rotate(60deg); }
+.hm-ask .gcta:is(:hover, :focus-visible) .gdot > svg:not(.hm-ring) { transform: translateX(3px); }
+.hm-ask .gcta:focus-visible .gdot { outline: 2px solid #FFFFFF; outline-offset: 4px; }
 
 /* ---------- sambungan ke section berikutnya ---------- */
 /* Section sesudah Human naik di atas potret yang masih menempel (OVER di human-data.ts), diawali gradasi cahaya. Ritual Studio nanti
@@ -52,20 +75,39 @@
 .over::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 60svh; pointer-events: none;
   background: linear-gradient(rgba(248, 241, 231, 0), rgba(248, 241, 231, .12) 22%, rgba(248, 241, 231, .5) 55%, rgba(248, 241, 231, .88) 82%, #F8F1E7); }
 
-@media (orientation: portrait) { .hm-stage { --fs: min(11vw, 14.4svh); } }
-@media (orientation: portrait) and (max-width: 600px) { .human { height: calc(var(--len-p) * 100svh); } .hm-stage { --fs: min(13.4vw, 14.4svh); } .hm-ph { border-radius: 12px; } }
+@media (orientation: portrait) {
+  .human { height: calc(var(--at) * var(--U) + var(--len-p) * 100svh); }
+  .hm-stage { --fs: min(11vw, 14.4svh); }
+  /* ajakan di kiri bawah, di bawah dagu; botol dan labelnya di kanan tetap terlihat */
+  .hm-shade { background: radial-gradient(ellipse 112% var(--rise, 64%) at 0 100%, rgba(58, 28, 26, .82) 44%, rgba(58, 28, 26, .7) 60%, rgba(58, 28, 26, 0)), linear-gradient(rgba(58, 28, 26, 0) 76%, rgba(58, 28, 26, .5)); }
+  .hm-top { background: linear-gradient(rgba(62, 30, 28, .58), rgba(62, 30, 28, .56) 34%, rgba(62, 30, 28, 0)); }
+  .hm-ask { --h: min(9vw, 7svh); left: var(--pad); top: auto; bottom: 3.6svh; translate: none; justify-items: start; text-align: left; }
+  .hm-ask h3 em { display: block; }
+  .hm-ask h3 { line-height: 1.04; }
+  .hm-ask .gcta { margin-top: calc(var(--h) * .5); }
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  .hm-stage { --fs: min(13.4vw, 14.4svh); } .hm-ph { border-radius: 12px; }
+  .hm-shade { --rise: 50%; }
+  .hm-ask { --h: min(11.6vw, 6.4svh); right: var(--pad); width: auto; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .hm-ask-p { font-size: 15px; max-width: 15em; text-wrap: balance; }
+  .hm-ask .gcta { position: absolute; right: 0; bottom: 0; margin: 0; }
+  .hm-ask .gdot { --d: 88px; }
+}
 
 @media (min-aspect-ratio: 6/5) and (min-width: 1000px) { .hm-back::after { height: 150px; } }
 
 /* ---------- reduced motion: tanpa pin; empat kata terbaca, foto diam, lalu potret penuh ---------- */
+/* tepi atas section tepat di letak cahaya putih (--at): story.ts membawa scroll ke sana selagi layar masih putih, lalu section memudar masuk */
 @media (prefers-reduced-motion: reduce) {
-  .human { height: auto; background: linear-gradient(#FFF9F1, #F8F1E7 70svh); }
+  .human { height: auto; margin-top: calc(-1 * (var(--pin) + 1 - var(--at)) * var(--U)); background: #F8F1E7; opacity: 0; }
+  .hm-bg, .hm-l, .hm-back { opacity: 1; }
   .hm-bg { display: none; }
   .hm-stage { position: relative; height: auto; display: flex; flex-direction: column; --fs: min(7.78vw, 13svh); }
-  .hm-h { position: relative; inset: auto; padding: 22svh 0 12svh; }
+  .hm-h { position: relative; inset: auto; padding: 20svh 0 12svh; }
   /* isi lewat di bawah navbar transparan: tirai cahaya yang menempel menjaga teks navbar tetap terbaca */
   .hm-stage::before { content: ''; position: sticky; top: 0; z-index: 4; flex: none; height: 112px; margin-bottom: -112px; pointer-events: none;
-    background: linear-gradient(rgba(255, 249, 241, .95) 70%, rgba(255, 249, 241, 0)); }
+    background: linear-gradient(rgba(248, 241, 231, .95) 70%, rgba(248, 241, 231, 0)); }
   .hm-l.hm-slotline { height: auto; white-space: normal; }
   .hm-slot { display: flex; flex-wrap: wrap; justify-content: center; gap: .1em .12em; height: auto; max-width: 8.6em; margin: .08em 0 .14em; border-radius: 0; overflow: visible; }
   .hm-w, .hm-w:not(:first-child) { height: 1.0536em; border-radius: 1em; transform: none; }
@@ -75,13 +117,16 @@
   .hm-back > .hm-sm { z-index: 1; width: 62%; align-self: end; justify-self: center; translate: 0 34%; }
   .hm-back > .hm-sm[data-w=serum] { width: 34%; }
   .hm-back > [data-w=cleanser] { grid-column: 1; } .hm-back > [data-w=toner] { grid-column: 2; } .hm-back > [data-w=serum] { grid-column: 3; } .hm-back > [data-w=moisturizer] { grid-column: 4; }
-  .hm-portrait { position: relative; inset: auto; order: 2; height: 100svh; visibility: visible; }
+  .hm-portrait { position: relative; inset: auto; order: 2; height: 100svh; visibility: visible; --px: 35%; }
+  .hm-shade { opacity: 1; } .hm-ask { visibility: visible; }
   .over { margin-top: 0; } .over::before { height: 30svh; }
 }
 @media (prefers-reduced-motion: reduce) and (orientation: portrait) {
   .hm-stage { --fs: min(12vw, 13svh); }
+  .over::before { height: 10svh; } .hm-ask { translate: 0 -8svh; } .hm-shade { --rise: 60%; } /* tanpa pin gradasi Collection selalu menutupi dasar potret: ajakan berdiri di atasnya */
   .hm-slot { max-width: 8em; }
   .hm-back { grid-template-columns: 1fr 1fr; gap: 14vw 5vw; padding-bottom: 14svh; }
   .hm-back > :is([data-w=serum], [data-w=moisturizer]) { grid-row: 2; }
   .hm-back > [data-w=serum] { grid-column: 1; } .hm-back > [data-w=moisturizer] { grid-column: 2; }
 }
+@media (prefers-reduced-motion: reduce) and (orientation: portrait) and (min-width: 601px) { .hm-portrait { --px: 3%; } .hm-shade { --rise: 76%; } }

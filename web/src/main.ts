@@ -39,12 +39,13 @@ document.addEventListener('click', (e) => {
   const story = document.getElementById('story')!;
   const nav = document.querySelector<HTMLElement>('.nav')!;
   // D-074: Hero → About satu gerak di tempat; tema terang (D-072) diatur dari posisi transisi yang sama
-  (window as unknown as { __story: unknown }).__story = initStory(story, document.querySelector<HTMLElement>('.hero')!, {
+  const cerita = initStory(story, document.querySelector<HTMLElement>('.hero')!, {
     navTone: (tone) => { if (tone === 'light') nav.dataset.tone = 'light'; else delete nav.dataset.tone; },
     theme: (inHero) => theme?.hero(inHero),
   });
+  (window as unknown as { __story: unknown }).__story = cerita;
   // D-098: sesudah initStory, supaya ScrollTrigger di-refresh dari atas ke bawah
-  const human = (window as unknown as { __human: unknown }).__human = initHuman(document.getElementById('human')!);
+  const human = (window as unknown as { __human: unknown }).__human = initHuman(document.getElementById('human')!, cerita);
   // di /studio keduanya menunggu Studio ditutup
   studio.page(human, () => {
     runIntro(hero);

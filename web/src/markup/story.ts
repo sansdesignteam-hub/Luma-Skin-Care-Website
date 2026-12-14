@@ -63,7 +63,8 @@ function openers() {
   const go = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
   return `<div class="fxs">${FORMULAS.map(s => `<button class="fx" type="button" data-p="${s.id}" aria-haspopup="dialog" aria-label="${esc(s.name)}: open the formula"><span class="fx-core">${plus}</span></button>`).join('')}</div>`
     + `<div class="fm"><div class="fm-out"></div><div class="fm-card"><div class="fm-sheet">`
-    + `<ul class="fm-list">${FORMULAS.map(s => `<li><button type="button" data-p="${s.id}" aria-haspopup="dialog"><span>${esc(s.name)}</span>${go}</button></li>`).join('')}</ul>`
+    // gambar bulat cairan (D-103) dimuat modal.ts, hanya di layar potret
+    + `<ul class="fm-list">${FORMULAS.map(s => `<li><button type="button" data-p="${s.id}" aria-haspopup="dialog"><img data-src="/img/formula/disc-${s.id}.webp" width="144" height="144" alt="" decoding="async"><span>${esc(s.name)}</span>${go}</button></li>`).join('')}</ul>`
     + `<div class="fm-dialog" role="dialog" aria-modal="true" aria-label="Formula" tabindex="-1" hidden>`
     + FORMULAS.map(slot).join('')
     + `<button class="round fm-x" type="button" aria-label="Close">${ICON.close}</button>`

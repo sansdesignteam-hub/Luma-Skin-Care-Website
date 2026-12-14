@@ -10,6 +10,10 @@ export const SENTENCE = 'A moment to cleanse, prep, treat and moisturize for you
 /** Alt potret utama: jujur, tanpa nama orang (D-096, D-097: potret sintetis) */
 export const PORTRAIT_ALT = 'A woman in a cream hijab, eyes closed, applying Luma Brightening Serum to her cheek with a dropper.';
 
+/** Ajakan di atas potret penuh (D-104). Alamat Ritual Studio (D-105): klik pada tautan ini ditangani studio/gate.ts. */
+export const STUDIO_HREF = '/studio';
+export const ASK = { label: 'Ritual Studio', title: ['Now, try it', 'on you.'], text: 'Morning or night, for your skin type.', cta: 'Open the studio' };
+
 /** Satu kata = satu produk: foto dan olesannya lewat bersama kata itu.
  *  side: sisi foto (olesan di sisi seberang). smear: lebar dan tinggi berkas 1200. */
 export interface Word { word: string; id: ProductId; chapter: string; side: 'l' | 'r'; smear: [number, number];
@@ -21,17 +25,17 @@ export const WORDS: Word[] = [
   { word: 'Moisturize', id: 'moisturizer', chapter: 'moisturize', side: 'l', smear: [1200, 836] },
 ];
 
-/** Peta scroll dalam tinggi layar. 0 = tepi atas section menyentuh tepi bawah layar, 1 = panggung mulai menempel. */
+/** Peta scroll dalam tinggi layar. 1 = kalimat baru muncul (formula di cahaya putih, FORMULA.restWhite di plan.ts). */
 export interface Plan {
   hold: number;   // kata diam dan terbaca
   roll: number;   // kata bergulir
   rise: number;   // potret naik ke tengah
   grow: number;   // potret membesar
-  full: number;   // berhenti selayar penuh
+  full: number;   // berhenti selayar penuh: ajakan terbaca
 }
-export const PLAN: Record<'wide' | 'phone', Plan> = {
-  wide: { hold: .34, roll: .28, rise: .75, grow: .8, full: .3 },
-  phone: { hold: .3, roll: .24, rise: .65, grow: .7, full: .25 },
+export const PLAN: Record<'wide' | 'tall', Plan> = {
+  wide: { hold: .34, roll: .28, rise: .75, grow: .8, full: .95 },
+  tall: { hold: .36, roll: .28, rise: .65, grow: .7, full: .85 },
 };
 /** Sambungan ke Collection: gradasi cahaya di atasnya (0,6 layar, .over::before) lalu isinya (1 layar) naik menutupi potret yang
  *  masih menempel */

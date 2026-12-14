@@ -14,7 +14,7 @@ const look = (p) => p.evaluate(() => ({ y: Math.round(scrollY * 10) / 10, path: 
 /** halaman utama di potret selayar penuh; tombol dari D-104, atau tombol uji bila belum ada */
 const home = async (v, o) => { const p = await newPage(v, o); await p.goto(`${BASE}/?intro=0`, { waitUntil: 'load' }); await p.waitForFunction(() => window.__human); await wait(700); await toPortrait(p); return p; };
 const toPortrait = async (p) => { await p.evaluate(() => { const h = window.__human, k = h.plan; if (!document.querySelector('a[href="/studio"]')) { const a = document.createElement('a'); a.href = '/studio'; a.textContent = 'Open the studio'; a.style.cssText = 'position:absolute;z-index:9;right:10%;bottom:20%'; document.querySelector('.hm-portrait').append(a); }
-  if (h.posOf) scrollTo({ top: h.posOf((h.studioAt ?? 1 + 4 * k.hold + 3 * k.roll + k.rise + k.grow + .07)), behavior: 'instant' }); else document.querySelector('.hm-portrait').scrollIntoView({ behavior: 'instant' }); }); await wait(1600); };
+  if (h.posOf) scrollTo({ top: h.posOf(h.full + .3), behavior: 'instant' }); else document.querySelector('.hm-portrait').scrollIntoView({ behavior: 'instant' }); }); await wait(1600); };
 const click = (p) => p.evaluate(() => { const a = document.querySelector('a[href="/studio"]'); a.focus({ preventScroll: true }); a.click(); });
 const opened = (p) => p.waitForFunction(() => document.documentElement.classList.contains('studio-full') && document.querySelector('.studio.show') && !document.querySelector('.curtain'), { timeout: 8000 });
 const closed = (p) => p.waitForFunction(() => !document.documentElement.classList.contains('studio-on') && !document.querySelector('.studio.show'), { timeout: 8000 });

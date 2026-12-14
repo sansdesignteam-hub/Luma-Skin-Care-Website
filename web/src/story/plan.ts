@@ -27,13 +27,17 @@ export const F0 = ABOUT.expand[1];
 /** D-092: di formula, posisi scroll tidak menggerakkan video. Ia hanya menentukan niat pengguna (diam atau maju, story.ts)
  *  dan batas tempat keadaan akhir harus sudah terlihat. Satuan = tinggi layar, dihitung dari F0. */
 export const FORMULA = {
-  len: 5,          // panjang pin sesudah portal penuh
+  len: 6.2,        // panjang pin sesudah portal penuh; ekornya di bawah Human moment yang sudah menutup layar (D-103)
   restIdle: .3,    // letak scroll saat diam (Putaran); tautan #boxes, #cleanse, … menuju ke sini
-  restWhite: 4.7,  // letak scroll saat cahaya putih sudah tercapai
+  restWhite: 4.7,  // letak scroll saat cahaya putih sudah tercapai = awal Human moment (t = 1 di human.ts)
   force: 2,        // dorongan yang membuka portal boleh sejauh ini tanpa memicu Maju
   white: 4.4,      // lewat sini ke bawah, cahaya putih langsung dimunculkan supaya terlihat sebelum pin lepas
+  melt: .45,       // detik sebelum Maju habis: latar mulai melebur menjadi latar Human moment (D-103)
   idle: .1,        // lewat sini ke atas, state diam langsung dimunculkan supaya portal menutup dengan produk berdiri
 } as const;
 export const TOTAL = F0 + FORMULA.len;
 /** Masuk mulai saat portal sudah melebar sejauh ini (lingkaran ± 2/3 dari ukuran penuh) */
 export const PLAY_AT = ABOUT.expand[0] + .88 * (ABOUT.expand[1] - ABOUT.expand[0]);
+
+/** halaman ini hasil muat ulang (bukan dibuka lewat tautan) */
+export const reloaded = () => (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'reload';

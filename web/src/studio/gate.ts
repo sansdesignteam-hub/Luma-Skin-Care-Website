@@ -3,7 +3,7 @@
 // Dibuka dari halaman = satu entri riwayat yang selalu dilepas lagi dengan history.back(), jadi buka-tutup berulang tidak menumpuk.
 import type { Studio } from './studio';
 
-type Human = { still: boolean; posOf?: (t: number) => number; plan?: { hold: number; roll: number; rise: number; grow: number; full: number } };
+type Human = { still: boolean; full: number; posOf?: (t: number) => number; outro?: { progress(): number } };
 const TITLE = 'Ritual Studio · Luma Beauté';
 const here = () => /^\/studio\/?$/.test(location.pathname);
 const frame = () => new Promise(r => requestAnimationFrame(r));
@@ -25,11 +25,13 @@ export function initStudio() {
     const r = p.getBoundingClientRect(), H = innerHeight;
     return r.top > -1 && r.top < 1 && r.bottom >= H - 1 && c.getBoundingClientRect().top >= H * 1.55 ? p : null;
   }
+  /** halaman dibawa ke potret selayar penuh, di tengah masa ajakannya terbaca (D-104) */
   function toPortrait() {
-    const p = human?.plan;
-    if (human?.posOf && p) scrollTo({ top: human.posOf(1 + 4 * p.hold + 3 * p.roll + p.rise + p.grow + .05), behavior: 'instant' });
+    if (human?.posOf) scrollTo({ top: human.posOf(human.full + .3), behavior: 'instant' });
     else $('.hm-portrait')?.scrollIntoView({ behavior: 'instant' });
   }
+  /** potret siap disalin tirai: gambar dimuat dan teks ajakannya sudah utuh */
+  const settled = (img: HTMLImageElement) => img.complete && !!img.naturalWidth && (human?.still || !!portrait() && human?.outro?.progress() === 1);
 
   function leave() {
     if (leaving || !here()) return;
@@ -62,7 +64,7 @@ export function initStudio() {
       // halaman utama tampil pertama kali: di potret Human moment, sesudah gambar dan timeline-nya siap
       await page; toPortrait();
       const img = $('.hm-portrait img') as HTMLImageElement;
-      const t0 = performance.now(); do await frame(); while (performance.now() - t0 < 2500 && !(portrait() && img.complete && img.naturalWidth));
+      const t0 = performance.now(); do await frame(); while (performance.now() - t0 < 2500 && !settled(img));
       if (here()) return;
       fresh = false; reveal?.(); reveal = null;
     }
