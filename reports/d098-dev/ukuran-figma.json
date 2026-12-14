@@ -1,0 +1,140 @@
+[
+ {
+  "ukuran": "teks Marcellus",
+  "situs": 112.03,
+  "figma": 112,
+  "selisih": 0.03
+ },
+ {
+  "ukuran": "tinggi baris Marcellus",
+  "situs": 118.04,
+  "figma": 118,
+  "selisih": 0.04
+ },
+ {
+  "ukuran": "spasi huruf Marcellus",
+  "situs": -2.88,
+  "figma": -2.88,
+  "selisih": 0
+ },
+ {
+  "ukuran": "teks Instrument Serif",
+  "situs": 112.03,
+  "figma": 112,
+  "selisih": 0.03
+ },
+ {
+  "ukuran": "tinggi baris Instrument",
+  "situs": 124.03,
+  "figma": 124,
+  "selisih": 0.03
+ },
+ {
+  "ukuran": "spasi huruf Instrument",
+  "situs": -3.59,
+  "figma": -3.59,
+  "selisih": 0
+ },
+ {
+  "ukuran": "blok kalimat: atas",
+  "situs": 147.94,
+  "figma": 148,
+  "selisih": -0.06
+ },
+ {
+  "ukuran": "blok kalimat: tinggi",
+  "situs": 482.11,
+  "figma": 482,
+  "selisih": 0.11
+ },
+ {
+  "ukuran": "pil: lebar",
+  "situs": 458.57,
+  "figma": 458,
+  "selisih": 0.57
+ },
+ {
+  "ukuran": "pil: tinggi",
+  "situs": 118.03,
+  "figma": 118,
+  "selisih": 0.03
+ },
+ {
+  "ukuran": "pil: atas",
+  "situs": 269.95,
+  "figma": 270,
+  "selisih": -0.05
+ },
+ {
+  "ukuran": "foto cleanser: lebar",
+  "situs": 252,
+  "figma": 252,
+  "selisih": 0
+ },
+ {
+  "ukuran": "foto cleanser: tinggi",
+  "situs": 315,
+  "figma": 315,
+  "selisih": 0
+ },
+ {
+  "ukuran": "foto cleanser: jarak kanan",
+  "situs": 36.5,
+  "figma": 35,
+  "selisih": 1.5
+ },
+ {
+  "ukuran": "foto cleanser: atas",
+  "situs": 258.11,
+  "figma": 258,
+  "selisih": 0.11
+ },
+ {
+  "ukuran": "foto toner: lebar",
+  "situs": 244.8,
+  "figma": 245,
+  "selisih": -0.2
+ },
+ {
+  "ukuran": "foto toner: tinggi",
+  "situs": 305.98,
+  "figma": 306,
+  "selisih": -0.02
+ },
+ {
+  "ukuran": "foto toner: jarak kiri",
+  "situs": 36.5,
+  "figma": 39,
+  "selisih": -2.5
+ },
+ {
+  "ukuran": "foto toner: atas",
+  "situs": 492.89,
+  "figma": 493,
+  "selisih": -0.11
+ },
+ {
+  "ukuran": "olesan: lebar",
+  "situs": 389,
+  "figma": 389,
+  "selisih": 0
+ },
+ {
+  "ukuran": "olesan: tinggi",
+  "situs": 267,
+  "figma": 267,
+  "selisih": 0
+ },
+ {
+  "ukuran": "olesan: kotak luar x",
+  "situs": -118.85,
+  "figma": -119,
+  "selisih": 0.15
+ },
+ {
+  "ukuran": "olesan: kotak luar y",
+  "situs": 81.44,
+  "figma": 81,
+  "selisih": 0.44
+ }
+]
