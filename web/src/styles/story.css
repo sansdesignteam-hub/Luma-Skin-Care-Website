@@ -49,7 +49,8 @@
 .fm { position: absolute; inset: 0; --pad-x: 4.5%; --top: calc(env(safe-area-inset-top, 0px) + 68px); --bottom: max(12px, 2.6%); }
 .fm-out { position: absolute; inset: 0; }
 .fm.open .fm-out { pointer-events: auto; }
-.fm-card { position: absolute; inset: var(--top) var(--pad-x) var(--bottom); visibility: hidden; filter: drop-shadow(0 14px 26px rgba(61, 39, 43, .2)); }
+/* panggung minimal 560 px: di layar lebih pendek modal tetap berakhir di dalam layar */
+.fm-card { position: absolute; inset: var(--top) var(--pad-x) max(var(--bottom), calc(100% - 100svh + 14px)); visibility: hidden; filter: drop-shadow(0 14px 26px rgba(61, 39, 43, .2)); }
 .fm-card.on { visibility: visible; }
 .fm-sheet { position: absolute; inset: 0; border-radius: var(--r-card); background: #FFFFFF; color: var(--espresso); pointer-events: auto; }
 .fm-list { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 20px; list-style: none; }
@@ -58,9 +59,79 @@
 .fm-list svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
 .fm-dialog { position: absolute; inset: 0; border-radius: inherit; outline: none; }
 .fm-dialog[hidden], .fm-slot[hidden] { display: none; }
-.fm-slot { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; border-radius: inherit; }
-.fm-x { position: absolute; top: 12px; right: 12px; border: 1px solid var(--line); }
-.fm-x:hover { background: rgba(61, 39, 43, .06); }
+.fm-slot { position: absolute; inset: 0; border-radius: inherit; }
+.fm-x { position: absolute; z-index: 2; background: #FFFFFF; top: 12px; right: 12px; border: 1px solid var(--line); }
+.fm-x:hover { background: var(--neutral-100); }
+/* ---------- Isi modal (D-099) ----------
+   Ukuran dari Figma 40007413:1088 (modal 1362×679). --q = satu piksel Figma di modal ini (container query: modal mengecil di bawah
+   navbar); dibatasi bawah supaya teks tidak pernah < ± 13 px (kolom formula lalu menggulir), dan dibatasi atas di layar besar.
+   --p = satu piksel Figma di panel gambar (714×642): produk, cincin, dan bayangan. */
+.fm-dialog { container-type: size; }
+.fm-slot { --q: clamp(.84px, min(calc(100cqh / 679), calc(100cqw / 1362)), 1.3px); --pad: calc(18 * var(--q)); display: grid; grid-template-columns: minmax(0, 714fr) minmax(0, 590fr); grid-template-rows: minmax(0, 1fr); padding: var(--pad); column-gap: calc(53 * var(--q)); }
+.fc { position: relative; min-width: 0; min-height: 0; container-type: size; border-radius: var(--r-panel); background: #FDF7EF; color: var(--espresso); }
+.fc-view { --p: min(calc(100cqh / 642), calc(100cqw / 560)); position: absolute; inset: 0; overflow: hidden; border-radius: inherit; isolation: isolate; }
+.fs { position: absolute; inset: 0; will-change: transform; }
+.fs { touch-action: pan-y; cursor: grab; } .fc[data-3d=loading] .fs-3d { cursor: default; } .fc-view.drag .fs { cursor: grabbing; }
+.fs-photo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* produk berdiri di tengah cincin lantai; alasnya 543,5 dari 642 */
+.fp { position: absolute; inset: 0; --foot: calc(50cqh + 222.5 * var(--p)); user-select: none; -webkit-user-select: none; }
+.fp-ring { position: absolute; left: 50%; top: var(--foot); width: calc(472 * var(--p)); height: calc(61 * var(--p)); max-width: none; translate: -50% -50%; }
+.fp-shadow { position: absolute; left: 50%; top: var(--foot); width: calc(var(--base, 144) * 1.7 * var(--p)); height: calc(var(--base, 144) * .23 * var(--p)); translate: -50% -44%; background: radial-gradient(closest-side, rgba(61, 39, 43, .3), rgba(61, 39, 43, .12) 55%, transparent); }
+/* lebar alas tiap produk di bingkai 312 px */
+.fm-slot[data-p=toner] { --base: 153; } .fm-slot[data-p=serum] { --base: 115; } .fm-slot[data-p=moisturizer] { --base: 271; }
+/* bingkai bersama 3:5, alas di 93,7 % tingginya */
+.fp-still { position: absolute; left: calc(50cqw - 156 * var(--p)); top: calc(var(--foot) - 487.2 * var(--p)); width: calc(312 * var(--p)); height: calc(520 * var(--p)); max-width: none; -webkit-touch-callout: none; }
+.fp-3d { position: absolute; opacity: 0; touch-action: pan-y; cursor: grab; border-radius: 12px; }
+.fp-3d.is-held { cursor: grabbing; }
+.fp:not(.is-3d) .fp-3d { visibility: hidden; }
+.fp.is-3d .fp-3d { opacity: 1; } .fp.is-3d .fp-still { opacity: 0; }
+.fp-hint { position: absolute; left: 50%; top: max(16px, calc(26 * var(--p))); translate: -50% 0; display: flex; align-items: center; gap: 8px; font: 400 13px/20px var(--sans); color: var(--neutral-700); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
+.fp-hint svg { width: 20px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.fm-slot.hint .fp-hint { opacity: 1; }
+.fc-arrow { position: absolute; top: 50%; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; display: grid; place-items: center; background: #FFFFFF; transition: background-color .2s; }
+.fc-arrow.prev { left: 20px; } .fc-arrow.next { right: 14px; }
+.fc-arrow:hover { background: var(--neutral-100); }
+.fc-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* titik 9 px di area tekan 24 px; di atas foto berlatar putih seperti panah */
+.fc-dots { position: absolute; left: 50%; bottom: 8px; translate: -50% 0; display: flex; border-radius: 12px; transition: background-color .25s; }
+.fc:not([data-slide="1"]) .fc-dots { background: #FFFFFF; }
+.fc-dots button { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; }
+.fc-dots button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: rgba(61, 39, 43, .56); scale: .78; transition: background-color .25s, scale .25s; }
+.fc-dots [aria-current]::before { background: var(--espresso); scale: 1; }
+
+.fd { min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; padding: calc(11 * var(--q)) calc(5 * var(--q)) calc(14 * var(--q)) 2px; scrollbar-width: thin; font-size: calc(16.2 * var(--q)); line-height: 1.5; color: var(--neutral-800); }
+.fd > * { flex: none; }
+.fd-head { display: flex; align-items: center; gap: calc(19 * var(--q)); padding-right: 52px; }
+.fd-photo { width: calc(70 * var(--q)); height: calc(70 * var(--q)); border-radius: 50%; flex: none; }
+.fd-eye { color: var(--acc); letter-spacing: .02em; }
+.fd h3 { font: 400 calc(29.7 * var(--q))/1.273 var(--serif); letter-spacing: -.01em; color: var(--espresso); }
+.fd-vol { color: var(--neutral-600); } /* Figma neutral-400 tidak lolos AA di atas putih */
+.fd-list { margin-top: calc(22 * var(--q)); border-top: 1.35px solid rgba(61, 39, 43, .1); flex: 1 0 auto; display: flex; flex-direction: column; }
+.fd-list li { flex: 1 0 auto; max-height: calc(96 * var(--q)); min-height: calc(79.2 * var(--q)); display: grid; grid-template-columns: minmax(0, 1fr) calc(65 * var(--q)); align-items: center; border-bottom: 1.35px solid rgba(61, 39, 43, .1); }
+.fd-name { font-weight: 500; font-size: calc(18.9 * var(--q)); line-height: 1.43; color: var(--espresso); }
+.fd-does { opacity: .85; }
+.fd-pct { font: italic 400 calc(29.7 * var(--q))/1.27 var(--accent); letter-spacing: -.01em; color: var(--acc); }
+.fd-how { margin: auto 0 0; padding-top: calc(20 * var(--q)); }
+.fd-use { max-width: 27em; text-wrap: pretty; margin-top: calc(3 * var(--q)); font-size: calc(18.9 * var(--q)); line-height: 1.57; }
+.fd-add { align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; height: max(44px, calc(62.4 * var(--q))); margin-top: calc(20 * var(--q)); padding: 0 calc(32 * var(--q)); border-radius: var(--r-round); background: var(--espresso); color: var(--ivory); font-size: calc(18.9 * var(--q)); transition: background-color .2s; }
+.fd-add:hover { background: var(--neutral-800); }
+.fd-add:focus-visible, .fp-3d:focus-visible { outline: 2px solid var(--espresso); outline-offset: 2px; }
+
+/* potret: satu kolom yang menggulir, gambar di atas formula */
+@media (orientation: portrait) {
+  .fm-slot { --q: clamp(.94px, calc(100cqw / 420), 1.2px); --pad: 10px; display: block; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .fm-slot::-webkit-scrollbar { display: none; }
+  .fc { height: 45cqh; border-radius: 18px; }
+  .fc-arrow { width: 44px; height: 44px; margin-top: -22px; } .fc-arrow.prev { left: 10px; } .fc-arrow.next { right: 10px; }
+  .fc-dots { bottom: 2px; } .fp-hint { top: 14px; }
+  .fd { overflow: visible; padding: calc(20 * var(--q)) 10px 16px; }
+  .fd-head { padding-right: 0; gap: calc(14 * var(--q)); } .fd-photo { width: calc(62 * var(--q)); height: calc(62 * var(--q)); }
+  .fd h3 { font-size: calc(26 * var(--q)); } .fd-list { margin-top: calc(18 * var(--q)); }
+  .fd-list li { min-height: calc(70 * var(--q)); } .fd-pct { font-size: calc(27 * var(--q)); } .fd-name, .fd-use, .fd-add { font-size: calc(17.5 * var(--q)); }
+  .fd-add { align-self: stretch; height: 54px; }
+  .fm-x { top: 18px; right: 18px; }
+}
+
 @media (orientation: portrait) { .fxs { display: none; } }
 @media (orientation: landscape) {
   .fm-list { display: none; }
