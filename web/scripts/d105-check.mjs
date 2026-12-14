@@ -122,7 +122,7 @@ if (on('nav')) { // D-107: tautan Studio di navbar dan menu
     const L = lum(m.c), k = []; for (let i = 0; i < data.length; i += 3) { const b = lum([data[i], data[i + 1], data[i + 2]]); k.push((Math.max(L, b) + .05) / (Math.min(L, b) + .05)); } k.sort((a, b) => a - b); return +k[Math.floor(k.length * .01)].toFixed(2); };
   const fresh = async (v, hash = '', o) => { const p = await newPage(v, o); await p.goto(`${BASE}/?intro=0${hash}`, { waitUntil: 'load' }); await p.waitForFunction(() => window.__human); await wait(1500); return p; };
   const go = async (p, k) => { await p.evaluate((f) => scrollTo({ top: eval(f)(), behavior: 'instant' }), String(at[k])); await wait(k === 'formula' ? 5000 : 2200); };
-  const LINK = '.links a[href="/studio"]';
+  const LINK = '.nav-end a[href="/studio"]';
   const p = await fresh('d1440'), kontras = {};
   for (const [i, k] of Object.keys(at).entries()) {
     await go(p, k); kontras[k] = await contrast(p, LINK); await sharp(await p.screenshot()).extract({ left: 0, top: 0, width: 1440, height: 130 }).webp({ quality: 84 }).toFile(`${OUT}/navbar-1440-${k}.webp`);
