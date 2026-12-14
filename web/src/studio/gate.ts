@@ -53,7 +53,9 @@ export function initStudio() {
       const s = await load().catch(() => null);
       if (!here()) return;
       if (!s) { if (fresh) { history.replaceState(null, '', '/'); document.title = home; fresh = false; html.classList.remove('studio-direct'); } return; }
-      if (fresh) await Promise.race([s.ready, new Promise(r => setTimeout(r, 1500))]);
+      // potret siap dulu; dari navbar Studio bisa dibuka sebelum sempat dipanaskan (D-107)
+      await Promise.race([s.ready, new Promise(r => setTimeout(r, fresh ? 1500 : 800))]);
+      if (!here()) return;
       const done = s.open(fresh);
       html.classList.remove('studio-direct'); if (fresh) html.classList.add('studio-full');
       return done;
@@ -73,21 +75,29 @@ export function initStudio() {
     const go = then; then = null;
     if (go) go(); else (from?.isConnected ? from : $('.hm-portrait a') ?? $('#main'))?.focus({ preventScroll: true });
   }
+  /** dari panel menu (D-107): panel menutup dulu (nav.ts), baru Studio terbuka */
+  async function menuShut(menu: HTMLElement) { const t0 = performance.now(); while (!menu.hidden && performance.now() - t0 < 900) await frame(); }
   addEventListener('popstate', () => { leaving = false; void sync(); });
   document.addEventListener('click', (e) => {
     const a = (e.target as Element).closest?.('a[href="/studio"]') as HTMLElement | null;
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault(); if (here()) return;
-    from = a;
+    const menu = a.closest<HTMLElement>('#menu');
+    from = menu ? $('.menu-btn') : a;
     // entri ini dan entri Studio tidak dipulihkan browser: Studio tidak pernah menggeser halaman, dan bila layar diputar selagi
     // terbuka letak lama (piksel) bukan lagi titik cerita yang sama. Kembali 'auto' saat Studio ditutup.
     history.scrollRestoration = 'manual';
-    history.pushState({ studio: 'pushed' }, '', '/studio'); void sync();
+    history.pushState({ studio: 'pushed' }, '', '/studio');
+    if (menu) { warm(); void menuShut(menu).then(() => { if (here()) void sync(); }); } else void sync();
   });
+  // tautan yang didekati atau difokus: Studio mulai dimuat sebelum diklik
+  const warm = () => void load().catch(() => { /* dicoba lagi saat diklik */ });
+  const hint = (e: Event) => { if (!mod && (e.target as Element).closest?.('a[href="/studio"]')) warm(); };
+  document.addEventListener('pointerover', hint, { passive: true }); document.addEventListener('focusin', hint);
 
   // dipanaskan saat potret mendekat: Collection (section sesudah potret) tinggal ± 2,5 layar
   if (!fresh) {
-    const near = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { near.disconnect(); void load().catch(() => { /* dicoba lagi saat diklik */ }); } }, { rootMargin: '0px 0px 250% 0px' });
+    const near = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { near.disconnect(); warm(); } }, { rootMargin: '0px 0px 250% 0px' });
     near.observe($('#collection')!);
   }
   const first = fresh ? sync() : null;
