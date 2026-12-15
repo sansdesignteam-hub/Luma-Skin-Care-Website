@@ -87,7 +87,11 @@
 .st-steps .done .ck, .st-steps .done .sw::before, .st-steps :disabled .mn, .st-steps :disabled .sw::before { opacity: 1; transform: none; }
 .st-steps .now .sw::after { opacity: 1; transform: none; }
 .st-steps button:disabled { cursor: default; } .st-steps :disabled img { filter: saturate(.35); }
-.st-steps :disabled b, .st-steps :disabled .kind { color: color-mix(in srgb, var(--s2) 86%, transparent); }
+.st-steps b, .st-steps .sw { transition: opacity .3s; }
+/* D-110 L-28: Treat nonaktif saat Morning: nama dan gambar ± 40 %; keterangan "Night only" tetap penuh dan terbaca (juga di layar pendek, tempat .kind lain disembunyikan) */
+.st-steps :disabled b, .st-steps :disabled .sw { opacity: .4; }
+.st-steps :disabled .kind { color: var(--s2); font-weight: 500; }
+.st-steps button:disabled .kind { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
 .studio:is([data-ink=day]) .now b { color: var(--c); } .studio[data-ink=night] .now b { color: var(--cn); }
 @media (hover: hover) { .st-steps button:not(:disabled):hover .sw { transform: scale(1.07); } }
 

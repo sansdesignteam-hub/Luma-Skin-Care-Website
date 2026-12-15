@@ -13,7 +13,7 @@ export const STEPS: Step[] = [
   { name: 'Moisturize', kind: 'Cream', id: 'moisturizer', chapter: 'moisturize', how: how('moisturizer') },
 ];
 /** label langkah yang tidak termasuk ritual pagi */
-export const EVENING = 'Evening';
+export const EVENING = 'Night only';
 export const TIMES: Record<Time, { name: string; count: string }> = { am: { name: 'Morning', count: 'Three steps' }, pm: { name: 'Night', count: 'Four steps' } };
 /** satu kalimat per jenis kulit: cara memakai, bukan hasil */
 export const SKINS: Record<Skin, { name: string; tip: string }> = {
