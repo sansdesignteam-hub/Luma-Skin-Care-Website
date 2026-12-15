@@ -9,6 +9,7 @@
 // Esc melewati kapan saja (tanpa tombol, D-049: Intro tidak berisi elemen yang bisa difokus). Klip macet atau gagal → Intro dilewati. Intro tampil setiap kali halaman
 // dimuat (D-066); hanya prefers-reduced-motion yang tidak melihatnya (index.html). Hero tidak menunggu Intro: gambar Serum tetap LCP (fetchpriority=high).
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { Hero } from '../hero/hero';
 import { CLIPS, INERT_SEL, PHONE_MQ, TIMING, TIMING_PHONE, type ClipSet } from './media';
 
@@ -21,7 +22,7 @@ export function runIntro(hero: Hero) {
   const root = document.documentElement;
   const intro = document.getElementById('intro');
   const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 1200));
-  const done = () => idle(hero.preloadOthers);
+  const done = () => { ScrollTrigger.refresh(); idle(hero.preloadOthers); }; // D-110 L-27
   if (!intro || !root.classList.contains('intro-on')) { intro?.remove(); done(); return; }
 
   const q = <E extends Element = HTMLElement>(s: string) => intro.querySelector<E>(s)!;

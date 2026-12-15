@@ -15,6 +15,9 @@ import { initHuman } from './story/human';
 import { initStudio } from './studio/gate';
 import { initOutro } from './outro/gate';
 
+// D-110 L-27: muat ulang tanpa hash selalu mulai di Hero (bukan letak scroll yang dipulihkan browser). Dengan hash, browser ke section-nya.
+if (location.pathname !== '/studio' && !location.hash) { history.scrollRestoration = 'manual'; scrollTo(0, 0); }
+
 // Halaman sudah lengkap tanpa JS (markup dirender saat build). Inisialisasi dipecah menjadi beberapa tugas pendek
 // setelah paint pertama, supaya perhitungan style awal dan kerja JS tidak menumpuk menjadi satu tugas panjang (TBT).
 const nextTask = () => new Promise<void>(r => setTimeout(r, 0));
