@@ -61,6 +61,9 @@ html[data-theme=dark] .theme-btn .sun { display: block; }
   color: var(--ink); /* D-061: panel ikut tema; tanpa ini teks mewarisi tinta terang-mode dari body */ }
 .menu :focus-visible { outline-color: var(--ink); }
 .menu[hidden] { display: none; }
+/* D-110 L-36: di luar desktop panel di tengah (margin kiri = kanan 12 px di HP; di tablet lebar maksimum, di tengah); desktop tetap di kanan.
+   clip-path buka/tutup (nav.ts) dihitung dari ikon menu, jadi tetap tumbuh dari ikon. */
+@media not all and (min-aspect-ratio: 6/5) and (min-width: 1000px) { .menu { justify-content: center; } }
 .menu-dim { position: absolute; inset: 0; background: var(--dim); }
 .menu-card { position: relative; width: min(100%, 360px); filter: drop-shadow(0 24px 30px var(--menu-shadow)); }
 .menu-sheet { position: relative; border-radius: var(--r-card); padding: 72px 24px 24px; display: grid; gap: 28px; background: var(--paper); }
