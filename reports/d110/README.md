@@ -19,8 +19,8 @@ Branch `MZaimM/dev-d110-qa-cepat`, dasar `dev@942be7c`. Cek: `web/scripts/d110-c
 | L-35, L-31, L-29 (Gelombang 2) | tidak dikerjakan: waktu | | | dibatalkan |
 
 ## Regresi (sekali di akhir)
-- `d099-check.mjs`: lihat ringkasan di laporan worker_done.
-- `d105-check.mjs`: lihat ringkasan di laporan worker_done.
+- `d099-check.mjs`: 40 LULUS, lalu berhenti dengan error puppeteer "detached Frame" (belum diselidiki; mungkin flake navigasi, belum dijalankan ulang).
+- `d105-check.mjs`: 50 LULUS, lalu crash di `contrast()` (baris 120) karena mencari elemen navbar lama; harapan lama yang sengaja berubah oleh D-111. Sisa skenario sesudahnya (termasuk fokus kembali dari Studio) belum teruji.
 - `nav-check.mjs`: gagal karena sengaja; skrip mengukur navbar lama (tautan teks, sakelar ganda). Perlu ditulis ulang untuk D-111.
 
 ## Screenshot
