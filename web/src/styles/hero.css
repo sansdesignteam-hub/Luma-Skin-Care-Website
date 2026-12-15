@@ -115,9 +115,8 @@
 .core { position: relative; width: 29px; height: 29px; display: grid; place-items: center; background: #FFFAF2;
   box-shadow: 0 0 13px 3px rgba(255, 244, 228, .85), 0 1px 6px rgba(61, 39, 43, .3); transition: transform .35s var(--ease-out); }
 .hot:hover .core, .hot:focus-visible .core { transform: scale(1.12); }
-/* D-067: + berputar menjadi × dengan ease simetris (--ease-out menghabiskan hampir seluruh putaran di awal, terlihat meloncat) */
-.hot svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; will-change: transform; transition: transform .5s cubic-bezier(.65, 0, .35, 1); }
-.hot[aria-expanded=true] svg { transform: rotate(135deg); }
+/* D-067 → D-110: + berputar menjadi × (45°, 0,3 dtk, ease simetris) */
+.hot svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; will-change: transform; } /* D-110 L-18: rotasi digerakkan GSAP di timeline popover (popover.ts), bukan transisi CSS */
 .hot[aria-expanded=true] .halo { animation-play-state: paused; }
 .hot:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .detail { position: absolute; inset: 0; z-index: 5; pointer-events: none; color: var(--ink); }

@@ -67,10 +67,12 @@ export function initDetail(hero: HTMLElement) {
   function build() {
     const items = [box.querySelector('.micro'), ...box.querySelectorAll('li')];
     const lens = box.querySelector<HTMLElement>('.lens')!, card = box.querySelector<HTMLElement>('.detail-card')!;
-    gsap.set([box, path, card, lens, ...items], { clearProps: 'opacity,transform,strokeDasharray,strokeDashoffset' });
+    const icon = btn.querySelector('svg')!; // D-110 L-18: ikon + berputar 45° di timeline yang sama dengan garis dan lensa; tutup = urutan terbalik
+    gsap.set([box, path, card, lens, ...items, icon], { clearProps: 'opacity,transform,strokeDasharray,strokeDashoffset' });
     const g = geometry();
     const t = gsap.timeline({ paused: true });
-    if (reduced()) return t.fromTo(box, { opacity: 0 }, { opacity: 1, duration: D.reduced, ease: 'power1.out' });
+    t.fromTo(icon, { rotation: 0 }, { rotation: 45, duration: .3, ease: 'power2.inOut' }, 0);
+    if (reduced()) return t.fromTo(box, { opacity: 0 }, { opacity: 1, duration: D.reduced, ease: 'power1.out' }, 0);
     let at = 0;
     if (desk.matches) {
       const L = path.getTotalLength();
