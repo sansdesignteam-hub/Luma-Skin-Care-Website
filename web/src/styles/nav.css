@@ -61,7 +61,7 @@ html.studio-on .nav { transition: opacity .25s ease, visibility 0s .25s; }
 /* D-110 L-36: di luar desktop panel di tengah (margin kiri = kanan 12 px di HP; di tablet lebar maksimum, di tengah); desktop tetap di kanan.
    clip-path buka/tutup (nav.ts) dihitung dari ikon menu, jadi tetap tumbuh dari ikon. */
 @media not all and (min-aspect-ratio: 6/5) and (min-width: 1000px) { .menu { justify-content: center; } }
-@media (max-width: 599px) { .menu-card { width: 100%; } } /* HP: lebar = layar − 2 × 12 px */
+@media (max-width: 599px) { .menu .menu-card { width: 100%; } } /* HP: lebar = layar − 2 × 12 px */
 .menu-dim { position: absolute; inset: 0; background: var(--dim); }
 .menu-card { position: relative; width: min(100%, 360px); filter: drop-shadow(0 24px 30px var(--menu-shadow)); }
 .menu-sheet { position: relative; border-radius: var(--r-card); padding: 72px 24px 24px; display: grid; gap: 28px; background: var(--paper); }

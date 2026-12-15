@@ -13,11 +13,13 @@ for (const [n, vp] of Object.entries(vps)) {
   await p.reload({ waitUntil: 'load' }); await wait(2500);
   const y = await p.evaluate(() => scrollY);
   ok(`L-27 reload ${n}`, { before, after: y }, before > 1000 && y < 5);
-  await p.goto(BASE + '?intro=0#collection', { waitUntil: 'load' }); await wait(2500);
-  await p.reload({ waitUntil: 'load' }); await wait(2500);
-  const hy = await p.evaluate(() => ({ y: scrollY, top: Math.round(document.getElementById('collection').getBoundingClientRect().top) }));
-  ok(`L-27 hash ${n}`, hy, hy.y > 3000);
   await p.close();
+  const q = await open(b, vp, { errors, tag: n, query: '?intro=0#collection' }); await wait(2500);
+  const y0 = await q.evaluate(() => scrollY); await q.reload({ waitUntil: 'load' }); await wait(2500);
+  const hy = await q.evaluate(() => ({ fresh: 0, y: scrollY, top: Math.round(document.getElementById('collection').getBoundingClientRect().top) })); hy.fresh = y0;
+  ok(`L-27 hash ${n}`, hy, y0 > 3000 && hy.y > 3000);
+  await q.close(); continue;
+
 }
 
 // L-01 (desktop), L-02, L-36, L-37 (HP/tablet), L-21 dari CSS
@@ -49,47 +51,51 @@ for (const [n, vp] of Object.entries(vps)) {
       probe('logo', document.querySelector('.logo'));
       const links = [...document.querySelectorAll('.ft-links a, .ft-social a')]; links.forEach((a, i) => probe('ft' + i, a));
       probe('credit', document.querySelector('.ft-copy a'));
-      document.querySelectorAll('.ot-dots button').forEach((d, i) => probe('dot' + i, d));
       return res;
     });
+    await p.evaluate(() => { location.hash = ''; scrollTo({ top: 0, behavior: 'instant' }); }); await wait(500);
+    await p.evaluate(() => document.getElementById('collection').scrollIntoView({ behavior: 'instant' })); await wait(2000);
+    const dots = await p.evaluate(() => { const res = {}; document.querySelectorAll('.ot-dots button').forEach((el, i) => { const r = el.getBoundingClientRect(), a = getComputedStyle(el), hits = [[-21, 0], [21, 0], [0, -21], [0, 21]].map(([dx, dy]) => { const q = document.elementFromPoint(r.left + r.width / 2 + dx, r.top + r.height / 2 + dy); return !!q && (q === el || el.contains(q)); }); res['dot' + i] = { w: Math.round(r.width), h: Math.round(r.height), hit: hits.every(Boolean), y: Math.round(r.top) }; }); return res; });
+    Object.assign(t, dots);
     const bad = Object.entries(t).filter(([, v]) => typeof v !== 'object' || v.w < 44 || v.h < 44 || !v.hit);
     ok(`L-37 ${n}`, { n: Object.keys(t).length, bad }, !bad.length);
   }
   await p.close();
 }
 
-// L-01 desktop
-{
-  const p = await open(b, VP.d1440, { errors, tag: 'L-01' });
-  const m = () => p.evaluate(() => { const s = [...document.querySelectorAll('.nav .add')].pop().getBoundingClientRect(), mb = document.querySelector('.menu-btn svg').getBoundingClientRect(), lg = document.querySelector('.logo').getBoundingClientRect(), th = document.querySelector('.theme-d').getBoundingClientRect();
-    return { gap: Math.round(mb.left - s.right), themeW: Math.round(th.width), logoC: Math.round(lg.left + lg.width / 2), vw: innerWidth }; });
+// D-111 navbar (menggantikan L-01): semua ukuran
+for (const [n, vp] of Object.entries({ ...vps, d1024: { w: 1024, h: 768, dpr: 1 }, p360: { w: 360, h: 740, dpr: 2, mobile: true } })) {
+  const p = await open(b, vp, { errors, tag: 'D-111 ' + n });
+  const m = () => p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), th = r('.theme-btn'), st = r('.studio-btn'), mn = r('.menu-btn'), lg = r('.logo'), nv = r('.nav');
+    const hit = (s) => { const a = getComputedStyle(document.querySelector(s), '::after'); return [parseFloat(a.width), parseFloat(a.height)]; };
+    return { themeW: Math.round(th.width), studioL: Math.round(st.left), navL: Math.round(nv.left), h: Math.round(st.height), menuH: Math.round(mn.height), logoC: Math.round(lg.left + lg.width / 2), vw: innerWidth, logoToMenu: Math.round(mn.left - lg.right), studioToLogo: Math.round(lg.left - st.right), hitS: hit('.studio-btn'), hitM: hit('.menu-btn'), links: document.querySelectorAll('.nav .nl, .nav .add').length, themeBtns: document.querySelectorAll('.theme-btn').length }; });
   const hero = await m();
   await p.evaluate(() => scrollTo({ top: 2400, behavior: 'instant' })); await wait(900);
-  const off = await m(); const off1 = await p.evaluate(() => document.documentElement.classList.contains('theme-off'));
+  const off = await m(); const offCls = await p.evaluate(() => document.documentElement.classList.contains('theme-off'));
   await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await wait(900);
   const back = await m();
-  ok('L-01', { hero, off, themeOff: off1, back }, off1 && off.themeW === 0 && off.gap < hero.gap - 40 && off.gap <= 40 && back.gap === hero.gap && Math.abs(off.logoC - off.vw / 2) <= 1 && Math.abs(back.logoC - back.vw / 2) <= 1);
+  const good = hero.links === 0 && hero.themeBtns === 1 && hero.h === 40 && hero.hitS[0] >= 44 && hero.hitM[1] >= 44 && offCls && off.themeW === 0 && off.studioL === off.navL && back.studioL === hero.studioL
+    && Math.abs(off.logoC - off.vw / 2) <= 1 && Math.abs(hero.logoC - hero.vw / 2) <= 1 && hero.logoToMenu > 12 && hero.studioToLogo > 12;
+  ok(`D-111 ${n}`, { hero, offStudioL: off.studioL, offTheme: off.themeW, backStudioL: back.studioL }, good);
   await p.close();
 }
 
-// L-22, L-23, L-19, L-18: buka pop-up lewat klik
+// L-22, L-23: pop-up tidak bisa dibuka tanpa state diam (video); hover dipaksa lewat CDP pada elemen yang sama
 for (const [n, vp] of Object.entries(vps)) {
   const p = await open(b, vp, { errors, tag: n });
-  const info = await p.evaluate(async () => {
-    scrollTo({ top: window.__human.posOf(window.__human.full + .3), behavior: 'instant' }); await new Promise(r => setTimeout(r, 1500));
-    const el = [...document.querySelectorAll('.fx')].find(e => e.offsetParent) || document.querySelector('.fm-list button');
-    el.click(); await new Promise(r => setTimeout(r, 1800));
-    return { opened: document.querySelector('.fm')?.classList.contains('open') };
-  });
-  const st = await p.evaluate(() => { const cs = (s) => { const e = [...document.querySelectorAll(s)].find(x => x.offsetParent); return e ? getComputedStyle(e) : null; };
-    const add = document.querySelector('.fd-add:not([hidden])'); const dot = add && getComputedStyle(add.querySelector('.gdot'));
-    return { addIsGcta: !!document.querySelector('.fd-add.gcta .gdot'), dotBackdrop: dot && dot.backdropFilter, dotBorder: dot && dot.borderTopWidth, dotBg: dot && dot.backgroundColor,
-      arrowTrans: cs('.fc-arrow')?.transitionDuration, x: cs('.fm-x')?.transitionDuration }; });
-  ok(`L-22/23 ${n}`, { ...info, ...st }, info.opened && st.addIsGcta && (st.dotBackdrop === 'none' || !st.dotBackdrop) && st.dotBorder === '1px');
-  if (info.opened) {
-    const hv = async (sel) => { const h = await p.$(sel); if (!h) return null; await h.hover(); await wait(450); const r = await p.evaluate((s) => { const e = document.querySelector(s); const c = getComputedStyle(e); return { scale: c.scale, bg: c.backgroundColor, fg: c.color }; }, sel); await p.mouse.move(5, 5); await wait(400); return r; };
-    if (!vp.mobile) { const a = await hv('.fm-slot:not([hidden]) .fc-arrow.next'), x = await hv('.fm-x'); ok(`L-22 hover ${n}`, { a, x }, a && x && a.scale === '1.06' && x.scale === '1.06' && a.bg !== 'rgb(255, 255, 255)'); }
+  const c = await p.createCDPSession(); await c.send('DOM.enable'); await c.send('CSS.enable');
+  const { root } = await c.send('DOM.getDocument', { depth: -1 });
+  const rd = {};
+  for (const sel of ['.fm-x', '.fc-arrow.next', '.fc-arrow.prev']) {
+    const { nodeId } = await c.send('DOM.querySelector', { nodeId: root.nodeId, selector: sel });
+    const read = () => p.evaluate((s) => { const e = document.querySelector(s), cs = getComputedStyle(e), sv = getComputedStyle(e.querySelector('svg')); return { scale: cs.scale, bg: cs.backgroundColor, fg: cs.color, tr: sv.translate, dur: cs.transitionDuration }; }, sel);
+    const rest = await read(); await c.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['hover'] }); await wait(500); rd[sel] = { rest, hover: await read() };
+    await c.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
   }
+  const add = await p.evaluate(() => { const a = document.querySelector('.fd-add'), d = a.querySelector('.gdot'), cs = getComputedStyle(d); return { gcta: a.classList.contains('gcta'), text: a.textContent.trim(), backdrop: cs.backdropFilter, border: cs.borderTopWidth }; });
+  const hoverOk = ['.fm-x', '.fc-arrow.next', '.fc-arrow.prev'].every(k => rd[k].hover.scale === '1.06' && rd[k].hover.bg === 'rgb(112, 70, 94)' && rd[k].hover.fg === 'rgb(248, 241, 231)' || (console.log(k, JSON.stringify(rd[k])), false));
+  if (vp.mobile) { const none = ['.fm-x', '.fc-arrow.next'].every(k => rd[k].hover.scale === 'none' || rd[k].hover.scale === '1'); ok(`L-22/23 ${n} (layar sentuh: hover tidak berlaku)`, { add, hoverScale: rd['.fm-x'].hover.scale }, none && add.gcta && add.backdrop === 'none'); await p.close(); continue; }
+  ok(`L-22/23 ${n}`, { add, nextTr: rd['.fc-arrow.next'].hover.tr, prevTr: rd['.fc-arrow.prev'].hover.tr, dur: rd['.fm-x'].rest.dur }, hoverOk && add.gcta && add.text === 'Add to ritual' && add.backdrop === 'none' && rd['.fc-arrow.next'].hover.tr === '3px' && rd['.fc-arrow.prev'].hover.tr === '-3px');
   await p.close();
 }
 

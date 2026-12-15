@@ -191,6 +191,7 @@
 /* D-110 L-37: area sentuh >= 44 x 44 di HP dan tablet tanpa mengubah tampilan: pseudo-element transparan yang memusat di elemen
    (link footer 40 tinggi, kredit 17). Jarak antar link footer >= 16 px, jadi area tidak saling menutupi. Titik Collection: lebar tombol 32 → 44. */
 @media not all and (min-aspect-ratio: 6/5) and (min-width: 1000px) {
+  .ft-social { margin-top: 4px; } /* + 2 px area di tiap sisi: baris link dan baris sosial tidak saling menutupi */
   .ft-links a, .ft-social a, .ft-copy a, .ft-top, .ft-mail { position: relative; }
   .ft-links a::after, .ft-social a::after, .ft-copy a::after, .ft-top::after, .ft-mail::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); translate: -50% -50%; }
 }
