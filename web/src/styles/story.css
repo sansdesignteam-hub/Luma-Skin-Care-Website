@@ -45,13 +45,15 @@
 /* Modal formula (D-093). .fm-sheet selalu seukuran modal penuh; saat tertutup dipotong (clip-path, modal.ts) menjadi kartu daftar di
    bawah (potret) atau lingkaran di tombol "+" (mendatar). Bagian yang terpotong tidak menerima sentuhan, jadi halaman di atasnya
    tetap bisa digulir. Atas modal berhenti di bawah navbar, yang tetap terlihat (D-073). */
-.fm { position: absolute; inset: 0; --pad-x: 4.5%; --top: calc(env(safe-area-inset-top, 0px) + 68px); --bottom: max(12px, 2.6%); }
+.fm { position: absolute; inset: 0; --pad-x: 4.5%; --top: calc(env(safe-area-inset-top, 0px) + 68px); --bottom: max(12px, 2.6%);
+  /* D-110 L-21: radius konsentris: luar = dalam + padding. Desktop 50 = 32 + 18; potret (HP, tablet) 28 = 18 + 10. modal.ts membaca radius sheet dari CSS ini. */
+  --fm-pad: 18px; --fm-r: 50px; }
 .fm-out { position: absolute; inset: 0; }
 .fm.open .fm-out { pointer-events: auto; }
 /* panggung minimal 560 px: di layar lebih pendek modal tetap berakhir di dalam layar */
 .fm-card { position: absolute; inset: var(--top) var(--pad-x) max(var(--bottom), calc(100% - 100svh + 14px)); visibility: hidden; filter: drop-shadow(0 14px 26px rgba(61, 39, 43, .2)); }
 .fm-card.on { visibility: visible; }
-.fm-sheet { position: absolute; inset: 0; border-radius: var(--r-card); background: #FFFFFF; color: var(--espresso); pointer-events: auto; }
+.fm-sheet { position: absolute; inset: 0; border-radius: var(--fm-r); background: #FFFFFF; color: var(--espresso); pointer-events: auto; }
 .fm-list { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 20px; list-style: none; }
 .fm-list { --disc: 38px; --gap: 12px; } /* D-103: bulatan cairan; garis pemisah mulai dari tepi nama */
 .fm-list li { position: relative; }
@@ -70,8 +72,8 @@
    navbar); dibatasi bawah supaya teks tidak pernah < ± 13 px (kolom formula lalu menggulir), dan dibatasi atas di layar besar.
    --p = satu piksel Figma di panel gambar (714×642): produk, cincin, dan bayangan. */
 .fm-dialog { container-type: size; }
-.fm-slot { --q: clamp(.84px, min(calc(100cqh / 679), calc(100cqw / 1362)), 1.3px); --pad: calc(18 * var(--q)); display: grid; grid-template-columns: minmax(0, 714fr) minmax(0, 590fr); grid-template-rows: minmax(0, 1fr); padding: var(--pad); column-gap: calc(53 * var(--q)); }
-.fc { position: relative; min-width: 0; min-height: 0; container-type: size; border-radius: var(--r-panel); background: #FDF7EF; color: var(--espresso); }
+.fm-slot { --q: clamp(.84px, min(calc(100cqh / 679), calc(100cqw / 1362)), 1.3px); --pad: var(--fm-pad); display: grid; grid-template-columns: minmax(0, 714fr) minmax(0, 590fr); grid-template-rows: minmax(0, 1fr); padding: var(--pad); column-gap: calc(53 * var(--q)); }
+.fc { position: relative; min-width: 0; min-height: 0; container-type: size; border-radius: calc(var(--fm-r) - var(--fm-pad)); background: #FDF7EF; color: var(--espresso); }
 .fc-view { --p: min(calc(100cqh / 642), calc(100cqw / 560)); position: absolute; inset: 0; overflow: hidden; border-radius: inherit; isolation: isolate; }
 .fs { position: absolute; inset: 0; will-change: transform; }
 .fs { touch-action: pan-y; cursor: grab; } .fc[data-3d=loading] .fs-3d { cursor: default; } .fc-view.drag .fs { cursor: grabbing; }
@@ -122,9 +124,10 @@
 
 /* potret: satu kolom yang menggulir, gambar di atas formula */
 @media (orientation: portrait) {
-  .fm-slot { --q: clamp(.94px, calc(100cqw / 420), 1.2px); --pad: 10px; display: block; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .fm-slot { --q: clamp(.94px, calc(100cqw / 420), 1.2px); display: block; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
   .fm-slot::-webkit-scrollbar { display: none; }
-  .fc { height: 45cqh; border-radius: 18px; }
+  .fm { --fm-pad: 10px; --fm-r: 28px; }
+  .fc { height: 45cqh; }
   .fc-arrow { width: 44px; height: 44px; margin-top: -22px; } .fc-arrow.prev { left: 10px; } .fc-arrow.next { right: 10px; }
   .fc-dots { bottom: 2px; } .fp-hint { top: 14px; }
   .fd { overflow: visible; padding: calc(20 * var(--q)) 10px 16px; }
