@@ -84,3 +84,6 @@ html[data-theme=dark] .theme-btn .sun { display: block; }
 @media (prefers-reduced-motion: reduce) { .menu-card nav a span { transition: none; transform: none !important; } }
 /* D-061: CTA menu = CTA kaca Hero (hero.css .gcta) */
 .menu-cta { justify-self: start; }
+
+/* D-110 L-37: logo 41 × 38 → area sentuh 44 × 44 di HP dan tablet (pseudo-element, tampilan tetap) */
+@media not all and (min-aspect-ratio: 6/5) and (min-width: 1000px) { .logo { position: relative; } .logo::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; translate: -50% -50%; } }
