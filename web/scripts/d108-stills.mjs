@@ -1,4 +1,4 @@
-// D-108: gambar diam karton tertutup (public/img/outro/carton-{id}.avif|webp), dirender mesin yang sama dengan 3D-nya (set3d.js),
+// D-110 L-31: keluaran 2× (960 px; kotak tampil tetap, ukuran dari width/height atribut dan CSS). D-108: gambar diam karton tertutup (public/img/outro/carton-{id}.avif|webp), dirender mesin yang sama dengan 3D-nya (set3d.js),
 // jadi pertukaran gambar diam ↔ 3D tidak bergeser. Kotak gambar: BOX di src/outro/data.ts. Pakai: node scripts/d108-stills.mjs
 import { createServer } from 'node:http';
 import fs from 'node:fs';
@@ -18,7 +18,7 @@ for (const id of ['cleanser', 'toner', 'serum', 'moisturizer']) {
   const w = Math.round(W * (id === 'moisturizer' ? 1.2 : 1));
   await p.evaluate((id, x, y, k) => new Promise((r) => requestAnimationFrame(() => { S.draw([{ id, x, y, k, az: 14, carton: { open: 0 } }]); requestAnimationFrame(r); })), id, w / 2, H * (1 - .035 / .235), K);
   const png = await p.screenshot({ omitBackground: true, clip: { x: 0, y: 0, width: w, height: H } });
-  const img = sharp(png).resize({ width: w, kernel: 'lanczos3' });
+  const img = sharp(png).resize({ width: w * 2, kernel: 'lanczos3' });
   const a = await img.clone().avif({ quality: 58, effort: 8 }).toFile(path.join(OUT, `carton-${id}.avif`)), c = await img.clone().webp({ quality: 80, effort: 6 }).toFile(path.join(OUT, `carton-${id}.webp`));
   console.log(id, w, 'avif', a.size, 'webp', c.size);
 }
