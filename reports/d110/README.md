@@ -16,12 +16,16 @@ Branch `MZaimM/dev-d110-qa-cepat`, dasar `dev@942be7c`. Cek: `web/scripts/d110-c
 | L-18 ikon +/× | rotasi 45° di timeline popover (GSAP), bukan transisi CSS aria-expanded; berlaku lead dan lens | hero/lead.ts, hero/detail.ts, hero.css | transform: awal none, tengah ±7°, buka 45°, tutup kembali ke 0 | selesai |
 | L-37 area sentuh | pseudo-element ≥ 44×44: logo, link footer, kredit; titik Collection 32 → 44 lebar; baris sosial turun 4 px agar area tidak menumpuk | nav.css, outro.css | 768 dan 390: 16 target, semuanya ≥ 44×44 dan lolos uji titik `elementFromPoint` | selesai; titik Collection kini berjarak 44 (tampilan sedikit lebih renggang). Nama produk di Collection (`.cc-btn`, 28 px) sudah tertutup `::after` seluruh kartu |
 | D-111 navbar | kiri: ganti mode + Ritual Studio (cermin tangan); tengah: logo; kanan: pil "Menu" + lingkaran hamburger (satu `<button>`). Tautan teks dan sakelar ganda dilepas. Di luar Hero sakelar menyusut ±300 ms dan Studio bergeser ke tepi kiri. Hover sama dengan L-22 | markup/page.ts, nav.css, nav.ts | 5 viewport: tinggi 40, area sentuh 44, logo di tengah (±1 px), Studio di tepi kiri saat theme-off dan kembali ke posisi semula, jarak logo–menu 24 px di 360 | selesai |
-| L-35, L-31, L-29 (Gelombang 2) | tidak dikerjakan: waktu | | | dibatalkan |
+| L-31 karton lembut HP | `d108-stills.mjs` keluaran 2×: lebar 960 (moisturizer 1152), kotak tampil tidak berubah (ukuran dari JS di desktop dan `width:100%` di HP, bukan dari piksel asli). Foto `front-*`: TIDAK diubah, sumber di repo hanya 312 dan 576 px (tidak ada ≥ 1000 px), jadi tidak ada kandidat 1000w | scripts/d108-stills.mjs, public/img/outro/carton-* | lebar berkas 960/1152 terverifikasi; tambahan: avif +14,9 KB (21,6 → 36,5), webp +19,2 KB (29,2 → 48,5) total empat karton | selesai (karton); foto front tidak dikerjakan |
+| L-35 strip abu Android | `overflow-x: clip` di `html`. Di 360/393/412 `scrollWidth` sudah sama dengan lebar layar; elemen yang melewati tepi hanya cincin dan SVG dekoratif Hero (terpotong). Sistem pin tidak disentuh | base.css | d110-check 30/30 tetap lulus | dipasang; efek di Android tidak terbukti tanpa HP |
+| L-29 hover kartu Collection | tidak diselidiki: waktu | | | belum |
 
 ## Regresi (sekali di akhir)
 - `d099-check.mjs`: 40 LULUS, lalu berhenti dengan error puppeteer "detached Frame" (belum diselidiki; mungkin flake navigasi, belum dijalankan ulang).
 - `d105-check.mjs`: 50 LULUS, lalu crash di `contrast()` (baris 120) karena mencari elemen navbar lama; harapan lama yang sengaja berubah oleh D-111. Sisa skenario sesudahnya (termasuk fokus kembali dari Studio) belum teruji.
 - `nav-check.mjs`: gagal karena sengaja; skrip mengukur navbar lama (tautan teks, sakelar ganda). Perlu ditulis ulang untuk D-111.
+
+- Gelombang 2: `d108-check.mjs` kena timeout 110 dtk dan hanya sempat menjalankan 1920: semua cek kontras dan ukuran huruf OK; 42 GAGAL "teks utuh, tidak bertabrakan" semuanya karena satu elemen, `studio-btn` (navbar D-111, kotak 59,47,79,67), bukan kartu atau karton. 1440 dan 390 belum dijalankan.
 
 ## Screenshot
 `navbar-desk.jpg`, `navbar-hp.jpg`, `navbar-hp360.jpg`, `menu-hp.jpg`, `menu-tablet.jpg`, `studio-treat-morning-hp.jpg`.
