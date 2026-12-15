@@ -62,7 +62,7 @@ html.intro-on .intro-ui .mi { animation: intro-line-in .9s cubic-bezier(.22, 1, 
 /* masker diberi ruang untuk kemiringan italic dan ekor angka */
 .tr .m { padding: 0 .1em .08em; margin: 0 -.1em -.08em; }
 .pct { width: 2.3em; white-space: nowrap; font: italic 400 clamp(60px, 7.4vw, 112px)/.9 var(--accent); letter-spacing: -.02em; font-feature-settings: 'tnum', 'lnum'; }
-.bl, .br { bottom: var(--pb); font: 500 clamp(12px, 1.15vw, 17px)/1.32 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+.bl, .br { bottom: var(--pb); font: 500 clamp(12px, 1.15vw, 17px)/1.32 var(--sans); letter-spacing: .01em; }
 .bl { left: var(--pad); }
 .br { right: var(--pad); text-align: right; }
 
