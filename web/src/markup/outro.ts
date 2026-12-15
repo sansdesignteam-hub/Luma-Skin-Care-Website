@@ -35,7 +35,7 @@ function footer() {
     + `<a class="ft-mail" href="mailto:hello@sansbrothers.com">hello@<em>sansbrothers.com</em></a>`
     + `<nav class="ft-links" aria-label="Footer">${LINKS.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}</nav>`
     + `<p class="ft-note">Luma Beauté is a concept project and is not for sale. Product images are <span>AI-generated</span>. All app data is simulated.</p>`
-    + `<p class="ft-copy">©Luma Beauté x ${out('SANS BROTHERS', 'https://sansbrothers.com')}</p>`
+    + `<p class="ft-copy">©Luma Beauté x ${out('Sans Brothers', 'https://sansbrothers.com')}</p>`
     + `<div class="ft-social">${SOCIAL.map(([t, h]) => out(t, h)).join('')}</div>`
     + `<a class="ft-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>`;
 }

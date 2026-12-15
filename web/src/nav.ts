@@ -46,7 +46,7 @@ export function initNav() {
       t.fromTo(menu, { opacity: 0 }, { opacity: 1, duration: M.reduced, ease: 'power1.out' });
       return t;
     }
-    const s = sheet.getBoundingClientRect(), b = btn.getBoundingClientRect();
+    const s = sheet.getBoundingClientRect(), b = (btn.querySelector('.menu-ic') ?? btn).getBoundingClientRect(); // D-111: tumbuh dari lingkaran ikon hamburger
     const r = parseFloat(getComputedStyle(sheet).borderTopLeftRadius) || 24;
     const d = Math.min(b.width, b.height); // lingkaran seukuran tombol menu, berpusat di ikon
     const cx = b.left + b.width / 2 - s.left, cy = b.top + b.height / 2 - s.top;

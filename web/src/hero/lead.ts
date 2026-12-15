@@ -44,10 +44,12 @@ export function initLead(hero: HTMLElement) {
 
   function build() {
     const items = [...text.children, cta];
-    gsap.set([box, panel, line, ...items], { clearProps: 'opacity,transform' });
+    const icon = btn.querySelector('svg')!; // D-110 L-18: ikon + berputar 45° di timeline yang sama dengan garis dan panel; tutup = urutan terbalik
+    gsap.set([box, panel, line, ...items, icon], { clearProps: 'opacity,transform' });
     const g = geometry();
     const t = gsap.timeline({ paused: true });
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return t.fromTo(box, { opacity: 0 }, { opacity: 1, duration: L.reduced, ease: 'power1.out' });
+    t.fromTo(icon, { rotation: 0 }, { rotation: 45, duration: .3, ease: 'power2.inOut' }, 0);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return t.fromTo(box, { opacity: 0 }, { opacity: 1, duration: L.reduced, ease: 'power1.out' }, 0);
     const from = desk.matches ? { x: L.panelX } : { y: 16 };
     if (desk.matches) t.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: L.line, ease: 'power2.inOut' }, 0);
     return t.fromTo(panel, { ...from, scale: L.panelScale, opacity: 0, transformOrigin: g.origin }, { x: 0, y: 0, scale: 1, opacity: 1, duration: L.panel, ease: 'power3.out' }, L.panelAt)

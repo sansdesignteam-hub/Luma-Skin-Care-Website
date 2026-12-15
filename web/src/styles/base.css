@@ -22,7 +22,7 @@ main:focus { outline: none; }
 :focus-visible { outline: 2px solid var(--espresso); outline-offset: 3px; }
 
 /* label mikro: (01) KATA */
-.micro { font: 500 12px/1.35 var(--sans); letter-spacing: .09em; text-transform: uppercase; }
+.micro { font: 500 12px/1.35 var(--sans); letter-spacing: .01em; }
 .micro .ix { font-feature-settings: 'tnum'; margin-right: .7em; }
 
 /* pil dengan lingkaran panah */

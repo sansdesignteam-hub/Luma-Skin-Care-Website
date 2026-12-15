@@ -116,7 +116,7 @@
   .cc-back { padding: calc(var(--ch) * .07) 20px 14px; font-size: 13px; line-height: 1.4; box-shadow: none; }
   .ot-cta { display: none; }
   .ot-dots { display: flex; justify-content: center; transition: opacity .3s; }
-  .ot-dots button { width: 32px; height: 44px; display: grid; place-items: center; }
+  .ot-dots button { width: 44px; height: 44px; display: grid; place-items: center; }
   .ot-dots button::before { content: ''; width: 6px; height: 6px; border-radius: 3px; background: rgba(61, 39, 43, .3); transition: width .4s var(--ease-out), background-color .4s; }
   .ot-dots button[aria-current]::before { width: 18px; background: var(--espresso); }
   .ot-fin { padding-inline: var(--pad); }
@@ -187,3 +187,11 @@
   .ot-foot { padding-block: 12svh 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .ot-ring { animation: none; } .outro *, .outro *::after, .ot-toast { transition-duration: .01s !important; } }
+
+/* D-110 L-37: area sentuh >= 44 x 44 di HP dan tablet tanpa mengubah tampilan: pseudo-element transparan yang memusat di elemen
+   (link footer 40 tinggi, kredit 17). Jarak antar link footer >= 16 px, jadi area tidak saling menutupi. Titik Collection: lebar tombol 32 → 44. */
+@media not all and (min-aspect-ratio: 6/5) and (min-width: 1000px) {
+  .ft-social { margin-top: 4px; } /* + 2 px area di tiap sisi: baris link dan baris sosial tidak saling menutupi */
+  .ft-links a, .ft-social a, .ft-copy a, .ft-top, .ft-mail { position: relative; }
+  .ft-links a::after, .ft-social a::after, .ft-copy a::after, .ft-top::after, .ft-mail::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); translate: -50% -50%; }
+}

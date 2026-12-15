@@ -71,7 +71,7 @@ export function initStudio() {
       fresh = false; reveal?.(); reveal = null;
     }
     if (!await s.close()) return;
-    history.scrollRestoration = 'auto';
+    history.scrollRestoration = 'manual'; // D-110 L-27: muat ulang tetap ke Hero
     const go = then; then = null;
     if (go) go(); else (from?.isConnected ? from : $('.hm-portrait a') ?? $('#main'))?.focus({ preventScroll: true });
   }

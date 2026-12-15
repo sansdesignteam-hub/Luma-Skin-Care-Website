@@ -2,49 +2,51 @@
    1fr auto 1fr (kolom kiri dan kanan sama lebar, jadi logo tidak bergeser oleh isi kiri atau kanan). Margin kiri-kanan = grid Hero
    (--pad: 20 px HP, 36,5 px desain desktop, D-067). HP (D-063): sakelar tema kiri, logo tengah, menu kanan. Desktop: tiga tautan kiri, Add to ritual (D-040), Studio (D-109) dan menu kanan. */
 .nav { position: fixed; z-index: 20; top: calc(env(safe-area-inset-top, 0px) + 12px); left: var(--pad); right: var(--pad); height: 44px;
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; color: var(--ink); }
-.links { display: none; justify-self: start; gap: 26px; }
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; color: var(--ink); --nl: color-mix(in srgb, var(--ink) 38%, transparent); }
 .logo { grid-column: 2; grid-row: 1; display: block; color: var(--ink); border-radius: 6px; }
 .logo-svg { display: block; height: 38px; width: auto; fill: currentColor; overflow: visible; }
-.nav-end { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 4px; }
-/* tautan teks: Inter 14, garis bawah tumbuh saat hover */
-.nl { font: 400 14px/1 var(--sans); letter-spacing: 0; color: var(--ink); padding: 8px 0;
-  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 3px) / 0 1px no-repeat; transition: background-size .35s var(--ease-out); }
-.nl:hover { background-size: 100% 1px; }
-.nav .add { display: none; margin-right: 18px; }
-.nav .add:has(+ .add) { margin-right: 22px; } /* + gap 4 = 26, jarak yang sama dengan tautan kiri */
-/* target 44 × 44; ikon 22 di tengah, jadi garis kanan ikon jatuh 11 px di dalam tepi kanan tombol; margin −11 menyejajarkannya dengan --pad */
-.menu-btn { width: 44px; height: 44px; margin-right: -11px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); transition: background-color .2s; }
-.menu-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
-.menu-btn:hover, .theme-btn:hover { background: var(--wash-2); }
-.nav a:focus-visible, .menu-btn:focus-visible, .theme-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.theme-btn.theme-m { grid-column: 1; grid-row: 1; justify-self: start; margin-left: -12px; }
-.theme-btn.theme-d { display: none; }
+/* D-111 (acuan design/qa/d111-ref): kiri dua lingkaran bergaris tipis (mode, Ritual Studio), tengah logo, kanan pil "Menu" + lingkaran
+   hamburger. Sama di desktop, tablet, dan HP. Tampilan 40 px; area sentuh 44 × 44 lewat ::after (jarak antar tombol 8 px, tidak tumpang tindih). */
+.nav-start { grid-column: 1; grid-row: 1; justify-self: start; display: flex; align-items: center; gap: 8px; }
+.nav-end { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; }
+.theme-btn, .studio-btn, .menu-ic, .menu-t { border: 1px solid var(--nl); color: var(--ink); }
+.theme-btn, .studio-btn { position: relative; flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+.theme-btn::after, .studio-btn::after, .menu-btn::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; }
+.theme-btn svg, .studio-btn svg { grid-area: 1 / 1; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 /* Sakelar tema (D-058): ikon bulan di terang (beralih ke gelap), matahari di gelap; aria-pressed = mode gelap aktif */
-.theme-btn { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); transition: background-color .2s; }
-.theme-btn svg { grid-area: 1 / 1; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .theme-btn .sun, html[data-theme=dark] .theme-btn .moon { display: none; }
-/* D-072: di luar Hero sakelar memudar dan mengecil sampai hilang (0,35 dtk). Ruangnya tetap (opacity/transform), jadi navbar tidak
-   bergeser; visibility ikut hilang di akhir supaya tidak bisa difokus dan tidak dibacakan. */
-.theme-btn { transition: background-color .2s, opacity .35s ease, transform .35s cubic-bezier(.22, 1, .36, 1), visibility 0s linear 0s; }
-html.theme-off .theme-btn { opacity: 0; transform: scale(.6); visibility: hidden; pointer-events: none;
-  transition: background-color .2s, opacity .35s ease, transform .35s cubic-bezier(.64, 0, .78, 0), visibility 0s linear .35s; }
+html[data-theme=dark] .theme-btn .sun { display: block; }
+.menu-btn { position: relative; display: flex; align-items: center; height: 40px; border-radius: 20px; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+.menu-btn::after { width: calc(100% + 4px); border-radius: 22px; }
+.menu-t { height: 40px; display: flex; align-items: center; padding: 0 17px;  border-radius: 20px; font: 500 14px/1 var(--sans); letter-spacing: 0; }
+.menu-ic { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; margin-left: 2px; }
+.menu-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
+.theme-btn, .studio-btn, .menu-ic, .menu-t { transition: background-color .28s var(--ease-out), color .28s var(--ease-out), border-color .28s var(--ease-out), scale .28s var(--ease-out); }
+.nav :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 50%; }
+.menu-btn:focus-visible { outline: none; } .menu-btn:focus-visible .menu-t, .menu-btn:focus-visible .menu-ic { box-shadow: 0 0 0 2px var(--ink); }
+.theme-btn:active, .studio-btn:active, .menu-btn:active { scale: .97; }
+@media (hover: hover) {
+  .theme-btn:hover, .studio-btn:hover { scale: 1.06; background: var(--muted-plum-700); border-color: var(--muted-plum-700); color: var(--ivory); }
+  .menu-btn:hover .menu-t, .menu-btn:hover .menu-ic { background: var(--muted-plum-700); border-color: var(--muted-plum-700); color: var(--ivory); }
+  .menu-btn:hover { scale: 1.06; transform-origin: 100% 50%; }
+}
+/* D-072 (diubah D-111): di luar Hero sakelar memudar, mengecil, dan slotnya menyusut ke 0 (± 300 ms), jadi ikon Studio bergeser halus ke tepi
+   kiri tanpa celah; visibility ikut hilang di akhir supaya tidak bisa difokus dan tidak dibacakan. Logo tetap di tengah (kolom 1fr auto 1fr). */
+.theme-btn { transition: background-color .28s var(--ease-out), color .28s var(--ease-out), border-color .28s var(--ease-out), scale .28s var(--ease-out), opacity .3s ease-out, transform .3s var(--ease-out), width .3s ease-out, margin .3s ease-out, visibility 0s linear 0s; }
+html.theme-off .theme-btn { width: 0; margin-right: -8px; border-width: 0; overflow: hidden; opacity: 0; transform: scale(.6); visibility: hidden; pointer-events: none;
+  transition: opacity .3s ease-out, transform .3s cubic-bezier(.64, 0, .78, 0), width .3s ease-out, margin .3s ease-out, border-width 0s linear .3s, visibility 0s linear .3s; }
 /* D-073: navbar tetap terlihat (fixed) dan warnanya mengikuti latar: data-tone=light (story.ts, tabel nada di story/data.ts)
-   membuat teks, logo, dan ikon putih di atas latar gelap. Peralihan warna halus. */
+   membuat teks, logo, ikon, dan garis putih di atas latar gelap. Peralihan warna halus. */
 .nav[data-tone=light] { --ink: #FFFFFF; }
-.nav, .nav .nl, .nav .logo, .nav .menu-btn { transition: color .5s ease, background-color .2s, background-size .35s var(--ease-out); }
+.nav, .nav .logo { transition: color .5s ease; }
 /* D-105: navbar memudar saat tirai Ritual Studio membuka, dan kembali sesudah tirai tertutup (base.css .studio-on) */
 .nav { transition: color .5s ease, opacity .25s ease; } /* langsung visible saat kembali, supaya fokus bisa kembali ke tautannya (D-107) */
 html.studio-on .nav { transition: opacity .25s ease, visibility 0s .25s; }
-html[data-theme=dark] .theme-btn .sun { display: block; }
+@media (prefers-reduced-motion: reduce) { .theme-btn, .studio-btn, .menu-ic, .menu-t { transition: background-color .2s, color .2s; } .nav :is(.theme-btn, .studio-btn, .menu-btn):hover, .nav :is(.theme-btn, .studio-btn, .menu-btn):active { scale: none; } html.theme-off .theme-btn { transition: none; } }
 
 @media (min-aspect-ratio: 6/5) and (min-width: 1000px) {
   .nav { top: 24px; height: 66px; }
-  .links { display: flex; }
-  .theme-btn.theme-m { display: none; }
-  .theme-btn.theme-d { display: grid; }
   .logo-svg { height: 66px; }
-  .nav .add { display: inline-block; }
 }
 :root { --pad: 20px; }
 @media (min-aspect-ratio: 6/5) and (min-width: 1000px) { :root { --pad: max(24px, calc(36.5 * 100vw / 1440)); } }
@@ -56,13 +58,17 @@ html[data-theme=dark] .theme-btn .sun { display: block; }
   color: var(--ink); /* D-061: panel ikut tema; tanpa ini teks mewarisi tinta terang-mode dari body */ }
 .menu :focus-visible { outline-color: var(--ink); }
 .menu[hidden] { display: none; }
+/* D-110 L-36: di luar desktop panel di tengah (margin kiri = kanan 12 px di HP; di tablet lebar maksimum, di tengah); desktop tetap di kanan.
+   clip-path buka/tutup (nav.ts) dihitung dari ikon menu, jadi tetap tumbuh dari ikon. */
+@media not all and (min-aspect-ratio: 6/5) and (min-width: 1000px) { .menu { justify-content: center; } }
+@media (max-width: 599px) { .menu .menu-card { width: 100%; } } /* HP: lebar = layar − 2 × 12 px */
 .menu-dim { position: absolute; inset: 0; background: var(--dim); }
 .menu-card { position: relative; width: min(100%, 360px); filter: drop-shadow(0 24px 30px var(--menu-shadow)); }
 .menu-sheet { position: relative; border-radius: var(--r-card); padding: 72px 24px 24px; display: grid; gap: 28px; background: var(--paper); }
 .menu-close { position: absolute; top: 12px; right: 12px; border: 1px solid var(--line); }
 .menu-close:hover { background: var(--wash-2); }
 .menu-card nav { display: grid; gap: 6px; }
-.menu-card nav a { font: 400 36px/1.15 var(--serif); text-transform: uppercase; letter-spacing: -.01em; padding: 4px 0; }
+.menu-card nav a { font: 400 36px/1.15 var(--serif); letter-spacing: -.01em; padding: 4px 0; }
 /* Hover dan fokus keyboard (D-062): teks bergeser sedikit dengan garis bawah tumbuh, tautan lain meredup. Efek di <span>,
    karena <a> dianimasikan GSAP saat panel dibuka (nav.ts). */
 .menu-card nav a span { display: inline-block; padding-bottom: 2px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
@@ -76,3 +82,6 @@ html[data-theme=dark] .theme-btn .sun { display: block; }
 @media (prefers-reduced-motion: reduce) { .menu-card nav a span { transition: none; transform: none !important; } }
 /* D-061: CTA menu = CTA kaca Hero (hero.css .gcta) */
 .menu-cta { justify-self: start; }
+
+/* D-110 L-37: logo 41 × 38 → area sentuh 44 × 44 di HP dan tablet (pseudo-element, tampilan tetap) */
+@media not all and (min-aspect-ratio: 6/5) and (min-width: 1000px) { .logo { position: relative; } .logo::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; translate: -50% -50%; } }

@@ -1,3 +1,4 @@
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/nav.css';
@@ -14,6 +15,9 @@ import { initStory } from './story/story';
 import { initHuman } from './story/human';
 import { initStudio } from './studio/gate';
 import { initOutro } from './outro/gate';
+
+// D-110 L-27: muat ulang tanpa hash selalu mulai di Hero (bukan letak scroll yang dipulihkan browser). Dengan hash, browser ke section-nya.
+if (location.pathname !== '/studio' && !location.hash) { history.scrollRestoration = 'manual'; ScrollTrigger.clearScrollMemory('manual'); scrollTo(0, 0); } // ScrollTrigger mengembalikan nilai asal ('auto') tiap refresh; clearScrollMemory menjadikan 'manual' nilai asalnya
 
 // Halaman sudah lengkap tanpa JS (markup dirender saat build). Inisialisasi dipecah menjadi beberapa tugas pendek
 // setelah paint pertama, supaya perhitungan style awal dan kerja JS tidak menumpuk menjadi satu tugas panjang (TBT).

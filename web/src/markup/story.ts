@@ -4,7 +4,7 @@
 // hash CTA Hero (#cleanse, #prep, #treat, #moisturize) dibawa story.ts ke state diam.
 import { FORMULAS, type Formula } from '../story/data';
 import { TEXTURE, USE, type Photo } from '../story/slides';
-import { ICON } from './hero';
+import { ICON, ctaInner } from './hero';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -53,7 +53,7 @@ function slot(f: Formula) {
     + `<ul class="fd-list">${f.items.map(i => `<li><div><p class="fd-name">${esc(i.name)}</p><p class="fd-does">${esc(i.does)}</p></div>${i.pct ? `<p class="fd-pct">${esc(i.pct)}</p>` : ''}</li>`).join('')}</ul>`
     + `<div class="fd-how"><p class="fd-eye">How to use</p><p class="fd-use">${esc(f.how)}</p></div>`
     // D-040: tampilan saja, menuju Collection (modal.ts menutup modal dulu)
-    + `<a class="fd-add" href="#collection">Add to ritual</a></div></div>`;
+    + `<a class="fd-add gcta" href="#collection">${ctaInner({ cta: 'Add to ritual' })}</a></div></div>`;
 }
 
 /** D-093: pembuka dan modal formula (story/modal.ts). Layar mendatar: tombol "+" di dekat tiap produk. Layar potret: kartu daftar
