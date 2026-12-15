@@ -66,7 +66,6 @@
 .fm-dialog[hidden], .fm-slot[hidden] { display: none; }
 .fm-slot { position: absolute; inset: 0; border-radius: inherit; }
 .fm-x { position: absolute; z-index: 2; background: #FFFFFF; top: 12px; right: 12px; border: 1px solid var(--line); }
-.fm-x:hover { background: var(--neutral-100); }
 /* ---------- Isi modal (D-099) ----------
    Ukuran dari Figma 40007413:1088 (modal 1362×679). --q = satu piksel Figma di modal ini (container query: modal mengecil di bawah
    navbar); dibatasi bawah supaya teks tidak pernah < ± 13 px (kolom formula lalu menggulir), dan dibatasi atas di layar besar.
@@ -95,7 +94,6 @@
 .fm-slot.hint .fp-hint { opacity: 1; }
 .fc-arrow { position: absolute; top: 50%; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; display: grid; place-items: center; background: #FFFFFF; transition: background-color .2s; }
 .fc-arrow.prev { left: 20px; } .fc-arrow.next { right: 14px; }
-.fc-arrow:hover { background: var(--neutral-100); }
 .fc-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 /* titik 9 px di area tekan 24 px; di atas foto berlatar putih seperti panah */
 .fc-dots { position: absolute; left: 50%; bottom: 8px; translate: -50% 0; display: flex; border-radius: 12px; transition: background-color .25s; }
@@ -118,9 +116,7 @@
 .fd-pct { font: italic 400 calc(29.7 * var(--q))/1.27 var(--accent); letter-spacing: -.01em; color: var(--acc); }
 .fd-how { margin: auto 0 0; padding-top: calc(20 * var(--q)); }
 .fd-use { max-width: 27em; text-wrap: pretty; margin-top: calc(3 * var(--q)); font-size: calc(18.9 * var(--q)); line-height: 1.57; }
-.fd-add { align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; height: max(44px, calc(62.4 * var(--q))); margin-top: calc(20 * var(--q)); padding: 0 calc(32 * var(--q)); border-radius: var(--r-round); background: var(--espresso); color: var(--ivory); font-size: calc(18.9 * var(--q)); transition: background-color .2s; }
-.fd-add:hover { background: var(--neutral-800); }
-.fd-add:focus-visible, .fp-3d:focus-visible { outline: 2px solid var(--espresso); outline-offset: 2px; }
+.fp-3d:focus-visible { outline: 2px solid var(--espresso); outline-offset: 2px; }
 
 /* potret: satu kolom yang menggulir, gambar di atas formula */
 @media (orientation: portrait) {
@@ -134,7 +130,6 @@
   .fd-head { padding-right: 0; gap: calc(14 * var(--q)); } .fd-photo { width: calc(62 * var(--q)); height: calc(62 * var(--q)); }
   .fd h3 { font-size: calc(26 * var(--q)); } .fd-list { margin-top: calc(18 * var(--q)); }
   .fd-list li { min-height: calc(70 * var(--q)); } .fd-pct { font-size: calc(27 * var(--q)); } .fd-name, .fd-use, .fd-add { font-size: calc(17.5 * var(--q)); }
-  .fd-add { align-self: stretch; height: 54px; }
   .fm-x { top: 18px; right: 18px; }
 }
 
@@ -151,3 +146,24 @@
     --cy: calc(var(--oy) + 388.5 * var(--u)); --R: calc(246.5 * var(--u)); --fs: calc(112 * var(--u)); }
   .about-h { top: calc(var(--oy) + 212 * var(--u)); }
 }
+
+/* D-110 L-23: "Add to ritual" = CTA kaca Hero dan menu (.gcta: teks + lingkaran kaca berpanah), warna untuk latar putih; hover dan fokus dari hero.css */
+.fd-add { align-self: flex-start; margin-top: calc(20 * var(--q)); --ink: var(--espresso); --glass-bg: rgba(61, 39, 43, .06); --glass-edge: rgba(61, 39, 43, .22); --glass-top: rgba(255, 255, 255, .9); --glass-shadow: rgba(61, 39, 43, .1); --glass-sheen: rgba(255, 255, 255, .9); font-size: calc(18.9 * var(--q)); }
+.fd-add .gdot { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.fd-add:focus-visible .gdot { outline: 2px solid var(--espresso); outline-offset: 3px; }
+
+/* D-110 L-22: tombol pop-up (panah gambar, ×, titik galeri). Hover (hanya pointer yang bisa hover): scale 1,06, isi plum, ikon krem, panah
+   bergeser 3 px ke arahnya, 280 ms ease-out. Fokus keyboard: ring 2 px. Tekan: scale .97. */
+.fc-arrow, .fm-x { --hv: var(--muted-plum-700); transition: background-color .28s var(--ease-out), color .28s var(--ease-out), scale .28s var(--ease-out), border-color .28s var(--ease-out); }
+.fc-arrow svg, .fm-x svg { transition: translate .28s var(--ease-out); }
+.fc-dots button::before { transition: background-color .25s, scale .28s var(--ease-out); }
+.fc-arrow:focus-visible, .fm-x:focus-visible, .fc-dots button:focus-visible { outline: 2px solid var(--espresso); outline-offset: 2px; }
+.fc-arrow:active, .fm-x:active { scale: .97; }
+.fc-dots button:active::before { scale: .85; }
+@media (hover: hover) {
+  .fc-arrow:hover, .fm-x:hover { scale: 1.06; background: var(--hv); color: var(--ivory); border-color: var(--hv); }
+  .fc-arrow.prev:hover svg { translate: -3px 0; } .fc-arrow.next:hover svg { translate: 3px 0; }
+  .fc-dots button:hover::before { background: var(--muted-plum-700); scale: 1.25; }
+  .fc-arrow:active:hover, .fm-x:active:hover { scale: .97; }
+}
+@media (prefers-reduced-motion: reduce) { .fc-arrow, .fm-x, .fc-arrow svg, .fm-x svg, .fc-dots button::before { transition: background-color .2s, color .2s; } .fc-arrow:hover, .fm-x:hover, .fc-arrow:active, .fm-x:active { scale: none; } .fc-arrow:hover svg { translate: none; } .fc-dots button:hover::before, .fc-dots button:active::before { scale: .78; } }
