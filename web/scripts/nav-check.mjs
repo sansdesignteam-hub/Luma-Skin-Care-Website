@@ -43,11 +43,11 @@ const measure = (BOX) => {
     links: [...nav.querySelectorAll('.nl')].filter(vis).map(e => ({ t: e.textContent, ...R(e) })),
     theme: vis(nav.querySelector('.theme-btn')) ? R(nav.querySelector('.theme-btn')) : null, studio: R(nav.querySelector('.studio-btn')), menuT: vis(nav.querySelector('.menu-t')) ? R(nav.querySelector('.menu-t')) : null,
     themeSvg: [...nav.querySelectorAll('.theme-btn svg')].filter(vis).map(R)[0] ?? null, studioSvg: R(nav.querySelector('.studio-btn svg')),
-    logo: R(nav.querySelector('.logo-svg')), menu: R(nav.querySelector('.menu-btn')), menuIcon: R(nav.querySelector('.menu-btn svg')),
+    logo: R(nav.querySelector('.logo-svg')), menu: R(nav.querySelector('.menu-btn')), menuIcon: R(nav.querySelector('.menu-btn svg')), menuCircle: R(nav.querySelector('.menu-ic')),
     navBottom: +navBottom.toFixed(1), firstRow, words: words.map(R),
     h1: R(h1), dock: R(dock), 
     over: document.documentElement.scrollWidth > innerWidth,
-    prod: (() => { const pic = document.querySelector('.prod:not(.leaving)'), r = pic.querySelector('img').getBoundingClientRect(), b = BOX[pic.dataset.p];
+    prod: (() => { const pic = document.querySelector('.prod:not(.leaving):not(.probe)'), r = pic.querySelector('img').getBoundingClientRect(), b = BOX[pic.dataset.p];
       return { x: +(r.x + b[0] * r.width).toFixed(1), y: +(r.y + b[1] * r.height).toFixed(1), r: +(r.x + b[2] * r.width).toFixed(1) }; })(),
   };
 };
@@ -100,8 +100,8 @@ for (const vp of VPS) {
   check(Math.abs(lc - vp.w / 2) <= .5, `${tag(vp)} logo di tengah halaman: pusat ${lc.toFixed(1)}, tengah layar ${vp.w / 2}`);
   const left = m.theme ? m.theme.x : m.studio.x, right = m.menu.r; // D-112: tepi kiri = lingkaran mode (atau Studio bila mode disembunyikan), kanan = tepi tombol Menu
   check((left === null || Math.abs(left - m.pad) <= .5) && Math.abs(right - (vp.w - m.pad)) <= .5, `${tag(vp)} margin navbar = grid Hero (${m.pad.toFixed(1)} px): tepi kiri ${left ?? '–'}, tepi kanan tombol Menu ${right} (lebar ${vp.w})`);
-  const pill = vp.w > 600, gapT = m.menuT ? +(m.menuIcon.x - m.menuT.r).toFixed(1) : null;
-  check(m.links.length === 0 && !!m.theme && !!m.studio && (pill ? m.menuT !== null && gapT !== null && gapT <= 0 && gapT >= -1.5 : m.menuT === null && m.menuIcon.w === 40), `${tag(vp)} isi navbar D-111/112: mode + Studio, logo, ${pill ? `pil Menu menempel hamburger (jarak ${gapT} px)` : 'hanya lingkaran hamburger 40 px'}, tanpa tautan teks`);
+  const pill = vp.w > 600, gapT = m.menuT ? +(m.menuCircle.x - m.menuT.r).toFixed(1) : null;
+  check(m.links.length === 0 && !!m.theme && !!m.studio && (pill ? m.menuT !== null && gapT !== null && gapT <= 0 && gapT >= -1.5 : m.menuT === null && m.menuCircle.w === 40), `${tag(vp)} isi navbar D-111/112: mode + Studio, logo, ${pill ? `pil Menu menempel hamburger (jarak ${gapT} px)` : 'hanya lingkaran hamburger 40 px'}, tanpa tautan teks`);
   const min = desk ? MIN_GAP.desk : vp.h <= 720 ? MIN_GAP.short : MIN_GAP.mob;
   check(res.every(r => r.gap !== null && r.gap >= min), `${tag(vp)} jarak bawah navbar (${m.navBottom}) ke tinta judul ≥ ${min}: ${res.map(r => `${r.id} ${r.gap}`).join(' · ')}`);
   const clash = res.flatMap(({ id, m }) => {

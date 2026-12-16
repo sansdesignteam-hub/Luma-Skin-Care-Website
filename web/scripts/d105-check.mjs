@@ -49,9 +49,9 @@ if (on('riwayat')) {
   // Forward dari formula: videonya berhenti selagi Studio terbuka, lalu jalan lagi
   await p.evaluate(() => scrollTo({ top: __story.posOf(__story.f0 + .3), behavior: 'instant' })); await wait(5000); const v0 = (await look(p)).video; await p.evaluate(() => history.forward()); await opened(p); await wait(400); const v1 = (await look(p)).video;
   await p.evaluate(() => history.back()); await closed(p); await wait(800); const v2 = (await look(p)).video; check('Forward dari formula: video berhenti, lalu lanjut sesudah ditutup', v0 === 1 && v1 === 0 && v2 === 1, [v0, v1, v2]);
-  // Add this ritual
-  await toPortrait(p); await click(p); await opened(p); await p.evaluate(() => document.querySelector('.st-add').click()); await closed(p); await wait(2500);
-  const c = await p.evaluate(() => [Math.round(document.getElementById('collection').getBoundingClientRect().top), location.pathname + location.hash, document.activeElement.id]); check('Add this ritual: menutup lalu ke #collection', Math.abs(c[0]) < 4 && c[1] === '/#collection', c);
+  // D-112 L-41: tombol "Add this ritual" di Studio dihapus; skenario penutupnya (menuju #collection) ikut dihapus.
+  await toPortrait(p); await click(p); await opened(p); check('Studio tidak lagi punya tombol Add this ritual', await p.evaluate(() => !document.querySelector('.st-add') && !/Add this ritual/.test(document.querySelector('.studio').innerHTML))); await p.evaluate(() => document.querySelector('.st-close').click()); await closed(p); await wait(800);
+
   await p.close();
 }
 if (on('langsung')) for (const v of ['d1440', 'p390']) {
@@ -78,7 +78,7 @@ if (on('cepat')) for (const v of ['d1440', 'p390']) {
 if (on('putar')) {
   const p = await home('p390'), a = await look(p); await click(p); await opened(p);
   await p.setViewport({ width: 844, height: 390, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); await wait(1500); await sharp(await p.screenshot()).webp({ quality: 76 }).toFile(`${OUT}/putar-844x390.webp`);
-  const m = await p.evaluate(() => { const s = document.querySelector('.st-in'); s.scrollTo(0, 9999); const r = document.querySelector('.st-add').getBoundingClientRect(); const x = { gulir: s.scrollTop, add: Math.round(r.bottom) }; s.scrollTo(0, 0); return x; });
+  const m = await p.evaluate(() => { const s = document.querySelector('.st-in'); s.scrollTo(0, 9999); const r = { bottom: Math.max(...[...document.querySelectorAll('.st-play, .st-steps, .st-note')].map((e) => e.getBoundingClientRect().bottom)) }; /* D-112: .st-add dihapus; tombol terakhir kini Play / daftar langkah */ const x = { gulir: s.scrollTop, add: Math.round(r.bottom) }; s.scrollTo(0, 0); return x; });
   check('layar diputar: isi bisa digulir sampai tombol terakhir', m.gulir > 0 && m.add <= 390, m);
   await p.keyboard.press('Escape'); await closed(p); await wait(700); const l = await p.evaluate(() => Math.round(document.querySelector('.hm-stage').getBoundingClientRect().top)); check('ditutup mendatar: masih di potret', l === 0, [l, (await look(p)).t]);
   await click(p); await opened(p); await p.setViewport(V.p390); await wait(1500); await p.keyboard.press('Escape'); await closed(p); await wait(900); const c = await look(p);
@@ -122,7 +122,7 @@ if (on('nav')) { // D-107: tautan Studio di navbar dan menu
     const L = lum(m.c), k = []; for (let i = 0; i < data.length; i += 3) { const b = lum([data[i], data[i + 1], data[i + 2]]); k.push((Math.max(L, b) + .05) / (Math.min(L, b) + .05)); } k.sort((a, b) => a - b); return +k[Math.floor(k.length * .01)].toFixed(2); };
   const fresh = async (v, hash = '', o) => { const p = await newPage(v, o); await p.goto(`${BASE}/?intro=0${hash}`, { waitUntil: 'load' }); await p.waitForFunction(() => window.__human); await wait(1500); return p; };
   const go = async (p, k) => { await p.evaluate((f) => scrollTo({ top: eval(f)(), behavior: 'instant' }), String(at[k])); await wait(k === 'formula' ? 5000 : 2200); };
-  const LINK = '.nav-end a[href="/studio"]';
+  const LINK = '.nav-start a[href="/studio"]'; // D-111: ikon cermin (.studio-btn) di kiri navbar
   const p = await fresh('d1440'), kontras = {};
   for (const [i, k] of Object.keys(at).entries()) {
     await go(p, k); kontras[k] = await contrast(p, LINK); await sharp(await p.screenshot()).extract({ left: 0, top: 0, width: 1440, height: 130 }).webp({ quality: 84 }).toFile(`${OUT}/navbar-1440-${k}.webp`);
@@ -152,7 +152,7 @@ if (on('nav')) { // D-107: tautan Studio di navbar dan menu
   { const m = await fresh('d1440', '', { reduce: true }), a = await look(m); await m.evaluate((q) => document.querySelector(q).click(), LINK); await opened(m); await m.keyboard.press('Escape'); await closed(m); const c = await look(m); check('navbar, reduced motion', c.y === a.y && c.fokus === '/studio', [a.y, c.y]); await m.close(); }
   // letak: tidak ada tautan yang bertabrakan atau keluar layar
   for (const [width, height, mob] of [[1920, 1080], [1440, 900], [1280, 720], [1024, 768], [390, 844, 1], [375, 667, 1]]) {
-    const m = await fresh({ width, height, isMobile: !!mob, hasTouch: !!mob }); const r = await m.evaluate(() => { const R = [...document.querySelectorAll('.links a, .logo-svg, .nav-end > *, .theme-btn')].filter((e) => e.checkVisibility({ visibilityProperty: true }) && e.getBoundingClientRect().width).map((e) => [e.textContent.trim() || e.classList[0], e.getBoundingClientRect()]).sort((a, b) => a[1].left - b[1].left);
+    const m = await fresh({ width, height, isMobile: !!mob, hasTouch: !!mob }); const r = await m.evaluate(() => { const R = [...document.querySelectorAll('.theme-btn, .studio-btn, .logo-svg, .nav-end > *')].filter((e) => e.checkVisibility({ visibilityProperty: true }) && e.getBoundingClientRect().width).map((e) => [e.textContent.trim() || e.classList[0], e.getBoundingClientRect()]).sort((a, b) => a[1].left - b[1].left);
       return { isi: R.map(([t, r]) => [t, Math.round(r.left), Math.round(r.right)]), celah: Math.min(...R.slice(1).map(([, r], i) => r.left - R[i][1].right)), luar: R.some(([, r]) => r.left < 0 || r.right > innerWidth), logo: (() => { const l = document.querySelector('.logo-svg').getBoundingClientRect(); return Math.round((l.left + l.width / 2 - innerWidth / 2) * 10) / 10; })() }; });
     await m.click('.menu-btn'); await wait(900); const n = await m.evaluate(() => { const s = document.querySelector('.menu-sheet').getBoundingClientRect(); return { tautan: [...document.querySelectorAll('#menu nav a')].map((e) => e.textContent), muat: s.bottom <= innerHeight && s.left >= 0, tinggi: Math.round(Math.min(...[...document.querySelectorAll('#menu nav a')].map((e) => e.getBoundingClientRect().height))) }; });
     check(`letak ${width}×${height}: navbar dan menu tanpa tabrakan`, r.celah >= 0 && !r.luar && Math.abs(r.logo) <= 1 && n.muat && n.tautan.join() === 'The ritual,Studio,Collection,About', { ...r, ...n });
