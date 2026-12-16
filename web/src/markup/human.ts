@@ -10,7 +10,7 @@ const pic = (file: string, list: [number, number][], sizes: string, w: number, h
   const set = (e: string) => list.map(([n, px]) => `${DIR}${file}-${n}.${e} ${px}w`).join(', ');
   return `<picture>${src('avif', set('avif'), sizes)}${src('webp', set('webp'), sizes)}<img alt="" width="${w}" height="${h}" decoding="async" draggable="false"></picture>`;
 };
-const photo = (w: Word) => `<div class="hm-ph side-${w.side}" data-w="${w.id}">${pic(`photo-${w.id}`, [[360, 360], [720, 720]], '(orientation: portrait) 38vw, 19vw', 900, 1125)}</div>`;
+const photo = (w: Word) => `<div class="hm-ph side-${w.side}" data-w="${w.id}">${pic(`photo-${w.id}`, [[360, 360], [720, 720]], '(orientation: portrait) 62vw, 19vw', 900, 1125)}</div>`;
 const smear = (w: Word) => { const [a, b] = w.smear; return `<div class="hm-sm side-${w.side === 'l' ? 'r' : 'l'}" data-w="${w.id}" style="--ar:${a}/${b}">${pic(`smear-${w.id}`, [[600, a / 2], [1200, a]], a < b ? '(orientation: portrait) 27vw, 15vw' : '(orientation: portrait) 48vw, 27vw', a, b)}</div>`; };
 
 function portrait() {

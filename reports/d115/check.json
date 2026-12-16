@@ -1,0 +1,413 @@
+{
+ "lulus": 29,
+ "dari": 29,
+ "checks": [
+  {
+   "n": "p360: saat muncul, tanpa irisan foto/olesan dengan kalimat",
+   "ok": true,
+   "d": {
+    "frame": 86
+   }
+  },
+  {
+   "n": "p360: kalimat naik ke atas tanpa lompat (langkah maks per frame px)",
+   "ok": true,
+   "d": {
+    "dari": 269,
+    "ke": 104,
+    "maks": 12.1
+   }
+  },
+  {
+   "n": "p360: irisan dengan tiap baris kalimat = 0 (61 letak, maju dan mundur)",
+   "ok": true,
+   "d": {
+    "gagal": 0,
+    "contoh": []
+   }
+  },
+  {
+   "n": "p360: olesan di dalam lebar layar (jarak tepi terkecil px)",
+   "ok": true,
+   "d": {
+    "min": 10,
+    "gagal": 0
+   }
+  },
+  {
+   "n": "p360: foto yang tampil sesuai kata pil, satu per kata, opacity 1, di tengah",
+   "ok": true,
+   "d": [
+    {
+     "kata": "Cleanse",
+     "tampil": [
+      "ph-cleanser",
+      "sm-cleanser"
+     ],
+     "o": 1,
+     "pusat": 0,
+     "foto": [
+      223,
+      279
+     ],
+     "utuh": true,
+     "jarak": 75,
+     "ok": true
+    },
+    {
+     "kata": "Prep",
+     "tampil": [
+      "ph-toner",
+      "sm-toner"
+     ],
+     "o": 1,
+     "pusat": 0,
+     "foto": [
+      223,
+      279
+     ],
+     "utuh": true,
+     "jarak": 75,
+     "ok": true
+    },
+    {
+     "kata": "Treat",
+     "tampil": [
+      "ph-serum",
+      "sm-serum"
+     ],
+     "o": 1,
+     "pusat": 0,
+     "foto": [
+      223,
+      279
+     ],
+     "utuh": true,
+     "jarak": 75,
+     "ok": true
+    },
+    {
+     "kata": "Moisturize",
+     "tampil": [
+      "ph-moisturizer",
+      "sm-moisturizer"
+     ],
+     "o": 1,
+     "pusat": 0,
+     "foto": [
+      223,
+      279
+     ],
+     "utuh": true,
+     "jarak": 75,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "n": "p360: saat diam, foto dan olesan utuh di ruang bawah",
+   "ok": true,
+   "d": [
+    75,
+    75,
+    75,
+    75
+   ]
+  },
+  {
+   "n": "p360: maju dan mundur sama (toleransi 4 px)",
+   "ok": true,
+   "d": {
+    "beda": 0,
+    "contoh": []
+   }
+  },
+  {
+   "n": "p360: potret naik sesudah foto Moisturize pergi",
+   "ok": true,
+   "d": [
+    "potret"
+   ]
+  },
+  {
+   "n": "p360: sesudah membesar: potret selayar penuh, kalimat tersembunyi",
+   "ok": true
+  },
+  {
+   "n": "p390: saat muncul, tanpa irisan foto/olesan dengan kalimat",
+   "ok": true,
+   "d": {
+    "frame": 89
+   }
+  },
+  {
+   "n": "p390: kalimat naik ke atas tanpa lompat (langkah maks per frame px)",
+   "ok": true,
+   "d": {
+    "dari": 312,
+    "ke": 104,
+    "maks": 16.1
+   }
+  },
+  {
+   "n": "p390: irisan dengan tiap baris kalimat = 0 (61 letak, maju dan mundur)",
+   "ok": true,
+   "d": {
+    "gagal": 0,
+    "contoh": []
+   }
+  },
+  {
+   "n": "p390: olesan di dalam lebar layar (jarak tepi terkecil px)",
+   "ok": true,
+   "d": {
+    "min": 10,
+    "gagal": 0
+   }
+  },
+  {
+   "n": "p390: foto yang tampil sesuai kata pil, satu per kata, opacity 1, di tengah",
+   "ok": true,
+   "d": [
+    {
+     "kata": "Cleanse",
+     "tampil": [
+      "ph-cleanser",
+      "sm-cleanser"
+     ],
+     "o": 1,
+     "pusat": 0,
+     "foto": [
+      242,
+      302
+     ],
+     "utuh": true,
+     "jarak": 107,
+     "ok": true
+    },
+    {
+     "kata": "Prep",
+     "tampil": [
+      "ph-toner",
+      "sm-toner"
+     ],
+     "o": 1,
+     "pusat": 0,
+     "foto": [
+      242,
+      302
+     ],
+     "utuh": true,
+     "jarak": 107,
+     "ok": true
+    },
+    {
+     "kata": "Treat",
+     "tampil": [
+      "ph-serum",
+      "sm-serum"
+     ],
+     "o": 1,
+     "pusat": 0,
+     "foto": [
+      242,
+      302
+     ],
+     "utuh": true,
+     "jarak": 107,
+     "ok": true
+    },
+    {
+     "kata": "Moisturize",
+     "tampil": [
+      "ph-moisturizer",
+      "sm-moisturizer"
+     ],
+     "o": 1,
+     "pusat": 0,
+     "foto": [
+      242,
+      302
+     ],
+     "utuh": true,
+     "jarak": 107,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "n": "p390: saat diam, foto dan olesan utuh di ruang bawah",
+   "ok": true,
+   "d": [
+    107,
+    107,
+    107,
+    107
+   ]
+  },
+  {
+   "n": "p390: maju dan mundur sama (toleransi 4 px)",
+   "ok": true,
+   "d": {
+    "beda": 0,
+    "contoh": []
+   }
+  },
+  {
+   "n": "p390: potret naik sesudah foto Moisturize pergi",
+   "ok": true,
+   "d": [
+    "potret"
+   ]
+  },
+  {
+   "n": "p390: sesudah membesar: potret selayar penuh, kalimat tersembunyi",
+   "ok": true
+  },
+  {
+   "n": "t768: saat muncul, tanpa irisan foto/olesan dengan kalimat",
+   "ok": true,
+   "d": {
+    "frame": 91
+   }
+  },
+  {
+   "n": "t768: kalimat naik ke atas tanpa lompat (langkah maks per frame px)",
+   "ok": true,
+   "d": {
+    "dari": 334,
+    "ke": 104,
+    "maks": 16.9
+   }
+  },
+  {
+   "n": "t768: irisan dengan tiap baris kalimat = 0 (61 letak, maju dan mundur)",
+   "ok": true,
+   "d": {
+    "gagal": 0,
+    "contoh": []
+   }
+  },
+  {
+   "n": "t768: olesan di dalam lebar layar (jarak tepi terkecil px)",
+   "ok": true,
+   "d": {
+    "min": 10,
+    "gagal": 0
+   }
+  },
+  {
+   "n": "t768: foto yang tampil sesuai kata pil, satu per kata, opacity 1, di tengah",
+   "ok": true,
+   "d": [
+    {
+     "kata": "Cleanse",
+     "tampil": [
+      "ph-cleanser",
+      "sm-cleanser"
+     ],
+     "o": 1,
+     "pusat": 0,
+     "foto": [
+      353,
+      442
+     ],
+     "utuh": true,
+     "jarak": 63,
+     "ok": true
+    },
+    {
+     "kata": "Prep",
+     "tampil": [
+      "ph-toner",
+      "sm-toner"
+     ],
+     "o": 1,
+     "pusat": 0,
+     "foto": [
+      353,
+      442
+     ],
+     "utuh": true,
+     "jarak": 63,
+     "ok": true
+    },
+    {
+     "kata": "Treat",
+     "tampil": [
+      "ph-serum",
+      "sm-serum"
+     ],
+     "o": 1,
+     "pusat": 0,
+     "foto": [
+      353,
+      442
+     ],
+     "utuh": true,
+     "jarak": 63,
+     "ok": true
+    },
+    {
+     "kata": "Moisturize",
+     "tampil": [
+      "ph-moisturizer",
+      "sm-moisturizer"
+     ],
+     "o": 1,
+     "pusat": 0,
+     "foto": [
+      353,
+      442
+     ],
+     "utuh": true,
+     "jarak": 63,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "n": "t768: saat diam, foto dan olesan utuh di ruang bawah",
+   "ok": true,
+   "d": [
+    63,
+    63,
+    63,
+    63
+   ]
+  },
+  {
+   "n": "t768: maju dan mundur sama (toleransi 4 px)",
+   "ok": true,
+   "d": {
+    "beda": 0,
+    "contoh": []
+   }
+  },
+  {
+   "n": "t768: potret naik sesudah foto Moisturize pergi",
+   "ok": true,
+   "d": [
+    "potret"
+   ]
+  },
+  {
+   "n": "t768: sesudah membesar: potret selayar penuh, kalimat tersembunyi",
+   "ok": true
+  },
+  {
+   "n": "1440×900: kotak elemen sama dengan build dasar di 5 letak",
+   "ok": true,
+   "d": {
+    "elemen": 15,
+    "beda": []
+   }
+  },
+  {
+   "n": "console tanpa galat",
+   "ok": true,
+   "d": []
+  }
+ ],
+ "errors": []
+}

@@ -73,6 +73,12 @@
 .over::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 60svh; pointer-events: none;
   background: linear-gradient(rgba(248, 241, 231, 0), rgba(248, 241, 231, .12) 22%, rgba(248, 241, 231, .5) 55%, rgba(248, 241, 231, .88) 82%, #F8F1E7); }
 
+/* D-115: layar potret: kalimat naik ke bawah navbar (scroll-margin-top = letak puncaknya, dibaca human.ts); foto dan olesan diam
+   di ruang bawahnya, olesan di belakang foto */
+@media (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .hm-lines { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 104px); }
+  .hm-ph { z-index: 1; }
+}
 @media (orientation: portrait) {
   .human { height: calc(var(--at) * var(--U) + var(--len-p) * 100svh); }
   .hm-stage { --fs: min(11vw, 14.4svh); }
