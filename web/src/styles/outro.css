@@ -21,7 +21,7 @@
 .cc-turn { order: -1; position: relative; height: var(--ch); perspective: calc(var(--ch) * 3.2); }
 .cc-front, .cc-back { border-radius: calc(var(--cw) / 2) calc(var(--cw) / 2) 16px 16px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .cc-front { position: absolute; inset: 0; overflow: hidden; background: var(--surface); transform: rotateY(calc(var(--f, 0) * 180deg)); }
-.cc-tex { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.08; transition: opacity .7s var(--ease-out), scale 1.4s var(--ease-out); }
+.cc-tex { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.08; transition: opacity .3s var(--ease-out), scale 1.4s var(--ease-out); } /* D-112 L-29: tekstur muncul ± 300 ms */
 .cc.hov .cc-tex { opacity: 1; scale: 1; }
 /* gambar diam: alas produk tepat di garis alas yang dipakai 3D, jadi pertukarannya tidak bergeser */
 .cc-still { position: absolute; max-width: none; height: calc(var(--ih) * var(--z) * 100%); width: auto; aspect-ratio: 3 / 5; left: calc(50% + var(--ix) * var(--z) * var(--ch)); top: calc((var(--ic) - var(--if) * var(--ih) * var(--z)) * 100%); transform: translateX(-50%); }
