@@ -60,7 +60,7 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
   const desk = () => matchMedia(DESKTOP_MQ).matches;
 
   // ---------- geometri ----------
-  const g = { W: 0, H: 0, u: 1, cx: 0, cy: 0, R: 0, Rfull: 0, ringY: 0, ringK: 1, drop: 0 };
+  const g = { W: 0, H: 0, u: 1, cx: 0, cy: 0, R: 0, Rfull: 0, Rcorner: 0, ringY: 0, ringK: 1, drop: 0 };
   function measure() {
     const W = stage.clientWidth, H = stage.clientHeight, d = desk();
     g.W = W; g.H = H;
@@ -73,7 +73,10 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     g.ringY = ry - (ringEl.offsetTop + ringEl.offsetHeight / 2);
     g.ringK = ppu * 1200 / (ABOUT_K * ringEl.offsetWidth);
     g.drop = H * 1.06;
-    g.Rfull = Math.hypot(Math.max(g.cx, W - g.cx), Math.max(g.cy, media.clientHeight - g.cy)) + 2;
+    // D-112 L-40: Rcorner = jarak titik pusat portal (g.cx, g.cy) ke sudut terjauh media + buffer 2 px; radius akhir tween 4,5 % lebih besar,
+    // jadi lingkaran sudah menutup sudut (dan clip-path dilepas) pada progress ≈ 0,97, bukan baru di ujung (ease power2.in)
+    g.Rcorner = Math.hypot(Math.max(g.cx, W - g.cx), Math.max(g.cy, media.clientHeight - g.cy)) + 2;
+    g.Rfull = g.Rcorner * 1.045 + 8;
     modal.layout();
   }
 
@@ -92,7 +95,7 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
 
   // ---------- timeline utama (satuan = tinggi layar) ----------
   const portal = { r: 0 };
-  const clip = () => { media.style.clipPath = portal.r >= g.Rfull - 1 ? 'none' : `circle(${portal.r.toFixed(1)}px at ${g.cx}px ${g.cy.toFixed(1)}px)`; };
+  const clip = () => { media.style.clipPath = portal.r >= g.Rcorner ? 'none' : `circle(${portal.r.toFixed(1)}px at ${g.cx}px ${g.cy.toFixed(1)}px)`; };
   const splitX = (side: 'l' | 'r', i: number) => {
     const w = (side === 'l' ? lefts : rights)[i];
     const edge = side === 'l' ? w.offsetLeft + w.offsetWidth : w.offsetLeft;
@@ -260,7 +263,7 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     video.step();
     momentState(pos - F0); // bukan f: letak scroll bisa baru saja disamakan di frame ini
     const ph = video.phase;
-    modal.update(video.want === 'diam' && s >= F0 - .02 && (ph === 'masuk' || ph === 'putaran'), ph === 'masuk' ? video.time() : null);
+    modal.update(video.want === 'diam' && s >= F0 - .02 && media.style.clipPath === 'none' && (ph === 'masuk' || ph === 'putaran'), ph === 'masuk' ? video.time() : null);
     // navbar (D-073): di atas video mengikuti nada hasil ukur (navtone.ts); di atas latar terang About tetap gelap
     const nt = lit ? moment!.tone : s >= F0 - .05 && f < FORMULA.len ? navToneAt(video.phase, video.time()) : null;
     if (nt !== tone) { tone = nt; hooks.navTone(nt); }
