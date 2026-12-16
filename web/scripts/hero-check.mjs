@@ -161,7 +161,9 @@ for (const vp of VPS) {
   // ganti produk saat detail terbuka (disematkan dengan klik)
   await p.click('.hot-lens'); await wait(900);
   const before = await p.evaluate(() => document.querySelector('.hot-lens').getAttribute('aria-label'));
-  await p.click('.dock-arrow[data-step="1"]'); await wait(150);
+  if (vp.mobile) await p.evaluate(() => { const t = [...document.querySelectorAll('.seg')], i = t.findIndex(e => e.getAttribute('aria-selected') === 'true'); t[(i + 1) % t.length].click(); }); // D-113
+  else await p.click('.dock-arrow[data-step="1"]');
+  await wait(150);
   const during = await p.evaluate(() => ({ exp: document.querySelector('.hot-lens').getAttribute('aria-expanded') }));
   await wait(2200);
   const after = await p.evaluate(() => ({ exp: document.querySelector('.hot-lens').getAttribute('aria-expanded'), hidden: document.getElementById('hero-detail').hidden, label: document.querySelector('.hot-lens').getAttribute('aria-label'), p: document.querySelector('.hero').dataset.p, lens: document.querySelector('#hero-detail .micro')?.textContent }));
