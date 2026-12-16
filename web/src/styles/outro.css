@@ -102,7 +102,7 @@
   .cc-btn { text-align: center; }
   .cc-kind { text-align: center; font-size: 14px; }
   .cc-back { padding: calc(var(--ch) * .07) 20px 14px; font-size: 13px; line-height: 1.4; box-shadow: none; }
-    .ot-dots { display: flex; justify-content: center; transition: opacity .3s; }
+  .ot-dots { display: flex; justify-content: center; transition: opacity .3s; }
   .ot-dots button { width: 44px; height: 44px; display: grid; place-items: center; }
   .ot-dots button::before { content: ''; width: 6px; height: 6px; border-radius: 3px; background: rgba(61, 39, 43, .3); transition: width .4s var(--ease-out), background-color .4s; }
   .ot-dots button[aria-current]::before { width: 18px; background: var(--espresso); }
@@ -129,7 +129,7 @@
   .outro:not(.flow) :is(.ot-col, .ot-fin, .ot-boxes) { position: absolute; inset: 0; }
   .outro:not(.flow) .ot-col { display: grid; align-content: start; padding-top: 14.2svh; margin: 0 auto; }
   .outro:not(.flow) .ot-col .ot-row { position: absolute; left: 0; right: 0; top: 27.8svh; }
-  .outro:not(.flow)   .outro:not(.flow) .ot-fin { z-index: 4; padding-top: 15.6svh; pointer-events: none; }
+  .outro:not(.flow) .ot-fin { z-index: 4; padding-top: 15.6svh; pointer-events: none; }
   .outro:not(.flow) .ot-boxes { z-index: 1; pointer-events: none; }
   .outro:not(.flow) .ot-box { position: absolute; left: 0; top: 0; width: 0; height: 0; }
   .outro:not(.flow) :is(.ot-fin, .ot-wash, .ot-foot, .ot-box) { opacity: 0; }
@@ -164,17 +164,19 @@
   .ot-stage::before { content: ''; display: block; position: sticky; top: 0; z-index: 5; height: 112px; margin-bottom: -112px; pointer-events: none; background: linear-gradient(rgba(250, 244, 236, .95) 70%, rgba(250, 244, 236, 0)); }
   .ot-col { padding-top: 136px; }
   .ot-col h2 { margin-bottom: 40px; }
-    .ot-fin { padding: 18svh var(--pad) 0; }
+  .ot-fin { padding: 18svh var(--pad) 0; }
   .ot-boxes { display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 2vw, 40px); padding: 48px var(--pad) 0; }
   .ot-box { position: relative; width: min(20vw, 220px); aspect-ratio: var(--r); }
   .ot-box img { position: static; width: 100%; height: auto; }
   .ot-box .ot-sh { left: 12%; right: 8%; bottom: 10%; height: 9%; z-index: -1; }
   .ot-foot { padding-block: 12svh 32px; }
 }
-@media (prefers-reduced-motion: reduce) { 
+@media (prefers-reduced-motion: reduce) { .outro *, .outro *::after { transition-duration: .01s !important; } }
 /* D-110 L-37: area sentuh >= 44 x 44 di HP dan tablet tanpa mengubah tampilan: pseudo-element transparan yang memusat di elemen
    (link footer 40 tinggi, kredit 17). Jarak antar link footer >= 16 px, jadi area tidak saling menutupi. Titik Collection: lebar tombol 32 → 44. */
 @media not all and (min-aspect-ratio: 6/5) and (min-width: 1000px) {
+  /* D-112 L-37: nama produk di kartu Collection (tombol) 27,6 tinggi (hit 31,5) → ≥ 44; margin negatif menggantikan padding, jadi letak tidak berubah */
+  .cc-btn { padding-block: 9px; margin-block: -9px; } .cc-kind { pointer-events: none; }
   .ft-social { margin-top: 4px; } /* + 2 px area di tiap sisi: baris link dan baris sosial tidak saling menutupi */
   .ft-links a, .ft-social a, .ft-copy a, .ft-top, .ft-mail { position: relative; }
   .ft-links a::after, .ft-social a::after, .ft-copy a::after, .ft-top::after, .ft-mail::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); translate: -50% -50%; }

@@ -129,7 +129,8 @@
   .fd { overflow: visible; padding: calc(20 * var(--q)) 10px 16px; }
   .fd-head { padding-right: 0; gap: calc(14 * var(--q)); } .fd-photo { width: calc(62 * var(--q)); height: calc(62 * var(--q)); }
   .fd h3 { font-size: calc(26 * var(--q)); } .fd-list { margin-top: calc(18 * var(--q)); }
-  .fd-list li { min-height: calc(70 * var(--q)); } .fd-pct { font-size: calc(27 * var(--q)); } .fd-name, .fd-use,   .fm-x { top: 18px; right: 18px; }
+  .fd-list li { min-height: calc(70 * var(--q)); } .fd-pct { font-size: calc(27 * var(--q)); } .fd-name, .fd-use { font-size: calc(17.5 * var(--q)); }
+  .fm-x { top: 18px; right: 18px; }
 }
 
 @media (orientation: portrait) { .fxs { display: none; } }
