@@ -22,7 +22,7 @@
    Tiap kata satu lembar warna chapter (ink, teks = surface) yang naik dari bawah. */
 .hm-slot { position: relative; display: grid; height: 1.0536em; margin-top: .0357em; overflow: hidden; border-radius: 1em; }
 .hm-w { grid-area: 1 / 1; display: grid; place-items: center; height: 100%; padding: 0 .417em; background: var(--c); color: var(--t); box-shadow: 0 1px var(--c); } /* bayangan 1 px: tanpa garis rambut di antara dua lembar */
-.hm-w:not(:first-child) { transform: translateY(100%); }
+.hm-w:not(:first-child) { transform: translateY(110%); visibility: hidden; } /* D-112 L-43: tidak aktif = tak terlihat sama sekali (tanpa garis rambut di tepi slot) */
 .hm-w > span { display: block; }
 .hm-w.low > span { font-size: .92em; translate: 0 -.075em; }
 
@@ -108,7 +108,7 @@
     background: linear-gradient(rgba(248, 241, 231, .95) 70%, rgba(248, 241, 231, 0)); }
   .hm-l.hm-slotline { height: auto; white-space: normal; }
   .hm-slot { display: flex; flex-wrap: wrap; justify-content: center; gap: .1em .12em; height: auto; max-width: 8.6em; margin: .08em 0 .14em; border-radius: 0; overflow: visible; }
-  .hm-w, .hm-w:not(:first-child) { height: 1.0536em; border-radius: 1em; transform: none; }
+  .hm-w, .hm-w:not(:first-child) { height: 1.0536em; border-radius: 1em; transform: none; visibility: visible; }
   .hm-back { position: relative; inset: auto; order: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4vw; padding: 0 var(--pad) 14svh; }
   .hm-back::after { content: none; }
   .hm-back > * { position: relative; left: auto; right: auto; visibility: visible; grid-row: 1; width: 100%; }
