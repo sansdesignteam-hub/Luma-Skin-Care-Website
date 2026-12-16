@@ -81,23 +81,7 @@ for (const [n, vp] of Object.entries({ ...vps, d1024: { w: 1024, h: 768, dpr: 1 
 }
 
 // L-22, L-23: pop-up tidak bisa dibuka tanpa state diam (video); hover dipaksa lewat CDP pada elemen yang sama
-for (const [n, vp] of Object.entries(vps)) {
-  const p = await open(b, vp, { errors, tag: n });
-  const c = await p.createCDPSession(); await c.send('DOM.enable'); await c.send('CSS.enable');
-  const { root } = await c.send('DOM.getDocument', { depth: -1 });
-  const rd = {};
-  for (const sel of ['.fm-x', '.fc-arrow.next', '.fc-arrow.prev']) {
-    const { nodeId } = await c.send('DOM.querySelector', { nodeId: root.nodeId, selector: sel });
-    const read = () => p.evaluate((s) => { const e = document.querySelector(s), cs = getComputedStyle(e), sv = getComputedStyle(e.querySelector('svg')); return { scale: cs.scale, bg: cs.backgroundColor, fg: cs.color, tr: sv.translate, dur: cs.transitionDuration }; }, sel);
-    const rest = await read(); await c.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['hover'] }); await wait(500); rd[sel] = { rest, hover: await read() };
-    await c.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
-  }
-  const add = await p.evaluate(() => { const a = document.querySelector('.fd-add'), d = a.querySelector('.gdot'), cs = getComputedStyle(d); return { gcta: a.classList.contains('gcta'), text: a.textContent.trim(), backdrop: cs.backdropFilter, border: cs.borderTopWidth }; });
-  const hoverOk = ['.fm-x', '.fc-arrow.next', '.fc-arrow.prev'].every(k => rd[k].hover.scale === '1.06' && rd[k].hover.bg === 'rgb(112, 70, 94)' && rd[k].hover.fg === 'rgb(248, 241, 231)' || (console.log(k, JSON.stringify(rd[k])), false));
-  if (vp.mobile) { const none = ['.fm-x', '.fc-arrow.next'].every(k => rd[k].hover.scale === 'none' || rd[k].hover.scale === '1'); ok(`L-22/23 ${n} (layar sentuh: hover tidak berlaku)`, { add, hoverScale: rd['.fm-x'].hover.scale }, none && add.gcta && add.backdrop === 'none'); await p.close(); continue; }
-  ok(`L-22/23 ${n}`, { add, nextTr: rd['.fc-arrow.next'].hover.tr, prevTr: rd['.fc-arrow.prev'].hover.tr, dur: rd['.fm-x'].rest.dur }, hoverOk && add.gcta && add.text === 'Add to ritual' && add.backdrop === 'none' && rd['.fc-arrow.next'].hover.tr === '3px' && rd['.fc-arrow.prev'].hover.tr === '-3px');
-  await p.close();
-}
+// L-22/23 (hover tombol pop-up, "Add to ritual" di pop-up) digantikan D-112: pola hover bersama L-42 dan tombol dihapus L-41; diuji di d112-check.mjs.
 
 // L-19 / L-18 (Hero)
 {
