@@ -146,7 +146,7 @@ export function initHero(hero: HTMLElement) {
     } else {
       out.to(oldPic, { yPercent: MOTION.out.bottleY, autoAlpha: 0, duration: MOTION.out.duration, ease: MOTION.out.ease }, 0)
         .to(words(oldH1), { ...MOTION.out.words }, 0)
-        .to(acts, { autoAlpha: 0, y: -6, duration: MOTION.lead.duration, ease: 'power1.in' }, 0);
+        .to(acts, { autoAlpha: 0, y: -6, duration: .18, ease: 'power1.in' }, .12); // D-112 L-05: keluar sesaat sebelum botol selesai, kembali segera (hilang ≤ 300 ms)
     }
     await Promise.all([timeline(out), led ? null : decoded]);
 

@@ -299,16 +299,21 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
   // D-112 L-41: tautan produk (Meet the …, Read the chapter → See detail, Cleanse/Prep/Treat/Moisturize di footer, /#treat langsung) menggulir ke state diam,
   // lalu membuka modal produk itu. Modal hanya hidup di panggung formula (menempel, memakai potongan videonya), jadi ini pilihan kedua brief:
   // gulir ke sana lalu buka. Sesudah modal tertutup, letak scroll awal dipulihkan dan fokus kembali ke pemicunya.
+  const still = { y: -1, t: 0 };
   function tryOpen() {
     const w = want!;
     if (performance.now() - w.t0 > 7000) { want = null; return; }
-    if (!modal.ready || Math.abs(scrollY - posOf(HASH[w.hash])) > 6) return;
+    // tunggu gulir berhenti (≥ 250 ms) di state diam; posisi persisnya bergeser sedikit menurut fase video (restIdle + along), jadi tidak dibandingkan
+    if (scrollY !== still.y) { still.y = scrollY; still.t = performance.now(); }
+    if (!modal.ready || performance.now() - still.t < 250) return;
     want = null;
     modal.openFor(OPEN_HASH[w.hash], () => {
       if (w.from !== null && Math.abs(scrollY - w.from) > 4) { hold = performance.now() + 400; scrollTo({ top: w.from, behavior: 'instant' }); }
       // hero.inert (a === away) baru diperbarui di frame berikutnya, jadi fokus dicoba beberapa frame sampai pemicunya bisa menerimanya
       const t = w.trigger; let n = 0;
-      const refocus = () => { t!.focus({ preventScroll: true }); if (document.activeElement !== t && ++n < 12) requestAnimationFrame(refocus); };
+      // pemicu di panel yang menutup sendiri saat tautannya dipilih (Meet the … di panel "+" Hero): fokus ke tombol yang mengendalikan panel itu
+      const owner = t?.closest<HTMLElement>('[id]'), fallback = owner ? document.querySelector<HTMLElement>(`[aria-controls="${owner.id}"]`) : null;
+      const refocus = () => { t!.focus({ preventScroll: true }); if (document.activeElement !== t) { if (++n < 12) requestAnimationFrame(refocus); else fallback?.focus({ preventScroll: true }); } };
       if (t) refocus();
     });
   }
