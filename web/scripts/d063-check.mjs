@@ -32,7 +32,7 @@ const geom = (p, BOX) => p.evaluate(BOX => {
   return { vw: innerWidth, vh: innerHeight, theme: R(q('.theme-m')), logo: R(q('.logo-svg')), menu: R(q('.menu-btn')),
     words: [...document.querySelectorAll('.h1 .rows.mob .w')].map(R),
     prod: { l: img.l + bx[0] * img.w, r: img.l + bx[2] * img.w, t: img.t + bx[1] * img.h, b: img.t + bx[3] * img.h },
-    L: R(q('.hot-lead')), Rr: R(q('.hot-lens')), cta: R(q('.cta-hp')), tabs: R(q('.dock-tabs')), prev: R(q('[data-step="-1"]')), next: R(q('[data-step="1"]')), dock: R(q('.dock')) };
+    L: R(q('.hot-lead')), Rr: R(q('.hot-lens')), cta: R(q('.cta-hp')), tabs: R(q('.dock-tabs')), arrows: [...document.querySelectorAll('.dock-arrow')].filter(e => e.getClientRects().length).length, dock: R(q('.dock')) };
 }, BOX);
 async function ctaContrast(p) {
   const t = await p.evaluate(() => { const e = document.querySelector('.cta-hp .cta-t'), r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, c: getComputedStyle(e).color }; });
@@ -63,7 +63,7 @@ for (const [w, h, sa] of [[390, 844], [375, 667], [390, 844, [47, 34]], [768, 10
     if (g.prod.l < 0 || g.prod.r > w || Math.abs((g.prod.l + g.prod.r) / 2 - w / 2) > 2) bad('produk tidak utuh di tengah');
     if (!(g.L.cx < g.prod.l + (g.prod.r - g.prod.l) * .2 && g.Rr.cx > g.prod.r - (g.prod.r - g.prod.l) * .2 && g.L.l >= 0 && g.Rr.r <= w && g.L.b < g.cta.t && g.L.w >= 44)) bad('"+" tidak mengapit produk');
     if (Math.abs(g.cta.cx - w / 2) > 1 || g.cta.b > g.dock.t - 6) bad('CTA tidak di tengah atas dok');
-    if (!(g.prev.r <= g.tabs.l && g.next.l >= g.tabs.r)) bad('panah tidak mengapit kapsul');
+    if (g.arrows || Math.abs(g.tabs.cx - w / 2) > 1) bad('panah masih tampil atau kapsul tidak di tengah'); // D-113
     if (Math.abs(h - g.dock.b - 8 - sab) > 1) bad(`dok tidak menempel bawah (${(h - g.dock.b).toFixed(0)} px)`);
     info.push(`${id} ${(g.prod.b - g.prod.t).toFixed(0)}`);
     cons.push(await ctaContrast(p));
@@ -87,8 +87,8 @@ for (const [w, h, sa] of [[390, 844], [375, 667], [390, 844, [47, 34]], [768, 10
 for (const [w, h] of [[390, 844], [375, 667]]) {
   const { ctx, p, logs } = await open(w, h, 'light');
   const order = [];
-  for (let i = 0; i < 9; i++) { await p.keyboard.press('Tab'); await wait(250); order.push(await p.evaluate(() => { const a = document.activeElement; return ['theme-m', 'logo', 'menu-btn', 'hot-lead', 'hot-lens', 'cta-hp', 'seg', 'dock-arrow'].find(c => a.classList.contains(c)) || a.className; })); }
-  check(order.join() === 'theme-m,logo,menu-btn,hot-lead,hot-lens,cta-hp,seg,dock-arrow,dock-arrow', `${w}x${h} keyboard: urutan Tab ${order.join(' → ')}`);
+  for (let i = 0; i < 7; i++) { await p.keyboard.press('Tab'); await wait(250); order.push(await p.evaluate(() => { const a = document.activeElement; return ['theme-m', 'logo', 'menu-btn', 'hot-lead', 'hot-lens', 'cta-hp', 'seg', 'dock-arrow'].find(c => a.classList.contains(c)) || a.className; })); }
+  check(order.join() === 'theme-m,logo,menu-btn,hot-lead,hot-lens,cta-hp,seg', `${w}x${h} keyboard: urutan Tab ${order.join(' → ')}`);
   await p.focus('.theme-m'); await p.keyboard.press('Enter'); await wait(700);
   check(await p.evaluate(() => document.documentElement.dataset.theme === 'dark' && document.querySelector('.theme-m').getAttribute('aria-pressed') === 'true'), `${w}x${h} keyboard: Enter di sakelar kiri menyalakan mode gelap`);
   await p.focus('.cta-hp'); await p.keyboard.press('Enter'); await wait(1200);

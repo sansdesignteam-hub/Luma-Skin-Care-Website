@@ -123,16 +123,18 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   const c = await p.evaluate(() => ({ hash: location.hash, y: scrollY }));
   check(c.hash === '#treat' && c.y > 200, `${tag} CTA: ${mob ? 'ketuk' : 'penunjuk menyeberang dari "+" ke CTA lalu klik'} → ${c.hash}`);
   await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.mouse.move(700, 100); await wait(900);
+  // D-113: panah hanya desktop; di HP produk berikutnya lewat thumbnail
+  const next = () => mob ? p.evaluate(() => { const t = [...document.querySelectorAll('.seg')], i = t.findIndex(e => e.getAttribute('aria-selected') === 'true'); t[(i + 1) % t.length].click(); }) : p.click('[data-step="1"]');
   // cincin: diam saat gulir, berputar selang-seling saat ganti produk
   const deg = () => p.evaluate(() => { const t = getComputedStyle(document.querySelector('.ring')).transform, m = new DOMMatrix(t === 'none' ? undefined : t); return +(Math.atan2(m.b, m.a) * 180 / Math.PI).toFixed(1); });
   await p.evaluate(() => scrollTo({ top: 300, behavior: 'instant' })); await wait(900); const dScroll = await deg();
   await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await wait(300);
   const seq = [await deg()];
-  for (const sel of ['[data-step="1"]', '[data-step="1"]', '#tab-serum']) { await p.click(sel); await wait(700); seq.push(await deg()); await wait(1600); seq.push(await deg()); }
+  for (const go of [next, next, () => p.click('#tab-serum')]) { await go(); await wait(700); seq.push(await deg()); await wait(1600); seq.push(await deg()); }
   check(dScroll === 0 && seq[1] > 0 && seq[2] === 36 && seq[3] < 36 && seq[4] === 0 && seq[5] > 0 && seq[6] === 36,
     `${tag} cincin: diam saat digulir (${dScroll}°); ganti produk 1 searah jarum jam, 2 berlawanan, 3 searah (${seq.join(' → ')})`);
   // ganti produk saat panel terbuka
-  await p.click('.hot-lead'); await wait(900); await p.click('[data-step="1"]'); await wait(2400);
+  await p.click('.hot-lead'); await wait(900); await next(); await wait(2400);
   const s = await p.evaluate(() => ({ hidden: document.getElementById('hero-lead').hidden, cta: document.querySelector('#hero-lead .cta-t').textContent, href: document.querySelector('#hero-lead .cta').getAttribute('href'), p: document.querySelector('.hero').dataset.p, label: document.querySelector('.hot-lead').getAttribute('aria-label') }));
   check(s.hidden && s.p === 'moisturizer' && s.href === '#moisturize' && /cream/.test(s.cta), `${tag} ganti produk saat panel kiri terbuka: ditutup, isi mengikuti produk baru ("${s.label}")`);
   check(!logs.length, `${tag} interaksi: console ${logs.length ? logs.join(' | ') : 'bersih'}`);

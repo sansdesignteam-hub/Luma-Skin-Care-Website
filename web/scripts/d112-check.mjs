@@ -97,7 +97,7 @@ async function circle(p, label, sel, pseudo, { sel2 = sel, nth = 0 } = {}) {
 if (on('L-42')) {
   for (const [n, vp] of Object.entries(vps)) {
     const p = await open(b, mouseVp(vp), { errors, tag: n }); await wait(1500);
-    await circle(p, `panah produk Hero ${n}`, '.dock-arrow', '::before', { sel2: '[data-step="1"]', nth: 1 });
+    if (desk(n)) await circle(p, `panah produk Hero ${n}`, '.dock-arrow', '::before', { sel2: '[data-step="1"]', nth: 1 }); // D-113: panah hanya desktop
     if (desk(n)) { await p.click('.hot-lead'); await wait(1200); await circle(p, `↗ Meet the … ${n}`, '.cta .gdot', '::after', { sel2: '.cta' }); await p.keyboard.press('Escape'); }
     else await circle(p, `↗ Meet the … ${n}`, '.cta-hp .gdot', '::after', { sel2: '.cta-hp' });
     const rules = await p.evaluate(() => { let c = 0; for (const s of document.styleSheets) for (const r of s.cssRules) if (r.selectorText && /\.fc-arrow:hover(?!.*svg)/.test(r.selectorText)) c++; return c; });
@@ -270,7 +270,10 @@ if (on('L-05')) for (const [n, vp] of Object.entries(vps)) {
   ok(`L-05 muat ${n}`, { dok_ms: t.dock, ikon_ms: t.hot, selisih: t.hot - t.dock, bisaDiklik: click.hit, opacity: click.opacity }, t.dock && t.hot && Math.abs(t.hot - t.dock) <= 500 && click.hit && click.opacity === 1);
   const worst = { a: 0, b: 0 };
   for (const dir of [1, 1, -1]) {
-    await p.evaluate(() => { window.__sw = []; }); await p.click(`[data-step="${dir}"]`); await wait(4500);
+    await p.evaluate(() => { window.__sw = []; });
+    if (desk(n)) await p.click(`[data-step="${dir}"]`);
+    else await p.evaluate((d) => { const t = [...document.querySelectorAll('.seg')], i = t.findIndex((e) => e.getAttribute('aria-selected') === 'true'); t[(i + d + t.length) % t.length].click(); }, dir); // D-113: HP/tablet lewat thumbnail
+    await wait(4500);
     const sw = await p.evaluate(() => window.__sw), lo = (th) => { let best = 0, s = null; for (const [tt, o] of sw) { if (o < th) { s ??= tt; best = Math.max(best, tt - s); } else s = null; } return best; };
     worst.a = Math.max(worst.a, lo(.05)); worst.b = Math.max(worst.b, lo(.5));
   }

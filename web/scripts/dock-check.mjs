@@ -24,7 +24,7 @@ const check = (ok, msg) => { if (!ok) fails++; lines.push(`${ok ? 'LULUS' : 'GAG
 const measure = () => {
   const R = el => { const r = el.getBoundingClientRect(); return { x: +r.x.toFixed(2), y: +r.y.toFixed(2), w: +r.width.toFixed(2), h: +r.height.toFixed(2) }; };
   const dock = document.querySelector('.dock'), cap = dock.querySelector('.dock-tabs');
-  const arrows = [...dock.querySelectorAll('.dock-arrow')].map(R);
+  const arrows = [...dock.querySelectorAll('.dock-arrow')].map(R).filter(r => r.w > 0); // D-113: tersembunyi di luar desktop
   const tabs = [...dock.querySelectorAll('[role=tab]')].map(t => {
     const disc = t.querySelector('.disc'), img = disc.querySelector('img'), cs = getComputedStyle(disc);
     const k = +getComputedStyle(disc).getPropertyValue('--k'), cx = +cs.getPropertyValue('--cx'), cy = +cs.getPropertyValue('--cy');
@@ -70,12 +70,15 @@ for (const vp of VPS) {
   const sameW = PRODUCTS.every(id => Math.abs(all[tag(vp)][id].dock.w - m.dock.w) < .01);
   check(sameW, `${tag(vp)} lebar dok sama untuk keempat produk (${m.dock.w})`);
   check(!m.scrollX && m.dock.x >= 0 && m.dock.x + m.dock.w <= vp.w, `${tag(vp)} dok muat di layar tanpa gulir samping (x ${m.dock.x} … ${+(m.dock.x + m.dock.w).toFixed(2)} dari ${vp.w})`);
+  if (!a.length) check(vp.w < 1000 || vp.w / vp.h < 1.2, `${tag(vp)} panah disembunyikan di luar desktop (D-113)`);
+  else {
   check(a.every(r => Math.abs(r.h - m.cap.h) < .01 && Math.abs(r.w - r.h) < .01), `${tag(vp)} panah bulat setinggi kapsul: kapsul ${m.cap.h}, panah ${a.map(r => `${r.w}×${r.h}`).join(', ')}`);
   const g1 = +(a[0].x - (m.cap.x + m.cap.w)).toFixed(2), g2 = +(a[1].x - (a[0].x + a[0].w)).toFixed(2);
   check(Math.abs(g1 - g2) < .01, `${tag(vp)} jarak kapsul → panah ${g1} = antarpanah ${g2}`);
   check(m.capStyle.bg === m.arrowStyle.bg && m.capStyle.shadow === m.arrowStyle.shadow && m.capStyle.filter === m.arrowStyle.filter, `${tag(vp)} kaca dan garis panah sama dengan kapsul (${m.arrowStyle.bg}, ${m.arrowStyle.shadow}, ${m.arrowStyle.filter})`);
+  }
   const minT = Math.min(...t.map(x => Math.min(x.tab.w, x.tab.h)), ...a.map(r => r.w));
-  check(minT >= 44, `${tag(vp)} target sentuh terkecil ${minT} px (tab ${t[0].tab.w}×${t[0].tab.h}, panah ${a[0].w})`);
+  check(minT >= 44, `${tag(vp)} target sentuh terkecil ${minT} px (tab ${t[0].tab.w}×${t[0].tab.h}, panah ${a[0]?.w ?? '-'})`);
   const gaps = t.slice(1).map((x, i) => +(x.tab.x - (t[i].tab.x + t[i].tab.w)).toFixed(2));
   check(gaps.every(g => g >= 0), `${tag(vp)} celah antartab ${gaps.join(' / ')}`);
   const offs = PRODUCTS.flatMap(id => all[tag(vp)][id].tabs.map(x => x.off)).flat().map(Math.abs);
@@ -92,7 +95,7 @@ for (const vp of VPS) {
   if (!vp.mobile) {
     const tb = all[tag(vp)].serum.tabs[1].tab; await p.mouse.move(tb.x + tb.w / 2, tb.y + tb.h / 2); await wait(400);
     await p.screenshot({ path: `${OUT}/keadaan-${tag(vp)}-hover-toner.png`, clip });
-    const ar = all[tag(vp)].serum.arrows[1]; await p.mouse.move(ar.x + ar.w / 2, ar.y + ar.h / 2); await wait(400);
+    const ar = all[tag(vp)].serum.arrows[1]; // desktop await p.mouse.move(ar.x + ar.w / 2, ar.y + ar.h / 2); await wait(400);
     await p.screenshot({ path: `${OUT}/keadaan-${tag(vp)}-hover-panah.png`, clip });
     await p.mouse.move(2, 2);
   }
@@ -102,10 +105,12 @@ for (const vp of VPS) {
   await p.evaluate(() => document.querySelector('[role=tab][aria-selected=true]').focus());
   await wait(200);
   await p.screenshot({ path: `${OUT}/keadaan-${tag(vp)}-fokus-tab.png`, clip });
+  if (a.length) {
   await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); await wait(200);
   const fa = await p.evaluate(() => ({ label: document.activeElement.getAttribute('aria-label'), fv: document.activeElement.matches(':focus-visible'), outline: getComputedStyle(document.activeElement).outlineStyle }));
   check(fa.label === 'Next product' && fa.fv && fa.outline === 'solid', `${tag(vp)} Tab dari tab aktif → Previous → Next, fokus terlihat (outline ${fa.outline})`);
   await p.screenshot({ path: `${OUT}/keadaan-${tag(vp)}-fokus-panah.png`, clip });
+  }
   await p.close();
 }
 check(!logs.length, `console bersih${logs.length ? ': ' + logs.join(' | ') : ''}`);
