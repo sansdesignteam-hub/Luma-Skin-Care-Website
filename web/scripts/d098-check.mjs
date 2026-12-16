@@ -103,9 +103,9 @@ if (on('tepi')) for (const n of Object.keys(VP)) { // D-100: foto berjarak --pad
   for (let i = 0; i < 4; i++) { await jump(p, K.kata[i]); await wait(900); r.push(await p.evaluate((i) => {
     const e = document.querySelectorAll('.hm-ph')[i], a = e.getBoundingClientRect(), v = document.querySelector('.nav').getBoundingClientRect(), L = e.classList.contains('side-l');
     const kena = [...document.querySelectorAll('.hm-l')].some((l) => { const q = l.getBoundingClientRect(); return a.left < q.right && q.left < a.right && a.top < q.bottom && q.top < a.bottom; });
-    return [+(L ? a.left - v.left : v.right - a.right).toFixed(1), Math.round(a.top), Math.round(innerHeight - a.bottom), kena];
+    return [+(innerHeight > innerWidth ? (a.left + a.right - innerWidth) / 2 : L ? a.left - v.left : v.right - a.right).toFixed(1), /* D-115: layar potret = di tengah */ Math.round(a.top), Math.round(innerHeight - a.bottom), kena];
   }, i)); }
-  check(`${n}: foto sejajar tepi isi navbar, utuh, tidak menyentuh kalimat`, r.every(([d, t, u, k]) => Math.abs(d) < 1 && t >= 0 && u >= 0 && !k), r); await p.close();
+  check(`${n}: foto sejajar tepi isi navbar (layar potret: di tengah, D-115), utuh, tidak menyentuh kalimat`, r.every(([d, t, u, k]) => Math.abs(d) < 1 && t >= 0 && u >= 0 && !k), r); await p.close();
 }
 if (on('berat')) for (const n of Object.keys(VP)) { // berat gambar section, dan tidak diunduh di Hero
   const p = await open(b, VP[n], { errors, tag: n }); await wait(2500);

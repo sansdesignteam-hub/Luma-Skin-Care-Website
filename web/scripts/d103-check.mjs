@@ -37,26 +37,14 @@ for (const n of ['d1440', 'p390']) {
   await p.setViewport({ width: vp.w, height: vp.h - 110, deviceScaleFactor: 1, isMobile: !!vp.mobile, hasTouch: !!vp.mobile }); await wait(1800); s = await hm(p); check(`${n}: tinggi layar berubah di sambungan: kalimat tetap utuh`, utuh(s) && s.t < 1.2, s);
   await p.setViewport({ width: vp.w, height: vp.h, deviceScaleFactor: vp.dpr, isMobile: !!vp.mobile, hasTouch: !!vp.mobile }); await wait(1500);
   // satu warna sampai dasar layar
-  for (const t of [1, 1.18]) { await p.evaluate((t) => scrollTo({ top: __human.posOf(t), behavior: 'instant' }), t); await wait(1500); const im = sharp(await p.screenshot()), m = await im.metadata(); const { data } = await im.extract({ left: Math.round(m.width * .3), top: Math.round(m.height * .84), width: Math.round(m.width * .16), height: m.height - Math.round(m.height * .84) }).removeAlpha().raw().toBuffer({ resolveWithObject: true }); let d = 0; for (let i = 0; i < data.length; i += 3) d = Math.max(d, Math.abs(data[i] - 248), Math.abs(data[i + 1] - 241), Math.abs(data[i + 2] - 231)); check(`${n}: dasar layar satu warna #F8F1E7 di t=${t}`, d <= 2, d); }
+  for (const t of [1, 1.18]) { await p.evaluate((t) => scrollTo({ top: __human.posOf(t), behavior: 'instant' }), t); await wait(1500); await p.evaluate(() => { document.querySelector('.hm-back').style.visibility = 'hidden'; document.querySelectorAll('.hm-ph, .hm-sm').forEach((e) => { e.dataset.v = e.style.visibility; e.style.visibility = 'hidden'; }); }); /* D-115: foto diam di dasar layar potret; yang diukur latarnya */ const im = sharp(await p.screenshot()), m = await im.metadata(); const { data } = await im.extract({ left: Math.round(m.width * .3), top: Math.round(m.height * .84), width: Math.round(m.width * .16), height: m.height - Math.round(m.height * .84) }).removeAlpha().raw().toBuffer({ resolveWithObject: true }); let d = 0; for (let i = 0; i < data.length; i += 3) d = Math.max(d, Math.abs(data[i] - 248), Math.abs(data[i + 1] - 241), Math.abs(data[i + 2] - 231)); check(`${n}: dasar layar satu warna #F8F1E7 di t=${t}`, d <= 2, d); await p.evaluate(() => { document.querySelector('.hm-back').style.visibility = ''; document.querySelectorAll('.hm-ph, .hm-sm').forEach((e) => { e.style.visibility = e.dataset.v; }); }); }
   await p.close();
 }
 { // papan ketik lewat sambungan
   const p = await open(b, VP.d1440, { errors, tag: 'ketik' }); await wait(600); await diam(p);
   await p.keyboard.press('PageDown'); await phase(p, 'putih'); await wait(1600); const s = await hm(p); check('papan ketik: PageDown dari formula menampilkan kalimat', utuh(s), s); await p.close();
 }
-// gerak HP: lurus, kecepatan maksimum ≤ 2× minimum, paling banyak satu foto dan satu tekstur di belakang huruf
-for (const n of ['p390', 'p375', 't768']) {
-  const p = await open(b, VP[n], { errors, tag: n }); await p.evaluate(() => scrollTo({ top: __human.posOf(1), behavior: 'instant' })); await phase(p, 'putih'); await wait(2000);
-  const r = await p.evaluate(async () => {
-    const h = __human, e = [...document.querySelectorAll('.hm-ph, .hm-sm')], rows = [], P = h.plan, end = 1 + 4 * P.hold + 3 * P.roll, pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad'));
-    for (let t = 1; t <= end; t += .02) { scrollTo({ top: h.posOf(t), behavior: 'instant' }); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r)))); const L = [...document.querySelectorAll('.hm-l')].map((x) => x.getBoundingClientRect()), T = L[0].top, B = L.at(-1).bottom; rows.push({ t: h.t, e: e.map((x) => { const r = x.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top, h: r.height, w: r.width, o: +getComputedStyle(x).opacity, di: r.bottom > T && r.top < B }; }) }); }
-    return { kelas: e.map((x) => x.className), rows, pad };
-  });
-  const obj = r.kelas.map((k, i) => { const v = [], xs = []; for (let j = 1; j < r.rows.length; j++) { const a = r.rows[j - 1].e[i], c = r.rows[j].e[i], dt = r.rows[j].t - r.rows[j - 1].t; if (dt > .005 && a.y < VP[n].h && c.y + c.h > 0 && a.y !== c.y) { v.push(Math.abs(c.y - a.y) / dt); xs.push(c.x); } } return { k, v: v.length ? +(Math.max(...v) / Math.min(...v)).toFixed(2) : 1, dx: xs.length ? +(Math.max(...xs) - Math.min(...xs)).toFixed(2) : 0, oMinDiBelakang: Math.min(...r.rows.filter((q) => q.e[i].di).map((q) => +q.e[i].o.toFixed(2)), 1) }; });
-  const maks = (f) => Math.max(...r.rows.map((q) => q.e.filter((x, i) => f(r.kelas[i]) && x.di && x.o > .02).length));
-  info[`gerak-${n}`] = obj; const foto = maks((k) => /hm-ph/.test(k)), teks = maks((k) => /hm-sm/.test(k));
-  check(`${n}: foto dan tekstur naik lurus`, obj.every((o) => o.dx < 1), obj); check(`${n}: kecepatan maksimum ≤ 2× minimum`, obj.every((o) => o.v <= 2), obj); check(`${n}: paling banyak satu foto dan satu tekstur di belakang kalimat`, foto <= 1 && teks <= 1, { foto, teks }); await p.close();
-}
+// gerak foto di layar potret: diuji d115-check.mjs (D-115 menggantikan D-103 butir 2: foto tidak lagi melintas di belakang kalimat)
 // daftar formula di HP
 for (const [k, w, h] of [['390', 390, 844], ['375', 375, 667], ['360', 360, 740]]) {
   const ukur = async (base) => { const p = await open(b, { w, h, dpr: 2, mobile: true }, { errors, tag: 'daftar', query: '?intro=0', setup: base ? async (p) => { const go = p.goto.bind(p); p.goto = (u, o) => go(u.replace(/^https?:\/\/[^/]+\//, base), o); } : undefined }); await wait(500); await p.evaluate(() => scrollTo({ top: __story.posOf(__story.f0 + .3), behavior: 'instant' })); await phase(p, 'putaran'); await wait(900);
