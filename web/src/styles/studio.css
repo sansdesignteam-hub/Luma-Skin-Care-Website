@@ -130,13 +130,6 @@
 .st-play { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 166px; height: 46px; padding: 0 22px; border-radius: 23px; border: 1px solid var(--si); font: 400 14px/1 var(--sans); }
 .st-play svg { width: 16px; height: 16px; fill: currentColor; } .st-play .sq, .st-play.on .pl { display: none; } .st-play.on .sq { display: block; }
 @media (hover: hover) { .st-play:hover { background: var(--si); color: var(--sx); } }
-.st-add { position: relative; margin-top: auto; width: calc(max(104px, 120 * var(--u))); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--si); color: var(--sx); }
-.st-add .ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: st-spin 24s linear infinite paused; }
-.studio.show .st-add .ring { animation-play-state: running; }
-@keyframes st-spin { to { transform: rotate(1turn); } }
-.st-add text { font: 400 11px/1 var(--sans); fill: currentColor; }
-.st-add .arr { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s var(--ease-out); }
-@media (hover: hover) { .st-add:hover .arr { transform: translateX(4px); } }
 
 /* ---------- tirai (curtain.ts) ---------- */
 .curtain { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
@@ -171,7 +164,6 @@
   .st-steps { grid-area: o; max-width: none; display: grid; grid-template-columns: repeat(4, 1fr); } .st-steps li + li { border: 0; }
   .st-steps button { height: auto; min-height: 62px; grid-template-columns: 1fr; justify-items: center; align-content: start; gap: 3px; padding-top: 4px; text-align: center; }
   .sw { width: 40px; height: 40px; } .st-steps b { font-size: 16px; } .st-steps .kind { font-size: 12px; line-height: 1.2; }
-  .st-add { grid-area: s; z-index: 3; width: 88px; margin: 0; align-self: center; justify-self: center; translate: min(50vw - 54px, 250px) 15%; }
 }
 /* pendek (375×667): judul satu baris, jenis cairan disembunyikan */
 @media (max-aspect-ratio: 10/11) and (max-height: 760px) {
@@ -179,7 +171,7 @@
   .st-intro .st-label, .st-steps button .kind { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .st-intro h2 { font-size: 28px; } .st-intro h2 em { display: inline; }
   .st-disc { width: 52px; height: 52px; top: -50px; right: 0; } .st-tip { font-size: 13px; line-height: 1.38; }
-  .sw { width: 36px; height: 36px; } .st-steps button { min-height: 58px; gap: 2px; } .st-add { width: 76px; }
+  .sw { width: 36px; height: 36px; } .st-steps button { min-height: 58px; gap: 2px; }
 }
 @media (max-aspect-ratio: 10/11) and (min-width: 600px) {
   .st-in { width: min(100%, 680px); padding-top: 76px; padding-bottom: 28px; --g: 16px; } .st-intro { text-align: center; } .st-intro h2 { font-size: 46px; } .st-intro h2 em { display: inline; }
@@ -187,6 +179,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .st-add .ring { animation: none; }
   .studio *, .studio { transition: none !important; }
 }

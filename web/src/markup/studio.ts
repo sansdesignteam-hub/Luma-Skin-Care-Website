@@ -19,8 +19,6 @@ const step = (s: typeof STEPS[number], i: number) =>
   + `<span class="sw" aria-hidden="true"><picture><source type="image/avif" srcset="/img/tex/${s.id}-240.avif"><img src="/img/tex/${s.id}-240.webp" alt="" width="240" height="240" decoding="async" draggable="false"></picture>${svg('<path d="M6 12.5l4 4 8-9"/>', 'ck')}${s.pm ? svg(MOON_D, 'mn') : ''}</span>`
   + `<b>${s.name}</b><span class="kind">${s.pm ? EVENING : s.kind}</span></button></li>`;
 
-/** lingkaran teks: keliling r = 45 pada kotak 120 */
-const ring = () => `<svg class="ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path id="st-ring" d="M60 15a45 45 0 1 1 0 90a45 45 0 1 1 0-90" fill="none"/><text><textPath href="#st-ring" textLength="281" lengthAdjust="spacing">${`${TEXT.add} · `.repeat(3)}</textPath></text></svg>`;
 
 export const studioMarkup = (time: Time, skin: Skin) => `
 <div class="st-sky" aria-hidden="true"><i class="dusk"></i><i class="flat"></i><i class="night"></i><i class="stars"></i></div>
@@ -47,6 +45,5 @@ export const studioMarkup = (time: Time, skin: Skin) => `
     <div class="st-tip" aria-live="polite"><p class="how"></p><p class="skin"></p></div>
     <p class="st-count"></p>
     <button class="st-play" type="button">${svg('<path d="M8 5l11 7-11 7z"/>', 'pl')}${svg('<path d="M7 7h10v10H7z"/>', 'sq')}<span>${TEXT.play}</span></button>
-    <a class="st-add" href="/#collection" aria-label="${TEXT.add}">${ring()}${svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 'arr')}</a>
   </div>
 </div>`;

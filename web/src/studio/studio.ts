@@ -14,7 +14,6 @@ const STEP_FADE = .9, PLAY_EVERY = 1.9;
 
 export interface StudioHooks {
   /** tombol Close atau Esc */ close(): void;
-  /** "Add this ritual" (D-040, tampilan saja) */ add(): void;
   /** potret Human moment yang sedang menutup layar penuh, atau null (dibuka dari tempat lain: fade) */ portrait(): HTMLElement | null;
 }
 
@@ -153,7 +152,6 @@ export function createStudio(hooks: StudioHooks) {
 
   // ---------- keluar, fokus ----------
   $('.st-close').addEventListener('click', () => hooks.close());
-  $('.st-add').addEventListener('click', (e) => { e.preventDefault(); hooks.add(); });
   const stops = () => [...root.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], [role=slider], input:checked')].filter(e => e.getClientRects().length);
   document.addEventListener('keydown', (e) => {
     if (!opened) return;

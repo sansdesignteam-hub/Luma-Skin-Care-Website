@@ -38,7 +38,7 @@ const boxH: Record<FormulaId, number> = { cleanser: .165, toner: .168, serum: .1
 
 export function createOutro(section: HTMLElement) {
   const $ = <T extends HTMLElement>(q: string) => section.querySelector<T>(q)!, $$ = <T extends HTMLElement>(q: string) => [...section.querySelectorAll<T>(q)];
-  const stage = $('.ot-stage'), col = $('.ot-col'), row = $('.ot-row'), fin = $('.ot-fin'), foot = $('.ot-foot'), wash = $('.ot-wash'), see = $('.ot-see'), toastEl = $('.ot-toast'), dots = $$<HTMLButtonElement>('.ot-dots button');
+  const stage = $('.ot-stage'), col = $('.ot-col'), row = $('.ot-row'), fin = $('.ot-fin'), foot = $('.ot-foot'), wash = $('.ot-wash'), see = $('.ot-see'), dots = $$<HTMLButtonElement>('.ot-dots button');
   const pinMq = matchMedia(PIN_MQ), rowMq = matchMedia(ROW_MQ), reduce = matchMedia('(prefers-reduced-motion: reduce)'), fine = matchMedia('(hover: hover) and (pointer: fine)');
   const pinned = () => pinMq.matches && !section.classList.contains('flow');
   const cards = ITEMS.map((it, k) => {
@@ -72,7 +72,6 @@ export function createOutro(section: HTMLElement) {
   cards.forEach((c) => {
     c.el.addEventListener('click', (e) => {
       const t = e.target as Element;
-      if (t.closest('.cc-add')) return toast(`${c.back.querySelector('h4')!.textContent} added to your ritual · concept only`);
       if (t.closest('.cc-back a')) { requestAnimationFrame(() => flip(-1)); return; }
       if (getSelection()?.toString() && t.closest('.cc-back')) return; // menyorot teks bukan klik menutup
       flip(open === c.k ? -1 : c.k);
@@ -87,8 +86,6 @@ export function createOutro(section: HTMLElement) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open >= 0) flip(-1); });
   document.addEventListener('click', (e) => { if (open >= 0 && !(e.target as Element).closest?.('.cc')) flip(-1); });
 
-  let toastT = 0;
-  function toast(text: string) { toastEl.textContent = text; toastEl.classList.add('on'); clearTimeout(toastT); toastT = window.setTimeout(() => toastEl.classList.remove('on'), 2600); }
 
   // ---------- "See detail" mengikuti penunjuk ----------
   const follow = (() => {
@@ -220,7 +217,7 @@ export function createOutro(section: HTMLElement) {
   // baris geser memotong isinya, jadi di sana barisnya yang turun, bukan tiap kartu
   const cardY = (k: number, p: number) => { const d = g.row ? 0 : k * .01; return R(p, .1 + d, .24 + d) * .13 * g.H; };
   const free = () => !pinned() || goal < .06;
-  const fades = [col.querySelector('h2')!, $('.ot-cta'), $('.ot-dots')] as HTMLElement[], footers = [...foot.children] as HTMLElement[];
+  const fades = [col.querySelector('h2')!, $('.ot-dots')] as HTMLElement[], footers = [...foot.children] as HTMLElement[];
   const css = (e: HTMLElement, o: number, y: number) => { e.style.opacity = o >= 1 ? '' : o.toFixed(3); e.style.transform = y ? `translateY(${y.toFixed(1)}px)` : ''; };
   let drawn = -1;
   function dom(p: number) {

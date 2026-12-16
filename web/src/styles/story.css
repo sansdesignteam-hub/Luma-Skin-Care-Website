@@ -129,8 +129,7 @@
   .fd { overflow: visible; padding: calc(20 * var(--q)) 10px 16px; }
   .fd-head { padding-right: 0; gap: calc(14 * var(--q)); } .fd-photo { width: calc(62 * var(--q)); height: calc(62 * var(--q)); }
   .fd h3 { font-size: calc(26 * var(--q)); } .fd-list { margin-top: calc(18 * var(--q)); }
-  .fd-list li { min-height: calc(70 * var(--q)); } .fd-pct { font-size: calc(27 * var(--q)); } .fd-name, .fd-use, .fd-add { font-size: calc(17.5 * var(--q)); }
-  .fm-x { top: 18px; right: 18px; }
+  .fd-list li { min-height: calc(70 * var(--q)); } .fd-pct { font-size: calc(27 * var(--q)); } .fd-name, .fd-use,   .fm-x { top: 18px; right: 18px; }
 }
 
 @media (orientation: portrait) { .fxs { display: none; } }
@@ -147,10 +146,6 @@
   .about-h { top: calc(var(--oy) + 212 * var(--u)); }
 }
 
-/* D-110 L-23: "Add to ritual" = CTA kaca Hero dan menu (.gcta: teks + lingkaran kaca berpanah), warna untuk latar putih; hover dan fokus dari hero.css */
-.fd-add { align-self: flex-start; margin-top: calc(20 * var(--q)); --ink: var(--espresso); --glass-bg: rgba(61, 39, 43, .06); --glass-edge: rgba(61, 39, 43, .22); --glass-top: rgba(255, 255, 255, .9); --glass-shadow: rgba(61, 39, 43, .1); --glass-sheen: rgba(255, 255, 255, .9); font-size: calc(18.9 * var(--q)); }
-.fd-add .gdot { -webkit-backdrop-filter: none; backdrop-filter: none; }
-.fd-add:focus-visible .gdot { outline: 2px solid var(--espresso); outline-offset: 3px; }
 
 /* D-110 L-22 (panah dan ×: D-112 L-42, pola bersama di base.css): titik galeri hover scale 1,25 plum. Fokus keyboard: ring 2 px. */
 .fc-dots button::before { transition: background-color .25s, scale .28s var(--ease-out); }

@@ -14,6 +14,7 @@ import { HERO, ABOUT, F0, FORMULA, PLAY_AT, TOTAL, reloaded } from './plan';
 import { createFormulaVideo } from './video';
 import { trackGestures } from './gesture';
 import { createFormulaModal } from './modal';
+import type { FormulaId } from './data';
 import { navToneAt, type Tone } from './navtone';
 import { DESKTOP_MQ } from '../hero/glow';
 import { ABOUT_K } from '../markup/hero';
@@ -24,6 +25,8 @@ gsap.registerPlugin(ScrollTrigger);
 const SPLIT_L = [233, 295, 286], SPLIT_R = [1155, 1158, 1147];
 /** tautan yang menuju state diam formula: The ritual dan CTA Hero "Meet the …" */
 const IDLE_HASH = ['#boxes', '#cleanse', '#prep', '#treat', '#moisturize'];
+/** D-112 L-41: tautan produk membuka modal "Inside the formula" milik produknya sesudah halaman sampai di state diam */
+const OPEN_HASH: Record<string, FormulaId> = { '#cleanse': 'cleanser', '#prep': 'toner', '#treat': 'serum', '#moisturize': 'moisturizer' };
 
 /** Human moment (human.ts): panggungnya menempel di atas panggung ini sejak portal penuh dan baru tampil saat cahaya tercapai */
 export interface Moment {
@@ -159,6 +162,7 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
   tl.eventCallback('onUpdate', () => { s = tl.time(); heroState(); });
 
   let oldH = 0, hold = 0, iw = innerWidth;
+  let want: { hash: string; trigger: HTMLElement | null; from: number | null; t0: number } | null = null; // D-112 L-41: modal yang menunggu halaman sampai
   const posAt = (top: number) => (top - st0) / g.H;
   let st0 = 0; // = st.start
   const st = ScrollTrigger.create({
@@ -264,6 +268,7 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     momentState(pos - F0); // bukan f: letak scroll bisa baru saja disamakan di frame ini
     const ph = video.phase;
     modal.update(video.want === 'diam' && s >= F0 - .02 && media.style.clipPath === 'none' && (ph === 'masuk' || ph === 'putaran'), ph === 'masuk' ? video.time() : null);
+    if (want) tryOpen();
     // navbar (D-073): di atas video mengikuti nada hasil ukur (navtone.ts); di atas latar terang About tetap gelap
     const nt = lit ? moment!.tone : s >= F0 - .05 && f < FORMULA.len ? navToneAt(video.phase, video.time()) : null;
     if (nt !== tone) { tone = nt; hooks.navTone(nt); }
@@ -291,12 +296,35 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     scrollTo({ top: posOf(HASH[hash]), behavior: smooth && !reduce ? 'smooth' : 'auto' });
     return true;
   };
+  // D-112 L-41: tautan produk (Meet the …, Read the chapter → See detail, Cleanse/Prep/Treat/Moisturize di footer, /#treat langsung) menggulir ke state diam,
+  // lalu membuka modal produk itu. Modal hanya hidup di panggung formula (menempel, memakai potongan videonya), jadi ini pilihan kedua brief:
+  // gulir ke sana lalu buka. Sesudah modal tertutup, letak scroll awal dipulihkan dan fokus kembali ke pemicunya.
+  function tryOpen() {
+    const w = want!;
+    if (performance.now() - w.t0 > 7000) { want = null; return; }
+    if (!modal.ready || Math.abs(scrollY - posOf(HASH[w.hash])) > 6) return;
+    want = null;
+    modal.openFor(OPEN_HASH[w.hash], () => {
+      if (w.from !== null && Math.abs(scrollY - w.from) > 4) { hold = performance.now() + 400; scrollTo({ top: w.from, behavior: 'instant' }); }
+      // hero.inert (a === away) baru diperbarui di frame berikutnya, jadi fokus dicoba beberapa frame sampai pemicunya bisa menerimanya
+      const t = w.trigger; let n = 0;
+      const refocus = () => { t!.focus({ preventScroll: true }); if (document.activeElement !== t && ++n < 12) requestAnimationFrame(refocus); };
+      if (t) refocus();
+    });
+  }
+  const cancelWant = () => { want = null; };
+  addEventListener('wheel', cancelWant, { passive: true }); addEventListener('touchstart', cancelWant, { passive: true }); addEventListener('keydown', cancelWant);
   document.addEventListener('click', (e) => {
     const a = (e.target as Element).closest?.('a[href^="#"]') as HTMLAnchorElement | null;
-    if (a && go(a.getAttribute('href')!)) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); }
+    const h = a?.getAttribute('href') ?? '';
+    const from = scrollY;
+    if (a && go(h)) {
+      e.preventDefault(); history.replaceState(null, '', h);
+      want = h in OPEN_HASH ? { hash: h, trigger: a, from, t0: performance.now() } : null;
+    }
   });
   // muat ulang: browser mengembalikan letak scroll terakhir, jadi tautan lama di alamat tidak dijalankan lagi (D-103)
-  if (!reloaded() && location.hash in HASH) requestAnimationFrame(() => go(location.hash, false));
+  if (!reloaded() && location.hash in HASH) requestAnimationFrame(() => { go(location.hash, false); if (location.hash in OPEN_HASH) want = { hash: location.hash, trigger: null, from: null, t0: performance.now() }; });
 
   // fon dimuat: lebar kata berubah, posisi belah dihitung ulang
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
