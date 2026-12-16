@@ -6,7 +6,6 @@
 // prefers-reduced-motion: fade singkat seluruh lapisan saja.
 // Isi tidak pernah visibility: hidden (opacity saja), jadi fokus bisa langsung dipindah ke tautan pertama saat buka.
 import { gsap } from 'gsap';
-import { followSheen } from './cta';
 
 export const MENU_MOTION = {
   dim: .45,          // latar meredup
@@ -29,8 +28,6 @@ export function initNav() {
   const dim = menu.querySelector<HTMLElement>('.menu-dim')!;
   const closeBtn = menu.querySelector<HTMLButtonElement>('.menu-close')!;
   const links = [...sheet.querySelectorAll<HTMLElement>('nav a')];
-  const cta = sheet.querySelector<HTMLElement>('.menu-cta')!;
-  followSheen(cta);
   const main = document.getElementById('app')!.querySelector('main')!;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const focusables = () => [...card.querySelectorAll<HTMLElement>('a, button')];
@@ -40,7 +37,7 @@ export function initNav() {
   // Panel dipotong menjadi lingkaran tepat di atas ikon menu, lalu dibuka ke bentuk penuhnya.
   function build() {
     tl?.kill();
-    gsap.set([menu, dim, sheet, ...links, cta, closeBtn], { clearProps: 'opacity,transform,clipPath' });
+    gsap.set([menu, dim, sheet, ...links, closeBtn], { clearProps: 'opacity,transform,clipPath' });
     const t = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' }, onReverseComplete: hide });
     if (reduce.matches) {
       t.fromTo(menu, { opacity: 0 }, { opacity: 1, duration: M.reduced, ease: 'power1.out' });
@@ -59,7 +56,7 @@ export function initNav() {
     const from = inset(cy - d / 2, s.width - cx - d / 2, s.height - cy - d / 2, cx - d / 2, d / 2);
     t.fromTo(dim, { opacity: 0 }, { opacity: 1, duration: M.dim, ease: 'power1.out' }, 0)
       .fromTo(sheet, { clipPath: from }, { clipPath: inset(0, 0, 0, 0, r), duration: M.grow, ease: M.growEase }, 0)
-      .fromTo([...links, cta], { y: M.itemY, opacity: 0 }, { y: 0, opacity: 1, duration: M.items, stagger: M.stagger }, M.itemsAt)
+      .fromTo(links, { y: M.itemY, opacity: 0 }, { y: 0, opacity: 1, duration: M.items, stagger: M.stagger }, M.itemsAt)
       .fromTo(closeBtn, { scale: .82, opacity: 0 }, { scale: 1, opacity: 1, duration: M.items * .8 }, M.itemsAt + M.stagger * (links.length + 1));
     return t;
   }
@@ -67,7 +64,7 @@ export function initNav() {
     if (isOpen) return;
     menu.hidden = true;
     menu.style.pointerEvents = '';
-    gsap.set([menu, dim, sheet, ...links, cta, closeBtn], { clearProps: 'opacity,transform,clipPath' });
+    gsap.set([menu, dim, sheet, ...links, closeBtn], { clearProps: 'opacity,transform,clipPath' });
     tl?.kill(); tl = null;
   }
 

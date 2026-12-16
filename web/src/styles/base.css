@@ -36,3 +36,23 @@ main:focus { outline: none; }
 .round { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; transition: background-color .2s; }
 .glass { background: rgba(255, 255, 255, .5); border: 1px solid var(--line); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); color: var(--ink); }
 .glass .dot { background: var(--ink); color: var(--paper); }
+
+/* D-112 L-42: satu pola hover untuk semua tombol lingkaran berikon (pengganti geser ikon dan scale L-22). Lingkaran plum tumbuh dari tengah
+   (scale 0 → 1, .35 s cubic-bezier(.4,0,.2,1)), ikon krem tetap di tengah tanpa translate. Hover hanya di (hover: hover); :focus-visible
+   mendapat isi yang sama; prefers-reduced-motion hanya berganti warna. Pemakai: .fc-arrow, .fm-x, .menu-ic, .dock-arrow, .gdot Hero (.cta, .cta-hp).
+   Isi = ::before (.gdot: ::after, sesudah .gsheen di DOM, jadi di atas sorot); wadah wajib isolation: isolate supaya z-index −1 tetap di atas latar tombol. */
+.fc-arrow, .fm-x, .menu-ic, .dock-arrow, .cta .gdot, .cta-hp .gdot { --fill: var(--muted-plum-700); --fill-on: var(--ivory); isolation: isolate; }
+.fc-arrow::before, .fm-x::before, .menu-ic::before, .cta .gdot::after, .cta-hp .gdot::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 50%;
+  background: var(--fill); scale: 0; pointer-events: none; transition: scale .35s cubic-bezier(.4, 0, .2, 1); }
+.dock-arrow::before { background: var(--fill); scale: 0; transition: scale .35s cubic-bezier(.4, 0, .2, 1); }
+.fc-arrow, .fm-x, .menu-ic, .dock-arrow, .cta .gdot, .cta-hp .gdot { transition: color .35s cubic-bezier(.4, 0, .2, 1), border-color .35s cubic-bezier(.4, 0, .2, 1); }
+.fc-arrow:focus-visible, .fm-x:focus-visible, .dock-arrow:focus-visible, .cta:focus-visible .gdot, .cta-hp:focus-visible .gdot { color: var(--fill-on); border-color: var(--fill); }
+.fc-arrow:focus-visible::before, .fm-x:focus-visible::before, .dock-arrow:focus-visible::before, .cta:focus-visible .gdot::after, .cta-hp:focus-visible .gdot::after { scale: 1; }
+@media (hover: hover) {
+  .fc-arrow:hover, .fm-x:hover, .dock-arrow:hover, .cta:hover .gdot, .cta-hp:hover .gdot { color: var(--fill-on); border-color: var(--fill); }
+  .fc-arrow:hover::before, .fm-x:hover::before, .dock-arrow:hover::before, .cta:hover .gdot::after, .cta-hp:hover .gdot::after { scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fc-arrow, .fm-x, .menu-ic, .dock-arrow, .cta .gdot, .cta-hp .gdot { transition: color .2s, border-color .2s; }
+  .fc-arrow::before, .fm-x::before, .menu-ic::before, .dock-arrow::before, .cta .gdot::after, .cta-hp .gdot::after { transition: none; }
+}

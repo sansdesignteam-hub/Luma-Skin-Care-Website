@@ -92,7 +92,7 @@
 .fp-hint { position: absolute; left: 50%; top: max(16px, calc(26 * var(--p))); translate: -50% 0; display: flex; align-items: center; gap: 8px; font: 400 13px/20px var(--sans); color: var(--neutral-700); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
 .fp-hint svg { width: 20px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 .fm-slot.hint .fp-hint { opacity: 1; }
-.fc-arrow { position: absolute; top: 50%; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; display: grid; place-items: center; background: #FFFFFF; transition: background-color .2s; }
+.fc-arrow { position: absolute; top: 50%; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; display: grid; place-items: center; background: #FFFFFF; }
 .fc-arrow.prev { left: 20px; } .fc-arrow.next { right: 14px; }
 .fc-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 /* titik 9 px di area tekan 24 px; di atas foto berlatar putih seperti panah */
@@ -152,18 +152,11 @@
 .fd-add .gdot { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .fd-add:focus-visible .gdot { outline: 2px solid var(--espresso); outline-offset: 3px; }
 
-/* D-110 L-22: tombol pop-up (panah gambar, ×, titik galeri). Hover (hanya pointer yang bisa hover): scale 1,06, isi plum, ikon krem, panah
-   bergeser 3 px ke arahnya, 280 ms ease-out. Fokus keyboard: ring 2 px. Tekan: scale .97. */
-.fc-arrow, .fm-x { --hv: var(--muted-plum-700); transition: background-color .28s var(--ease-out), color .28s var(--ease-out), scale .28s var(--ease-out), border-color .28s var(--ease-out); }
-.fc-arrow svg, .fm-x svg { transition: translate .28s var(--ease-out); }
+/* D-110 L-22 (panah dan ×: D-112 L-42, pola bersama di base.css): titik galeri hover scale 1,25 plum. Fokus keyboard: ring 2 px. */
 .fc-dots button::before { transition: background-color .25s, scale .28s var(--ease-out); }
 .fc-arrow:focus-visible, .fm-x:focus-visible, .fc-dots button:focus-visible { outline: 2px solid var(--espresso); outline-offset: 2px; }
-.fc-arrow:active, .fm-x:active { scale: .97; }
 .fc-dots button:active::before { scale: .85; }
 @media (hover: hover) {
-  .fc-arrow:hover, .fm-x:hover { scale: 1.06; background: var(--hv); color: var(--ivory); border-color: var(--hv); }
-  .fc-arrow.prev:hover svg { translate: -3px 0; } .fc-arrow.next:hover svg { translate: 3px 0; }
   .fc-dots button:hover::before { background: var(--muted-plum-700); scale: 1.25; }
-  .fc-arrow:active:hover, .fm-x:active:hover { scale: .97; }
 }
-@media (prefers-reduced-motion: reduce) { .fc-arrow, .fm-x, .fc-arrow svg, .fm-x svg, .fc-dots button::before { transition: background-color .2s, color .2s; } .fc-arrow:hover, .fm-x:hover, .fc-arrow:active, .fm-x:active { scale: none; } .fc-arrow:hover svg { translate: none; } .fc-dots button:hover::before, .fc-dots button:active::before { scale: .78; } }
+@media (prefers-reduced-motion: reduce) { .fc-dots button::before { transition: background-color .2s, color .2s; } .fc-dots button:hover::before, .fc-dots button:active::before { scale: .78; } }

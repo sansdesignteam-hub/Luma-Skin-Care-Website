@@ -1,7 +1,7 @@
 // Markup halaman yang disuntikkan ke index.html saat build (lihat vite.config.ts).
 // Urutan (D-071): 00 Intro, 01 Hero, About + One line formula (story.ts), Human moment (human.ts, D-098), lalu Collection, penutup, dan footer dalam satu panggung (outro.ts, D-108).
 import { DEFAULT_PRODUCT } from '../hero/products';
-import { hero, ctaInner, ICON } from './hero';
+import { hero, ICON } from './hero';
 import { logoSvg, wordSvg } from './logo';
 import assets from '../generated/assets.json';
 import { CLIPS, INERT_SEL, PHONE_MQ, TIMING_PHONE } from '../intro/media';
@@ -25,13 +25,12 @@ function nav() {
     // Tautan teks dan Add to ritual hanya ada di panel menu. Urutan DOM = urutan baca.
     + `<div class="nav-start">${themeBtn()}<a class="studio-btn" href="${STUDIO_HREF}" aria-label="Ritual Studio" title="Ritual Studio">${MIRROR_ICON}</a></div>`
     + `<a class="logo" href="#top" aria-label="Luma Beauté, back to top">${logoSvg('logo-svg')}</a>`
-    + `<div class="nav-end"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span class="menu-t" aria-hidden="true">Menu</span><span class="menu-ic">${MENU_ICON}</span></button></div>`
+    + `<div class="nav-end"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span class="menu-t" aria-hidden="true">${MENU_WORD}</span><span class="menu-ic">${MENU_ICON}</span></button></div>`
     + `</header>`
     // .menu-card membawa bayangan (drop-shadow mengikuti bentuk yang dipotong), .menu-sheet dipotong clip-path saat buka/tutup (D-057)
     + `<div class="menu" id="menu" hidden><div class="menu-dim"></div><div class="menu-card" role="dialog" aria-modal="true" aria-label="Menu"><div class="menu-sheet">`
     + `<button class="round menu-close" type="button" aria-label="Close menu">${ICON.close}</button>`
     + `<nav aria-label="Menu links">${LINKS.map(([t, h]) => `<a href="${h}"><span>${t}</span></a>`).join('')}</nav>`
-    + `<a class="gcta menu-cta" href="#collection">${ctaInner({ cta: 'Add to ritual' })}</a>`
     + `</div></div></div>`;
 }
 /** Satu sakelar tema di kiri navbar (D-111; sebelumnya dua: theme-m HP dan theme-d desktop) */
@@ -41,6 +40,8 @@ function themeBtn() {
 /** Sakelar tema (D-058): bulan dan matahari bergaris tipis, 20 px; CSS menampilkan salah satunya menurut data-theme (tanpa kedip) */
 const THEME_ICONS = '<svg class="moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg>'
   + '<svg class="sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"/></svg>';
+/** D-112 L-38: huruf "Menu" bergulir satu per satu saat hover (huruf naik, salinannya masuk dari bawah); salinan aria-hidden, nama tombol tetap "Open menu" */
+const MENU_WORD = [...'Menu'].map((c, i) => `<span class="ml" style="--i:${i}"><span>${c}</span><span>${c}</span></span>`).join('');
 /** Ikon menu: tiga garis tipis (acuan), 22 px, garis 1,2 */
 /** Ritual Studio (D-111): cermin tangan bergaris tipis, 20 px, garis 1,2, sekeluarga dengan bulan/matahari */
 const MIRROR_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="7.6" r="5.4"/><path d="M10 13v5.2M7.6 18.2h4.8"/></svg>';
