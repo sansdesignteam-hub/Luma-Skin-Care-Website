@@ -11,12 +11,12 @@ let bad = 0; const check = (n, ok, info = '') => { if (!ok) bad++; console.log(o
 const b = await launch(), errors = [], WEB = path.resolve(import.meta.dirname, '..');
 
 // ---------- teks: di dalam layar, tidak terpotong, tidak bertabrakan, kontras dari piksel ----------
-const TEXT = '#col-title, .ot-cta, .cc-btn, .cc-kind, .cc-eye, .cc-head h4, .cc-vol, .cc-back li span, .cc-back li em, .cc-how p:last-child, .cc-add, .cc-end a, .ot-fin h2, .ot-fin p, .ft-hello, .ft-mail, .ft-links a, .ft-social a, .ft-note, .ft-copy, .ft-top, .nav a, .nav button';
+const TEXT = '#col-title, .cc-btn, .cc-kind, .cc-eye, .cc-head h4, .cc-vol, .cc-back li span, .cc-back li em, .cc-how p:last-child, .cc-end a, .ot-fin h2, .ot-fin p, .ft-hello, .ft-mail, .ft-links a, .ft-social a, .ft-note, .ft-copy, .ft-top, .nav a, .nav button';
 const boxes = (p) => p.evaluate((q) => {
   const seen = (e) => { for (let n = e; n && n !== document.body; n = n.parentElement) { const s = getComputedStyle(n); if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity < .6) return false; } return true; };
   const turned = (e) => { const c = e.closest('.cc'); if (!c) return false; const open = c.classList.contains('open'); return e.closest('.cc-back') ? !open : e.closest('h3,.cc-kind') ? open : false; };
   return [...document.querySelectorAll(q)].filter(e => seen(e) && !turned(e)).map((e) => {
-    const r = document.createRange(); r.selectNodeContents(e); const sr = e.querySelector('.sr'); if (sr) r.setEndBefore(sr); const a = [...r.getClientRects()].filter(x => x.width > 1 && x.height > 1), u = a.length && !e.matches('.ot-cta, .nav button') ? a : [e.getBoundingClientRect()];
+    const r = document.createRange(); r.selectNodeContents(e); const sr = e.querySelector('.sr'); if (sr) r.setEndBefore(sr); const a = [...r.getClientRects()].filter(x => x.width > 1 && x.height > 1), u = a.length && !e.matches('.nav button, .nav .studio-btn') ? a : [e.getBoundingClientRect()];
     const l = Math.min(...u.map(x => x.left)), t = Math.min(...u.map(x => x.top)), R = Math.max(...u.map(x => x.right)), B = Math.max(...u.map(x => x.bottom));
     return { n: (e.className || e.id || e.tagName) + ':' + e.textContent.trim().slice(0, 18), l, t, r: R, b: B, fs: parseFloat(getComputedStyle(e).fontSize), color: getComputedStyle(e).color, clip: e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline', row: !!e.closest('.ot-row'), inside: !e.closest('.ot-cta, .nav button') };
   });
@@ -70,13 +70,13 @@ if (on('kartu')) {
   await click(3); await p.mouse.click(700, 850); await wait(1100); s = await st(); check('klik luar menutup', s.open === -1);
   await click(2); await wheel(p, 160); await wait(1200); s = await st(); check('scroll menutup', s.open === -1); await go(p, 0);
   // keyboard
-  await p.evaluate(() => document.querySelector('.ot-cta').focus()); const path = [];
+  await p.evaluate(() => { const c = document.getElementById('collection'); c.tabIndex = -1; c.focus({ preventScroll: true }); }); // D-112: .ot-cta dihapus; mulai dari section const path = [];
   for (let i = 0; i < 4; i++) { await p.keyboard.press('Tab'); path.push((await st()).f); }
   check('Tab: empat kartu, sisi tersembunyi dilewati', path.every(f => f === 'cc-btn'), path);
   await p.evaluate(() => document.querySelectorAll('.cc-btn')[2].focus()); await p.keyboard.press('Enter'); await wait(1300); s = await st(); check('Enter membalik', s.open === 2);
-  await p.keyboard.press('Tab'); const a = (await st()).f; await p.keyboard.press('Enter'); await wait(400);
-  const t = await p.evaluate(() => [document.querySelector('.ot-toast').textContent, document.querySelector('.ot-toast').classList.contains('on'), __outro.open]);
-  check('Tab ke "Add to ritual", Enter: toast, kartu tetap terbuka', a === 'cc-add' && t[0] === 'Brightening Serum added to your ritual · concept only' && t[1] && t[2] === 2, t);
+  await p.keyboard.press('Tab'); const a = (await st()).f; // D-112 L-41: tombol "Add to ritual" dihapus; Tab pertama di sisi belakang kini ke tautan "See detail"
+  const t = await p.evaluate(() => [document.activeElement.textContent, __outro.open]);
+  check('Tab ke "See detail" (tombol Add to ritual dihapus D-112), kartu tetap terbuka', t[0] === 'See detail' && t[1] === 2, t);
   await p.keyboard.press('Escape'); await wait(1100); s = await st(); check('Esc dari sisi belakang: fokus kembali ke kartunya', s.open === -1 && s.f === 'cc-btn', s.f);
   // fokus ke bagian yang belum terlihat
   await p.evaluate(() => document.querySelectorAll('.cc-btn')[3].focus()); await p.keyboard.press('Tab'); await wait(900);
@@ -103,7 +103,7 @@ if (on('tautan')) {
     const r = await p.evaluate(() => ({ y: Math.round(scrollY), s: +__story.s.toFixed(2), f: +(__story.pos - __story.f0).toFixed(2) }));
     check(`${name} mendarat`, name === 'Back to top' ? r.y < 3 : name === 'About' ? r.s > 1 && r.s < 3 : r.f > 0 && r.f < 1.2, r);
   }
-  await go(p, 1); await p.evaluate(() => document.querySelector('.nl.add').click()); await wait(2500); check('navbar "Add to ritual" mendarat di kartu', await p.evaluate(() => Math.abs(document.getElementById('collection').getBoundingClientRect().top) < 3 && __outro.p < .01));
+  /* D-112 L-41: navbar tidak lagi punya "Add to ritual" (dihapus D-111/D-112); cek pendaratnya dihapus */
   await p.close();
 }
 

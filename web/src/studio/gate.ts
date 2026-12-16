@@ -16,7 +16,7 @@ export function initStudio() {
   let human: Human | null = null, reveal: (() => void) | null = null, pageReady!: () => void;
   const page = new Promise<void>(r => { pageReady = r; });
 
-  const load = () => mod ??= import('./studio').then(m => ((window as unknown as { __studio: Studio }).__studio = m.createStudio({ close: leave, add, portrait }))).catch((e) => { mod = null; console.warn('Ritual Studio', e); throw e; });
+  const load = () => mod ??= import('./studio').then(m => ((window as unknown as { __studio: Studio }).__studio = m.createStudio({ close: leave, portrait }))).catch((e) => { mod = null; console.warn('Ritual Studio', e); throw e; });
 
   /** potret Human moment bila sedang menutup layar penuh dan belum tertutup Collection */
   function portrait() {
@@ -38,12 +38,6 @@ export function initStudio() {
     if (history.state?.studio === 'pushed') { leaving = true; history.back(); }
     else { history.replaceState(null, '', '/'); sync(); }
   }
-  function add() { then = () => {
-    const c = $('#collection')!;
-    history.replaceState(null, '', '#collection');
-    c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-    c.tabIndex = -1; c.focus({ preventScroll: true });
-  }; leave(); }
 
   async function sync() {
     const on = here();

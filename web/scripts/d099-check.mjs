@@ -58,10 +58,10 @@ for (const n of ['d1440', 'p390']) {
   await close(p); await show(p, 'toner'); check(`${n}: produk lain mulai dari slide 1, menghadap depan`, (await slide(p)) === 1 && (await T(p)).yaw === 0 && (await T(p)).product === 'toner', await T(p));
   if (VP[n].mobile) { // usap tegak di atas 3D menggulir isi; usap mendatar memutar
     const c = await p.createCDPSession(), q = await box(p, '.fc'), top = () => p.evaluate(() => document.querySelector('.fm-slot:not([hidden])').scrollTop);
-    await c.send('Input.synthesizeScrollGesture', { x: q.x + q.w / 2, y: q.y + q.h * .8, yDistance: -200, speed: 700, gestureSourceType: 'touch' }); await wait(500); const st = await top(), yw = (await T(p)).yaw;
+    await c.send('Input.synthesizeScrollGesture', { x: q.x + q.w / 2, y: q.y + q.h * .8, yDistance: -200, speed: 700, gestureSourceType: 'touch' }); await wait(500); const st = await top(), yw = (await T(p)).yaw, maxSt = await p.evaluate(() => { const e = document.querySelector('.fm-slot:not([hidden])'); return e.scrollHeight - e.clientHeight; }); // D-112: tanpa tombol Add to ritual isi hanya bisa digulir 85 px; yang diuji: tergulir sampai ujung (atau > 100)
     await p.evaluate(() => { document.querySelector('.fm-slot:not([hidden])').scrollTop = 0; }); await wait(200);
     await c.send('Input.synthesizeScrollGesture', { x: q.x + q.w * .3, y: q.y + q.h / 2, xDistance: 140, yDistance: 0, speed: 500, gestureSourceType: 'touch' }); await settle(p);
-    check(`${n}: usap tegak di atas 3D menggulir isi, usap mendatar memutar`, st > 100 && Math.abs(yw) < 12 && (await T(p)).yaw > 40 && (await top()) === 0, { st, yw, sesudah: await T(p) });
+    check(`${n}: usap tegak di atas 3D menggulir isi, usap mendatar memutar`, st > 40 && (st > 100 || st >= maxSt - 2) && Math.abs(yw) < 12 && (await T(p)).yaw > 40 && (await top()) === 0, { st, maxSt, yw, sesudah: await T(p) });
     const xb = await p.evaluate(() => { document.querySelector('.fm-slot:not([hidden])').scrollTop = 9999; const r = document.querySelector('.fm-x').getBoundingClientRect(); return document.elementFromPoint(r.left + 22, r.top + 22)?.closest('button')?.className; }); check(`${n}: × tetap terjangkau setelah digulir`, /fm-x/.test(xb));
     await sharp(await p.screenshot()).webp({ quality: 82 }).toFile(`${OUT}/${n}-digulir.webp`);
   }
@@ -80,9 +80,9 @@ for (const n of ['d1440', 'p390']) {
   check(`${n}: orientasi diputar saat terbuka`, t.state === 'live' && t.yaw === before && JSON.stringify(fit[0]) === JSON.stringify(fit[1]), { before, t, fit }); await sharp(await p.screenshot()).webp({ quality: 82 }).toFile(`${OUT}/${n}-diputar.webp`);
   await p.setViewport(v); await wait(1200); await close(p);
   await wait(16000); check(`${n}: konteks dilepas setelah tertutup`, (await alive(p)) === c0 && (await T(p)).state === 'off', { c: await alive(p), c0 }); await show(p, 'toner'); check(`${n}: dibuka lagi setelah dilepas`, (await T(p)).state === 'live');
-  // Add to ritual
-  await p.evaluate(() => document.querySelector('.fm-slot:not([hidden]) .fd-add').scrollIntoView({ block: 'end' })); await wait(200); await p.click('.fm-slot:not([hidden]) .fd-add'); await wait(4200);
-  const e = await p.evaluate(() => ({ top: Math.round(document.querySelector('#collection').getBoundingClientRect().top), focus: document.activeElement.id, open: window.__story.modal.open, max: document.documentElement.scrollHeight - innerHeight - scrollY })); check(`${n}: Add to ritual menutup modal dan sampai di Collection`, !e.open && e.focus === 'collection' && (Math.abs(e.top) < 90 || e.max < 3), e);
+  // D-112 L-41: tombol "Add to ritual" di pop-up dihapus; modal tetap menutup dengan Esc dan halaman tetap di tempatnya
+  const e0 = await p.evaluate(() => ({ add: !!document.querySelector('.fd-add'), y: Math.round(scrollY) })); await p.keyboard.press('Escape'); await wait(1500);
+  const e = await p.evaluate(() => ({ open: window.__story.modal.open, y: Math.round(scrollY) })); check(`${n}: tanpa Add to ritual; Esc menutup modal di tempat`, !e0.add && !e.open && Math.abs(e.y - e0.y) <= 2, { e0, e });
   await p.close();
 }
 for (const [tag, o, why] of [['3D gagal dimuat', { setup: async (p) => { await p.setRequestInterception(true); p.on('request', (r) => (/hero3d\/.*glb/.test(r.url()) ? r.respond({ status: 404 }) : r.continue())); } }, /load/],

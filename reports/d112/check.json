@@ -1,0 +1,951 @@
+{
+ "L-38 struktur+gap d1440 light": {
+  "buttons": 1,
+  "tag": "BUTTON",
+  "label": "Open menu",
+  "letters": 4,
+  "ariaHidden": "true",
+  "gap": -1,
+  "pass": true
+ },
+ "L-38 hover d1440 light": {
+  "sebelum": {
+   "fill": "0",
+   "y": "none"
+  },
+  "fill": "1",
+  "bg": "rgb(112, 70, 94)",
+  "ikon": "rgb(248, 241, 231)",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "delay": "0s/0.018s/0.036s/0.054s",
+  "pass": true
+ },
+ "L-38 lepas d1440 light": {
+  "fill": "0",
+  "pass": true
+ },
+ "L-38 fokus d1440 light": {
+  "fill": "1",
+  "y": "0px -100%",
+  "vis": true,
+  "pass": true
+ },
+ "L-38 logo di tengah d1440 light": {
+  "logoOff": -0.01,
+  "pass": true
+ },
+ "L-38 panel tumbuh dari ikon d1440 light": {
+  "jarakPusatKeIkon": 0.3,
+  "terbuka": true,
+  "pass": true
+ },
+ "L-38 struktur+gap d1440 dark": {
+  "buttons": 1,
+  "tag": "BUTTON",
+  "label": "Open menu",
+  "letters": 4,
+  "ariaHidden": "true",
+  "gap": -1,
+  "pass": true
+ },
+ "L-38 hover d1440 dark": {
+  "sebelum": {
+   "fill": "0",
+   "y": "none"
+  },
+  "fill": "1",
+  "bg": "rgb(112, 70, 94)",
+  "ikon": "rgb(248, 241, 231)",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "delay": "0s/0.018s/0.036s/0.054s",
+  "pass": true
+ },
+ "L-38 lepas d1440 dark": {
+  "fill": "0",
+  "pass": true
+ },
+ "L-38 fokus d1440 dark": {
+  "fill": "1",
+  "y": "0px -100%",
+  "vis": true,
+  "pass": true
+ },
+ "L-38 logo di tengah d1440 dark": {
+  "logoOff": -0.01,
+  "pass": true
+ },
+ "L-38 panel tumbuh dari ikon d1440 dark": {
+  "jarakPusatKeIkon": 0.3,
+  "terbuka": true,
+  "pass": true
+ },
+ "L-38 struktur+gap t768 light": {
+  "buttons": 1,
+  "tag": "BUTTON",
+  "label": "Open menu",
+  "letters": 4,
+  "ariaHidden": "true",
+  "gap": -1,
+  "pass": true
+ },
+ "L-38 hover t768 light": {
+  "sebelum": {
+   "fill": "0",
+   "y": "none"
+  },
+  "fill": "1",
+  "bg": "rgb(112, 70, 94)",
+  "ikon": "rgb(248, 241, 231)",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "delay": "0s/0.018s/0.036s/0.054s",
+  "pass": true
+ },
+ "L-38 lepas t768 light": {
+  "fill": "0",
+  "pass": true
+ },
+ "L-38 fokus t768 light": {
+  "fill": "1",
+  "y": "0px -100%",
+  "vis": true,
+  "pass": true
+ },
+ "L-38 logo di tengah t768 light": {
+  "logoOff": 0,
+  "pass": true
+ },
+ "L-38 panel tumbuh dari ikon t768 light": {
+  "jarakPusatKeIkon": 0.7,
+  "terbuka": true,
+  "pass": true
+ },
+ "L-38 struktur+gap t768 dark": {
+  "buttons": 1,
+  "tag": "BUTTON",
+  "label": "Open menu",
+  "letters": 4,
+  "ariaHidden": "true",
+  "gap": -1,
+  "pass": true
+ },
+ "L-38 hover t768 dark": {
+  "sebelum": {
+   "fill": "0",
+   "y": "none"
+  },
+  "fill": "1",
+  "bg": "rgb(112, 70, 94)",
+  "ikon": "rgb(248, 241, 231)",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "delay": "0s/0.018s/0.036s/0.054s",
+  "pass": true
+ },
+ "L-38 lepas t768 dark": {
+  "fill": "0",
+  "pass": true
+ },
+ "L-38 fokus t768 dark": {
+  "fill": "1",
+  "y": "0px -100%",
+  "vis": true,
+  "pass": true
+ },
+ "L-38 logo di tengah t768 dark": {
+  "logoOff": 0,
+  "pass": true
+ },
+ "L-38 panel tumbuh dari ikon t768 dark": {
+  "jarakPusatKeIkon": 0.6,
+  "terbuka": true,
+  "pass": true
+ },
+ "L-38 HP p390 light": {
+  "buttons": 1,
+  "tDisplay": "none",
+  "ic": [
+   40,
+   40
+  ],
+  "hit": {
+   "w": 45,
+   "h": 45
+  },
+  "logoOff": 0,
+  "pass": true
+ },
+ "L-38 panel tumbuh dari ikon p390 light": {
+  "jarakPusatKeIkon": 0.3,
+  "terbuka": true,
+  "pass": true
+ },
+ "L-38 HP p390 dark": {
+  "buttons": 1,
+  "tDisplay": "none",
+  "ic": [
+   40,
+   40
+  ],
+  "hit": {
+   "w": 45,
+   "h": 45
+  },
+  "logoOff": 0,
+  "pass": true
+ },
+ "L-38 panel tumbuh dari ikon p390 dark": {
+  "jarakPusatKeIkon": 0.3,
+  "terbuka": true,
+  "pass": true
+ },
+ "L-42 panah produk Hero d1440": {
+  "diam": "0",
+  "hover": "1",
+  "ikonKrem": true,
+  "geserIkon": [
+   0,
+   0
+  ],
+  "transform": "none",
+  "translate": "none",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "lepas": "0",
+  "pass": true
+ },
+ "L-42 fokus panah produk Hero d1440": {
+  "fill": "1",
+  "ikonKrem": true,
+  "pass": true
+ },
+ "L-42 ↗ Meet the … d1440": {
+  "diam": "0",
+  "hover": "1",
+  "ikonKrem": true,
+  "geserIkon": [
+   0,
+   0
+  ],
+  "transform": "none",
+  "translate": "none",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "lepas": "0",
+  "pass": true
+ },
+ "L-42 fokus ↗ Meet the … d1440": {
+  "fill": "1",
+  "ikonKrem": true,
+  "pass": true
+ },
+ "L-42 satu aturan bersama d1440": {
+  "aturanHoverFcArrow": 0,
+  "pass": true
+ },
+ "L-42 panah produk Hero t768": {
+  "diam": "0",
+  "hover": "1",
+  "ikonKrem": true,
+  "geserIkon": [
+   0,
+   0
+  ],
+  "transform": "none",
+  "translate": "none",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "lepas": "0",
+  "pass": true
+ },
+ "L-42 fokus panah produk Hero t768": {
+  "fill": "1",
+  "ikonKrem": true,
+  "pass": true
+ },
+ "L-42 ↗ Meet the … t768": {
+  "diam": "0",
+  "hover": "1",
+  "ikonKrem": true,
+  "geserIkon": [
+   0,
+   0
+  ],
+  "transform": "none",
+  "translate": "none",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "lepas": "0",
+  "pass": true
+ },
+ "L-42 fokus ↗ Meet the … t768": {
+  "fill": "1",
+  "ikonKrem": true,
+  "pass": true
+ },
+ "L-42 satu aturan bersama t768": {
+  "aturanHoverFcArrow": 0,
+  "pass": true
+ },
+ "L-42 panah produk Hero p390": {
+  "diam": "0",
+  "hover": "1",
+  "ikonKrem": true,
+  "geserIkon": [
+   0,
+   0
+  ],
+  "transform": "none",
+  "translate": "none",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "lepas": "0",
+  "pass": true
+ },
+ "L-42 fokus panah produk Hero p390": {
+  "fill": "1",
+  "ikonKrem": true,
+  "pass": true
+ },
+ "L-42 ↗ Meet the … p390": {
+  "diam": "0",
+  "hover": "1",
+  "ikonKrem": true,
+  "geserIkon": [
+   0,
+   0
+  ],
+  "transform": "none",
+  "translate": "none",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "lepas": "0",
+  "pass": true
+ },
+ "L-42 fokus ↗ Meet the … p390": {
+  "fill": "1",
+  "ikonKrem": true,
+  "pass": true
+ },
+ "L-42 satu aturan bersama p390": {
+  "aturanHoverFcArrow": 0,
+  "pass": true
+ },
+ "L-42 panah galeri d1440": {
+  "diam": "0",
+  "hover": "1",
+  "ikonKrem": true,
+  "geserIkon": [
+   0,
+   0
+  ],
+  "transform": "none",
+  "translate": "none",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "lepas": "0",
+  "pass": true
+ },
+ "L-42 fokus panah galeri d1440": {
+  "fill": "1",
+  "ikonKrem": true,
+  "pass": true
+ },
+ "L-42 × pop-up d1440": {
+  "diam": "0",
+  "hover": "1",
+  "ikonKrem": true,
+  "geserIkon": [
+   0,
+   0
+  ],
+  "transform": "none",
+  "translate": "none",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "lepas": "0",
+  "pass": true
+ },
+ "L-42 fokus × pop-up d1440": {
+  "fill": "1",
+  "ikonKrem": true,
+  "pass": true
+ },
+ "L-42 panah galeri t768": {
+  "diam": "0",
+  "hover": "1",
+  "ikonKrem": true,
+  "geserIkon": [
+   0,
+   0
+  ],
+  "transform": "none",
+  "translate": "none",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "lepas": "0",
+  "pass": true
+ },
+ "L-42 fokus panah galeri t768": {
+  "fill": "1",
+  "ikonKrem": true,
+  "pass": true
+ },
+ "L-42 × pop-up t768": {
+  "diam": "0",
+  "hover": "1",
+  "ikonKrem": true,
+  "geserIkon": [
+   0,
+   0
+  ],
+  "transform": "none",
+  "translate": "none",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "lepas": "0",
+  "pass": true
+ },
+ "L-42 fokus × pop-up t768": {
+  "fill": "1",
+  "ikonKrem": true,
+  "pass": true
+ },
+ "L-42 panah galeri p390": {
+  "diam": "0",
+  "hover": "1",
+  "ikonKrem": true,
+  "geserIkon": [
+   0,
+   0
+  ],
+  "transform": "none",
+  "translate": "none",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "lepas": "0",
+  "pass": true
+ },
+ "L-42 fokus panah galeri p390": {
+  "fill": "1",
+  "ikonKrem": true,
+  "pass": true
+ },
+ "L-42 × pop-up p390": {
+  "diam": "0",
+  "hover": "1",
+  "ikonKrem": true,
+  "geserIkon": [
+   0,
+   0
+  ],
+  "transform": "none",
+  "translate": "none",
+  "dur": "0.35s",
+  "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+  "lepas": "0",
+  "pass": true
+ },
+ "L-42 fokus × pop-up p390": {
+  "fill": "1",
+  "ikonKrem": true,
+  "pass": true
+ },
+ "L-40 d1280 1280×720": {
+  "progres_radius_sudut_hotspot": "0.9:625.4:734.5:0 0.95:697.5:734.5:0 0.97:729.7:734.5:0 0.98:none:0:0 0.99:none:0:1 1:none:0:4",
+  "pass": true
+ },
+ "L-40 d1512 1512×827": {
+  "progres_radius_sudut_hotspot": "0.9:733.2:861.9:0 0.95:816.6:861.9:0 0.97:854.8:861.9:0 0.98:none:0:0 0.99:none:0:1 1:none:0:4",
+  "pass": true
+ },
+ "L-40 d1920 1920×1080": {
+  "progres_radius_sudut_hotspot": "0.9:936.7:1101.8:0 0.95:1043.2:1101.8:0 0.97:1088.5:1101.8:0 0.98:none:0:0 0.99:none:0:0 1:none:0:3",
+  "pass": true
+ },
+ "L-40 d2560 2560×1080": {
+  "progres_radius_sudut_hotspot": "0.9:1159.9:1389.5:0 0.95:1303.1:1389.5:0 0.97:1364:1389.5:0 0.98:none:0:0 0.99:none:0:1 1:none:0:4",
+  "pass": true
+ },
+ "L-40 t768 768×1024": {
+  "progres_radius_sudut_hotspot": "0.9:544:640:0 0.95:607.8:640:0 0.97:634.7:640:0 0.98:none:0:0 0.99:none:0:1 1:none:0:4",
+  "pass": true
+ },
+ "L-40 p390 390×844": {
+  "progres_radius_sudut_hotspot": "0.9:401.5:464.9:0 0.95:446.1:464.9:0 0.97:465.9:464.9:0 0.98:none:0:0 0.99:none:0:1 1:none:0:4",
+  "pass": true
+ },
+ "L-43 d1440 lembar tidak aktif": {
+  "posisi": "1.02:0/0 1.17:0/0 1.48:0/0 1.79:0/0 2.1:0/0 1.82:0/0 1.17:0/0",
+  "pass": true
+ },
+ "L-43 d1440 garis di tepi slot (penyimpangan warna maks 0–255)": {
+  "maks": 0,
+  "nilai": "0,0,0",
+  "pass": true
+ },
+ "L-43 p390 lembar tidak aktif": {
+  "posisi": "1.02:0/0 1.18:0/0 1.5:0/0 1.82:0/0 2.14:0/0 1.86:0/0 1.18:0/0",
+  "pass": true
+ },
+ "L-43 p390 garis di tepi slot (penyimpangan warna maks 0–255)": {
+  "maks": 0,
+  "nilai": "0,0,0",
+  "pass": true
+ },
+ "L-43 reduced motion: empat kata terlihat": {
+  "s": "visible:459 visible:291 visible:344 visible:603",
+  "pass": true
+ },
+ "L-41 tombol dihapus d1440": {
+  "ritual": 0,
+  "addThis": 0,
+  "chapter": 0,
+  "explore": 0,
+  "cls": [],
+  "pass": true
+ },
+ "L-41 teks See detail d1440": {
+  "see": [
+   "See detail→#cleanse",
+   "See detail→#prep",
+   "See detail→#treat",
+   "See detail→#moisturize"
+  ],
+  "pass": true
+ },
+ "L-41 Studio tanpa Add this ritual d1440": {
+  "st": true,
+  "add": false,
+  "txt": false,
+  "pass": true
+ },
+ "L-41 tombol dihapus t768": {
+  "ritual": 0,
+  "addThis": 0,
+  "chapter": 0,
+  "explore": 0,
+  "cls": [],
+  "pass": true
+ },
+ "L-41 teks See detail t768": {
+  "see": [
+   "See detail→#cleanse",
+   "See detail→#prep",
+   "See detail→#treat",
+   "See detail→#moisturize"
+  ],
+  "pass": true
+ },
+ "L-41 Studio tanpa Add this ritual t768": {
+  "st": true,
+  "add": false,
+  "txt": false,
+  "pass": true
+ },
+ "L-41 tombol dihapus p390": {
+  "ritual": 0,
+  "addThis": 0,
+  "chapter": 0,
+  "explore": 0,
+  "cls": [],
+  "pass": true
+ },
+ "L-41 teks See detail p390": {
+  "see": [
+   "See detail→#cleanse",
+   "See detail→#prep",
+   "See detail→#treat",
+   "See detail→#moisturize"
+  ],
+  "pass": true
+ },
+ "L-41 Studio tanpa Add this ritual p390": {
+  "st": true,
+  "add": false,
+  "txt": false,
+  "pass": true
+ },
+ "L-41 Meet the cleanser d1440": {
+  "modal": "cleanser",
+  "y_buka": 3420,
+  "y_asal": 0,
+  "y_tutup": 0,
+  "fokus": "#cleanse",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 Meet the toner d1440": {
+  "modal": "toner",
+  "y_buka": 3420,
+  "y_asal": 0,
+  "y_tutup": 0,
+  "fokus": "#prep",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 Meet the serum d1440": {
+  "modal": "serum",
+  "y_buka": 3420,
+  "y_asal": 0,
+  "y_tutup": 0,
+  "fokus": "#treat",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 Meet the moisturizer d1440": {
+  "modal": "moisturizer",
+  "y_buka": 3420,
+  "y_asal": 0,
+  "y_tutup": 0,
+  "fokus": "#moisturize",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 Meet the cleanser t768": {
+  "modal": "cleanser",
+  "y_buka": 3891,
+  "y_asal": 0,
+  "y_tutup": 0,
+  "fokus": "#cleanse",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 Meet the toner t768": {
+  "modal": "toner",
+  "y_buka": 3891,
+  "y_asal": 0,
+  "y_tutup": 0,
+  "fokus": "#prep",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 Meet the serum t768": {
+  "modal": "serum",
+  "y_buka": 3891,
+  "y_asal": 0,
+  "y_tutup": 0,
+  "fokus": "#treat",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 Meet the moisturizer t768": {
+  "modal": "moisturizer",
+  "y_buka": 3891,
+  "y_asal": 0,
+  "y_tutup": 0,
+  "fokus": "#moisturize",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 Meet the cleanser p390": {
+  "modal": "cleanser",
+  "y_buka": 3207,
+  "y_asal": 0,
+  "y_tutup": 0,
+  "fokus": "#cleanse",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 Meet the toner p390": {
+  "modal": "toner",
+  "y_buka": 3207,
+  "y_asal": 0,
+  "y_tutup": 0,
+  "fokus": "#prep",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 Meet the serum p390": {
+  "modal": "serum",
+  "y_buka": 3207,
+  "y_asal": 0,
+  "y_tutup": 0,
+  "fokus": "#treat",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 Meet the moisturizer p390": {
+  "modal": "moisturizer",
+  "y_buka": 3207,
+  "y_asal": 0,
+  "y_tutup": 0,
+  "fokus": "#moisturize",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 footer cleanser d1440": {
+  "modal": "cleanser",
+  "y_buka": 3420,
+  "y_asal": 15120,
+  "y_tutup": 15120,
+  "fokus": "#cleanse",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 footer toner d1440": {
+  "modal": "toner",
+  "y_buka": 3507,
+  "y_asal": 15120,
+  "y_tutup": 15120,
+  "fokus": "#prep",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 footer serum d1440": {
+  "modal": "serum",
+  "y_buka": 3504,
+  "y_asal": 15120,
+  "y_tutup": 15120,
+  "fokus": "#treat",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 footer moisturizer d1440": {
+  "modal": "moisturizer",
+  "y_buka": 3458,
+  "y_asal": 15120,
+  "y_tutup": 15120,
+  "fokus": "#moisturize",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 kartu See detail cleanser d1440": {
+  "modal": "cleanser",
+  "y_buka": 3420,
+  "y_asal": 13050,
+  "y_tutup": 13050,
+  "fokus": "cc-cleanser",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 kartu See detail toner d1440": {
+  "modal": "toner",
+  "y_buka": 3448,
+  "y_asal": 13050,
+  "y_tutup": 13050,
+  "fokus": "cc-toner",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 kartu See detail serum d1440": {
+  "modal": "serum",
+  "y_buka": 3424,
+  "y_asal": 13050,
+  "y_tutup": 13050,
+  "fokus": "cc-serum",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 kartu See detail moisturizer d1440": {
+  "modal": "moisturizer",
+  "y_buka": 3420,
+  "y_asal": 13050,
+  "y_tutup": 13050,
+  "fokus": "cc-moisturizer",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 footer cleanser p390": {
+  "modal": "cleanser",
+  "y_buka": 3218,
+  "y_asal": 13994,
+  "y_tutup": 13994,
+  "fokus": "#cleanse",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 footer toner p390": {
+  "modal": "toner",
+  "y_buka": 3281,
+  "y_asal": 13994,
+  "y_tutup": 13994,
+  "fokus": "#prep",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 footer serum p390": {
+  "modal": "serum",
+  "y_buka": 3241,
+  "y_asal": 13994,
+  "y_tutup": 13994,
+  "fokus": "#treat",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 footer moisturizer p390": {
+  "modal": "moisturizer",
+  "y_buka": 3273,
+  "y_asal": 13994,
+  "y_tutup": 13994,
+  "fokus": "#moisturize",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 kartu See detail cleanser p390": {
+  "modal": "cleanser",
+  "y_buka": 3504,
+  "y_asal": 12053,
+  "y_tutup": 12053,
+  "fokus": "cc-cleanser",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 kartu See detail toner p390": {
+  "modal": "toner",
+  "y_buka": 3251,
+  "y_asal": 12053,
+  "y_tutup": 12053,
+  "fokus": "cc-toner",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 kartu See detail serum p390": {
+  "modal": "serum",
+  "y_buka": 3248,
+  "y_asal": 12053,
+  "y_tutup": 12053,
+  "fokus": "cc-serum",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 kartu See detail moisturizer p390": {
+  "modal": "moisturizer",
+  "y_buka": 3251,
+  "y_asal": 12053,
+  "y_tutup": 12053,
+  "fokus": "cc-moisturizer",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 buka langsung #treat d1440": {
+  "modal": "serum",
+  "y_buka": 3420,
+  "y_asal": null,
+  "y_tutup": 3420,
+  "fokus": "",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 buka langsung #treat p390": {
+  "modal": "serum",
+  "y_buka": 3207,
+  "y_asal": null,
+  "y_tutup": 3207,
+  "fokus": "",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 buka langsung #prep d1440": {
+  "modal": "toner",
+  "y_buka": 3420,
+  "y_asal": null,
+  "y_tutup": 3420,
+  "fokus": "",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-41 buka langsung #prep p390": {
+  "modal": "toner",
+  "y_buka": 3207,
+  "y_asal": null,
+  "y_tutup": 3207,
+  "fokus": "",
+  "tertutup": true,
+  "pass": true
+ },
+ "L-37 p390": {
+  "elemenDiukur": 55,
+  "dibawah44": [],
+  "logo": {
+   "w": 45,
+   "h": 45
+  },
+  "pass": true
+ },
+ "L-37 t768": {
+  "elemenDiukur": 56,
+  "dibawah44": [],
+  "logo": {
+   "w": 45,
+   "h": 45
+  },
+  "pass": true
+ },
+ "L-37 p375": {
+  "elemenDiukur": 55,
+  "dibawah44": [],
+  "logo": {
+   "w": 45,
+   "h": 45
+  },
+  "pass": true
+ },
+ "L-05 muat d1440": {
+  "dok_ms": 6129,
+  "ikon_ms": 6129,
+  "selisih": 0,
+  "bisaDiklik": true,
+  "opacity": 1,
+  "pass": true
+ },
+ "L-05 ganti produk d1440": {
+  "hilang_opacity_kurang_dari_0_05_ms": 251,
+  "redup_kurang_dari_0_5_ms": 346,
+  "pass": true
+ },
+ "L-05 muat t768": {
+  "dok_ms": 6131,
+  "ikon_ms": 6131,
+  "selisih": 0,
+  "bisaDiklik": true,
+  "opacity": 1,
+  "pass": true
+ },
+ "L-05 ganti produk t768": {
+  "hilang_opacity_kurang_dari_0_05_ms": 136,
+  "redup_kurang_dari_0_5_ms": 234,
+  "pass": true
+ },
+ "L-05 muat p390": {
+  "dok_ms": 4179,
+  "ikon_ms": 4179,
+  "selisih": 0,
+  "bisaDiklik": true,
+  "opacity": 1,
+  "pass": true
+ },
+ "L-05 ganti produk p390": {
+  "hilang_opacity_kurang_dari_0_05_ms": 133,
+  "redup_kurang_dari_0_5_ms": 236,
+  "pass": true
+ },
+ "L-29 A kursor masuk ke tiap kartu": {
+  "texDur": "0.3s",
+  "A": "0:1000/true/1/92ms 1:0100/true/1/112ms 2:0010/true/1/130ms 3:0001/true/1/147ms",
+  "pass": true
+ },
+ "L-29 C kartu datang di bawah kursor diam (scroll berhenti)": {
+  "hov": "0010",
+  "see": true,
+  "tekstur": 1,
+  "pass": true
+ },
+ "L-29 D kartu pergi dari bawah kursor: hover lepas": {
+  "hov": "0000",
+  "see": false,
+  "pass": true
+ },
+ "L-29 klik tetap membuka detail": {
+  "open": 1,
+  "inertBack": 1,
+  "pass": true
+ },
+ "error console": {
+  "jumlah": 0,
+  "contoh": [],
+  "pass": true
+ }
+}

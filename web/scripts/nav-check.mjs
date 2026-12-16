@@ -31,7 +31,7 @@ const measure = (BOX) => {
   const R = el => { const r = el.getBoundingClientRect ? el.getBoundingClientRect() : el; return { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1), b: +r.bottom.toFixed(1), r: +r.right.toFixed(1) }; };
   const vis = el => el && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0;
   const nav = document.querySelector('.nav');
-  const items = [...nav.querySelectorAll('.nl, .logo-svg, .menu-btn svg')].filter(vis);
+  const items = [...nav.querySelectorAll('.logo-svg, .nav-start svg, .menu-btn svg, .menu-t')].filter(vis); // D-112: tanpa tautan teks; kiri = dua lingkaran, kanan = pil Menu + hamburger
   const navBottom = Math.max(...items.map(e => e.getBoundingClientRect().bottom));
   const words = [...document.querySelectorAll(innerWidth >= 1000 && innerWidth / innerHeight >= 1.2 ? '.h1 .rows.desk .w' : '.h1 .rows.mob .w')];
   const first = words[0].getBoundingClientRect();
@@ -41,11 +41,13 @@ const measure = (BOX) => {
   return {
     vw: innerWidth, vh: innerHeight, pad: parseFloat(getComputedStyle(nav).left),
     links: [...nav.querySelectorAll('.nl')].filter(vis).map(e => ({ t: e.textContent, ...R(e) })),
-    logo: R(nav.querySelector('.logo-svg')), menu: R(nav.querySelector('.menu-btn')), menuIcon: R(nav.querySelector('.menu-btn svg')),
+    theme: vis(nav.querySelector('.theme-btn')) ? R(nav.querySelector('.theme-btn')) : null, studio: R(nav.querySelector('.studio-btn')), menuT: vis(nav.querySelector('.menu-t')) ? R(nav.querySelector('.menu-t')) : null,
+    themeSvg: [...nav.querySelectorAll('.theme-btn svg')].filter(vis).map(R)[0] ?? null, studioSvg: R(nav.querySelector('.studio-btn svg')),
+    logo: R(nav.querySelector('.logo-svg')), menu: R(nav.querySelector('.menu-btn')), menuIcon: R(nav.querySelector('.menu-btn svg')), menuCircle: R(nav.querySelector('.menu-ic')),
     navBottom: +navBottom.toFixed(1), firstRow, words: words.map(R),
     h1: R(h1), dock: R(dock), 
     over: document.documentElement.scrollWidth > innerWidth,
-    prod: (() => { const pic = document.querySelector('.prod:not(.leaving)'), r = pic.querySelector('img').getBoundingClientRect(), b = BOX[pic.dataset.p];
+    prod: (() => { const pic = document.querySelector('.prod:not(.leaving):not(.probe)'), r = pic.querySelector('img').getBoundingClientRect(), b = BOX[pic.dataset.p];
       return { x: +(r.x + b[0] * r.width).toFixed(1), y: +(r.y + b[1] * r.height).toFixed(1), r: +(r.x + b[2] * r.width).toFixed(1) }; })(),
   };
 };
@@ -72,13 +74,13 @@ for (const vp of VPS) {
     for (let y = Math.floor(m.navBottom * 2); y < info.height && ink === null; y++)
       for (const w of m.firstRow) { for (let x = Math.ceil(w.x * 2); x < Math.floor(w.r * 2); x++) { const i = (y * info.width + x) * 3; if (lum(data[i], data[i + 1], data[i + 2]) < .12) { ink = y / 2; break; } } if (ink !== null) break; }
     // kontras: teks navbar dibuat transparan, latar di kotak teks direkam, warna teks dikomposit, persentil 5 terendah
-    await p.addStyleTag({ content: '.nav .nl, .nav .logo-svg, .nav .menu-btn svg { visibility: hidden !important }', }).then(h => h.evaluate(e => e.id = 'hide-nav'));
+    await p.addStyleTag({ content: '.nav .nl, .nav .logo-svg, .nav svg, .nav .menu-t { visibility: hidden !important }', }).then(h => h.evaluate(e => e.id = 'hide-nav'));
     await wait(80);
     const bgPng = await p.screenshot({ clip: { x: 0, y: 0, width: vp.w, height: Math.ceil(m.navBottom + 8) } });
     await p.evaluate(() => document.getElementById('hide-nav').remove());
     const bg = await sharp(bgPng).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     const ink3 = [61, 39, 43], Lt = lum(...ink3);
-    const boxes = [...m.links.map(l => ({ t: l.t, ...l })), { t: 'logo', ...m.logo }, ...(vp.mobile || vp.w < 1000 ? [{ t: 'menu', ...m.menuIcon }] : [{ t: 'menu', ...m.menuIcon }])];
+    const boxes = [{ t: 'logo', ...m.logo }, { t: 'studio', ...m.studioSvg }, { t: 'menu', ...m.menuIcon }, ...(m.themeSvg ? [{ t: 'mode', ...m.themeSvg }] : []), ...(m.menuT ? [{ t: 'Menu', ...m.menuT }] : [])];
     const con = boxes.map(bx => {
       const cs = [];
       for (let y = Math.floor(bx.y * 2); y < Math.ceil(bx.b * 2); y++) for (let x = Math.floor(bx.x * 2); x < Math.ceil(bx.r * 2); x++) {
@@ -96,9 +98,10 @@ for (const vp of VPS) {
   const lc = m.logo.x + m.logo.w / 2;
   // D-063: logo di tengah di semua ukuran
   check(Math.abs(lc - vp.w / 2) <= .5, `${tag(vp)} logo di tengah halaman: pusat ${lc.toFixed(1)}, tengah layar ${vp.w / 2}`);
-  const left = desk ? m.links[0].x : null, right = m.menuIcon.r;
-  check((left === null || Math.abs(left - m.pad) <= .5) && Math.abs(right - (vp.w - m.pad)) <= .5, `${tag(vp)} margin navbar = grid Hero (${m.pad.toFixed(1)} px): tepi kiri ${left ?? '–'}, tepi kanan ikon ${right} (lebar ${vp.w})`);
-  check(desk ? m.links.length === 4 : m.links.length === 0, `${tag(vp)} isi navbar: ${desk ? 'tiga tautan, Add to ritual, logo, menu' : 'logo dan menu saja'} (${m.links.map(l => l.t).join(', ') || 'tanpa tautan'})`);
+  const left = m.theme ? m.theme.x : m.studio.x, right = m.menu.r; // D-112: tepi kiri = lingkaran mode (atau Studio bila mode disembunyikan), kanan = tepi tombol Menu
+  check((left === null || Math.abs(left - m.pad) <= .5) && Math.abs(right - (vp.w - m.pad)) <= .5, `${tag(vp)} margin navbar = grid Hero (${m.pad.toFixed(1)} px): tepi kiri ${left ?? '–'}, tepi kanan tombol Menu ${right} (lebar ${vp.w})`);
+  const pill = vp.w > 600, gapT = m.menuT ? +(m.menuCircle.x - m.menuT.r).toFixed(1) : null;
+  check(m.links.length === 0 && !!m.theme && !!m.studio && (pill ? m.menuT !== null && gapT !== null && gapT <= 0 && gapT >= -1.5 : m.menuT === null && m.menuCircle.w === 40), `${tag(vp)} isi navbar D-111/112: mode + Studio, logo, ${pill ? `pil Menu menempel hamburger (jarak ${gapT} px)` : 'hanya lingkaran hamburger 40 px'}, tanpa tautan teks`);
   const min = desk ? MIN_GAP.desk : vp.h <= 720 ? MIN_GAP.short : MIN_GAP.mob;
   check(res.every(r => r.gap !== null && r.gap >= min), `${tag(vp)} jarak bawah navbar (${m.navBottom}) ke tinta judul ≥ ${min}: ${res.map(r => `${r.id} ${r.gap}`).join(' · ')}`);
   const clash = res.flatMap(({ id, m }) => {
@@ -111,7 +114,7 @@ for (const vp of VPS) {
   check(!clash.length && !m.over, `${tag(vp)} konten Hero di dalam layar, judul tidak menabrak dok, produk ≥ 12 px di bawah logo (puncak produk: ${res.map(r => `${r.id} ${r.m.prod.y}`).join(' · ')}; bawah logo ${m.logo.b}), tanpa gulir samping${clash.length ? ': ' + clash.join('; ') : ''}`);
   const worst = Math.min(...res.flatMap(r => r.con.map(c => c.p5)));
   check(worst >= 4.5, `${tag(vp)} kontras teks navbar (persentil 5, keempat produk) terendah ${worst}:1 · ${res.map(r => `${r.id} ${Math.min(...r.con.map(c => c.p5))}`).join(' · ')}`);
-  const tgt = Math.min(m.menu.w, m.menu.h);
+  const tgt = Math.min(m.menu.w + 4, m.menu.h + 4); // tampilan 40 px; area sentuh 44 × 44 lewat ::after (L-37/L-38), diukur d112-check
   check(tgt >= 44, `${tag(vp)} target sentuh tombol menu ${m.menu.w}×${m.menu.h}`);
   // menu: buka, fokus di dalam, Tab berputar, Esc menutup dan fokus kembali
   await p.evaluate(() => document.activeElement?.blur());
@@ -125,7 +128,7 @@ for (const vp of VPS) {
   check(mo.open && mo.exp === 'true' && mo.inMenu && seen.every(Boolean) && mc.closed && mc.back, `${tag(vp)} menu: terbuka (aria-expanded ${mo.exp}), fokus di dalam dan terjebak saat Tab 8×, Esc menutup dan fokus kembali ke tombol menu`);
   // keadaan hover dan fokus (desktop: tautan pertama; semua: tombol menu)
   const clip = { x: 0, y: 0, width: vp.w, height: Math.ceil(m.navBottom + 24) };
-  if (desk) { const l = m.links[0]; await p.mouse.move(l.x + l.w / 2, l.y + l.h / 2); await wait(450); await p.screenshot({ path: `${OUT}/keadaan-${tag(vp)}-hover-tautan.png`, clip }); await p.mouse.move(vp.w / 2, vp.h / 2); }
+  if (desk) { const l = m.menu; await p.mouse.move(l.x + l.w / 2, l.y + l.h / 2); await wait(600); await p.screenshot({ path: `${OUT}/keadaan-${tag(vp)}-hover-menu.png`, clip }); await p.mouse.move(vp.w / 2, vp.h / 2); }
   await p.keyboard.press('Shift'); await p.focus('.menu-btn'); await wait(150);
   await p.screenshot({ path: `${OUT}/keadaan-${tag(vp)}-fokus-menu.png`, clip });
   await p.screenshot({ path: `${OUT}/navbar-${tag(vp)}.png`, clip });

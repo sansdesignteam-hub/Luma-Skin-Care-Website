@@ -38,7 +38,7 @@ const boxH: Record<FormulaId, number> = { cleanser: .165, toner: .168, serum: .1
 
 export function createOutro(section: HTMLElement) {
   const $ = <T extends HTMLElement>(q: string) => section.querySelector<T>(q)!, $$ = <T extends HTMLElement>(q: string) => [...section.querySelectorAll<T>(q)];
-  const stage = $('.ot-stage'), col = $('.ot-col'), row = $('.ot-row'), fin = $('.ot-fin'), foot = $('.ot-foot'), wash = $('.ot-wash'), see = $('.ot-see'), toastEl = $('.ot-toast'), dots = $$<HTMLButtonElement>('.ot-dots button');
+  const stage = $('.ot-stage'), col = $('.ot-col'), row = $('.ot-row'), fin = $('.ot-fin'), foot = $('.ot-foot'), wash = $('.ot-wash'), see = $('.ot-see'), dots = $$<HTMLButtonElement>('.ot-dots button');
   const pinMq = matchMedia(PIN_MQ), rowMq = matchMedia(ROW_MQ), reduce = matchMedia('(prefers-reduced-motion: reduce)'), fine = matchMedia('(hover: hover) and (pointer: fine)');
   const pinned = () => pinMq.matches && !section.classList.contains('flow');
   const cards = ITEMS.map((it, k) => {
@@ -72,23 +72,37 @@ export function createOutro(section: HTMLElement) {
   cards.forEach((c) => {
     c.el.addEventListener('click', (e) => {
       const t = e.target as Element;
-      if (t.closest('.cc-add')) return toast(`${c.back.querySelector('h4')!.textContent} added to your ritual · concept only`);
       if (t.closest('.cc-back a')) { requestAnimationFrame(() => flip(-1)); return; }
       if (getSelection()?.toString() && t.closest('.cc-back')) return; // menyorot teks bukan klik menutup
       flip(open === c.k ? -1 : c.k);
     });
-    c.el.addEventListener('pointerenter', (e) => {
-      if (!fine.matches || e.pointerType !== 'mouse' || !free()) return;
-      c.hover = 1; c.spinTo += 360; c.el.classList.add('hov'); follow.over(c.k, e); wake();
-    });
-    c.el.addEventListener('pointermove', (e) => { if (!c.hover) return; const r = c.turn.getBoundingClientRect(); c.mx = L(-1, 1, cl((e.clientX - r.left) / r.width)); c.my = L(-1, 1, cl((e.clientY - r.top) / r.height)); wake(); });
-    c.el.addEventListener('pointerleave', () => { c.hover = c.mx = c.my = 0; c.el.classList.remove('hov'); follow.out(c.k); wake(); });
+    c.el.addEventListener('pointerenter', (e) => enter(c, e));
+    c.el.addEventListener('pointermove', (e) => { if (!c.hover) { enter(c, e); return; } const r = c.turn.getBoundingClientRect(); c.mx = L(-1, 1, cl((e.clientX - r.left) / r.width)); c.my = L(-1, 1, cl((e.clientY - r.top) / r.height)); wake(); });
+    c.el.addEventListener('pointerleave', () => leave(c));
   });
+  // D-112 L-29: hover dibuka dari pointerenter saja, dan pointerenter yang jatuh selagi section belum diam (free() salah: kursor diam,
+  // kartu yang datang saat scroll berhenti) dibuang tanpa dicoba lagi, jadi kartu itu tak pernah mendapat tekstur dan "See detail" sampai
+  // kursor keluar dan masuk lagi. Sekarang: pointermove yang masuk kartu, dan tiap frame render, mencoba lagi dari letak kursor terakhir.
+  function enter(c: (typeof cards)[number], e: { pointerType: string; clientX: number; clientY: number }) {
+    if (c.hover || !fine.matches || e.pointerType !== 'mouse' || !free()) return;
+    c.hover = 1; c.spinTo += 360; c.el.classList.add('hov'); follow.over(c.k, e as PointerEvent); wake();
+  }
+  function leave(c: (typeof cards)[number]) { if (!c.hover) return; c.hover = c.mx = c.my = 0; c.el.classList.remove('hov'); follow.out(c.k); wake(); }
+  const ptr = { on: false, x: 0, y: 0 };
+  document.addEventListener('pointermove', (e) => { ptr.on = e.pointerType === 'mouse'; ptr.x = e.clientX; ptr.y = e.clientY; }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { ptr.on = false; });
+  /** kartu di bawah kursor terakhir menjadi kartu yang di-hover (dan sisanya tidak), walau kursor tidak bergerak */
+  function rehover() {
+    if (!ptr.on || !fine.matches || !free()) return;
+    const hit = document.elementFromPoint(ptr.x, ptr.y)?.closest('.cc') ?? null;
+    for (const c of cards) {
+      if (c.el === hit) enter(c, { pointerType: 'mouse', clientX: ptr.x, clientY: ptr.y });
+      else leave(c);
+    }
+  }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open >= 0) flip(-1); });
   document.addEventListener('click', (e) => { if (open >= 0 && !(e.target as Element).closest?.('.cc')) flip(-1); });
 
-  let toastT = 0;
-  function toast(text: string) { toastEl.textContent = text; toastEl.classList.add('on'); clearTimeout(toastT); toastT = window.setTimeout(() => toastEl.classList.remove('on'), 2600); }
 
   // ---------- "See detail" mengikuti penunjuk ----------
   const follow = (() => {
@@ -220,7 +234,7 @@ export function createOutro(section: HTMLElement) {
   // baris geser memotong isinya, jadi di sana barisnya yang turun, bukan tiap kartu
   const cardY = (k: number, p: number) => { const d = g.row ? 0 : k * .01; return R(p, .1 + d, .24 + d) * .13 * g.H; };
   const free = () => !pinned() || goal < .06;
-  const fades = [col.querySelector('h2')!, $('.ot-cta'), $('.ot-dots')] as HTMLElement[], footers = [...foot.children] as HTMLElement[];
+  const fades = [col.querySelector('h2')!, $('.ot-dots')] as HTMLElement[], footers = [...foot.children] as HTMLElement[];
   const css = (e: HTMLElement, o: number, y: number) => { e.style.opacity = o >= 1 ? '' : o.toFixed(3); e.style.transform = y ? `translateY(${y.toFixed(1)}px)` : ''; };
   let drawn = -1;
   function dom(p: number) {
@@ -283,6 +297,7 @@ export function createOutro(section: HTMLElement) {
     const dt = Math.min(.05, Math.max(.001, (now - last) / 1000)); last = now; dirty = false;
     const p = head.p, t = now / 1000, kk = 1 - Math.exp(-dt * 6);
     if (follow.step(dt)) dirty = true;
+    rehover();
     for (const c of cards) { // produk menoleh ke penunjuk, dan berputar sekali tiap kali didatangi
       const on = c.hover && open !== c.k && free() ? 1 : 0, was = [c.lift, c.rx, c.rz, c.ry, c.spin];
       c.lift += (on - c.lift) * kk; c.rx += (c.my * 8 * on - c.rx) * kk; c.rz += (-c.mx * 5 * on - c.rz) * kk; c.ry += (c.mx * 16 * on - c.ry) * kk;

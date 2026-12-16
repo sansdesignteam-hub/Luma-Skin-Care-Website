@@ -8,7 +8,7 @@ const OPEN = 1.15, CLOSE_RATE = 1.15;
 
 export function createCurtain(root: HTMLElement, portrait: () => HTMLElement | null) {
   const stage = root.querySelector('.st-stage')!, disc = root.querySelector('.st-disc')!;
-  const parts = [...root.querySelectorAll('.st-intro, .st-time, .st-skin, .st-steps, .st-sum, .st-tip, .st-count, .st-play, .st-add, .st-note')];
+  const parts = [...root.querySelectorAll('.st-intro, .st-time, .st-skin, .st-steps, .st-sum, .st-tip, .st-count, .st-play, .st-note')];
   const close = root.querySelector('.st-close')!;
   let tl: gsap.core.Timeline | null = null, box: HTMLElement | null = null, end: (v: boolean) => void = () => {};
   const clean = () => { tl?.kill(); tl = null; box?.remove(); box = null; gsap.set([root, stage, disc, close, ...parts], { clearProps: 'opacity,transform,visibility' }); };

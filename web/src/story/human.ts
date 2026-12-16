@@ -140,8 +140,11 @@ export function initHuman(section: HTMLElement, story: Story) {
     // 2. kata bergulir: lembar lama naik keluar, lembar baru naik masuk, lebar pil ikut
     for (let i = 1; i < words.length; i++) {
       const at = 1 + i * P.hold + (i - 1) * P.roll, v = { duration: P.roll, ease: 'power2.inOut' };
-      t.fromTo(words[i - 1], { yPercent: 0, y: 0 }, { yPercent: -100, ...v, immediateRender: false }, at)
-        .fromTo(words[i], { yPercent: 100, y: 0 }, { yPercent: 0, ...v }, at)
+      // D-112 L-43: lembar yang tidak aktif visibility: hidden dan jaraknya 110 % (bukan 100 %, yang meninggalkan garis rambut di tepi slot)
+      t.set(words[i], { visibility: 'visible' }, at)
+        .fromTo(words[i - 1], { yPercent: 0, y: 0 }, { yPercent: -110, ...v, immediateRender: false }, at)
+        .fromTo(words[i], { yPercent: 110, y: 0 }, { yPercent: 0, ...v }, at)
+        .set(words[i - 1], { visibility: 'hidden' }, at + P.roll)
         // pil melebar lebih dulu dan menyempit belakangan, supaya kata yang masih terlihat tidak terpotong sampingnya
         .to(pill, { w: g.wordW[i] - g.wordW[0], duration: P.roll * .6, ease: 'power2.inOut', onUpdate: fit }, g.wordW[i] > g.wordW[i - 1] ? at : at + P.roll * .4);
     }

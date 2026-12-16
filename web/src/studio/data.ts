@@ -26,6 +26,6 @@ export const TEXT = {
   label: 'Ritual Studio', lead: 'Choose the time of day and your skin type. Tap a step to see it, then drag the line to compare.',
   start: 'Tap a step, or play the whole ritual.', bare: 'Bare skin',
   note: 'Illustrative portraits made with AI. Not product results.',
-  play: 'Play the ritual', stop: 'Stop', add: 'Add this ritual',
+  play: 'Play the ritual', stop: 'Stop',
 };
 export const stepsOf = (t: Time) => STEPS.map((_, i) => i).filter(i => t === 'pm' || !STEPS[i].pm);

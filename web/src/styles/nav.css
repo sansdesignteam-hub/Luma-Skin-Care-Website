@@ -19,7 +19,12 @@ html[data-theme=dark] .theme-btn .sun { display: block; }
 .menu-btn { position: relative; display: flex; align-items: center; height: 40px; border-radius: 20px; color: var(--ink); -webkit-tap-highlight-color: transparent; }
 .menu-btn::after { width: calc(100% + 4px); border-radius: 22px; }
 .menu-t { height: 40px; display: flex; align-items: center; padding: 0 17px;  border-radius: 20px; font: 500 14px/1 var(--sans); letter-spacing: 0; }
-.menu-ic { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; margin-left: 2px; }
+.menu-ic { position: relative; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; margin-left: -1px; } /* D-112 L-38: gap 0, garis bertemu di satu titik */
+.menu-ic svg { position: relative; }
+.menu-t { overflow: hidden; }
+.ml { display: inline-block; position: relative; height: 1.3em; line-height: 1.3; overflow: hidden; }
+.ml > span { display: block; transition: translate .35s cubic-bezier(.4, 0, .2, 1) calc(var(--i) * 18ms); }
+.ml > span + span { position: absolute; left: 0; top: 100%; }
 .menu-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
 .theme-btn, .studio-btn, .menu-ic, .menu-t { transition: background-color .28s var(--ease-out), color .28s var(--ease-out), border-color .28s var(--ease-out), scale .28s var(--ease-out); }
 .nav :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 50%; }
@@ -27,9 +32,15 @@ html[data-theme=dark] .theme-btn .sun { display: block; }
 .theme-btn:active, .studio-btn:active, .menu-btn:active { scale: .97; }
 @media (hover: hover) {
   .theme-btn:hover, .studio-btn:hover { scale: 1.06; background: var(--muted-plum-700); border-color: var(--muted-plum-700); color: var(--ivory); }
-  .menu-btn:hover .menu-t, .menu-btn:hover .menu-ic { background: var(--muted-plum-700); border-color: var(--muted-plum-700); color: var(--ivory); }
-  .menu-btn:hover { scale: 1.06; transform-origin: 100% 50%; }
+  .menu-btn:hover .menu-ic { border-color: var(--muted-plum-700); color: var(--ivory); }
+  .menu-btn:hover .menu-ic::before { scale: 1; }
+  .menu-btn:hover .ml > span { translate: 0 -100%; }
 }
+.menu-btn:focus-visible .menu-ic { border-color: var(--muted-plum-700); color: var(--ivory); }
+.menu-btn:focus-visible .menu-ic::before { scale: 1; }
+.menu-btn:focus-visible .ml > span { translate: 0 -100%; }
+/* HP (≤ 600 px): hanya lingkaran hamburger 40 × 40, area sentuh 44 × 44 */
+@media (max-width: 600px) { .menu-t { display: none; } .menu-ic { margin-left: 0; } .menu-btn::after { width: 44px; } }
 /* D-072 (diubah D-111): di luar Hero sakelar memudar, mengecil, dan slotnya menyusut ke 0 (± 300 ms), jadi ikon Studio bergeser halus ke tepi
    kiri tanpa celah; visibility ikut hilang di akhir supaya tidak bisa difokus dan tidak dibacakan. Logo tetap di tengah (kolom 1fr auto 1fr). */
 .theme-btn { transition: background-color .28s var(--ease-out), color .28s var(--ease-out), border-color .28s var(--ease-out), scale .28s var(--ease-out), opacity .3s ease-out, transform .3s var(--ease-out), width .3s ease-out, margin .3s ease-out, visibility 0s linear 0s; }
@@ -42,7 +53,7 @@ html.theme-off .theme-btn { width: 0; margin-right: -8px; border-width: 0; overf
 /* D-105: navbar memudar saat tirai Ritual Studio membuka, dan kembali sesudah tirai tertutup (base.css .studio-on) */
 .nav { transition: color .5s ease, opacity .25s ease; } /* langsung visible saat kembali, supaya fokus bisa kembali ke tautannya (D-107) */
 html.studio-on .nav { transition: opacity .25s ease, visibility 0s .25s; }
-@media (prefers-reduced-motion: reduce) { .theme-btn, .studio-btn, .menu-ic, .menu-t { transition: background-color .2s, color .2s; } .nav :is(.theme-btn, .studio-btn, .menu-btn):hover, .nav :is(.theme-btn, .studio-btn, .menu-btn):active { scale: none; } html.theme-off .theme-btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .theme-btn, .studio-btn, .menu-ic, .menu-t { transition: background-color .2s, color .2s; } .ml > span { transition: none; } .menu-btn:hover .ml > span, .menu-btn:focus-visible .ml > span { translate: none; } .nav :is(.theme-btn, .studio-btn, .menu-btn):hover, .nav :is(.theme-btn, .studio-btn, .menu-btn):active { scale: none; } html.theme-off .theme-btn { transition: none; } }
 
 @media (min-aspect-ratio: 6/5) and (min-width: 1000px) {
   .nav { top: 24px; height: 66px; }
@@ -80,8 +91,6 @@ html.studio-on .nav { transition: opacity .25s ease, visibility 0s .25s; }
   .menu-card nav:has(a:hover) a:not(:hover, :focus-visible) span { opacity: .45; }
 }
 @media (prefers-reduced-motion: reduce) { .menu-card nav a span { transition: none; transform: none !important; } }
-/* D-061: CTA menu = CTA kaca Hero (hero.css .gcta) */
-.menu-cta { justify-self: start; }
 
 /* D-110 L-37: logo 41 × 38 → area sentuh 44 × 44 di HP dan tablet (pseudo-element, tampilan tetap) */
 @media not all and (min-aspect-ratio: 6/5) and (min-width: 1000px) { .logo { position: relative; } .logo::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; translate: -50% -50%; } }

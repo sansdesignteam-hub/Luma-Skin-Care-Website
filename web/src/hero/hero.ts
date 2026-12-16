@@ -52,15 +52,8 @@ export function initHero(hero: HTMLElement) {
 
   // ---- produk 3D (D-068, D-070): kanvas menggantikan gambar diam bila siap; gambar diam tetap cadangan (stage3d.ts) ----
   const stage = createStage(hero, { current: () => current, busy: () => busy });
-  /** Tombol "+" dan CTA HP muncul saat produk 3D hampir tiba (masuk 1,25 dtk), supaya tidak mendahului produknya. */
-  const ARRIVE = { normal: .85, reduced: .15 };
-  function actsIn(id: ProductId, k = 1) {
-    return stage.when('enter', id).then(() => new Promise<void>(r => {
-      if (current !== id) return r(); // sudah berganti lagi: pergantian berikutnya yang memunculkannya
-      gsap.to(acts, { autoAlpha: 1, y: 0, duration: MOTION.lead.duration * 1.4 * k, ease: 'power2.out', stagger: .06 * k,
-        delay: reduced() ? ARRIVE.reduced : ARRIVE.normal, overwrite: 'auto', onComplete: () => { gsap.set(acts, { clearProps: 'transform,opacity,visibility' }); r(); } });
-    }));
-  }
+  // D-112 L-05: tombol "+" dan CTA HP tidak lagi menunggu produk 3D. Posisinya tetap (products.ts), jadi tampil di tempat tujuan bersama dok
+  // (masuk pertama) atau segera setelah isi baru dipasang (ganti produk); 3D menyusul di belakangnya.
 
   // ---- dok ----
   function placeIndicator(animate: boolean) {
@@ -153,7 +146,7 @@ export function initHero(hero: HTMLElement) {
     } else {
       out.to(oldPic, { yPercent: MOTION.out.bottleY, autoAlpha: 0, duration: MOTION.out.duration, ease: MOTION.out.ease }, 0)
         .to(words(oldH1), { ...MOTION.out.words }, 0)
-        .to(acts, { autoAlpha: 0, y: -6, duration: MOTION.lead.duration, ease: 'power1.in' }, 0);
+        .to(acts, { autoAlpha: 0, y: -6, duration: .18, ease: 'power1.in' }, .12); // D-112 L-05: keluar sesaat sebelum botol selesai, kembali segera (hilang ≤ 300 ms)
     }
     await Promise.all([timeline(out), led ? null : decoded]);
 
@@ -171,7 +164,7 @@ export function initHero(hero: HTMLElement) {
     // 3D: gambar diam baru langsung di tempatnya (tersembunyi di bawah kanvas); tombol "+" menunggu produk 3D tiba
     const still3d = led && stage.live;
     if (still3d) gsap.set(newPic, { autoAlpha: 1 });
-    const pics = still3d ? [] : [newPic], late = still3d ? [] : acts;
+    const pics = still3d ? [] : [newPic], late = acts;
     if (rm) {
       gsap.set(newH1, { autoAlpha: 0 });
       tin.to([...pics, newH1, ...late], { autoAlpha: 1, y: 0, duration: MOTION.reduced.duration });
@@ -181,9 +174,9 @@ export function initHero(hero: HTMLElement) {
       if (pics.length) gsap.set(newPic, { yPercent: MOTION.in.bottleY });
       if (pics.length) tin.to(newPic, { yPercent: 0, autoAlpha: 1, duration: MOTION.in.duration, ease: MOTION.in.ease }, 0);
       tin.to(w, { yPercent: 0, ...MOTION.in.words }, MOTION.in.overlap);
-      if (late.length) tin.to(acts, { autoAlpha: 1, y: 0, duration: MOTION.lead.duration * 1.4, ease: 'power2.out', stagger: .06 }, .28);
+      // D-112 L-05: kembali segera (hilang ≤ 300 ms), bukan menunggu 3D
+      tin.to(acts, { autoAlpha: 1, y: 0, duration: MOTION.lead.duration, ease: 'power2.out', stagger: .04 }, 0);
     }
-    if (still3d) actsIn(id, 1 / ts);
     await Promise.all([timeline(tin), glowDone]);
     gsap.set([newPic, ...late], { clearProps: 'transform,opacity,visibility' });
     busy = false;
@@ -222,16 +215,12 @@ export function initHero(hero: HTMLElement) {
     /** k: pengali semua durasi dan jeda (HP memakai gerak yang lebih rapat, D-056) */
     enter(tl: gsap.core.Timeline, at: number, k = 1) {
       const w = words(hero.querySelector('.h1')!);
-      // D-068: bila 3D sudah siap, produk 3D yang masuk (naik dari bawah sambil berputar) dan tombol "+" menunggunya tiba;
-      // bila belum, gambar diam yang masuk dan 3D mengambil alih setelah geraknya selesai (stage.heroRest)
-      let led = false;
-      tl.add(() => { led = stage.heroEnter(); }, at)
+      // D-068: bila 3D sudah siap, produk 3D yang masuk (naik dari bawah sambil berputar); bila belum, gambar diam yang masuk dan 3D
+      // mengambil alih setelah geraknya selesai (stage.heroRest). D-112 L-05: tombol "+" tidak menunggu 3D; muncul bersama dok.
+      tl.add(() => { stage.heroEnter(); }, at)
         .to(bottles.querySelector(PIC), { yPercent: 0, duration: 1.1 * k, ease: 'power3.out' }, at)
         .to(w, { y: 0, duration: 1 * k, ease: 'power3.out', stagger: .05 * k }, at + .05 * k)
-        .add(() => {
-          if (led) { actsIn(current, k); return; }
-          gsap.to(acts, { autoAlpha: 1, y: 0, duration: .7 * k, ease: 'power2.out', stagger: .06 * k, onComplete: () => { gsap.set(acts, { clearProps: 'transform,opacity,visibility' }); } });
-        }, at + .3 * k)
+        .to(acts, { autoAlpha: 1, y: 0, duration: .7 * k, ease: 'power2.out', stagger: .06 * k, onComplete: () => { gsap.set(acts, { clearProps: 'transform,opacity,visibility' }); } }, at + .4 * k)
         .to(dockEl, { autoAlpha: 1, y: 0, duration: .7 * k, ease: 'power2.out' }, at + .4 * k)
         .add(() => { gsap.set([...w, bottles.querySelector(PIC), dockEl], { clearProps: 'transform,opacity,visibility' }); placeIndicator(false); stage.heroRest(); });
     },

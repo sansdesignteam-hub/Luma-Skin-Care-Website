@@ -138,15 +138,6 @@ export function createFormulaModal(stage: HTMLElement, media: HTMLElement, hooks
 
   const pick = (e: Event) => { const b = (e.target as Element).closest<HTMLElement>('[data-p]'); if (b) show(b.dataset.p as FormulaId); };
   fxs.addEventListener('click', pick); list.addEventListener('click', pick);
-  // "Add to ritual": modal menutup dulu, lalu halaman menuju Collection (D-040)
-  dialog.addEventListener('click', (e) => {
-    const a = (e.target as Element).closest<HTMLAnchorElement>('a.fd-add');
-    if (!a) return;
-    e.preventDefault();
-    const to = document.querySelector<HTMLElement>(a.hash); if (!to) return;
-    after = () => { to.tabIndex = -1; to.focus({ preventScroll: true }); to.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' }); history.replaceState(null, '', a.hash); };
-    hide();
-  });
   x.addEventListener('click', hide); out.addEventListener('click', hide);
   addEventListener('keydown', (e: KeyboardEvent) => {
     if (!open) return;
@@ -169,6 +160,10 @@ export function createFormulaModal(stage: HTMLElement, media: HTMLElement, hooks
 
   return {
     get open() { return open; },
+    /** D-112 L-41: pembuka sudah tampil (state diam formula) dan modal belum terbuka */
+    get ready() { return shown && !open; },
+    /** buka modal produk dari tautan (hash); back dipanggil sesudah modal tertutup penuh */
+    openFor(id: FormulaId, back?: () => void) { if (open || !shown) return false; after = back ?? null; show(id); return open; },
     /** gambar bulat di kartu daftar (D-103): dimuat bersama video formula, hanya bila kartunya dipakai */
     warm() { if (portrait.matches) list.querySelectorAll<HTMLImageElement>('img[data-src]').forEach(i => { i.src = i.dataset.src!; i.removeAttribute('data-src'); }); },
     turntable,
