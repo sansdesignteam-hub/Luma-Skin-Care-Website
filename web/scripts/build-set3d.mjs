@@ -37,8 +37,9 @@ fs.copyFileSync(path.join(WEB, 'set3d/set3d.js'), path.join(HERO, 'src/set3d.js'
 // D-116 L-26: anisotropi tekstur label di HP paling banyak 8 (desktop tetap maksimum perangkat, 16). Sama dengan yang terpasang di public/hero3d/hero3d.js.
 {
   const file = path.join(HERO, 'src/hero3d.js'), src = fs.readFileSync(file, 'utf8'), from = 'const maxAniso = renderer.capabilities.getMaxAnisotropy();';
-  if (!src.includes(from)) throw new Error('build-set3d: tidak ada maxAniso di hero3d.js');
-  fs.writeFileSync(file, src.replace(from, "const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), innerWidth <= 720 || matchMedia('(pointer: coarse)').matches ? 8 : 16);"));
+  const to = "const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), innerWidth <= 720 || matchMedia('(pointer: coarse)').matches ? 8 : 16);";
+  if (!src.includes(from) && !src.includes(to)) throw new Error('build-set3d: tidak ada maxAniso di hero3d.js');
+  fs.writeFileSync(file, src.replace(from, () => to)); // D-119: salinan di TMP dipakai ulang, jadi tambalannya mungkin sudah ada
 }
 
 

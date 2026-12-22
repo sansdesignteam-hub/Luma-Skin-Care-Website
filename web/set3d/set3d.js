@@ -7,6 +7,7 @@
 //   set.draw([{ id, x, y, k, az, roll, product, carton }, …])
 //       x, y     letak titik alas benda di kanvas (CSS px);  k = piksel CSS per meter
 //       az       kamera mengelilingi benda (derajat): karton terlihat berputar −az;  roll = miring di bidang gambar (derajat)
+//       el       tinggi kamera (derajat). Tanpa el: tampak depan, 7° (kartu dan modal). Karton terbuka perlu lebih tinggi (D-119 L-39)
 //       sx       gepeng mendatar 0..1 (kartu yang berbalik)
 //       product  { x, y (m, dari titik alas), yaw, rx, rz (derajat) } atau null;  carton  { open 0..1 } atau null
 //   set.slosh(id, dt, pose)         cairan bergerak mengikuti botol (D-024); true selama masih bergerak
@@ -24,10 +25,10 @@ import { VIEWS } from './config.js';
 
 const RAD = Math.PI / 180, MM = 0.001, X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
 const IDS = ['cleanser', 'toner', 'serum', 'moisturizer'];
-const ELEV = VIEWS.front.elevation * RAD, DIST = 1;
+const ELEV = VIEWS.front.elevation, DIST = 1;
 const smooth = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** persegi gambar di sekitar titik alas, meter: [kiri, kanan, bawah, atas] */
-const BOX = { product: [-.052, .052, -.016, .165], set: [-.085, .085, -.03, .39], closed: [-.085, .085, -.035, .2] };
+const BOX = { product: [-.052, .052, -.016, .165], set: [-.085, .085, -.035, .47], closed: [-.085, .085, -.035, .2] };
 export { IDS };
 
 /** peta cahaya depan tanpa bekas label (config.js, VIEWS.front.wall; sama dengan smoothWall di hero3d.js) */
@@ -158,12 +159,19 @@ export function createSet({ canvas, assets, light, cartons, quality, pause = () 
     const closed = d.carton && !d.product && d.carton.open < .002, b = BOX[d.carton ? (closed ? 'closed' : 'set') : 'product'], z = d.id === 'moisturizer' && d.carton ? 1.2 : 1;
     // produk tanpa karton: persegi mengikuti letaknya (lihat project)
     const ox = d.carton ? 0 : (d.product.x || 0), oy = d.carton ? 0 : (d.product.y || 0), sx = d.sx ?? 1;
-    const l = b[0] * z + ox, rr = b[1] * z + ox, lo = b[2] + oy * .93, hi = b[3] + oy * 1.05;
+    let l = b[0] * z + ox, rr = b[1] * z + ox, lo = b[2] + oy * .93, hi = b[3] + oy * 1.05;
     // persegi di kanvas; titik alas ada di (x, y). Seluruhnya di luar kanvas: tidak digambar
-    const x0 = d.x + l * d.k * sx, y0 = H - d.y + lo * d.k, w = (rr - l) * d.k * sx, h = (hi - lo) * d.k;
+    let x0 = d.x + l * d.k * sx, y0 = H - d.y + lo * d.k, w = (rr - l) * d.k * sx, h = (hi - lo) * d.k;
+    if (d.carton) {
+      // D-119: persegi tepat di piksel utuh. three.js membulatkan viewport dengan round(), tetapi dengan floor() sesudah gambar di balik
+      // kaca: tanpa ini karton bergeser satu piksel begitu produknya hilang, dan geraknya melompat per piksel.
+      const a = Math.floor(x0 * ratio), c = Math.floor(y0 * ratio), e = Math.ceil((x0 + w) * ratio), g = Math.ceil((y0 + h) * ratio), t = .001;
+      x0 = (a + t) / ratio; y0 = (c + t) / ratio; w = (e - a + t) / ratio; h = (g - c + t) / ratio;
+      l = (a / ratio - d.x) / d.k; rr = (e / ratio - d.x) / d.k; lo = (c / ratio - H + d.y) / d.k; hi = (g / ratio - H + d.y) / d.k;
+    }
     if (w < 2 || x0 > W || x0 + w < 0 || y0 > H || y0 + h < 0) return;
-    const az = (d.az || 0) * RAD, c = e.camera;
-    c.position.set(Math.sin(az) * Math.cos(ELEV) * DIST, Math.sin(ELEV) * DIST, Math.cos(az) * Math.cos(ELEV) * DIST);
+    const az = (d.az || 0) * RAD, el = (d.el ?? ELEV) * RAD, c = e.camera;
+    c.position.set(Math.sin(az) * Math.cos(el) * DIST, Math.sin(el) * DIST, Math.cos(az) * Math.cos(el) * DIST);
     c.up.copy(Y); if (d.roll) c.up.applyAxisAngle(VIEW.copy(c.position).normalize(), d.roll * RAD);
     c.lookAt(0, 0, 0);
     const n = c.near / DIST; c.projectionMatrix.makePerspective(l * n, rr * n, hi * n, lo * n, c.near, c.far, renderer.coordinateSystem); c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
@@ -237,7 +245,7 @@ export function createSet({ canvas, assets, light, cartons, quality, pause = () 
       if (renderer.getSize(pr).x !== w || pr.y !== h) renderer.setSize(w, h, false);
     },
     /** letak titik (x, y, 0) di gambar satu pasang, meter layar dari titik alas: kanan dan atas */
-    project: (x, y, az) => { const a = az * RAD, far = 1 - (y * Math.sin(ELEV) + x * Math.sin(a) * Math.cos(ELEV)) / DIST; return [x * Math.cos(a) / far, (y * Math.cos(ELEV) - x * Math.sin(a) * Math.sin(ELEV)) / far]; },
+    project: (x, y, az, el = ELEV) => { const a = az * RAD, h = el * RAD, far = 1 - (y * Math.sin(h) + x * Math.sin(a) * Math.cos(h)) / DIST; return [x * Math.cos(a) / far, (y * Math.cos(h) - x * Math.sin(a) * Math.sin(h)) / far]; },
     /** ukuran nyata, meter: tinggi dan lebar produk, tinggi karton, letak duduk, sisa ruang per sisi */
     info: (id) => { const e = items.get(id); return { h: e.size.max.y, w: e.size.max.x - e.size.min.x, box: e.carton.meta.outer_mm[2] * MM, seat: e.seat, spare: e.spare }; },
     slosh(id, dt, p) {
