@@ -1,7 +1,7 @@
 // Hero → About → One line formula dalam satu panggung yang di-pin ScrollTrigger (plan.ts = peta scroll).
 // About (D-071): judul membelah (desktop kiri-kanan, HP atas-bawah), portal lingkaran melebar menutup layar (clip-path); di-scrub.
 // D-074: timeline dimulai di Hero. Hero lengket di bawah panggung (story.css .hs) dan berubah di tempat menjadi About:
-// produk 3D, dok, "+" dan CTA turun keluar (variabel --drop, hero.css), judul Hero lebur ke judul About, ring Hero pindah dan
+// produk 3D, dok, "+" dan CTA turun keluar (leave, di bawah), judul Hero lebur ke judul About, ring Hero pindah dan
 // mengecil menjadi ring About (satu elemen ring; tidak ada ring kedua), cahaya Hero lebur ke Warm Ivory (.hero-fade).
 // Formula (D-092): empat video yang berjalan sendiri (video.ts). Scroll hanya menyatakan niat: dorongan baru ke bawah sesudah
 // portal penuh = Maju, dorongan ke atas = kembali ke state diam (gesture.ts membedakannya dari inersia).
@@ -18,6 +18,7 @@ import type { FormulaId } from './data';
 import { navToneAt, type Tone } from './navtone';
 import { DESKTOP_MQ } from '../hero/glow';
 import { ABOUT_K } from '../markup/hero';
+import { quiet, TOUCH } from '../quiet';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,6 +38,8 @@ export interface Moment {
   readonly unit: number;
   readonly tone: Tone;
   load(): void;
+  /** latarnya sudah menutup layar penuh */
+  readonly solid?: boolean;
   show(on: boolean): void;
   /** letak scroll atau jangkarnya berubah */
   sync(): void;
@@ -108,6 +111,11 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
   // HP: blok kiri naik, blok kanan turun, sampai berjarak dari portal
   const splitY = () => title.offsetHeight / 2 + g.R + 14 * g.u;
 
+  // Isi Hero yang pergi. D-120: ditulis langsung di elemennya; lewat variabel CSS di .hero seluruh isi Hero dihitung ulang tiap frame.
+  const leave = { y: 0, o: 1, ty: 0 }, falling = [...hero.querySelectorAll<HTMLElement>('.bottles, .dock, .hot, .lead, .detail, .cta-hp')];
+  const drop = () => { const v = leave.y ? `0 ${leave.y.toFixed(2)}px` : ''; falling.forEach(e => { e.style.translate = v; }); };
+  const fadeH1 = () => { const e = hero.querySelector<HTMLElement>('.h1')!.style, on = leave.o < 1; e.filter = on ? `opacity(${leave.o.toFixed(3)})` : ''; e.translate = on ? `0 ${leave.ty.toFixed(2)}px` : ''; };
+
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
   const [s0, s1] = ABOUT.split, [p0, p1] = ABOUT.portal, [e0, e1] = ABOUT.expand;
   const span = (r: readonly [number, number]) => r[1] - r[0];
@@ -133,8 +141,8 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
       .to([title, ringEl], { opacity: 0, duration: .3 }, e0)
       .set(portal, { r: () => g.Rfull, onUpdate: clip }, e0 + .3);
   } else {
-    tl.fromTo(hero, { '--drop': '0px' }, { '--drop': () => `${g.drop}px`, duration: span(HERO.out), ease: 'power2.in' }, HERO.out[0])
-      .fromTo(hero, { '--tx': 1, '--tx-y': '0px' }, { '--tx': 0, '--tx-y': () => `${-28 * g.u}px`, duration: span(HERO.textOut), ease: 'power1.in' }, HERO.textOut[0])
+    tl.fromTo(leave, { y: 0 }, { y: () => g.drop, duration: span(HERO.out), ease: 'power2.in', onUpdate: drop }, HERO.out[0])
+      .fromTo(leave, { o: 1, ty: 0 }, { o: 0, ty: () => -28 * g.u, duration: span(HERO.textOut), ease: 'power1.in', onUpdate: fadeH1 }, HERO.textOut[0])
       .fromTo(ringEl, { y: 0, scale: 1 }, { y: () => g.ringY, scale: () => g.ringK, duration: span(HERO.ring), ease: 'power2.inOut' }, HERO.ring[0])
       .fromTo(title, { opacity: 0, scale: .96 }, { opacity: 1, scale: 1, duration: span(HERO.textIn), ease: 'power1.out' }, HERO.textIn[0])
       .to(lefts, { x: (i: number) => desk() ? splitX('l', i) : 0, y: () => desk() ? 0 : -splitY(), duration: s1 - s0, ease: 'power2.inOut' }, s0)
@@ -165,11 +173,17 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
   let want: { hash: string; trigger: HTMLElement | null; from: number | null; t0: number } | null = null; // D-112 L-41: modal yang menunggu halaman sampai
   const posAt = (top: number) => (top - st0) / g.H;
   let st0 = 0; // = st.start
+  /** D-120: nilai awal semua gerak (membaca gaya dan tata letak) dihitung selagi Hero diam, bukan di frame pertama scroll */
+  let priming = false;
+  function prime() {
+    if (priming) return; priming = true;
+    void quiet(300, () => document.documentElement.classList.contains('intro-on')).then(() => { priming = false; if (scrollY < 2 && tl.time() < .001) { const t = tl.time(); tl.time(TOTAL, true).time(t, true); drop(); fadeH1(); clip(); } });
+  }
   const st = ScrollTrigger.create({
     trigger: story, start: 'top top', end: () => `+=${TOTAL * stage.clientHeight}`,
     pin: true, scrub: reduce ? true : .4, animation: tl, invalidateOnRefresh: true, anticipatePin: 1,
     onRefreshInit: () => { gsap.set([...lefts, ...rights], { x: 0, y: 0 }); },
-    onRefresh: (self) => { st0 = self.start; iw = innerWidth; measure(); clip(); heroState(); keepPlace(); },
+    onRefresh: (self) => { st0 = self.start; iw = innerWidth; measure(); clip(); heroState(); keepPlace(); prime(); },
   });
   measure(); clip();
 
@@ -231,10 +245,12 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     if (m.still && white && video.phase === 'putih' && f < WHITE && !lit && gesture.idle() > 120) { moveTo(F0 + WHITE); f = WHITE; }
     const on = white && (!m.still || f >= WHITE - .05);
     if (on !== lit) { lit = on; base = on && !m.still && f < FORMULA.white ? f : WHITE; m.show(on); }
+    // D-120: di HP lapisan video (4 pendekode, 3 gambar selayar) dilepas selama latar Human moment menutupnya penuh
+    if (TOUCH && !m.still) { const v = lit && m.solid ? 'hidden' : ''; if (media.style.visibility !== v) media.style.visibility = v; }
     if (lit && !m.still && !modal.open && (m.pos >= m.full || (gesture.idle() > 300 && Math.abs(vel) < .05))) settle();
   }
 
-  let was = performance.now();
+  let was = performance.now(), warmed = false, due: (() => void) | null = null;
   gsap.ticker.add(() => {
     const now = performance.now(), dt = Math.min(.1, (now - was) / 1000); was = now;
     vel *= Math.exp(-6 * dt);
@@ -244,7 +260,9 @@ export function initStory(story: HTMLElement, hero: HTMLElement, hooks: StoryHoo
     if (s >= PLAY_AT) video.open();
     else if (s <= ABOUT.portal[0] + .01 && pos < PLAY_AT) video.reset(); // portal tertutup penuh: Masuk diulang saat dibuka lagi (pos: refresh ScrollTrigger memutar s ke 0 sesaat)
     const f = pos - F0;
-    if (pos > .02 && f < FORMULA.len + 1) { video.load(); modal.warm(); } // muat malas: begitu pengguna mulai meninggalkan Hero
+    // muat malas: begitu pengguna mulai meninggalkan Hero. D-120: di jeda scroll pertama, paling lambat sebelum portal muncul
+    if (!warmed && pos > .02 && f < FORMULA.len + 1) { warmed = true; void Promise.race([quiet(120), new Promise<void>(r => { due = r; })]).then(async () => { video.load(); await quiet(120); modal.warm(); }); }
+    if (due && s > ABOUT.portal[0] - .35) { due(); due = null; }
     video.active(!document.hidden && !document.documentElement.classList.contains('studio-on') && s > ABOUT.portal[0] && f < FORMULA.len + 1); // studio-on: Ritual Studio menutup layar (D-105)
     if (f > 0) {
       if (video.want === 'maju' && f > FORMULA.white) video.force();

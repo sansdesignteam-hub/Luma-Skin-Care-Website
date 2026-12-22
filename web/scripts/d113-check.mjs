@@ -24,8 +24,9 @@ async function contrast(p, sel, hide, inset = 0) {
   for (let i = 0; i < d.length; i += 3) min = Math.min(min, ratio(fg, [d[i], d[i + 1], d[i + 2]]));
   return +min.toFixed(2);
 }
+// D-120: di layar sentuh gambar di bawah kanvas 3D digeser −200vw supaya hanya bayangannya yang tampil; yang diukur letak sebelum digeser
 const boxes = (p) => p.evaluate(() => Object.fromEntries(['.h1', '.prod:not(.leaving) img', '.hot-lead', '.hot-lens', '.cta-hp', '.dock', '.dock-tabs', '[data-step="-1"]', '[data-step="1"]', '.seg', '.nav', '.ring-move']
-  .map((s) => { const r = document.querySelector(s)?.getBoundingClientRect(); return [s, r ? [r.x, r.y, r.width, r.height].map((v) => +v.toFixed(2)) : null]; })));
+  .map((s) => { const e = document.querySelector(s), r = e?.getBoundingClientRect(), off = e?.matches('.is-3d .prod img') && matchMedia('(pointer: coarse)').matches ? new DOMMatrix(getComputedStyle(e).transform).e : 0; return [s, r ? [r.x - off, r.y, r.width, r.height].map((v) => +v.toFixed(2)) : null]; })));
 const pick = async (p, id) => { await p.click(`#tab-${id}`); await wait(3200); await p.evaluate(() => document.activeElement?.blur()); };
 
 for (const [n, vp] of Object.entries(VPS)) for (const theme of ['light', 'dark']) {
@@ -33,7 +34,7 @@ for (const [n, vp] of Object.entries(VPS)) for (const theme of ['light', 'dark']
   const ref = await open(b, vp, { errors, tag: 'ref ' + tag, theme, query: '?intro=0', setup: async (q) => { await q.setRequestInterception(true); q.on('request', (r) => r.continue(r.url().startsWith(BASE) ? { url: r.url().replace(BASE, REF) } : {})); } }); await wait(1500);
   const r0 = await boxes(ref); await ref.close(); await p.bringToFront();
   const now = await boxes(p), prod = '.prod:not(.leaving) img';
-  ok(`produk tidak mengecil, "+" tidak bergeser ${tag}`, { produk: now[prod], dasar: r0[prod] }, r0['[data-step="1"]'][2] > 0 && [prod, '.hot-lead', '.hot-lens', '.h1', '.nav'].every((s) => String(now[s]) === String(r0[s])));
+  ok(`produk tidak mengecil, "+" tidak bergeser ${tag}`, { produk: now[prod], dasar: r0[prod], beda: [prod, '.hot-lead', '.hot-lens', '.h1', '.nav'].filter((s) => String(now[s]) !== String(r0[s])).map((s) => [s, now[s], r0[s]]) }, r0['[data-step="1"]'][2] > 0 && [prod, '.hot-lead', '.hot-lens', '.h1', '.nav'].every((s) => String(now[s]) === String(r0[s])));
 
   const arr = await p.evaluate(() => [...document.querySelectorAll('.dock-arrow')].map((e) => { e.focus(); return { d: getComputedStyle(e).display, fokus: document.activeElement === e }; }));
   ok(`panah tidak tampil ${tag}`, { arr }, arr.length === 2 && arr.every((a) => a.d === 'none' && !a.fokus));

@@ -14,6 +14,7 @@ import { ORDER, PRODUCTS, type ProductId } from './products';
 import { mobVars, placement } from '../markup/hero';
 import { DESKTOP_MQ } from './glow';
 import { HERO_3D_PHONE } from '../flags';
+import { quiet, TOUCH } from '../quiet';
 import { BASE, SLOW, gate, loadModule, phone, qualityFor, verdict, type Hero3D, type Hero3DModule, type State } from './gate3d';
 
 declare global { interface Window { __h3d?: { state: string; why?: string; marks: Record<string, number>; api?: Hero3D | null } } }
@@ -109,7 +110,8 @@ export function createStage(hero: HTMLElement, hooks: StageHooks) {
       mark('live');
       if (how === 'enter') h3d.enter(); else h3d.appear();
       // tiga produk lain dimuat setelah produk pertama tampil, supaya ganti produk tidak menunggu jaringan
-      idle(() => h3d?.preload().then(() => mark('all')).catch(() => {}));
+      // (D-120: satu per satu, tiap produk menunggu scroll diam)
+      idle(async () => { try { for (const id of ORDER) { await quiet(); if (!h3d) return; await h3d.preload([id]); } mark('all'); } catch { /* gambar diam tetap ada */ } });
     });
   }
   /** 3D siap dan Hero diam: ambil alih di tempat. Produk yang dipilih selama 3D dimuat dipasang dulu, tanpa terlihat. */
@@ -164,6 +166,8 @@ export function createStage(hero: HTMLElement, hooks: StageHooks) {
               if (mid > SLOW && h3d.quality.pixelRatio > mod.QUALITY.low.pixelRatio) { rest = 0; crisp = false; moveRatio = mod.QUALITY.low.pixelRatio; h3d.setQuality(mod.QUALITY.low); }
             }
           }
+          // D-120: di HP bayangannya gambar diam (hero.css), muncul selagi produk 3D naik
+          if (TOUCH && state === 'enter') [...bottles.querySelectorAll('.prod:not(.probe) img')].pop()?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 250, easing: 'ease-out', fill: 'backwards' });
           if (state === 'enter' || state === 'exit') soften();
           else if (state === 'still') sharpen();
           emit(state, id);
@@ -172,7 +176,9 @@ export function createStage(hero: HTMLElement, hooks: StageHooks) {
     } catch (e) { stay(`WebGL: ${(e as Error).message}`); return; }
     info.api = h3d; // untuk scripts/hero3d-check.mjs
     // diputar tangan atau panah: kembali ke rasio gerak sebelum frame pertama (pendengar modul sudah terpasang lebih dulu)
-    canvas.addEventListener('pointerdown', soften); canvas.addEventListener('keydown', soften);
+    // D-120: jari hanya bila modul benar-benar memegang produk (gerak mendatar); usapan tegak menggulir halaman tanpa mengganti ukuran kanvas
+    canvas.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') soften(); }); canvas.addEventListener('keydown', soften);
+    canvas.addEventListener('pointermove', () => { if (crisp && canvas?.classList.contains('is-held')) soften(); });
     try { await h3d.ready; } catch (e) { stay(`load: ${(e as Error).message}`); return; }
     if (!h3d || failed) return;
     mark('ready');
@@ -195,7 +201,9 @@ export function createStage(hero: HTMLElement, hooks: StageHooks) {
     takeOverAtRest();
   }
 
-  addEventListener('resize', place);
+  // D-120: bilah alamat HP muncul atau hilang: Hero 100svh, jadi letak produk tidak berubah dan tidak perlu diukur ulang
+  let iw = innerWidth, ih = innerHeight;
+  addEventListener('resize', () => { if (TOUCH && innerWidth === iw && Math.abs(innerHeight - ih) <= 120) return; iw = innerWidth; ih = innerHeight; place(); });
   matchMedia(DESKTOP_MQ).addEventListener('change', () => { if (!HERO_3D_PHONE && phone()) stay('3D off on phones (HERO_3D_PHONE)'); else place(); });
 
   return {

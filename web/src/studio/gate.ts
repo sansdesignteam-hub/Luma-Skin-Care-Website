@@ -2,6 +2,7 @@
 // Alamat adalah sumber kebenaran: tombol, Esc, Back, dan Forward semuanya mengubah alamat, lalu sync() membuka atau menutup.
 // Dibuka dari halaman = satu entri riwayat yang selalu dilepas lagi dengan history.back(), jadi buka-tutup berulang tidak menumpuk.
 import type { Studio } from './studio';
+import { quiet } from '../quiet';
 
 type Human = { still: boolean; full: number; posOf?: (t: number) => number; outro?: { progress(): number } };
 const TITLE = 'Ritual Studio · Luma Beauté';
@@ -14,9 +15,12 @@ export function initStudio() {
   let mod: Promise<Studio> | null = null, from: HTMLElement | null = null, then: (() => void) | null = null, leaving = false;
   let fresh = here();                 // dibuka langsung: halaman utama belum pernah terlihat
   let human: Human | null = null, reveal: (() => void) | null = null, pageReady!: () => void;
+  let want!: () => void; const wanted = new Promise<void>(r => { want = r; });
   const page = new Promise<void>(r => { pageReady = r; });
 
-  const load = () => mod ??= import('./studio').then(m => ((window as unknown as { __studio: Studio }).__studio = m.createStudio({ close: leave, portrait }))).catch((e) => { mod = null; console.warn('Ritual Studio', e); throw e; });
+  // D-120: dipanaskan bertahap selagi scroll diam: modul dan CSS-nya, lalu isinya; diklik lebih dulu = tanpa menunggu
+  let asked = here();
+  const load = () => mod ??= import('./studio').then(async m => { if (!asked) await Promise.race([quiet(), wanted]); return m; }).then(m => ((window as unknown as { __studio: Studio }).__studio = m.createStudio({ close: leave, portrait }))).catch((e) => { mod = null; console.warn('Ritual Studio', e); throw e; });
 
   /** potret Human moment bila sedang menutup layar penuh dan belum tertutup Collection */
   function portrait() {
@@ -40,7 +44,7 @@ export function initStudio() {
   }
 
   async function sync() {
-    const on = here();
+    const on = here(); if (on) { asked = true; want(); }
     document.title = on ? TITLE : home;
     if (on) {
       history.scrollRestoration = 'manual';
@@ -91,7 +95,7 @@ export function initStudio() {
 
   // dipanaskan saat potret mendekat: Collection (section sesudah potret) tinggal ± 2,5 layar
   if (!fresh) {
-    const near = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { near.disconnect(); warm(); } }, { rootMargin: '0px 0px 250% 0px' });
+    const near = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { near.disconnect(); void quiet().then(warm); } }, { rootMargin: '0px 0px 250% 0px' });
     near.observe($('#collection')!);
   }
   const first = fresh ? sync() : null;

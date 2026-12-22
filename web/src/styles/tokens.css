@@ -47,7 +47,7 @@
   --hero-bg: var(--ivory); --ink-inv: #F8F1E7; --ink-3: #523D3F; --ink-inv-2: rgba(248, 241, 231, .74);
   --wash: rgba(255, 255, 255, .72); --wash-2: rgba(61, 39, 43, .06); --dim: rgba(61, 39, 43, .2); --solid-hover: var(--neutral-800);
   --dock-bg: rgba(252, 250, 247, .74); --dock-line: transparent; --menu-shadow: rgba(61, 39, 43, .14);
-  --prod-shadow: drop-shadow(0 26px 40px rgba(110, 64, 80, .2));
+  --ps-y: 26px; --ps-b: 40px; --ps-c: rgba(110, 64, 80, .2);
   --lens-edge: rgba(61, 39, 43, .22); --lens-ring: rgba(61, 39, 43, .05);
   --ring: rgba(61, 39, 43, .1); /* D-060: pola lingkar, sangat halus */
 
@@ -68,7 +68,7 @@ html[data-theme=dark] :is(.hero, .nav, .menu) {
   --ring: rgba(248, 241, 231, .09);
   --halo-bg: rgba(255, 236, 214, .22); --halo-edge: rgba(255, 244, 228, .32); --halo-glow: rgba(255, 222, 190, .45);
   --card-bg: rgba(30, 18, 23, .86); --lead-scrim: rgba(19, 10, 13, .6);
-  --prod-shadow: drop-shadow(0 0 46px color-mix(in srgb, var(--pglow, #B2708F) 42%, transparent));
+  --ps-y: 0px; --ps-b: 46px; --ps-c: color-mix(in srgb, var(--pglow, #B2708F) 42%, transparent);
 }
 html[data-theme=dark] .hero[data-p=cleanser] { --pglow: #E0907E; }
 html[data-theme=dark] .hero[data-p=toner] { --pglow: #D0975A; }

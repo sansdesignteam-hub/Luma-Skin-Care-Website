@@ -8,6 +8,7 @@
 // disembunyikan setelah yang baru menutup penuh. Selama pergantian tidak ada keputusan lain (busy, ≤ 0,35 dtk).
 // Berkas mendatar atau potret dipilih dari orientasi layar dan ditukar saat layar diputar.
 import { gsap } from 'gsap';
+import { TOUCH } from '../quiet';
 
 export type Phase = 'awal' | 'masuk' | 'putaran' | 'maju' | 'putih' | 'mundur';
 export type Want = 'diam' | 'maju';
@@ -20,6 +21,14 @@ const FADE = { masuk: .3, maju: .32, diam: .32, cut: 0, white: .35, still: .6 };
 const MAX_RATE = 4;
 const PORTRAIT = '(orientation: portrait)';
 const TYPES = [['av1', 'video/mp4; codecs="av01.0.08M.10"'], ['h264', 'video/mp4; codecs="avc1.640028"']] as const;
+
+/** D-120 L-32: di HP AV1 hanya bila perangkat mendekodenya dengan lancar dan hemat (perangkat keras); selain itu H.264, yang selalu begitu.
+ *  Browser sendiri memilih sumber pertama yang bisa diputar, walau lewat CPU. */
+const h264First = (async () => {
+  if (!TOUCH || !navigator.mediaCapabilities) return false;
+  const r = await navigator.mediaCapabilities.decodingInfo({ type: 'file', video: { contentType: TYPES[0][1], width: 1080, height: 1920, bitrate: 9e5, framerate: FPS } }).catch(() => null);
+  return !(r?.smooth && r.powerEfficient);
+})();
 
 const still = (name: Still) => {
   const set = (s: string, ws: number[], ext: string) => ws.map(w => `/img/formula/${s}-${name}-${w}.${ext} ${w}w`).join(', ');
@@ -66,20 +75,22 @@ export function createFormulaVideo(root: HTMLElement, opts: { still: string | nu
   }
 
   // ---------- lapisan ----------
+  /** D-120: di HP lapisan yang tidak dipakai tidak ikut dikomposisi; dinyalakan lagi sebelum frame-nya disiapkan */
+  const see = (el: HTMLElement, on: boolean) => { if (TOUCH) el.style.visibility = on ? '' : 'hidden'; };
   /** taruh lapisan di atas tanpa peralihan dan sembunyikan yang lain */
   function place(el: HTMLElement) {
-    sw++; busy = false; seek = null;
+    see(el, true); sw++; busy = false; seek = null;
     el.style.zIndex = String(++z); gsap.killTweensOf(el); el.style.opacity = '1'; cur = el;
     hideOthers(el);
   }
   /** video yang tidak tampil menunggu di frame 0, siap untuk pemakaian berikutnya */
   function rewind(v: HTMLVideoElement) { if (!v.paused) v.pause(); if (v.currentTime && !v.seeking) v.currentTime = 0; }
   function hideOthers(el: HTMLElement) {
-    for (const o of root.children as unknown as Iterable<HTMLElement>) if (o !== el) { gsap.killTweensOf(o); o.style.opacity = '0'; if (isVideo(o)) rewind(o); }
+    for (const o of root.children as unknown as Iterable<HTMLElement>) if (o !== el) { gsap.killTweensOf(o); o.style.opacity = '0'; see(o, false); if (isVideo(o)) rewind(o); }
   }
   /** lapisan baru naik di atas yang lama: langsung (fade 0) atau dibaurkan */
   function bring(el: HTMLElement, fade: number) {
-    const g = ++sw;
+    const g = ++sw; see(el, true);
     el.style.zIndex = String(++z); cur = el; busy = true;
     const done = () => { if (g !== sw) return; hideOthers(el); busy = false; };
     if (!fade) { el.style.opacity = '1'; requestAnimationFrame(() => requestAnimationFrame(done)); }
@@ -87,11 +98,11 @@ export function createFormulaVideo(root: HTMLElement, opts: { still: string | nu
   }
 
   // ---------- pemuatan ----------
-  function add(part: Part, next: () => void) {
+  function add(part: Part, next: () => void, types: readonly (readonly [string, string])[]) {
     const v = document.createElement('video'), s = mq.matches ? 'hp' : 'desktop', g = gen;
     v.muted = v.playsInline = true; v.preload = 'auto'; v.disablePictureInPicture = true; v.loop = part === 'putaran';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.dataset.part = part; v.style.opacity = '0';
-    for (const [c, type] of TYPES) { const e = document.createElement('source'); e.src = `/video/formula/${s}-${part}-${c}.mp4`; e.type = type; v.append(e); }
+    for (const [c, type] of types) { const e = document.createElement('source'); e.src = `/video/formula/${s}-${part}-${c}.mp4`; e.type = type; v.append(e); }
     let went = false;
     const on = () => { if (!went && g === gen) { went = true; next(); } };
     const bad = () => {
@@ -110,8 +121,8 @@ export function createFormulaVideo(root: HTMLElement, opts: { still: string | nu
   /** satu per satu: yang dibutuhkan lebih dulu tidak berbagi jaringan dengan yang menyusul */
   function loadVideos() {
     const list: Part[] = phase === 'awal' ? ['masuk', 'putaran', 'maju', 'mundur'] : phase === 'putih' ? ['mundur', 'putaran', 'maju', 'masuk'] : ['putaran', 'maju', 'mundur', 'masuk'];
-    const next = () => { const p = list.shift(); if (p) add(p, next); };
-    next();
+    const g = gen;
+    void h264First.then(h => { const types = h ? [TYPES[1], TYPES[0]] : TYPES, next = () => { const p = list.shift(); if (p) add(p, next, types); }; if (g === gen && !fallback) next(); });
   }
   function dropVideos() {
     gen++;
@@ -128,13 +139,13 @@ export function createFormulaVideo(root: HTMLElement, opts: { still: string | nu
   /** Putaran menyusul tanpa jeda: frame 0-nya disiapkan setengah detik sebelum bagian ini habis */
   function ahead(v: HTMLVideoElement, next?: HTMLVideoElement) {
     if (!next || next === prep || v.duration - v.currentTime > .5 * v.playbackRate) return;
-    prep = next; next.currentTime = 0;
+    prep = next; see(next, true); next.currentTime = 0;
   }
   /** mulai sebuah bagian dari detik t: dicari dulu, tampil setelah siap. Selalu lewat sini, juga untuk t = 0: jam video
    *  WebKit bisa tetap berjalan selagi dijeda, dan tanpa pencarian ulang bagian itu mulai beberapa detik terlambat */
   function turn(v: HTMLVideoElement, t: number, p: Phase, fade: number) {
     if (!fade && isVideo(cur)) cur.pause(); // dibaurkan: yang lama terus bergerak di bawahnya
-    v.currentTime = t;
+    see(v, true); v.currentTime = t;
     prep = null;
     const go = () => { v.playbackRate = 1; play(v); bring(v, fade); setPhase(p); };
     seek = { v, at: performance.now(), go, miss: () => p === 'maju' ? white(FADE.white) : startPutaran(FADE.diam) };
@@ -233,7 +244,7 @@ export function createFormulaVideo(root: HTMLElement, opts: { still: string | nu
         layers[n] = d; root.append(d);
       }
       place(layers[fallback ? 'diam' : 'awal']);
-      if (!fallback) loadVideos();
+      if (!fallback) setTimeout(loadVideos, 60); // tugas tersendiri (D-120)
     },
     set(w: Want) { want = w; },
     /** portal cukup terbuka: Masuk boleh mulai */

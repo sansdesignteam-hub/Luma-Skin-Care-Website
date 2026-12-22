@@ -63,7 +63,9 @@ export function gate(): string[] {
 
 /** WebGL 2 benar-benar bisa dibuat (bukan hanya ada di window): dimatikan lewat kebijakan atau flag browser, atau GPU
  *  diblokir. Konteks uji langsung dilepas. */
-function webgl2() {
+let gl2: boolean | null = null; // D-120: konteks uji sekali per halaman (di HP lambat ± 40–100 ms, dan jatuh di tengah scroll)
+const webgl2 = () => gl2 ??= probeGl();
+function probeGl() {
   if (!('WebGL2RenderingContext' in window)) return false;
   try {
     const gl = document.createElement('canvas').getContext('webgl2');

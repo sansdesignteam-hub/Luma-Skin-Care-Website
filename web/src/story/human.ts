@@ -261,6 +261,7 @@ export function initHuman(section: HTMLElement, story: Story) {
   const moment: Moment = {
     still, get pos() { return pos; }, get full() { return full; }, get len() { return len; }, get unit() { return g.H; },
     get tone(): Tone { return asked ? 'light' : 'dark'; }, load, sync: place,
+    get solid() { return lit && enter.time() >= .5; },
     show(on) {
       lit = on; live = on; section.classList.toggle('live', live);
       if (on) {
