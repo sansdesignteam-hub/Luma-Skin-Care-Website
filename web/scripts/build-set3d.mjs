@@ -34,6 +34,13 @@ for (const [from, to] of [
 ]) { if (!carton.includes(from)) throw new Error(`build-set3d: tidak ada di carton.js: ${from}`); carton = carton.replace(from, to); }
 fs.writeFileSync(path.join(HERO, 'src/preview_carton.js'), carton);
 fs.copyFileSync(path.join(WEB, 'set3d/set3d.js'), path.join(HERO, 'src/set3d.js'));
+// D-116 L-26: anisotropi tekstur label di HP paling banyak 8 (desktop tetap maksimum perangkat, 16). Sama dengan yang terpasang di public/hero3d/hero3d.js.
+{
+  const file = path.join(HERO, 'src/hero3d.js'), src = fs.readFileSync(file, 'utf8'), from = 'const maxAniso = renderer.capabilities.getMaxAnisotropy();';
+  if (!src.includes(from)) throw new Error('build-set3d: tidak ada maxAniso di hero3d.js');
+  fs.writeFileSync(file, src.replace(from, "const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), innerWidth <= 720 || matchMedia('(pointer: coarse)').matches ? 8 : 16);"));
+}
+
 
 const { build } = createRequire(path.join(TOOLS, 'x.js'))('esbuild');
 (await import(pathToFileURL(path.join(TOOLS, 'take_look.mjs')).href)).takeLook();

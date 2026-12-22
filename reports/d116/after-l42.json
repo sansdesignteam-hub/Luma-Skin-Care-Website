@@ -1,0 +1,109 @@
+{
+ "L-42 Open the studio d1440": {
+  "diam": "0",
+  "hover": "1",
+  "ikon": [
+   0,
+   0
+  ],
+  "ikonTransform": "none",
+  "ring": [
+   0,
+   0
+  ],
+  "ringTransform": "none",
+  "teksKremDiAtasPlum": true,
+  "ikonKrem": true,
+  "dur": "0.35s",
+  "lepas": "0",
+  "pass": true
+ },
+ "L-42 fokus d1440": {
+  "fill": "1",
+  "teksKrem": true,
+  "pass": true
+ },
+ "L-42 tombol lingkaran lain tidak menggeser ikon d1440": {
+  ".dock-arrow": {
+   "geser": [
+    0,
+    0
+   ],
+   "transformIkon": "none",
+   "translateIkon": "none"
+  },
+  ".menu-btn": {
+   "geser": [
+    0,
+    0
+   ],
+   "transformIkon": "none",
+   "translateIkon": "none"
+  },
+  ".theme-btn": {
+   "geser": [
+    0,
+    0
+   ],
+   "transformIkon": "none",
+   "translateIkon": "none"
+  },
+  ".studio-btn": {
+   "geser": [
+    0,
+    0
+   ],
+   "transformIkon": "none",
+   "translateIkon": "none"
+  },
+  "pass": true
+ },
+ "L-42 Open the studio t768": {
+  "diam": "0",
+  "hover": "1",
+  "ikon": [
+   0,
+   0
+  ],
+  "ikonTransform": "none",
+  "ring": [
+   0,
+   0
+  ],
+  "ringTransform": "none",
+  "teksKremDiAtasPlum": true,
+  "ikonKrem": true,
+  "dur": "0.35s",
+  "lepas": "0",
+  "pass": true
+ },
+ "L-42 fokus t768": {
+  "fill": "1",
+  "teksKrem": true,
+  "pass": true
+ },
+ "L-42 Open the studio p390": {
+  "diam": "0",
+  "hover": "1",
+  "ikon": [
+   0,
+   0
+  ],
+  "ikonTransform": "none",
+  "ring": [
+   0,
+   0
+  ],
+  "ringTransform": "none",
+  "teksKremDiAtasPlum": true,
+  "ikonKrem": true,
+  "dur": "0.35s",
+  "lepas": "0",
+  "pass": true
+ },
+ "L-42 fokus p390": {
+  "fill": "1",
+  "teksKrem": true,
+  "pass": true
+ }
+}

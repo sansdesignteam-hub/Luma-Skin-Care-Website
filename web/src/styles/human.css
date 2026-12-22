@@ -61,10 +61,16 @@
 .hm-ask .gcta { margin-top: calc(var(--h) * .6); pointer-events: auto; border-radius: 50%; --ink: var(--espresso); --glass-sheen: rgba(255, 255, 255, .95); }
 .hm-ask .gdot { --d: clamp(76px, 10.9svh, 98px); width: var(--d); height: var(--d); background: #F6ECE3; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 14px 34px rgba(40, 18, 18, .22); }
 .hm-ask .gdot > svg:not(.hm-ring) { width: 24px; height: 24px; stroke-width: 1.1; }
-.hm-ask .gdot .hm-ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; stroke: none; transition: transform 1.1s var(--ease-out); }
+.hm-ask .gdot .hm-ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; stroke: none; }
 .hm-ring text { font: 500 9.6px/1 var(--sans); }
-.hm-ask .gcta:is(:hover, :focus-visible) .gdot .hm-ring { transform: rotate(60deg); }
-.hm-ask .gcta:is(:hover, :focus-visible) .gdot > svg:not(.hm-ring) { transform: translateX(3px); }
+/* D-116 L-42: pola bersama D-112 (base.css): isi plum tumbuh dari tengah, ikon dan teks melingkar diam, teks berganti krem di atas plum (tanpa putar, tanpa geser) */
+.hm-ask .gdot { --fill: var(--muted-plum-700); --fill-on: var(--ivory); isolation: isolate; transition: color .35s cubic-bezier(.4, 0, .2, 1); }
+.hm-ask .gdot::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--fill); scale: 0; pointer-events: none; transition: scale .35s cubic-bezier(.4, 0, .2, 1); }
+.hm-ask .gcta.gcta:is(:hover, :focus-visible) .gdot svg { transform: none; } /* anulir geser ikon .gcta bawaan (hero.css) */
+.hm-ask .gcta:focus-visible .gdot { color: var(--fill-on); }
+.hm-ask .gcta:focus-visible .gdot::after { scale: 1; }
+@media (hover: hover) { .hm-ask .gcta:hover .gdot { color: var(--fill-on); } .hm-ask .gcta:hover .gdot::after { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .hm-ask .gdot { transition: color .2s; } .hm-ask .gdot::after { transition: none; } }
 .hm-ask .gcta:focus-visible .gdot { outline: 2px solid #FFFFFF; outline-offset: 4px; }
 
 /* ---------- sambungan ke section berikutnya ---------- */

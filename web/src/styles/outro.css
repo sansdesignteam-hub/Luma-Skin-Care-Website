@@ -50,7 +50,10 @@
 .cc-how { color: var(--neutral-800); margin-bottom: calc(var(--ch) * .03); }
 .cc-end { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
 .cc-end > * { font-size: 13px; line-height: 1.3; white-space: nowrap; }
-.cc-end a { padding: 9px 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.cc-end a { position: relative; padding: 9px 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+/* D-116 L-37: area sentuh ≥ 44×44 tanpa mengubah tampilan (tinggi tampilan tetap 35 px); kartu terbuka: lapisan tombol kartu (.cc-btn::after) tidak lagi menutup tautan */
+.cc-end a::after { content: ''; position: absolute; inset: -5px -4px; }
+.cc:is(.open, .turning) .cc-btn::after { pointer-events: none; }
 .cc-back > * { opacity: var(--g, 0); transform: translateY(calc((1 - var(--g, 0)) * 8px)); }
 
 /* ---------- tombol bulat ---------- */
