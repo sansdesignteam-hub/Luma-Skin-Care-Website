@@ -7,8 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { NodeIO, PropertyType } from '@gltf-transform/core';
-import { ALL_EXTENSIONS, EXTTextureWebP } from '@gltf-transform/extensions';
-import { dedup, prune, weld, simplifyPrimitive, meshopt } from '@gltf-transform/functions';
+import { ALL_EXTENSIONS, EXTMeshoptCompression, EXTTextureWebP } from '@gltf-transform/extensions';
+import { dedup, prune, weld, simplifyPrimitive, reorder, quantize } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
 
 const [SRC, OUT] = process.argv.slice(2);
@@ -45,8 +45,15 @@ for (const id of ['cleanser', 'toner', 'serum', 'moisturizer']) {
     tex.setImage(await img.webp(ink ? { quality: 84, effort: 6, smartSubsample: true } : { quality: 82, effort: 6 }).toBuffer()).setMimeType('image/webp');
   }
   doc.createExtension(EXTTextureWebP).setRequired(true);
-  // posisi tetap float (tabel engsel dan shader kertas membaca meter dari titik asal karton); hanya normal dan UV dibulatkan
-  await doc.transform(prune({ keepAttributes: false }), meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 16, quantizeNormal: 10, quantizeTexcoord: 14, pattern: /^(NORMAL|TEXCOORD_0)$/, patternTargets: /^$/ }));
+  // Posisi tetap float: tabel engsel dan shader kertas membaca meter dari titik asal karton. meshopt() dari gltf-transform selalu
+  // membulatkan posisi juga dan memindahkan titik asal node ke tengah panelnya, jadi flap berputar di tengah badannya, bukan di
+  // lipatannya, dan sisi luarnya yang terlihat (D-119 L-39). Karena itu langkahnya ditulis sendiri: hanya normal dan UV dibulatkan.
+  await doc.transform(prune({ keepAttributes: false }), reorder({ encoder: MeshoptEncoder, target: 'size' }), quantize({ quantizeNormal: 10, quantizeTexcoord: 14, pattern: /^(NORMAL|TEXCOORD_0)$/ }));
+  doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
+  for (const h of Object.values(meta.hinges)) { // pagar: titik asal node harus tetap di engselnya
+    const at = root.listNodes().find((n) => n.getName() === h.node).getWorldTranslation();
+    if (at.some((v, i) => Math.abs(v * 1000 - h.pivot_mm[i]) > .01)) throw new Error(`cartons: engsel ${id}/${h.node} bergeser: ${at}`);
+  }
   const glb = Buffer.from(await io.writeBinary(doc));
   fs.writeFileSync(path.join(OUT, `${id}.glb`), glb);
   const tris = root.listMeshes().reduce((n, m) => n + m.listPrimitives().reduce((s, p) => s + p.getIndices().getCount() / 3, 0), 0);

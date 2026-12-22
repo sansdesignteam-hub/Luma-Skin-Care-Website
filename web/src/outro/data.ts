@@ -19,6 +19,9 @@ export const FOOT = .886, STILL_FOOT = .937;
 /** gambar diam karton tertutup (scripts/d108-stills.mjs): kotak gambar dalam meter di sekitar titik alas */
 export const BOX = { w: .17, h: .235, foot: .035, wide: { cleanser: 1, toner: 1, serum: 1, moisturizer: 1.2 } };
 
+/** D-119 L-30: kamera barisan akhir (derajat). Gambar diam dirender dengan angka yang sama (scripts/d108-stills.mjs membacanya dari sini). */
+export const LINE = { az: -18, el: 9 };
+
 /** panjang pin sesudah layar pertama, dalam tinggi layar (prototipe: 230%) */
 export const PIN = 2.3;
 /** layar yang memakai panggung menempel; lainnya mengalir biasa. Sama dengan outro.css. */

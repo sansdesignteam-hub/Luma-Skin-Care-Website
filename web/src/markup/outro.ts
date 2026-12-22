@@ -21,7 +21,7 @@ function card(it: Item) {
 
 /** karton tertutup, gambar diam: dipakai selama 3D belum atau tidak ada */
 function boxes() {
-  return `<div class="ot-boxes" aria-hidden="true">${ITEMS.map(i => `<div class="ot-box" data-p="${i.id}" style="--r:${n(BOX.w * BOX.wide[i.id] / BOX.h)}"><i class="ot-sh"></i><picture><source type="image/avif" srcset="/img/outro/carton-${i.id}.avif"><img src="/img/outro/carton-${i.id}.webp" width="${Math.round(480 * BOX.wide[i.id])}" height="664" alt="" loading="lazy" decoding="async" draggable="false"></picture></div>`).join('')}</div>`;
+  return `<div class="ot-boxes" aria-hidden="true"><i class="ot-floor"></i>${ITEMS.map(i => `<div class="ot-box" data-p="${i.id}" style="--r:${n(BOX.w * BOX.wide[i.id] / BOX.h)}"><i class="ot-sh"></i><picture><source type="image/avif" srcset="/img/outro/carton-${i.id}.avif"><img src="/img/outro/carton-${i.id}.webp" width="${Math.round(480 * BOX.wide[i.id])}" height="664" alt="" loading="lazy" decoding="async" draggable="false"></picture></div>`).join('')}</div>`;
 }
 
 const out = (t: string, h: string) => `<a href="${h}" target="_blank" rel="noopener">${t}</a>`;

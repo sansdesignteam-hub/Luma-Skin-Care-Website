@@ -66,10 +66,13 @@
 
 /* ---------- penutup ---------- */
 .ot-fin { text-align: center; }
+.ot-floor { display: none; border-radius: 50%; background: radial-gradient(closest-side, rgba(61, 39, 43, .2), rgba(61, 39, 43, .08) 60%, rgba(61, 39, 43, 0)); }
 .ot-fin h2 { font-size: min(6.67vw, 10.7svh); }
 .ot-fin p { margin-top: 1.9svh; font-size: 16px; color: var(--ed); text-wrap: balance; }
 .ft-note span { white-space: nowrap; }
 .ot-box img { position: absolute; max-width: none; }
+/* dari sudut barisan (LINE), karton kiri paling dekat ke kamera: urutan tumpuk yang sama dengan 3D */
+.ot-box img { z-index: 1; } .ot-box[data-p=serum] img { z-index: 2; } .ot-box[data-p=toner] img { z-index: 3; } .ot-box[data-p=cleanser] img { z-index: 4; }
 .ot-gl { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; display: block; }
 
 /* ---------- footer ---------- */
@@ -110,7 +113,7 @@
   .ot-dots button::before { content: ''; width: 6px; height: 6px; border-radius: 3px; background: rgba(61, 39, 43, .3); transition: width .4s var(--ease-out), background-color .4s; }
   .ot-dots button[aria-current]::before { width: 18px; background: var(--espresso); }
   .ot-fin { padding-inline: var(--pad); }
-  .ot-fin h2 { font-size: clamp(42px, 12.4vw, 84px); }
+  .ot-fin h2 { font-size: clamp(42px, 17.4vw, 120px); line-height: 1.04; }
   .ot-fin h2 em { display: block; }
   .ot-foot { width: auto; padding-inline: var(--pad); grid-template-columns: 1fr auto; }
   .ft-mail { font-size: clamp(27px, 7.6vw, 52px); }
@@ -135,6 +138,8 @@
   .outro:not(.flow) .ot-fin { z-index: 4; padding-top: 15.6svh; pointer-events: none; }
   .outro:not(.flow) .ot-boxes { z-index: 1; pointer-events: none; }
   .outro:not(.flow) .ot-box { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+  .outro:not(.flow) .ot-sh { left: 0; top: 0; }
+  .outro:not(.flow) .ot-floor { display: block; position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 0 0; }
   .outro:not(.flow) :is(.ot-fin, .ot-wash, .ot-foot, .ot-box) { opacity: 0; }
   .outro:not(.flow) .ot-foot { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; padding-bottom: 6.6svh; pointer-events: none; }
   .outro:not(.flow) .ot-foot.on { pointer-events: auto; }
@@ -146,7 +151,7 @@
   /* judul, baris, dan titik berbagi sisa tinggi; di HP pendek jaraknya menipis lebih dulu */
   .outro:not(.flow) .ot-col { padding: max(84px, env(safe-area-inset-top, 0px) + 72px) 0 6px; align-content: center; gap: clamp(2px, 1.8svh, 26px); width: auto; }
   .outro:not(.flow) .ot-col .ot-row { position: relative; top: auto; }
-  .outro:not(.flow) .ot-fin { padding-top: 14svh; }
+  .outro:not(.flow) .ot-fin { padding-top: 15.5svh; }
   .outro:not(.flow) .ot-foot { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
 }
 /* HP pendek (bilah browser terbuka): judul satu baris */
@@ -168,12 +173,15 @@
   .ot-col { padding-top: 136px; }
   .ot-col h2 { margin-bottom: 40px; }
   .ot-fin { padding: 18svh var(--pad) 0; }
-  .ot-boxes { display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 2vw, 40px); padding: 48px var(--pad) 0; }
-  .ot-box { position: relative; width: min(20vw, 220px); aspect-ratio: var(--r); }
-  .ot-box img { position: static; width: 100%; height: auto; }
-  .ot-box .ot-sh { left: 12%; right: 8%; bottom: 10%; height: 9%; z-index: -1; }
+  /* barisan yang sama dengan versi bergerak (D-119): skala sama untuk keempatnya; tepi kosong gambar (0,17 m, kartonnya ± 0,07 m) saling menumpuk */
+  .ot-boxes { --bw: min(26vw, 390px); --g: .09; display: flex; justify-content: center; align-items: flex-end; padding: 24px var(--pad) 0; }
+  .ot-box { --m: .289; --k: 1; position: relative; flex: none; width: calc(var(--bw) * var(--k)); margin-inline: calc(var(--bw) * (var(--g) - var(--m))); aspect-ratio: var(--r); }
+  .ot-box[data-p=serum] { --m: .339; } .ot-box[data-p=moisturizer] { --m: .3; --k: 1.2; }
+  .ot-box img { position: relative; width: 100%; height: auto; }
+  .ot-box .ot-sh { left: 20%; right: 14%; bottom: 10%; height: 9%; z-index: -1; }
   .ot-foot { padding-block: 12svh 32px; }
 }
+@media (prefers-reduced-motion: reduce) and (orientation: portrait), (scripting: none) and (orientation: portrait) { .ot-boxes { --bw: 50vw; --g: .008; } }
 @media (prefers-reduced-motion: reduce) { .outro *, .outro *::after { transition-duration: .01s !important; } }
 /* D-110 L-37: area sentuh >= 44 x 44 di HP dan tablet tanpa mengubah tampilan: pseudo-element transparan yang memusat di elemen
    (link footer 40 tinggi, kredit 17). Jarak antar link footer >= 16 px, jadi area tidak saling menutupi. Titik Collection: lebar tombol 32 → 44. */
