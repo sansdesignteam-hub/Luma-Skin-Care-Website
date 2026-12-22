@@ -10,6 +10,7 @@
 import { gsap } from 'gsap';
 import { BASE, SLOW, gate, verdict } from '../hero/gate3d';
 import type { FormulaId } from '../story/data';
+import { quiet, TOUCH } from '../quiet';
 import { BOX, FOOT, ITEMS, LINE, PIN_MQ, ROW_MQ } from './data';
 
 interface Product { x?: number; y?: number; yaw?: number; rx?: number; rz?: number }
@@ -20,7 +21,7 @@ interface Set3D {
   info(id: FormulaId): { h: number; w: number; box: number; seat: [number, number, number]; spare: [number, number] };
   slosh(id: FormulaId, dt: number, pose: Product): boolean; calm(id: FormulaId): void; bench(n?: number): number; dispose(): void;
 }
-type Quality = { pixelRatio: number };
+type Quality = { pixelRatio: number; antialias: boolean };
 interface Module { createSet(o: { canvas: HTMLCanvasElement; assets: string; light: string; cartons: string; quality: Quality; pause(): Promise<void>; onLost(): void }): Set3D; QUALITY: Record<'desktop' | 'phone' | 'low', Quality> }
 
 const cl = (v: number) => Math.max(0, Math.min(1, v));
@@ -189,11 +190,10 @@ export function createOutro(section: HTMLElement) {
   const setLive = (on: boolean) => { if (live === on) return; live = on; section.classList.toggle('live', on); if (canvas) canvas.style.visibility = on ? '' : 'hidden'; wake(); };
   // Kerja berat 3D (GPU, urai model) hanya selagi scroll diam, supaya Human moment dan gulir ke sini tidak tersendat. Berkasnya diunduh
   // lebih dulu. Selama menunggu, gambar diam yang tampil.
-  let moved = 0, nearby = false;
+  let nearby = false;
   /** Ritual Studio menutup layar (D-105): tidak ada yang diunduh atau disiapkan di baliknya */
   const studio = () => /studio-(on|direct|full)/.test(document.documentElement.className);
-  addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
-  const pause = async () => { do await new Promise(r => setTimeout(r, 30)); while (performance.now() - moved < 220 || document.hidden || studio()); };
+  const pause = () => quiet(TOUCH ? 60 : 220, studio); // HP: tiap langkah pendek, jadi jeda antar-usapan cukup
   const files = () => Promise.all([`${BASE}carton/cartons.json`, ...ITEMS.flatMap(i => [`${BASE}webp/${i.id}.glb`, `${BASE}light/${i.id}.png`, `${BASE}carton/${i.id}.glb`])].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.blob(); })));
   async function start3d() {
     if (set || loading || !nearby || !pinned() || studio()) return;
@@ -207,6 +207,8 @@ export function createOutro(section: HTMLElement) {
       const small = innerWidth <= 720 || !fine.matches, q = small ? mod.QUALITY.phone : mod.QUALITY.desktop;
       canvas = document.createElement('canvas'); canvas.className = 'ot-gl'; canvas.setAttribute('aria-hidden', 'true'); canvas.style.visibility = 'hidden';
       stage.append(canvas); inRow = false;
+      canvas.getContext('webgl2', { alpha: true, depth: true, stencil: false, antialias: q.antialias, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false }); // D-120: konteks grafis satu tugas sendiri; three.js mendapat konteks yang sama
+      await pause(); if (!pinned() || !canvas) return stop3d();
       const made = mod.createSet({ canvas, assets: `${BASE}webp/`, light: `${BASE}light/`, cartons: `${BASE}carton/`, quality: q, pause, onLost: () => { why.push('konteks hilang'); stop3d(); } });
       set = made; ratio = Math.min(devicePixelRatio || 1, q.pixelRatio); measure(); made.size(g.W, g.H, ratio);
       await made.ready;
@@ -214,9 +216,13 @@ export function createOutro(section: HTMLElement) {
       await pause(); if (set !== made) return;
       // D-119 L-31: di HP karton yang diam digambar sekali lagi pada min(DPR, 2), pola dua tingkat Hero (D-116, hero/stage3d.ts)
       const want = small ? Math.min(devicePixelRatio || 1, 2) : 0; rest = 0; crisp = false;
-      let ms = made.bench(3);
-      if (want > ratio && ms <= SLOW * .5) { made.size(g.W, g.H, want); if (made.bench(2) <= SLOW * 2) rest = want; made.size(g.W, g.H, ratio); }
-      if (ms > SLOW * .5) { ratio = Math.min(ratio, 1); made.size(g.W, g.H, ratio); ms = made.bench(3); }
+      // D-120: dua tugas pendek per ukuran, diambil yang tercepat (yang pertama membangunkan GPU)
+      const bench = async (r: number) => { let ms = 1e9; for (let i = 0; i < 2; i++) { await pause(); if (set !== made) return 0; made.size(g.W, g.H, r); ms = Math.min(ms, made.bench(2)); } return ms; };
+      let ms = await bench(ratio);
+      if (want > ratio && ms <= SLOW * .5) { if (await bench(want) <= SLOW * 2) rest = want; }
+      if (ms > SLOW * .5) { ratio = Math.min(ratio, 1); ms = await bench(ratio); }
+      await pause(); if (set !== made) return;
+      made.size(g.W, g.H, ratio);
       if (ms > SLOW) { why.push(`${ms.toFixed(0)} ms per frame`); verdict.slow = true; stop3d(); return; }
       // gambar pertama selesai sebelum gambar diam dilepas, jadi pertukarannya tidak berkedip
       live = true; dirty = true; render(performance.now()); live = false; setLive(true);
@@ -315,12 +321,21 @@ export function createOutro(section: HTMLElement) {
   cards.forEach(c => c.el.addEventListener('click', () => { openY = scrollY; }, true));
   addEventListener('scroll', place, { passive: true });
 
+  // D-120: di HP yang frame nyatanya lambat selama digulir (p75 > 24 ms dalam satu detik), rasio saat bergerak turun 1,5 → 1,25 → 1 dan tidak
+  // naik lagi, jadi ukuran kanvas berganti paling banyak dua kali. Gambar diam tetap pada rasio diamnya.
+  let paces: number[] = [];
+  function pace(ms: number) {
+    if (fine.matches || ratio <= 1 || ms > 200) return; // > 200: berhenti sebentar, bukan frame lambat
+    paces.push(ms); if (paces.reduce((a, b) => a + b) < 1000) return;
+    if (paces.sort((a, b) => a - b)[Math.floor(paces.length * .75)] > 24) { rest ||= ratio; ratio = Math.max(1, ratio - .25); }
+    paces = [];
+  }
   function wake() { dirty = true; if (!ticking && pinned()) { ticking = true; last = performance.now(); gsap.ticker.add(tick); } }
   function tick() {
     const now = performance.now();
     if (!close || document.hidden || document.documentElement.classList.contains('studio-full')) { ticking = false; gsap.ticker.remove(tick); return; }
-    if (dirty) { crisp = false; drawnAt = now; render(now); }
-    else if (rest && !crisp && set && live && head.p > .1 && head.p === goal) { if (now - drawnAt > 140) { crisp = true; render(now); } }
+    if (dirty) { if (live && !crisp) pace(now - drawnAt); crisp = false; drawnAt = now; render(now); }
+    else if (rest && !crisp && set && live && head.p > .1 && Math.abs(head.p - goal) < 1e-5) { if (now - drawnAt > 140) { crisp = true; render(now); } }
     else { ticking = false; gsap.ticker.remove(tick); }
   }
   function render(now: number) {
@@ -357,7 +372,7 @@ export function createOutro(section: HTMLElement) {
     clearTimeout(far);
     nearby = es[es.length - 1].isIntersecting;
     if (nearby) void start3d(); else far = window.setTimeout(stop3d, 8000); // jauh: memori GPU dikembalikan
-  }, { rootMargin: '220% 0px' }).observe(section);
+  }, { rootMargin: TOUCH ? '700% 0px' : '220% 0px' }).observe(section); // HP (D-120): sejak awal Human moment, supaya selesai di jeda-jeda usapan
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
   new MutationObserver(() => { wake(); void start3d(); }).observe(document.documentElement, { attributeFilter: ['class'] }); // Studio ditutup
 

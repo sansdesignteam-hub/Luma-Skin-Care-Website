@@ -26,25 +26,43 @@ import { VIEWS } from './config.js';
 const RAD = Math.PI / 180, MM = 0.001, X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
 const IDS = ['cleanser', 'toner', 'serum', 'moisturizer'];
 const ELEV = VIEWS.front.elevation, DIST = 1;
-const smooth = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** persegi gambar di sekitar titik alas, meter: [kiri, kanan, bawah, atas] */
 const BOX = { product: [-.052, .052, -.016, .165], set: [-.085, .085, -.035, .47], closed: [-.085, .085, -.035, .2] };
 export { IDS };
 
-/** peta cahaya depan tanpa bekas label (config.js, VIEWS.front.wall; sama dengan smoothWall di hero3d.js) */
-function smoothWall(map, [from, to]) {
-  const { width: w, height: h } = map.image, c = Object.assign(document.createElement('canvas'), { width: w, height: h }), g = c.getContext('2d', { willReadFrequently: true });
-  g.drawImage(map.image, 0, 0);
+// D-120 L-32: persiapan dipecah menjadi tugas pendek. pause() dari halaman menunggu scroll diam; hitungan panjang
+// memberi giliran tiap SLICE ms (muat di dalam satu frame), jadi boleh berjalan selagi digulir.
+const SLICE = 6;
+const slicer = () => { let t = performance.now(); return async () => { if (performance.now() - t > SLICE) { await new Promise((r) => setTimeout(r, 10)); t = performance.now(); } }; };
+MeshoptDecoder.useWorkers?.(1); // urai geometri di luar main thread
+
+/** Peta cahaya depan tanpa bekas label (config.js, VIEWS.front.wall; sama dengan smoothWall di hero3d.js). D-120: berdiri sendiri (tanpa nama
+ *  dari luar) karena sumbernya juga dijalankan di worker: membaca piksel kanvas 2D pertama kali memakan 200 sampai 500 ms main thread di CPU 6×. */
+async function smoothPixels(image, c, from, to, breath) {
+  const { width: w, height: h } = image, g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(image, 0, 0);
   const src = g.getImageData(0, 0, w, h).data, out = new Uint8Array(src.length), a = Math.round(from * h), b = Math.round(to * h), sigma = .07 * h, reach = Math.round(2.5 * sigma), soft = .04 * h;
+  const step = (p, q, v) => { const t = Math.max(0, Math.min(1, (v - p) / (q - p))); return t * t * (3 - 2 * t); };
   const gauss = Float32Array.from({ length: reach * 2 + 1 }, (_, i) => Math.exp(-.5 * ((i - reach) / sigma) ** 2));
   for (let y = 0; y < h; y++) {
-    const k = smooth(a, a + soft, y) * (1 - smooth(b - soft, b, y)), row = (h - 1 - y) * w * 4, lo = Math.max(a, y - reach), hi = Math.min(b, y + reach);
+    if (breath) await breath();
+    const k = step(a, a + soft, y) * (1 - step(b - soft, b, y)), row = (h - 1 - y) * w * 4, lo = Math.max(a, y - reach), hi = Math.min(b, y + reach);
     for (let i = 0; i < w * 4; i++) {
       let v = src[y * w * 4 + i];
       if (k > 0) { let sum = 0, n = 0; for (let t = lo; t <= hi; t++) { const q = gauss[t - y + reach]; sum += q * src[t * w * 4 + i]; n += q; } v += (sum / n - v) * k; }
       out[row + i] = Math.round(v);
     }
   }
+  return out;
+}
+const inWorker = async (image, from, to) => {
+  const bitmap = await createImageBitmap(image), url = URL.createObjectURL(new Blob([`const f=${smoothPixels};onmessage=async({data:[m,a,b]})=>{try{const o=await f(m,new OffscreenCanvas(m.width,m.height),a,b);postMessage(o,[o.buffer])}catch{postMessage(null)}}`], { type: 'text/javascript' }));
+  const w = new Worker(url);
+  try { return await new Promise((ok) => { w.onmessage = (e) => ok(e.data); w.onerror = () => ok(null); w.postMessage([bitmap, from, to], [bitmap]); }); } finally { w.terminate(); URL.revokeObjectURL(url); }
+};
+async function smoothWall(map, [from, to], breath) {
+  const { width: w, height: h } = map.image;
+  const out = await inWorker(map.image, from, to).catch(() => null) || await smoothPixels(map.image, Object.assign(document.createElement('canvas'), { width: w, height: h }), from, to, breath);
   map.dispose();
   const tex = new THREE.DataTexture(out, w, h); tex.magFilter = THREE.LinearFilter; tex.needsUpdate = true;
   return tex;
@@ -58,10 +76,9 @@ export function createSet({ canvas, assets, light, cartons, quality, pause = () 
   renderer.shadowMap.enabled = false;
   renderer.setClearColor(0x000000, 0);
   renderer.autoClear = false;
+  renderer.debug.checkShaderErrors = false; // D-120: membaca log shader memaksa main thread menunggu kompilasi
   renderer.setScissorTest(true);
-  useRenderer(renderer);
-  const environment = buildEnvironment();
-  useRenderer(null);
+  let environment = null; // dibuat di ready: tugas tersendiri
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), net = new AbortController();
   const wallGeo = new THREE.SphereGeometry(1.35, 16, 8);
@@ -82,18 +99,19 @@ export function createSet({ canvas, assets, light, cartons, quality, pause = () 
     return { id, scene, rig, key, wall, camera, root: null, carton: null, liquid: null, V: new THREE.Matrix3() };
   }
 
-  function build(e, gltf, lightMap) {
+  async function build(e, gltf, lightMap) {
+    const breath = slicer();
     const { id } = e, look = LOOKS[id], view = VIEWS.front, root = gltf.scene;
     const data = (root.children.find((c) => c.userData.luma) || root).userData.luma, mm = data.mm;
     root.updateMatrixWorld(true);
     const meshes = []; root.traverse((o) => { if (o.isMesh) meshes.push(o); });
     for (const o of meshes) { // posisi 14 bit kembali ke meter dari sumbu produk (material dan cairan membacanya begitu)
-      const g = o.geometry;
+      const g = o.geometry; await breath();
       for (const name of ['position', 'normal']) { const a = g.getAttribute(name), out = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++) { out[3 * i] = a.getX(i); out[3 * i + 1] = a.getY(i); out[3 * i + 2] = a.getZ(i); } g.setAttribute(name, new THREE.Float32BufferAttribute(out, 3)); }
       g.applyMatrix4(o.matrixWorld); g.computeBoundingBox(); g.computeBoundingSphere();
     }
     root.traverse((o) => { o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1); });
-    if (view.wall[id]) lightMap = smoothWall(lightMap, view.wall[id]);
+    if (view.wall[id]) lightMap = await smoothWall(lightMap, view.wall[id], breath);
     lightMap.colorSpace = THREE.NoColorSpace; lightMap.generateMipmaps = false; lightMap.minFilter = THREE.LinearFilter;
     const [y0, y1] = look.lightMap?.y || [0, 1];
     const lm = e.lm = {
@@ -127,6 +145,7 @@ export function createSet({ canvas, assets, light, cartons, quality, pause = () 
     e.size = new THREE.Box3().setFromObject(root, true); e.mm = mm;
     const L = data.liquid, fluid = FLUIDS[id];
     if (L && fluid && !fluid.cream) {
+      await pause();
       const probe = (rows) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(rows.flatMap((r) => r.slice(0, 3)), 3)); if (rows[0].length > 3) g.setAttribute('normal', new THREE.Float32BufferAttribute(rows.flatMap((r) => r.slice(3, 6)), 3)); return g; };
       const body = meshOf(L.body), rest = body.geometry;
       body.geometry = probe(L.rim);
@@ -210,7 +229,9 @@ export function createSet({ canvas, assets, light, cartons, quality, pause = () 
     const gltf = await loader.parseAsync(buffer, assets);
     if (disposed) throw Object.assign(new Error('set3d: dilepas'), { name: 'AbortError' });
     await pause();
-    build(e, gltf, map);
+    await build(e, gltf, map);
+    if (disposed) throw Object.assign(new Error('set3d: dilepas'), { name: 'AbortError' });
+    await pause();
     e.carton = carton; e.scene.add(carton.root); poseCarton(carton, 1);
     // letak duduk di karton: tengah lantai, menghitung pompa yang menjorok ke samping
     const s = e.size; e.seat = [-(s.min.x + s.max.x) / 2, carton.meta.cavity.floor_y * MM, -(s.min.z + s.max.z) / 2];
@@ -219,16 +240,31 @@ export function createSet({ canvas, assets, light, cartons, quality, pause = () 
   }
   const ready = (async () => {
     const meta = fetch(`${cartons}cartons.json`, { signal: net.signal }).then((r) => { if (!r.ok) throw new Error(`cartons.json: ${r.status}`); return r.json(); });
+    const gone = () => { if (disposed) throw Object.assign(new Error('set3d: dilepas'), { name: 'AbortError' }); };
+    await pause(); gone();
+    useRenderer(renderer); environment = buildEnvironment(); useRenderer(null);
+    await pause();
     for (const id of IDS) await load(id, meta); // berkasnya sudah diunduh bersama-sama oleh halaman; mengurainya satu per satu
+    const behind = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
     // shader dan tekstur ke GPU satu per satu, dengan jeda, supaya tidak menjadi satu tugas panjang selagi pengguna menggulir
     for (const e of items.values()) {
       await pause(); e.root.visible = true; e.carton.root.visible = true;
-      await renderer.compileAsync(e.scene, e.camera);
-      if (disposed) throw Object.assign(new Error('set3d: dilepas'), { name: 'AbortError' });
+      // produk lalu karton; masing-masing juga untuk gambar di balik kaca (target lain = varian shader lain, yang tanpa ini baru
+      // dikompilasi, dan ditunggu, di frame pertama)
+      for (const part of [e.root, e.carton.root]) {
+        e.root.visible = part === e.root; e.carton.root.visible = part !== e.root;
+        await renderer.compileAsync(e.scene, e.camera); gone(); await pause(); gone();
+        renderer.setRenderTarget(behind); renderer.toneMapping = THREE.NoToneMapping;
+        const made = renderer.compileAsync(e.scene, e.camera);
+        renderer.setRenderTarget(null); renderer.toneMapping = THREE.NeutralToneMapping;
+        await made; gone(); await pause(); gone();
+      }
+      e.root.visible = e.carton.root.visible = true;
       await pause(); const seen = new Set(); e.scene.traverse((o) => { for (const t of [o.material?.map, o.material?.normalMap]) if (t?.image && !seen.has(t)) seen.add(t); });
-      for (const t of seen) { renderer.initTexture(t); await pause(); }
-      draw([{ id: e.id, x: W / 2, y: H / 2, k: 400, product: {}, carton: { open: 1 } }]); await pause();
+      for (const t of seen) { renderer.initTexture(t); await pause(); gone(); }
+      for (const d of [{ carton: { open: 1 } }, { product: {} }, { product: {}, carton: { open: 1 } }]) { draw([{ id: e.id, x: W / 2, y: H / 2, k: 400, ...d }]); await pause(); gone(); }
     }
+    behind.dispose();
     renderer.setScissor(0, 0, W, H); renderer.clear();
     return api;
   })();
@@ -269,7 +305,7 @@ export function createSet({ canvas, assets, light, cartons, quality, pause = () 
         e.scene.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.normalMap?.dispose(); o.material.dispose(); } });
         e.liquid?.mesh?.dispose(); e.liquid?.line?.dispose(); e.lm.uLmMap.value.dispose();
       }
-      items.clear(); environment.dispose(); LM_NEUTRAL.dispose(); NO_LINE.dispose(); renderer.dispose(); renderer.forceContextLoss();
+      items.clear(); environment?.dispose(); LM_NEUTRAL.dispose(); NO_LINE.dispose(); renderer.dispose(); renderer.forceContextLoss();
     },
   };
   return api;
