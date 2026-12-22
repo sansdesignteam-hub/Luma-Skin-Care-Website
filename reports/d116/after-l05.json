@@ -1,0 +1,55 @@
+{
+ "L-05 ganti produk d1440": {
+  "tidak_terlihat_ms_opacity_lt_0_5": 133,
+  "kembali_penuh_ms_dari_0_5_ke_0_9": 216,
+  "di_bawah_0_9_ms": 267,
+  "opacity_min": 0,
+  "selisih_letak_px_saat_kembali": 3,
+  "lewat": "dock+arrow+key+dock",
+  "rinci": [
+   "dock/0:116/184",
+   "dock/1:131/214",
+   "arrow/0:100/182",
+   "arrow/1:133/216",
+   "key/0:116/183",
+   "key/1:133/216",
+   "dock/0:101/183",
+   "dock/1:131/215"
+  ],
+  "pass": true
+ },
+ "L-05 ganti produk t768": {
+  "tidak_terlihat_ms_opacity_lt_0_5": 135,
+  "kembali_penuh_ms_dari_0_5_ke_0_9": 219,
+  "di_bawah_0_9_ms": 268,
+  "opacity_min": 0,
+  "selisih_letak_px_saat_kembali": 3,
+  "lewat": "dock+key+dock",
+  "rinci": [
+   "dock/0:118/185",
+   "dock/1:135/219",
+   "key/0:119/183",
+   "key/1:134/219",
+   "dock/0:113/181",
+   "dock/1:134/213"
+  ],
+  "pass": true
+ },
+ "L-05 ganti produk p390": {
+  "tidak_terlihat_ms_opacity_lt_0_5": 147,
+  "kembali_penuh_ms_dari_0_5_ke_0_9": 219,
+  "di_bawah_0_9_ms": 270,
+  "opacity_min": 0,
+  "selisih_letak_px_saat_kembali": 3,
+  "lewat": "dock+key+dock",
+  "rinci": [
+   "dock/0:120/199",
+   "dock/1:135/216",
+   "key/0:120/185",
+   "key/1:136/219",
+   "dock/0:116/183",
+   "dock/1:147/217"
+  ],
+  "pass": true
+ }
+}

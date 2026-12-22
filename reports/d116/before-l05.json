@@ -1,0 +1,26 @@
+{
+ "L-05 ganti produk d1440": {
+  "tidak_terlihat_ms_opacity_lt_0_5": 402,
+  "kembali_penuh_ms_dari_0_5_ke_0_9": 1121,
+  "di_bawah_0_9_ms": 1188,
+  "opacity_min": 0,
+  "lewat": "dock+arrow+key+dock",
+  "pass": false
+ },
+ "L-05 ganti produk t768": {
+  "tidak_terlihat_ms_opacity_lt_0_5": 287,
+  "kembali_penuh_ms_dari_0_5_ke_0_9": 385,
+  "di_bawah_0_9_ms": 451,
+  "opacity_min": 0,
+  "lewat": "dock+key+dock",
+  "pass": true
+ },
+ "L-05 ganti produk p390": {
+  "tidak_terlihat_ms_opacity_lt_0_5": 301,
+  "kembali_penuh_ms_dari_0_5_ke_0_9": 384,
+  "di_bawah_0_9_ms": 453,
+  "opacity_min": 0,
+  "lewat": "dock+key+dock",
+  "pass": false
+ }
+}

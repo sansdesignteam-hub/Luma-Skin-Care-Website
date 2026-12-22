@@ -146,7 +146,12 @@ export function initHero(hero: HTMLElement) {
     } else {
       out.to(oldPic, { yPercent: MOTION.out.bottleY, autoAlpha: 0, duration: MOTION.out.duration, ease: MOTION.out.ease }, 0)
         .to(words(oldH1), { ...MOTION.out.words }, 0)
-        .to(acts, { autoAlpha: 0, y: -6, duration: .18, ease: 'power1.in' }, .12); // D-112 L-05: keluar sesaat sebelum botol selesai, kembali segera (hilang ≤ 300 ms)
+        .to(ctaHp, { autoAlpha: 0, y: -6, duration: .18, ease: 'power1.in' }, .12)
+        // D-116 L-05: tombol "+" keluar cepat, pindah ke tempat produk baru saat tak terlihat, lalu kembali di tengah gerak keluar botol
+        // (tidak menunggu botol baru): tak terlihat ≈ 0,2 s, bukan menunggu isi baru dipasang (D-112 masih ± 0,4 s di desktop)
+        .to(hots, { autoAlpha: 0, y: -6, duration: .14, ease: 'power1.in' }, .06)
+        .add(() => { lead.update(p); detail.update(p); }, .22)
+        .fromTo(hots, { y: 6 }, { autoAlpha: 1, y: 0, duration: .24, ease: 'power2.out', stagger: .03 }, .22);
     }
     await Promise.all([timeline(out), led ? null : decoded]);
 
@@ -155,9 +160,8 @@ export function initHero(hero: HTMLElement) {
     const newH1 = h.firstElementChild as HTMLElement;
     oldH1.replaceWith(newH1);
     oldPic.remove();
-    lead.update(p);
     ctaHp.innerHTML = ctaInner(p); ctaHp.href = p.chapter;
-    detail.update(p);
+    if (rm) { lead.update(p); detail.update(p); } // gerak normal: sudah dipasang di timeline keluar (D-116 L-05)
     current = id;
 
     const tin = gsap.timeline().timeScale(ts);
@@ -175,7 +179,7 @@ export function initHero(hero: HTMLElement) {
       if (pics.length) tin.to(newPic, { yPercent: 0, autoAlpha: 1, duration: MOTION.in.duration, ease: MOTION.in.ease }, 0);
       tin.to(w, { yPercent: 0, ...MOTION.in.words }, MOTION.in.overlap);
       // D-112 L-05: kembali segera (hilang ≤ 300 ms), bukan menunggu 3D
-      tin.to(acts, { autoAlpha: 1, y: 0, duration: MOTION.lead.duration, ease: 'power2.out', stagger: .04 }, 0);
+      tin.to(ctaHp, { autoAlpha: 1, y: 0, duration: MOTION.lead.duration, ease: 'power2.out' }, 0);
     }
     await Promise.all([timeline(tin), glowDone]);
     gsap.set([newPic, ...late], { clearProps: 'transform,opacity,visibility' });
