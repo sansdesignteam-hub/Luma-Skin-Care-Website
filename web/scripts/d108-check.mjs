@@ -70,7 +70,8 @@ if (on('kartu')) {
   await click(3); await p.mouse.click(700, 850); await wait(1100); s = await st(); check('klik luar menutup', s.open === -1);
   await click(2); await wheel(p, 160); await wait(1200); s = await st(); check('scroll menutup', s.open === -1); await go(p, 0);
   // keyboard
-  await p.evaluate(() => { const c = document.getElementById('collection'); c.tabIndex = -1; c.focus({ preventScroll: true }); }); // D-112: .ot-cta dihapus; mulai dari section const path = [];
+  await p.evaluate(() => { const c = document.getElementById('collection'); c.tabIndex = -1; c.focus({ preventScroll: true }); }); // D-112: .ot-cta dihapus; mulai dari section
+  const path = [];
   for (let i = 0; i < 4; i++) { await p.keyboard.press('Tab'); path.push((await st()).f); }
   check('Tab: empat kartu, sisi tersembunyi dilewati', path.every(f => f === 'cc-btn'), path);
   await p.evaluate(() => document.querySelectorAll('.cc-btn')[2].focus()); await p.keyboard.press('Enter'); await wait(1300); s = await st(); check('Enter membalik', s.open === 2);
@@ -96,10 +97,10 @@ if (on('kartu')) {
 // ---------- tautan ----------
 if (on('tautan')) {
   const p = await at(b, 'd1440', { errors });
-  const L = await p.evaluate(() => ({ ft: [...document.querySelectorAll('.ot-foot a')].map(a => [a.textContent.trim(), a.getAttribute('href'), a.target, a.rel]), cta: document.querySelector('.ot-cta').getAttribute('href'), back: [...document.querySelectorAll('.cc-end a')].map(a => a.getAttribute('href')), add: [...document.querySelectorAll('a[href="#collection"]')].length }));
+  const L = await p.evaluate(() => ({ ft: [...document.querySelectorAll('.ot-foot a')].map(a => [a.textContent.trim(), a.getAttribute('href'), a.target, a.rel]), back: [...document.querySelectorAll('.cc-end a')].map(a => a.getAttribute('href')), add: [...document.querySelectorAll('a[href="#collection"]')].length }));
   check('footer: tautan dalam dan luar', L.ft.length === 13 && L.ft.filter(x => /^https/.test(x[1])).every(x => x[2] === '_blank' && x[3] === 'noopener') && L.ft[0][1] === 'mailto:hello@sansbrothers.com', L.ft.map(x => x[1]));
-  for (const [q, name] of [['.ot-cta', 'Explore the ritual'], ['.ft-links a:nth-child(3)', 'Treat'], ['.ft-links a:nth-child(5)', 'About'], ['.ft-top', 'Back to top']]) {
-    await go(p, q === '.ot-cta' ? 0 : 1); await p.evaluate((q) => document.querySelector(q).click(), q); await wait(3200);
+  for (const [q, name] of [['.ft-links a:nth-child(3)', 'Treat'], ['.ft-links a:nth-child(5)', 'About'], ['.ft-top', 'Back to top']]) {
+    await go(p, 1); await p.evaluate((q) => document.querySelector(q).click(), q); await wait(3200);
     const r = await p.evaluate(() => ({ y: Math.round(scrollY), s: +__story.s.toFixed(2), f: +(__story.pos - __story.f0).toFixed(2) }));
     check(`${name} mendarat`, name === 'Back to top' ? r.y < 3 : name === 'About' ? r.s > 1 && r.s < 3 : r.f > 0 && r.f < 1.2, r);
   }
@@ -128,7 +129,7 @@ if (on('diam')) {
     const p = await at(b, vp, { three: false, reduce: true, errors }); await wait(600); const r = await p.evaluate(async () => {
       const ok = []; for (const q of ['#col-title', '.cc-btn', '.ot-fin h2', '.ot-box img', '.ft-mail', '.ft-top']) { const e = document.querySelector(q); e.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise(r => setTimeout(r, 250)); const b = e.getBoundingClientRect(), t = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); ok.push([q, b.top >= 0 && b.bottom <= innerHeight, getComputedStyle(e).opacity === '1', q === '.ot-box img' || e.contains(t) || t?.contains(e)]); } return { ok, pinned: __outro.pinned, gl: !!document.querySelector('.ot-gl') }; });
     check(`reduced motion ${vp}: tanpa pin dan 3D, semua isi terlihat`, !r.pinned && !r.gl && r.ok.every(x => x[1] && x[2] && x[3]), r.ok);
-    await p.evaluate(() => { document.querySelectorAll('.cc-btn')[0].scrollIntoView({ block: 'center' }); document.querySelectorAll('.cc-btn')[0].click(); }); await wait(250); check(`reduced motion ${vp}: kartu berbalik seketika`, await p.evaluate(() => __outro.open === 0 && getComputedStyle(document.querySelector('.cc-back')).visibility === 'visible' && getComputedStyle(document.querySelector('.cc-add').parentElement).opacity === '1'));
+    await p.evaluate(() => { document.querySelectorAll('.cc-btn')[0].scrollIntoView({ block: 'center' }); document.querySelectorAll('.cc-btn')[0].click(); }); await wait(250); check(`reduced motion ${vp}: kartu berbalik seketika`, await p.evaluate(() => __outro.open === 0 && getComputedStyle(document.querySelector('.cc-back')).visibility === 'visible' && getComputedStyle(document.querySelector('.cc-end a').parentElement).opacity === '1'));
     await p.close();
   }
 }
