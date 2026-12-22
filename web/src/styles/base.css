@@ -56,3 +56,7 @@ main:focus { outline: none; }
   .fc-arrow, .fm-x, .menu-ic, .dock-arrow, .cta .gdot, .cta-hp .gdot { transition: color .2s, border-color .2s; }
   .fc-arrow::before, .fm-x::before, .menu-ic::before, .dock-arrow::before, .cta .gdot::after, .cta-hp .gdot::after { transition: none; }
 }
+/* warna tinta Studio (studio.css). Didaftarkan di sini: @property yang datang belakangan membuat gaya seluruh halaman dihitung ulang (D-120) */
+@property --si { syntax: '<color>'; inherits: true; initial-value: #3D272B; }
+@property --s2 { syntax: '<color>'; inherits: true; initial-value: #523D3F; }
+@property --sa { syntax: '<color>'; inherits: true; initial-value: #85403A; }

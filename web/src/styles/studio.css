@@ -1,15 +1,13 @@
 /* D-105: Ritual Studio, layar penuh di /studio (acuan Prototype v3). Dimuat bersama JS Studio, bukan di CSS awal.
    --u = satu piksel desain pada kerangka 1440×900. Layar lebar: tiga kolom; potret (≤ 10/11): judul, potret, lalu kontrol.
    Tinta: data-ink (sky.ts). --si teks, --s2 teks kedua, --sa aksen, --sx kebalikan tinta; terdaftar sebagai warna supaya bisa melebur. */
-@property --si { syntax: '<color>'; inherits: true; initial-value: #3D272B; }
-@property --s2 { syntax: '<color>'; inherits: true; initial-value: #523D3F; }
-@property --sa { syntax: '<color>'; inherits: true; initial-value: #85403A; }
 .studio { --si: var(--neutral-900); --s2: var(--neutral-800); --sa: var(--rose-clay-800); --sx: var(--neutral-50); --well: rgba(255, 255, 255, .46);
   --edge: color-mix(in srgb, var(--si) 24%, transparent);
   --h: max(100svh, 600px); --u: min(calc(100vw / 1440), calc(var(--h) / 900)); --top: max(104px, calc(112 * var(--u))); --f: max(14px, calc(14 * var(--u)));
   position: fixed; inset: 0; z-index: 19; /* di bawah navbar (20), yang memudar di atas tirai */
   overflow: hidden; visibility: hidden; color: var(--si); background: #FCF1E9; font: 400 var(--f)/1.5 var(--sans); outline: none; }
 .studio.show { visibility: visible; }
+@media (pointer: coarse) { .studio:not(.show) { content-visibility: hidden; } } /* D-120: dipanaskan di tengah halaman tanpa menghitung tata letaknya */
 .studio[data-ink=dark] { --si: #000; --s2: #000; --sa: #000; --well: transparent; }
 .studio[data-ink=light] { --si: #FFF; --s2: #FFF; --sa: #FFF; --sx: #000; --well: transparent; }
 .studio[data-ink=night] { --si: var(--neutral-100); --s2: var(--neutral-200); --sa: #E8C3CE; --sx: #2A2032; --well: rgba(255, 255, 255, .08); }

@@ -6,6 +6,7 @@ import { gsap } from 'gsap';
 import '../styles/studio.css';
 import { studioMarkup } from '../markup/studio';
 import { EVENING, SKINS, STEPS, TEXT, TIMES, stepsOf, type Skin, type Time } from './data';
+import { TOUCH } from '../quiet';
 import { createSky } from './sky';
 import { createCurtain } from './curtain';
 
@@ -27,7 +28,9 @@ export function createStudio(hooks: StudioHooks) {
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!, $$ = <T extends HTMLElement = HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
   const stage = $('.st-stage'), after = $('.after'), un = $('.un'), line = $('.line'), knob = $('.line b'), play = $('.st-play'), now = $('.now'), tagL = $('.tag.l'), tagR = $('.tag.r');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const sky = createSky(root, () => syncMeta());
+  let made: ReturnType<typeof createSky> | null = null;
+  const sky = () => made ??= createSky(root, () => syncMeta());
+  if (!TOUCH) sky(); // D-120: menyusunnya memaksa tata letak seluruh Studio; di HP baru saat Studio dibuka, bukan di tengah scroll
   const curtain = createCurtain(root, hooks.portrait);
 
   // ---------- gambar: potret dasar dulu, sisanya sesudah Studio terlihat ----------
@@ -147,7 +150,7 @@ export function createStudio(hooks: StudioHooks) {
     const night = st.time === 'pm';
     // potret malam siap dulu, supaya langit dan cahaya wajah berganti bersama
     void Promise.race([Promise.all([...still('base-night'), ...still('final-night')].map(fill)), new Promise(r => setTimeout(r, 900))])
-      .then(() => { if ((st.time === 'pm') === night) sky.set(night, reduce.matches ? SKY_REDUCED : SKY); });
+      .then(() => { if ((st.time === 'pm') === night) sky().set(night, reduce.matches ? SKY_REDUCED : SKY); });
   });
 
   // ---------- keluar, fokus ----------
@@ -168,7 +171,7 @@ export function createStudio(hooks: StudioHooks) {
   const meta = document.querySelector<HTMLMetaElement>('meta[name=theme-color]');
   let opened = false, metaWas = meta?.content ?? '';
   let paused: HTMLVideoElement[] = [];
-  function syncMeta() { if (opened && meta) meta.content = sky.meta(); }
+  function syncMeta() { if (opened && meta) meta.content = sky().meta(); }
   function hold(on: boolean) {
     html.classList.toggle('studio-on', on); app.inert = on;
     if (on) { paused = [...app.querySelectorAll('video')].filter(v => !v.paused); paused.forEach(v => v.pause()); }
@@ -177,7 +180,7 @@ export function createStudio(hooks: StudioHooks) {
   text(); paintCut();
 
   return {
-    root, ready, /** untuk pengujian: langit ditahan di t */ sky: (t: number) => sky.hold(t), get opened() { return opened; },
+    root, ready, /** untuk pengujian: langit ditahan di t */ sky: (t: number) => sky().hold(t), get opened() { return opened; },
     /** direct: dibuka dari alamat /studio, tanpa tirai; isi masuk dengan fade singkat */
     async open(direct = false) {
       if (opened) return;
