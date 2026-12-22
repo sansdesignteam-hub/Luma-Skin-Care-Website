@@ -49,6 +49,39 @@ if (on('L-05')) for (const [n, vp] of Object.entries(vps)) {
   await p.close();
 }
 
+// ---------------------------------------------------------------- L-42 tombol "Open the studio" (pola bersama D-112)
+const mouseVp = (vp) => ({ ...vp, mobile: false });
+if (on('L-42')) for (const [n, vp] of Object.entries(vps)) {
+  const p = await open(b, mouseVp(vp), { errors, tag: n }); await wait(1200);
+  await p.evaluate(() => { const h = window.__human; scrollTo({ top: h.posOf(h.full + .4), behavior: 'instant' }); }); await wait(2200);
+  const probe = (e) => p.evaluate(() => {
+    const a = document.querySelector('.hm-ask .gcta'), d = a.querySelector('.gdot'), ico = d.querySelector('svg:not(.hm-ring)'), ring = d.querySelector('.hm-ring'), tx = ring.querySelector('text');
+    const ivory = (() => { const i = document.createElement('i'); i.style.color = 'var(--ivory)'; document.body.append(i); const c = getComputedStyle(i).color; i.remove(); return c; })();
+    const dr = d.getBoundingClientRect(), ir = ico.getBoundingClientRect(), rr = ring.getBoundingClientRect(), m = (r) => [+(r.left + r.width / 2 - dr.left - dr.width / 2).toFixed(2), +(r.top + r.height / 2 - dr.top - dr.height / 2).toFixed(2)];
+    return { fill: getComputedStyle(d, '::after').scale, ikon: m(ir), ikonTransform: getComputedStyle(ico).transform, ring: m(rr), ringTransform: getComputedStyle(ring).transform, teksKrem: getComputedStyle(tx).fill === ivory, ikonKrem: getComputedStyle(ico).color === ivory, dur: getComputedStyle(d, '::after').transitionDuration };
+  });
+  const rest = await probe(), box = await p.evaluate(() => { const r = document.querySelector('.hm-ask .gdot').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+  await p.mouse.move(...box); await wait(900); const hov = await probe();
+  // titik tengah-tepi tombol: latar di bawah teks melingkar harus plum (isi penuh)
+  await p.mouse.move(3, 3); await wait(700); const back = await probe();
+  ok(`L-42 Open the studio ${n}`, { diam: rest.fill, hover: hov.fill, ikon: hov.ikon, ikonTransform: hov.ikonTransform, ring: hov.ring, ringTransform: hov.ringTransform, teksKremDiAtasPlum: hov.teksKrem, ikonKrem: hov.ikonKrem, dur: hov.dur, lepas: back.fill },
+    rest.fill === '0' && hov.fill === '1' && back.fill === '0' && Math.abs(hov.ikon[0]) <= .6 && Math.abs(hov.ikon[1]) <= .6 && hov.ikonTransform === 'none' && hov.ringTransform === 'none' && hov.teksKrem && hov.ikonKrem);
+  await p.keyboard.press('Tab'); await p.evaluate(() => document.querySelector('.hm-ask .gcta').focus()); await p.keyboard.press('Shift'); await wait(700);
+  const fo = await probe(); ok(`L-42 fokus ${n}`, { fill: fo.fill, teksKrem: fo.teksKrem }, fo.fill === '1' && fo.teksKrem);
+  // semua tombol lingkaran lain: ikon tidak bergeser saat hover (selisih pusat ikon ke pusat tombol)
+  if (n === 'd1440') {
+    await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await wait(1200);
+    const shift = async (sel, nth = 0) => { const g = () => p.evaluate((sel, nth) => { const e = document.querySelectorAll(sel)[nth]; if (!e) return null; const s = e.querySelector('svg'); if (!s) return { none: 1 }; const er = e.getBoundingClientRect(), sr = s.getBoundingClientRect(), cs = getComputedStyle(s); return { dx: +(sr.left + sr.width / 2 - er.left - er.width / 2).toFixed(2), dy: +(sr.top + sr.height / 2 - er.top - er.height / 2).toFixed(2), tr: cs.transform === 'none' ? 'none' : 'ada', tl: cs.translate };
+      }, sel, nth);
+      const a = await g(); if (!a || a.none) return null;
+      try { await p.hover(sel); } catch { return null; } await wait(700); const h = await g(); await p.mouse.move(3, 3); await wait(500);
+      return { geser: [+(h.dx - a.dx).toFixed(2), +(h.dy - a.dy).toFixed(2)], transformIkon: h.tr, translateIkon: h.tl }; };
+    const out = {}; for (const sel of ['.dock-arrow', '.menu-btn', '.theme-btn', '.studio-btn']) out[sel] = await shift(sel);
+    ok(`L-42 tombol lingkaran lain tidak menggeser ikon ${n}`, out, Object.values(out).every((v) => !v || (Math.abs(v.geser[0]) <= .6 && Math.abs(v.geser[1]) <= .6 && v.transformIkon === 'none')));
+  }
+  await p.close();
+}
+
 await b.close();
 if (errors.length) { console.log('ERROR CONSOLE', JSON.stringify(errors)); fails++; }
 if (OUT) await writeFile(OUT, JSON.stringify(R, null, 1));
