@@ -1,0 +1,58 @@
+{
+ "L-37 p375": {
+  "elemenDiukur": 140,
+  "studioInteraktif": 6,
+  "seeDetailDapatDisentuh": [
+   [
+    70,
+    46
+   ],
+   [
+    70,
+    46
+   ],
+   [
+    70,
+    46
+   ],
+   [
+    70,
+    46
+   ]
+  ],
+  "dibawah44": [],
+  "tampilanSeeDetail": [
+   61,
+   35
+  ],
+  "pass": true
+ },
+ "L-37 t768": {
+  "elemenDiukur": 147,
+  "studioInteraktif": 6,
+  "seeDetailDapatDisentuh": [
+   [
+    70,
+    46
+   ],
+   [
+    70,
+    46
+   ],
+   [
+    70,
+    46
+   ],
+   [
+    70,
+    46
+   ]
+  ],
+  "dibawah44": [],
+  "tampilanSeeDetail": [
+   61,
+   35
+  ],
+  "pass": true
+ }
+}

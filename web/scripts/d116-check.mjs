@@ -82,6 +82,39 @@ if (on('L-42')) for (const [n, vp] of Object.entries(vps)) {
   await p.close();
 }
 
+// ---------------------------------------------------------------- L-37 area sentuh ≥ 44×44 (375 dan 768): halaman, kartu terbalik, pop-up, menu, /studio
+const SCAN = () => {
+  const out = [], hit = (el, x, y) => { const q = document.elementFromPoint(x, y); return !!q && (q === el || el.contains(q)); };
+  for (const el of document.querySelectorAll('a[href], button, [role=tab], input, summary, [tabindex="0"]')) {
+    const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
+    const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.pointerEvents === 'none') continue;
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2; if (cx < 0 || cy < 0 || cx > innerWidth || cy > innerHeight) continue;
+    if (!hit(el, cx, cy)) { if (+cs.opacity > .5 && el.checkVisibility?.({ opacityProperty: true })) out.push([`TERTUTUP ${(el.className?.baseVal ?? el.className) || el.tagName}${el.getAttribute('href') ? `[${el.getAttribute('href')}]` : ''}`, 0, 0]); continue; }
+    const ext = (dx, dy) => { let d = 0; while (d < 40 && hit(el, cx + dx * d, cy + dy * d)) d += .5; return d; };
+    out.push([((el.className?.baseVal ?? el.className) || el.tagName) + (el.getAttribute('href') ? `[${el.getAttribute('href')}]` : '') + (el.textContent.trim().slice(0, 14) ? `«${el.textContent.trim().slice(0, 14)}»` : ''), +(ext(-1, 0) + ext(1, 0)).toFixed(1), +(ext(0, -1) + ext(0, 1)).toFixed(1)]);
+  } return out;
+};
+if (on('L-37')) for (const [n, vp] of [['p375', VP.p375], ['t768', VP.t768]]) {
+  const p = await open(b, vp, { errors, tag: n }); await wait(1000);
+  const bad = new Set(); let count = 0;
+  const scan = async (tag) => { const r = await p.evaluate(SCAN); count += r.length; r.filter(([k, w, h]) => (w < 44 || h < 44) && !(k.startsWith('TERTUTUP') && /^(menu|\/studio)/.test(tag))).forEach(([k, w, h]) => bad.add(`${tag}: ${k} ${w}x${h}`)); return r; };
+  await scan('atas'); await p.click('.menu-btn'); await wait(1300); await scan('menu'); await p.keyboard.press('Escape'); await wait(900);
+  await p.evaluate(() => document.querySelector('.hot-lead')?.click()); await wait(900); await scan('pop-up lead'); await p.keyboard.press('Escape'); await wait(600);
+  await p.evaluate(() => document.querySelector('.hot-lens')?.click()); await wait(900); await scan('pop-up lens'); await p.keyboard.press('Escape'); await wait(600);
+  for (const y of [.5, 1.2, 2.2, 3.3]) { await p.evaluate((y) => scrollTo({ top: __story.posOf(y), behavior: 'instant' }), y); await wait(900); await scan(`story ${y}`); }
+  await p.evaluate(() => document.getElementById('collection').scrollIntoView({ behavior: 'instant' })); await wait(2500); await scan('collection');
+  const see = []; for (let k = 0; k < 4; k++) { await p.evaluate((k) => { const c = document.querySelectorAll('.cc')[k]; c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' }); c.click(); }, k); await wait(3200);
+    const r = await scan(`kartu ${k} terbalik`); const a = r.find((x) => x[0].includes('See detail')); if (a) see.push([a[1], a[2]]); await p.keyboard.press('Escape'); await wait(1000); }
+  await p.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })); await wait(2000); await scan('akhir');
+  // elemen di atas "See detail" tidak boleh tertutup: titik tepi atas/bawah kotak sentuh harus tetap milik elemen asalnya (dicek lewat ext simetris) — lihat selisih ukuran visual
+  const vis = await p.evaluate(() => { const a = document.querySelector('.cc-end a'); const r = a.getBoundingClientRect(), v = getComputedStyle(a, '::after'); return { visual: [Math.round(r.width), Math.round(r.height)], after: [v.top, v.bottom, v.left, v.right] }; });
+  const logo = await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await wait(800);
+  // /studio
+  await p.goto(BASE + 'studio', { waitUntil: 'load' }); await wait(3500); await scan('/studio'); const studioN = await p.evaluate(() => document.querySelectorAll('#studio button, #studio a').length);
+  ok(`L-37 ${n}`, { elemenDiukur: count, studioInteraktif: studioN, seeDetailDapatDisentuh: see, dibawah44: [...bad], tampilanSeeDetail: vis.visual }, bad.size === 0 && see.length === 4 && see.every(([w, h]) => w >= 44 && h >= 44));
+  await p.close();
+}
+
 await b.close();
 if (errors.length) { console.log('ERROR CONSOLE', JSON.stringify(errors)); fails++; }
 if (OUT) await writeFile(OUT, JSON.stringify(R, null, 1));
