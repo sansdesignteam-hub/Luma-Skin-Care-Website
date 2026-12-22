@@ -1,20 +1,22 @@
 // D-108: Collection → penutup karton → footer (Prototype v3, updateOutro). Satu panggung menempel; p = 0 saat tepi atasnya di puncak
 // layar, 1 di ujung halaman. Satu titik cerita yang dihaluskan (head, seperti Human moment) menggerakkan DOM dan 3D bersama:
-//   .10–.24 kartu pergi, produk turun ke atas kartonnya    .13–.24 karton naik       .30 + .08k  botol k masuk, lalu tutupnya menutup
-//   .58–.74 "Back to the ritual."                          .66–.80 karton terangkat ke footer                  .76–.90 isi footer
+//   .10–.24 kartu pergi, produk turun ke atas kartonnya    .13–.24 karton naik       .29 + .07k  botol k masuk, lalu tutupnya menutup
+//   .585–.655 "Back to the ritual."    .62–.80 karton berputar ke satu arah dan merapat menjadi satu barisan (D-119)
+//   .86–.97 barisan naik, judul pergi, isi footer masuk bersamaan
+// Kamera: 7° di kartu (tampak depan modal), 30° selama karton terbuka supaya bagian dalamnya terlihat, 9° di barisan (D-119 L-39).
 // 3D (public/hero3d/set3d.js) menggambar keempat pasang dalam satu kanvas, hanya bila ada yang berubah. Selama 3D belum siap, atau tidak
 // ada (Save-Data, tanpa WebGL, terlalu lambat, konteks hilang), gambar diam di kartu dan karton tertutup memainkan cerita yang sama.
 // Tanpa pin (reduced motion, layar sangat pendek): hanya kartu yang dipasang di sini; sisanya CSS.
 import { gsap } from 'gsap';
 import { BASE, SLOW, gate, verdict } from '../hero/gate3d';
 import type { FormulaId } from '../story/data';
-import { BOX, FOOT, ITEMS, PIN_MQ, ROW_MQ } from './data';
+import { BOX, FOOT, ITEMS, LINE, PIN_MQ, ROW_MQ } from './data';
 
 interface Product { x?: number; y?: number; yaw?: number; rx?: number; rz?: number }
-interface Pass { id: FormulaId; x: number; y: number; k: number; sx?: number; az?: number; roll?: number; product?: Product | null; carton?: { open: number } | null }
+interface Pass { id: FormulaId; x: number; y: number; k: number; sx?: number; az?: number; el?: number; product?: Product | null; carton?: { open: number } | null }
 interface Set3D {
   ready: Promise<Set3D>; size(w: number, h: number, ratio: number): void; draw(list: Pass[]): void;
-  project(x: number, y: number, az: number): [number, number];
+  project(x: number, y: number, az: number, el: number): [number, number];
   info(id: FormulaId): { h: number; w: number; box: number; seat: [number, number, number]; spare: [number, number] };
   slosh(id: FormulaId, dt: number, pose: Product): boolean; calm(id: FormulaId): void; bench(n?: number): number; dispose(): void;
 }
@@ -27,18 +29,29 @@ const R = (p: number, a: number, b: number) => { const t = cl((p - a) / (b - a))
 const L = (a: number, b: number, t: number) => a + (b - a) * t;
 const RAD = Math.PI / 180;
 
-// Letak karton di bingkai prototipe. Penutup: [x tengah, y alas, tinggi]; footer: [x tengah, y tengah, tinggi, miring]
-const WIDE = { w: 1440, h: 900, fin: [[408.5, 800, 220], [614, 800, 230], [815, 800, 200], [1022.5, 800, 140]],
-  foot: [[452, 306, 190, -10], [629, 279, 210, 6], [866, 314, 170, -4], [1048, 339, 120, 10]] };
-const TALL = { w: 390, h: 844, fin: [[52, 640, 150], [138, 640, 160], [219, 640, 130], [314, 640, 88]],
-  foot: [[70, 184, 130, -10], [158, 154, 146, 6], [240, 190, 116, -4], [320, 232, 76, 10]] };
-/** karton penutup dilihat dari sedikit kanan, di footer lebih miring (derajat); jarak botol di atas karton (m) */
-const AZ = 14, AZ_FOOT = 24, ABOVE = .025;
-const boxH: Record<FormulaId, number> = { cleanser: .165, toner: .168, serum: .125, moisturizer: .076 };
+/** kamera (derajat): kartu, karton terbuka, barisan akhir (sama dengan gambar diamnya, scripts/d108-stills.mjs) */
+const EL = 7, AZ = 14, EL_OPEN = 30;
+/** karton, meter: lebar, dalam, tinggi; span = lebar gambar dengan kedua flap terbuka */
+const SIZE: Record<FormulaId, [number, number, number, number]> = { cleanser: [.058, .054, .165, .111], toner: [.058, .054, .168, .111], serum: [.044, .042, .125, .083], moisturizer: [.082, .078, .076, .153] };
+/** botol menunggu di atas karton setinggi ini × dalamnya karton: logo dan teks di balik tutup tetap terbaca penuh (D-119 L-39) */
+const above = (id: FormulaId) => SIZE[id][1] * 1.42;
+/** botol k mulai masuk */
+const from = (k: number) => .29 + k * .07;
+
+/** Barisan akhir: empat karton di satu alas, sisi depannya sebidang, dilihat dari LINE. Titik alas tiap karton dan tepi kiri-kanan, meter. */
+function lineup(gap: number) {
+  const a = LINE.az * RAD, C = Math.cos(a), S = Math.sin(a), up = Math.sin(LINE.el * RAD); let X = 0, lo = 9, hi = -9;
+  const at = ITEMS.map(({ id }) => {
+    const [w, d] = SIZE[id], x = (X + w / 2) * C + d / 2 * S, half = (w * C + d * Math.abs(S)) / 2;
+    const y = (d / 2 * C - (X + w / 2) * S) * up; X += w + gap; lo = Math.min(lo, x - half); hi = Math.max(hi, x + half);
+    return { x, y };
+  });
+  const low = Math.min(...at.map(q => q.y)); return { at: at.map(q => ({ x: q.x - (lo + hi) / 2, y: q.y - low })), w: hi - lo };
+}
 
 export function createOutro(section: HTMLElement) {
   const $ = <T extends HTMLElement>(q: string) => section.querySelector<T>(q)!, $$ = <T extends HTMLElement>(q: string) => [...section.querySelectorAll<T>(q)];
-  const stage = $('.ot-stage'), col = $('.ot-col'), row = $('.ot-row'), fin = $('.ot-fin'), foot = $('.ot-foot'), wash = $('.ot-wash'), see = $('.ot-see'), dots = $$<HTMLButtonElement>('.ot-dots button');
+  const stage = $('.ot-stage'), col = $('.ot-col'), row = $('.ot-row'), fin = $('.ot-fin'), foot = $('.ot-foot'), wash = $('.ot-wash'), floor = $('.ot-floor'), see = $('.ot-see'), dots = $$<HTMLButtonElement>('.ot-dots button');
   const pinMq = matchMedia(PIN_MQ), rowMq = matchMedia(ROW_MQ), reduce = matchMedia('(prefers-reduced-motion: reduce)'), fine = matchMedia('(hover: hover) and (pointer: fine)');
   const pinned = () => pinMq.matches && !section.classList.contains('flow');
   const cards = ITEMS.map((it, k) => {
@@ -135,24 +148,40 @@ export function createOutro(section: HTMLElement) {
   dots.forEach((d, i) => d.addEventListener('click', (e) => { e.stopPropagation(); const c = cards[i].el; row.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - row.clientWidth / 2, behavior: reduce.matches ? 'instant' : 'smooth' }); }));
 
   // ---------- ukuran ----------
-  const g = { W: 0, H: 0, u: 1, x0: 0, yk: 1, cw: 0, rw: 0, rh: 0, rx: 0, ry: 0, tall: false, row: false };
+  const g = { W: 0, H: 0, cw: 0, rw: 0, rh: 0, rx: 0, ry: 0, row: false, ka: 1, ya: 0, xa: [0, 0, 0, 0], pan: [0, 0, 0, 0], kb: 1, yb: 0, kc: 1, yc: 0, line: lineup(0) };
   function measure() {
     row.style.transform = '';
     const s = stage.getBoundingClientRect(), r = row.getBoundingClientRect();
-    g.W = stage.clientWidth; g.H = stage.clientHeight; g.row = rowMq.matches; g.tall = g.W / g.H < 1;
-    const F = g.tall ? TALL : WIDE;
-    g.yk = g.H / F.h; g.u = g.tall ? Math.min(g.W / F.w, g.H / 760, 1.75) : Math.min(g.W / F.w, g.H / F.h);
+    g.W = stage.clientWidth; g.H = stage.clientHeight; g.row = rowMq.matches;
     g.rx = r.left - s.left; g.ry = r.top - s.top; g.rw = row.scrollWidth; g.rh = row.clientHeight;
     cards.forEach((c) => { c.aw = c.turn.offsetWidth; c.ah = c.turn.offsetHeight; c.ax = c.el.offsetLeft + c.turn.offsetLeft; c.ay = c.el.offsetTop + c.turn.offsetTop; });
     g.cw = cards[0].aw;
+    stand();
   }
-  /** karton k di penutup dan di footer, piksel panggung: titik alas, skala, miring */
-  function spots(k: number) {
-    const F = g.tall ? TALL : WIDE, id = ITEMS[k].id, [fx, fy, fh] = F.fin[k], [tx, ty, th, tr] = F.foot[k];
-    // potret: jarak mendatar mengikuti lebar layar, ukuran mengikuti u (layar pendek mengecilkan karton, bukan susunannya)
-    const X = (x: number) => g.W / 2 + (x - F.w / 2) * (g.tall ? Math.min(g.W / F.w, g.u * 1.12) : g.u);
-    const h = th * g.u, r = tr * RAD, cy = ty * g.yk;
-    return { a: { x: X(fx), y: fy * g.yk, k: fh * g.u / boxH[id] }, b: { x: X(tx) - Math.sin(r) * h / 2, y: cy + Math.cos(r) * h / 2, k: h / boxH[id], roll: tr } };
+  /** Letak karton, piksel panggung. a = terbuka (berjarak supaya flapnya leluasa), b = barisan di bawah judul, c = barisan di atas footer */
+  function stand() {
+    const { W, H } = g, narrow = W < 600, spans = ITEMS.map(i => SIZE[i.id][3]), sum = spans.reduce((x, y) => x + y);
+    // a: setinggi mungkin (karton + botol di atasnya ± 0,46 m); di HP barisnya lebih lebar dari layar dan bergeser mengikuti botol yang masuk
+    g.ka = Math.min(H * .77 / .46, narrow ? 9e9 : W * .94 / (sum + .03)); g.ya = H * .885;
+    const gap = Math.max(.01, Math.min(.06, (W * .64 / g.ka - sum) / 3)), full = (sum + 3 * gap) * g.ka, m = 14;
+    let x = 0; const mid = spans.map(w => { const c = x + w / 2; x += w + gap; return c * g.ka; });
+    const shift = (c: number) => full + 2 * m <= W ? (W - full) / 2 : Math.max(W - m - full, Math.min(m, W / 2 - c));
+    g.xa = mid; g.pan = mid.map(shift);
+    // b dan c: skala mengikuti tinggi, jarak antarkarton mengisi lebar yang dituju
+    const goal = narrow ? .9 : g.row ? .82 : .63, C = Math.cos(LINE.az * RAD), tight = lineup(.003).w, tallest = .178;
+    g.kb = Math.min(H * (g.row ? .335 : .45) / tallest, W * goal / tight);
+    g.line = lineup(Math.max(.003, Math.min(.05, .003 + (W * goal / g.kb - tight) / 3 / C)));
+    const last = fin.lastElementChild as HTMLElement, under = last.offsetTop + last.offsetHeight, top = 72, foots = foot.offsetTop + footers[0].offsetTop, h = tallest * g.kb;
+    g.yb = under + h + Math.max(16, (H - under - h) * .46);
+    g.kc = Math.min(g.kb, (foots - top - 40) / tallest);
+    g.yc = foots - Math.max(20, (foots - top - tallest * g.kc) * .5);
+  }
+  /** karton k pada titik cerita p: titik alas dan skala, piksel panggung; kamera; line = seberapa jauh ia sudah masuk barisan */
+  function spot(k: number, p: number) {
+    const line = R(p, .62, .78), rise = R(p, .86, .97), q = g.line.at[k];
+    let pan = g.pan[0]; for (let i = 1; i < 4; i++) pan += (g.pan[i] - g.pan[i - 1]) * R(p, from(i) - .065, from(i) - .005);
+    const kb = L(g.kb, g.kc, rise), turn = R(p, .62 + k * .012, .76 + k * .012);
+    return { line, x: L(g.xa[k] + pan, g.W / 2 + q.x * kb, line), y: L(g.ya, L(g.yb, g.yc, rise) - q.y * kb, line), k: L(g.ka, kb, line), az: L(AZ, LINE.az, turn), el: L(EL_OPEN, LINE.el, line) };
   }
 
   // ---------- 3D ----------
@@ -202,29 +231,26 @@ export function createOutro(section: HTMLElement) {
     canvas.style.width = `${w}px`; canvas.style.height = `${h}px`;
   }
 
-  /** keempat pasang pada titik cerita p. t = detik, untuk gerak melayang */
-  function poses(p: number, t: number): Pass[] {
-    const list: Pass[] = [], out = R(p, .1, .24), up = R(p, .13, .24), lift = R(p, .66, .8), z = g.row ? 1.07 : 1;
+  /** keempat pasang pada titik cerita p, dari yang terjauh: di barisan, karton kiri paling dekat ke kamera */
+  function poses(p: number): Pass[] {
+    const list: Pass[] = [], out = R(p, .1, .24), up = R(p, .13, .24), z = g.row ? 1.07 : 1;
     const ox = inRow ? 0 : g.rx - row.scrollLeft, oy = inRow ? 0 : g.ry;
-    for (const c of cards) {
-      const { id } = c.it, k = c.k, I = set!.info(id), { a, b } = spots(k), from = .3 + k * .08, down = R(p, from, from + .1), shut = 1 - R(p, from + .09, Math.min(from + .16, .655));
-      // kartu
-      const ck = c.it.k * z * c.ah, cx = c.ax + ox + c.aw / 2, cy = c.ay + oy + FOOT * c.ah + cardY(k, p) - c.lift * .04 * c.ah;
+    for (const c of [...cards].reverse()) {
+      const { id } = c.it, k = c.k, I = set!.info(id), a = spot(k, p), f = from(k), wait = I.box + above(id);
       if (out < 1) {
-        if (up > 0) list.push({ id, x: a.x, y: a.y + (1 - up) * (g.H * 1.06 - a.y + (I.box + .1) * a.k), k: a.k, az: AZ, carton: { open: 1 } });
+        const ck = c.it.k * z * c.ah, cx = c.ax + ox + c.aw / 2, cy = c.ay + oy + FOOT * c.ah + cardY(k, p) - c.lift * .04 * c.ah; // kartu
+        if (up > 0) list.push({ id, x: a.x, y: a.y + (1 - up) * (g.H * 1.06 - a.y + (I.box + .1) * a.k), k: a.k, az: AZ, el: EL_OPEN, carton: { open: 1 } });
         const half = Math.cos(Math.min(1, c.flip.f) * Math.PI); // ikut berputar bersama kartunya; di sisi belakang tidak digambar
         if (c.flip.f >= .5 && out < .5) continue;
         // jalan ke atas karton: titik alasnya bergerak lurus di layar; kamera, jarak, dan tinggi mata berubah bersamanya supaya gambar
         // terakhir di sini sama persis dengan gambar pertama bersama karton
-        const py = (I.box + ABOVE) * out, px = I.seat[0], az = AZ * out, k1 = L(ck, a.k, out) * (1 + .05 * c.lift);
-        const end = set!.project(px, I.box + ABOVE, AZ), here = set!.project(px, py, az);
-        list.push({ id, x: L(cx + px * ck, a.x + end[0] * a.k, out) - here[0] * k1, y: L(cy, a.y - end[1] * a.k, out) + here[1] * k1, k: k1, sx: c.flip.f > 0 && out < .5 ? Math.max(.02, half) : 1, az,
+        const py = wait * out, px = I.seat[0], az = AZ * out, el = L(EL, EL_OPEN, out), k1 = L(ck, a.k, out) * (1 + .05 * c.lift);
+        const end = set!.project(px, wait, AZ, EL_OPEN), here = set!.project(px, py, az, el);
+        list.push({ id, x: L(cx + px * ck, a.x + end[0] * a.k, out) - here[0] * k1, y: L(cy, a.y - end[1] * a.k, out) + here[1] * k1, k: k1, sx: c.flip.f > 0 && out < .5 ? Math.max(.02, half) : 1, az, el,
           product: { x: px, y: py, yaw: c.spin + c.ry + Math.sin(Math.PI * out) * 25, rx: c.rx, rz: c.rz } });
       } else {
-        const bob = Math.sin(t * .9 + k * 1.7) * .004 * lift * b.k;
-        list.push({ id, x: L(a.x, b.x, lift), y: L(a.y, b.y, lift) - bob, k: L(a.k, b.k, lift), roll: b.roll * lift, az: L(AZ, AZ_FOOT - Math.sin(t * .4 + k) * 8, lift), carton: { open: shut },
-          // hilang begitu tutupnya rapat
-          product: shut > 0 ? { x: I.seat[0], y: L(I.box + ABOVE, I.seat[1], down) } : null });
+        const shut = 1 - R(p, f + .09, f + .16); // produk hilang begitu tutupnya rapat
+        list.push({ id, x: a.x, y: a.y, k: a.k, az: a.az, el: a.el, carton: { open: shut }, product: shut > 0 ? { x: I.seat[0], y: L(wait, I.seat[1], R(p, f, f + .1)) } : null });
       }
     }
     return list;
@@ -245,30 +271,33 @@ export function createOutro(section: HTMLElement) {
     cards.forEach((c) => css(c.el, 1 - R(p, .1 + c.k * .01, .2 + c.k * .01), g.row ? 0 : cardY(c.k, p)));
     css(row, 1, g.row ? cardY(0, p) : 0);
     col.classList.toggle('off', p > .12);
-    wash.style.opacity = (R(p, .48, .64) * .65 + R(p, .68, .84) * .35).toFixed(3);
-    const inn = R(p, .57, .65), off = R(p, .68, .74);
-    fin.style.opacity = (inn * (1 - off)).toFixed(3); fin.style.transform = `translateY(${((1 - inn) * 24 - off * 24).toFixed(1)}px)`; fin.style.visibility = inn * (1 - off) > 0 ? '' : 'hidden';
-    const ft = R(p, .76, .9);
+    wash.style.opacity = (R(p, .48, .64) * .65 + R(p, .84, .96) * .35).toFixed(3);
+    // judul naik bersama barisan (setengah jaraknya, jadi tidak tersusul) dan pergi selagi footer masuk: tidak ada layar yang hanya berisi karton
+    const inn = R(p, .585, .655), off = R(p, .87, .925);
+    fin.style.opacity = (inn * (1 - off)).toFixed(3); fin.style.transform = `translateY(${((1 - inn) * 24 - R(p, .86, .97) * Math.max(0, g.yb - g.yc) * .5).toFixed(1)}px)`; fin.style.visibility = inn * (1 - off) > 0 ? '' : 'hidden';
+    // isi footer naik sejauh barisan naik, jadi selalu di bawah alasnya
+    const ft = R(p, .87, .97);
     foot.style.opacity = ft > 0 ? '1' : '0'; foot.classList.toggle('on', ft > .5);
-    footers.forEach((e, i) => css(e, R(p, .76 + (i % 6) * .01, .86 + (i % 6) * .01), (1 - R(p, .76 + (i % 6) * .01, .88 + (i % 6) * .01)) * 20));
+    footers.forEach((e, i) => css(e, R(p, .87 + (i % 6) * .006, .95 + (i % 6) * .006), (1 - R(p, .86, .97)) * Math.max(0, g.yb - g.yc)));
   }
-  /** karton gambar diam dan bayangannya; bayangannya juga dipakai 3D */
-  function boxes(p: number, t: number) {
-    const up = R(p, .13, .24), lift = R(p, .66, .8);
+  /** karton gambar diam, alas, dan bayangannya; alas dan bayangannya juga dipakai 3D */
+  function boxes(p: number) {
+    const up = R(p, .13, .24), T = g.line.w, kb = L(g.kb, g.kc, R(p, .86, .97));
+    floor.style.cssText = `width:${(T * g.kb * 1.24).toFixed(0)}px;height:${(T * g.kb * .13).toFixed(0)}px;opacity:${R(p, .7, .8).toFixed(3)};transform:translate(${(g.W / 2 - T * g.kb * .62).toFixed(1)}px,${(L(g.yb, g.yc, R(p, .86, .97)) - T * kb * .075).toFixed(1)}px) scale(${(kb / g.kb).toFixed(4)})`;
     for (const c of cards) {
-      const id = c.it.id, { a, b } = spots(c.k), wide = BOX.w * BOX.wide[id], k = L(a.k, b.k, lift), y = a.y + (1 - up) * (g.H * 1.06 - a.y + (boxH[id] + .1) * a.k);
+      const id = c.it.id, a = spot(c.k, p), wide = BOX.w * BOX.wide[id], y = a.y + (1 - up) * (g.H * 1.06 - a.y + (SIZE[id][2] + .1) * a.k);
       c.box.style.opacity = up > 0 ? '1' : '0';
-      const sh = c.box.firstElementChild as HTMLElement, w = wide * .62 * a.k;
-      sh.style.cssText = `width:${w.toFixed(0)}px;height:${(w * .16).toFixed(0)}px;left:${(a.x - w * .46).toFixed(1)}px;top:${(a.y - w * .1).toFixed(1)}px;opacity:${(R(p, .18, .25) * (1 - R(p, .655, .72))).toFixed(3)}`;
+      const sh = c.box.firstElementChild as HTMLElement, w = SIZE[id][0] * 1.8 * a.k, h = w * (.06 + .62 * Math.sin(a.el * RAD));
+      sh.style.cssText = `width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;transform:translate(${(a.x - w * .46).toFixed(1)}px,${(a.y - h * .52).toFixed(1)}px);opacity:${R(p, .18, .25).toFixed(3)}`;
       if (live) continue;
-      const img = c.box.querySelector('img')!, iw = wide * k, ih = BOX.h * k, bob = Math.sin(t * .9 + c.k * 1.7) * .004 * lift * b.k;
-      img.style.cssText = `width:${a.k * wide}px;height:${a.k * BOX.h}px;transform-origin:0 0;transform:translate(${L(a.x, b.x, lift).toFixed(1)}px,${(L(y, b.y, lift) - bob).toFixed(1)}px) rotate(${(b.roll * lift).toFixed(2)}deg) translate(${(-iw / 2).toFixed(1)}px,${(-ih * (1 - BOX.foot / BOX.h)).toFixed(1)}px) scale(${(k / a.k).toFixed(4)})`;
+      const img = c.box.querySelector('img')!;
+      img.style.cssText = `width:${g.kb * wide}px;height:${g.kb * BOX.h}px;transform-origin:0 0;transform:translate(${(a.x - wide * a.k / 2).toFixed(2)}px,${(y - a.k * (BOX.h - BOX.foot)).toFixed(2)}px) scale(${(a.k / g.kb).toFixed(5)})`;
     }
   }
 
   // ---------- titik cerita ----------
   const head = { p: 0 };
-  let goal = 0, dirty = true, ticking = false, last = 0, floatAt = 0, close = false;
+  let goal = 0, dirty = true, ticking = false, last = 0, close = false;
   const read = () => { const r = section.getBoundingClientRect(); return cl(-r.top / Math.max(1, r.height - g.H)); };
   const posOf = (p: number) => scrollY + section.getBoundingClientRect().top + p * (section.offsetHeight - g.H);
   function place() {
@@ -287,15 +316,12 @@ export function createOutro(section: HTMLElement) {
   function tick() {
     const now = performance.now();
     if (!close || document.hidden || document.documentElement.classList.contains('studio-full')) { ticking = false; gsap.ticker.remove(tick); return; }
-    // melayang di footer: 30 fps cukup untuk gerak sepelan ini
-    const floats = head.p > .66;
-    if (floats && now - floatAt > 31) dirty = true;
-    if (dirty) { floatAt = now; render(now); }
-    else if (!floats) { ticking = false; gsap.ticker.remove(tick); }
+    if (dirty) render(now);
+    else { ticking = false; gsap.ticker.remove(tick); }
   }
   function render(now: number) {
     const dt = Math.min(.05, Math.max(.001, (now - last) / 1000)); last = now; dirty = false;
-    const p = head.p, t = now / 1000, kk = 1 - Math.exp(-dt * 6);
+    const p = head.p, kk = 1 - Math.exp(-dt * 6);
     if (follow.step(dt)) dirty = true;
     rehover();
     for (const c of cards) { // produk menoleh ke penunjuk, dan berputar sekali tiap kali didatangi
@@ -309,8 +335,8 @@ export function createOutro(section: HTMLElement) {
       if (c.moving && !busy && !wave) { c.spin = c.spinTo = 0; c.lift = on ? c.lift : 0; set?.calm(c.it.id); }
       c.moving = busy || wave; if (c.moving) dirty = true;
     }
-    dom(p); boxes(p, t);
-    if (set && live) { seat(p); set.draw(poses(p, t)); }
+    dom(p); boxes(p);
+    if (set && live) { seat(p); set.draw(poses(p)); }
   }
 
   // ---------- fokus: isi yang sedang tidak terlihat dibawa ke layar ----------
@@ -335,15 +361,15 @@ export function createOutro(section: HTMLElement) {
     drawn = -1;
     if (!pinned()) { // mengalir: lepas semua yang ditulis di sini
       stop3d();
-      [...fades, ...footers, row, fin, foot, wash, ...cards.flatMap(c => [c.el, c.box, c.box.firstElementChild as HTMLElement, c.box.querySelector('img')!])].forEach(e => { for (const n of ['opacity', 'transform', 'visibility', 'width', 'height', 'left', 'top', 'transform-origin']) e.style.removeProperty(n); });
+      [...fades, ...footers, row, fin, foot, wash, floor, ...cards.flatMap(c => [c.el, c.box, c.box.firstElementChild as HTMLElement, c.box.querySelector('img')!])].forEach(e => { for (const n of ['opacity', 'transform', 'visibility', 'width', 'height', 'left', 'top', 'transform-origin']) e.style.removeProperty(n); });
       return;
     }
     measure(); goal = read(); gsap.killTweensOf(head); head.p = goal; render(performance.now()); wake(); void start3d();
   }
   let sized = 0;
-  new ResizeObserver(() => { cancelAnimationFrame(sized); sized = requestAnimationFrame(relayout); }).observe(stage);
+  const sizes = new ResizeObserver(() => { cancelAnimationFrame(sized); sized = requestAnimationFrame(relayout); }); sizes.observe(stage); sizes.observe(foot); sizes.observe(fin.lastElementChild!); // font yang datang belakangan mengubah tinggi judul dan footer
   pinMq.addEventListener('change', relayout); rowMq.addEventListener('change', relayout);
   relayout();
 
-  return { posOf, flip, start3d, stop3d, get p() { return head.p; }, get goal() { return goal; }, get open() { return open; }, get live() { return live; }, get why() { return why; }, get set() { return set; }, get pinned() { return pinned(); }, get idle() { return !ticking; }, get ratio() { return ratio; } };
+  return { posOf, flip, start3d, stop3d, get p() { return head.p; }, get goal() { return goal; }, get open() { return open; }, get live() { return live; }, get why() { return why; }, get set() { return set; }, get pinned() { return pinned(); }, get idle() { return !ticking; }, get ratio() { return ratio; }, poses, spot, g };
 }
