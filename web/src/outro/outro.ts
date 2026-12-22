@@ -185,7 +185,7 @@ export function createOutro(section: HTMLElement) {
   }
 
   // ---------- 3D ----------
-  let set: Set3D | null = null, canvas: HTMLCanvasElement | null = null, ratio = 1, live = false, loading = false, why: string[] = [], far = 0, inRow = false;
+  let set: Set3D | null = null, canvas: HTMLCanvasElement | null = null, ratio = 1, rest = 0, crisp = false, live = false, loading = false, why: string[] = [], far = 0, inRow = false;
   const setLive = (on: boolean) => { if (live === on) return; live = on; section.classList.toggle('live', on); if (canvas) canvas.style.visibility = on ? '' : 'hidden'; wake(); };
   // Kerja berat 3D (GPU, urai model) hanya selagi scroll diam, supaya Human moment dan gulir ke sini tidak tersendat. Berkasnya diunduh
   // lebih dulu. Selama menunggu, gambar diam yang tampil.
@@ -212,7 +212,10 @@ export function createOutro(section: HTMLElement) {
       await made.ready;
       if (set !== made) return;
       await pause(); if (set !== made) return;
+      // D-119 L-31: di HP karton yang diam digambar sekali lagi pada min(DPR, 2), pola dua tingkat Hero (D-116, hero/stage3d.ts)
+      const want = small ? Math.min(devicePixelRatio || 1, 2) : 0; rest = 0; crisp = false;
       let ms = made.bench(3);
+      if (want > ratio && ms <= SLOW * .5) { made.size(g.W, g.H, want); if (made.bench(2) <= SLOW * 2) rest = want; made.size(g.W, g.H, ratio); }
       if (ms > SLOW * .5) { ratio = Math.min(ratio, 1); made.size(g.W, g.H, ratio); ms = made.bench(3); }
       if (ms > SLOW) { why.push(`${ms.toFixed(0)} ms per frame`); verdict.slow = true; stop3d(); return; }
       // gambar pertama selesai sebelum gambar diam dilepas, jadi pertukarannya tidak berkedip
@@ -227,7 +230,7 @@ export function createOutro(section: HTMLElement) {
     const want = g.row && p < .06;
     if (want !== inRow) { (want ? row : stage).append(canvas); inRow = want; }
     const w = inRow ? g.rw : g.W, h = inRow ? g.rh : g.H;
-    set.size(w, h, ratio);
+    set.size(w, h, crisp ? rest : ratio);
     canvas.style.width = `${w}px`; canvas.style.height = `${h}px`;
   }
 
@@ -297,7 +300,7 @@ export function createOutro(section: HTMLElement) {
 
   // ---------- titik cerita ----------
   const head = { p: 0 };
-  let goal = 0, dirty = true, ticking = false, last = 0, close = false;
+  let goal = 0, dirty = true, ticking = false, last = 0, drawnAt = 0, close = false;
   const read = () => { const r = section.getBoundingClientRect(); return cl(-r.top / Math.max(1, r.height - g.H)); };
   const posOf = (p: number) => scrollY + section.getBoundingClientRect().top + p * (section.offsetHeight - g.H);
   function place() {
@@ -316,7 +319,8 @@ export function createOutro(section: HTMLElement) {
   function tick() {
     const now = performance.now();
     if (!close || document.hidden || document.documentElement.classList.contains('studio-full')) { ticking = false; gsap.ticker.remove(tick); return; }
-    if (dirty) render(now);
+    if (dirty) { crisp = false; drawnAt = now; render(now); }
+    else if (rest && !crisp && set && live && head.p > .1 && head.p === goal) { if (now - drawnAt > 140) { crisp = true; render(now); } }
     else { ticking = false; gsap.ticker.remove(tick); }
   }
   function render(now: number) {
@@ -371,5 +375,5 @@ export function createOutro(section: HTMLElement) {
   pinMq.addEventListener('change', relayout); rowMq.addEventListener('change', relayout);
   relayout();
 
-  return { posOf, flip, start3d, stop3d, get p() { return head.p; }, get goal() { return goal; }, get open() { return open; }, get live() { return live; }, get why() { return why; }, get set() { return set; }, get pinned() { return pinned(); }, get idle() { return !ticking; }, get ratio() { return ratio; }, poses, spot, g };
+  return { posOf, flip, start3d, stop3d, get p() { return head.p; }, get goal() { return goal; }, get open() { return open; }, get live() { return live; }, get why() { return why; }, get set() { return set; }, get pinned() { return pinned(); }, get idle() { return !ticking; }, get ratio() { return crisp ? rest : ratio; }, poses, spot, g };
 }
