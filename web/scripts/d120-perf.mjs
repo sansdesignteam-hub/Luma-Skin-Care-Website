@@ -43,10 +43,10 @@ async function trace(c) {
   return async () => { const done = new Promise((r) => c.once('Tracing.tracingComplete', r)); await c.send('Tracing.end'); await done; c.off('Tracing.dataCollected', on); return ev; };
 }
 
-// mesin yang sibuk merusak ukuran: tunggu sampai CPU cukup kosong (paling lama 60 dtk), dan catat sisa CPU selama putaran
+// mesin yang sibuk merusak ukuran: tunggu sampai CPU cukup kosong (paling lama 2 menit), dan catat sisa CPU selama putaran
 const cpu = () => os.cpus().reduce((a, c) => { const t = c.times; a[0] += t.idle; a[1] += t.idle + t.user + t.sys + t.nice; return a; }, [0, 0]);
 const idle = (a, b) => Math.round(100 * (b[0] - a[0]) / (b[1] - a[1]));
-async function calm() { for (let i = 0; i < 30; i++) { const a = cpu(); await wait(2000); if (idle(a, cpu()) >= 50) return; } console.log('mesin tetap sibuk'); }
+async function calm() { for (let i = 0; i < 40; i++) { const a = cpu(); await wait(3000); if (idle(a, cpu()) >= 70) return; } console.log('mesin tetap sibuk'); }
 
 async function run(url) {
   await calm(); const c0 = cpu();
@@ -119,13 +119,17 @@ async function layers(p, c) {
   await c.send('LayerTree.disable'); return res;
 }
 
-const all = URLS.map(() => []);
-for (let i = 0; i < N; i++) for (const k of (i % 2 ? [1, 0] : [0, 1]).filter((k) => k < URLS.length)) {
-  const r = await run(URLS[k]); all[k].push(r);
+// Sepasang putaran sah hanya bila CPU mesin rata-rata kosong ≥ MIN% di kedua build; syaratnya tidak melihat hasil. Yang gugur dicetak dan diulang.
+const all = URLS.map(() => []), MIN = +(process.env.MIN || 50); let gugur = 0;
+for (let i = 0; all[0].length < N && i < N + 6; i++) { const pair = []; for (const k of (i % 2 ? [1, 0] : [0, 1]).filter((k) => k < URLS.length)) {
+  const r = await run(URLS[k]); pair[k] = r;
   console.log(`putaran ${i + 1} ${URLS[k]}`, JSON.stringify(Object.fromEntries(MODES.map((m) => [m, { long50: r[m].long50, long100: r[m].long100, maks: r[m].maxTask, cpu50: r[m].cpu50, cpu100: r[m].cpu100, maksCpu: r[m].maxCpu, jeda100: r[m].jeda100, jeda150: r[m].jeda150, sampai: r[m].sampai, set3d: r[m].set3d, h3d: r[m].h3d, diam: r[m].gambarDiam }]))), `${r.kb} KB, CPU mesin kosong ${r.sisaCpu}%`);
   if (process.env.LONG) for (const m of MODES) for (const [s, v] of Object.entries(r[m].sec)) for (const l of v.long) console.log(`  ${m} ${s} @${l.t} ${l.d} ms (cpu ${l.c})  ${l.why}`);
   if (process.env.LONG) for (const m of MODES) for (const [s, v] of Object.entries(r[m].sec)) for (const l of v.gap) console.log(`  JEDA ${m} ${s} @${l.t} ${l.d} ms  ${l.why}`);
 }
+  if (pair.every((r) => r.sisaCpu >= MIN)) pair.forEach((r, k) => all[k].push(r)); else { gugur++; console.log(`pasangan ${i + 1} gugur: mesin sibuk`); }
+}
+console.log(`${all[0].length} pasangan sah, ${gugur} gugur`); if (!all[0].length) process.exit(1);
 const sum = all.map((rs) => Object.fromEntries(MODES.map((m) => [m, Object.fromEntries(SECTIONS.filter((s) => rs.some((r) => r[m].sec[s])).map((s) => { const v = rs.map((r) => r[m].sec[s]).filter(Boolean), q = (k) => med(v.map((x) => x[k])); return [s, { ...Object.fromEntries(['p50', 'p75', 'p95', 'max', 'sibuk', 'skrip', 'layout', 'paint', 'raster', 'nraster', 'gpu', 'mpx'].map((k) => [k, q(k)])), long: +(v.reduce((n, x) => n + x.long.length, 0) / v.length).toFixed(1), jeda: +(v.reduce((n, x) => n + x.gap.length, 0) / v.length).toFixed(1) }]; }))])));
 for (const m of MODES) { console.log(`\n${m} (median ${N} putaran; sibuk … gpu = ms per detik)`); sum.forEach((s, k) => { console.log(URLS[k]); console.table(s[m]); }); }
 const per = (r, k) => JSON.stringify(Object.fromEntries(MODES.map((m) => [m, r.map((x) => x[m][k])])));
