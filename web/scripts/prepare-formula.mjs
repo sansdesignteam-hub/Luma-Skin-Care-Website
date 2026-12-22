@@ -24,8 +24,11 @@ const LAST = { masuk: 168, maju: 240 };
 // CRF per berkas: [AV1, H.264]. Anggaran (D-008): Masuk + Putaran ≤ 2,5 MB desktop dan ≤ 1 MB HP; Maju sama.
 const CRF = {
   desktop: { masuk: [24, 21], putaran: [24, 21], maju: [25, 24], mundur: [28, 26] },
-  hp: { masuk: [33, 25], putaran: [33, 25], maju: [37, 31], mundur: [38, 32] },
+  hp: { masuk: [33, 25], putaran: [33, 25], maju: [37, 26], mundur: [38, 28] },
 };
+// D-120 L-32: H.264 HP untuk bagian yang bergerak 720×1280: piksel 2,25× lebih sedikit untuk didekode, berkas lebih kecil, dan pada ukuran
+// layar SSIM-nya di atas 1080 CRF 31. Masuk dan Putaran (label terbaca) tetap 1080.
+const SMALL = { hp: { maju: 720, mundur: 720 } };
 const env = { ...process.env, SVT_LOG: '1' };
 const TO709 = 'scale=in_range=pc:out_color_matrix=bt709:out_range=tv:flags=lanczos+accurate_rnd+full_chroma_int';
 const TAG = 'setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709';
@@ -41,10 +44,10 @@ if (what === 'stills' || what === 'all') for (const [s, widths] of [['desktop', 
 
 if (what === 'video' || what === 'all') for (const s of ['desktop', 'hp']) for (const p of ['masuk', 'putaran', 'maju', 'mundur']) {
   const [a, h] = CRF[s][p], g = p === 'maju' || p === 'mundur' ? 48 : 240;
-  const enc = (fmt, codec, out) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...input(s, p), '-an', '-vf', `${order(p)}${TO709},format=${fmt},${TAG}`, '-r', String(FPS),
+  const enc = (fmt, codec, out, w) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...input(s, p), '-an', '-vf', `${order(p)}${w ? TO709.replace('scale=', `scale=${w}:-2:`) : TO709},format=${fmt},${TAG}`, '-r', String(FPS),
     ...codec, '-g', String(g), '-movflags', '+faststart', path.join(VID, `${s}-${p}-${out}.mp4`)], { stdio: 'inherit', env });
   enc('yuv420p10le', ['-c:v', 'libsvtav1', '-preset', '3', '-crf', String(a), '-svtav1-params', 'tune=0'], 'av1');
-  enc('yuv420p', ['-c:v', 'libx264', '-preset', 'veryslow', '-profile:v', 'high', '-tune', 'animation', '-crf', String(h)], 'h264');
+  enc('yuv420p', ['-c:v', 'libx264', '-preset', 'veryslow', '-profile:v', 'high', '-tune', 'animation', '-crf', String(h)], 'h264', SMALL[s]?.[p]);
 }
 
 for (const s of ['desktop', 'hp']) for (const c of ['av1', 'h264']) {
@@ -54,7 +57,7 @@ for (const s of ['desktop', 'hp']) for (const c of ['av1', 'h264']) {
     kb[p] = (await stat(f)).size / 1024;
     let q = '';
     if (what === 'check') {
-      const r = spawnSync('ffmpeg', ['-i', f, ...input(s, p), '-lavfi', `[1]${order(p)}${TO709},format=yuv420p10le[r];[0]format=yuv420p10le[d];[d][r]ssim`, '-f', 'null', '-'], { encoding: 'utf8', env, maxBuffer: 1e8 });
+      const r = spawnSync('ffmpeg', ['-i', f, ...input(s, p), '-lavfi', `[1]${order(p)}${TO709},format=yuv420p10le[r];[0]scale=${s === 'hp' ? '1080:1920' : '1920:1080'},format=yuv420p10le[d];[d][r]ssim`, '-f', 'null', '-'], { encoding: 'utf8', env, maxBuffer: 1e8 });
       q = ' SSIM ' + (/All:([\d.]+)/.exec(r.stderr)?.[1] ?? '?');
     }
     console.log(path.basename(f), kb[p].toFixed(0), 'KB' + q);
