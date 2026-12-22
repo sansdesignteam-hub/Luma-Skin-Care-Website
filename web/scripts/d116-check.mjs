@@ -115,6 +115,67 @@ if (on('L-37')) for (const [n, vp] of [['p375', VP.p375], ['t768', VP.t768]]) {
   await p.close();
 }
 
+// ---------------------------------------------------------------- L-26 ketajaman botol 3D di HP dan tablet
+// TAG=before|after (nama berkas gambar); BASE=… untuk membandingkan build lain. Pada 'before' hanya angka yang dicatat (tanpa lulus/gagal).
+import { record, diffs } from './d092-lib.mjs';
+import sharp from 'sharp';
+import { mkdirSync } from 'node:fs';
+const TAG = process.env.TAG || 'after', SHOTS = process.env.SHOTS || '/tmp/d116-shots';
+mkdirSync(SHOTS, { recursive: true });
+const median = (a) => a.length ? a.slice().sort((x, y) => x - y)[a.length >> 1] : null;
+const rectOf = (p) => p.evaluate(() => { const c = document.querySelector('canvas.stage3d'); const r = c.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, cw: c.width, ch: c.height }; });
+const tone = async (buf) => { const { data, info } = await sharp(buf).resize({ width: 120 }).removeAlpha().raw().toBuffer({ resolveWithObject: true }); const m = [0, 0, 0]; for (let i = 0; i < data.length; i += 3) for (let k = 0; k < 3; k++) m[k] += data[i + k]; return m.map((v) => +(v / (data.length / 3)).toFixed(2)); };
+const dprs = { 'p390-dpr2': { ...VP.p390, dpr: 2 }, 'p390-dpr3': { ...VP.p390, dpr: 3 }, 't768-dpr2': { ...VP.t768, dpr: 2 }, 'd1440-dpr1': { ...VP.d1440, dpr: 1 } };
+if (on('L-26')) for (const [n, vp] of Object.entries(dprs)) {
+  if (process.env.ONLY_VP && !process.env.ONLY_VP.split(',').includes(n)) continue;
+  const p = await open(b, vp, { errors, tag: n }); await wait(2000);
+  await p.waitForFunction(() => window.__h3d?.state === 'live', { timeout: 30000 }).catch(() => {}); await wait(3500);
+  const R = { ratioCss: null };
+  const live = await p.evaluate(() => window.__h3d?.state);
+  const rest = await rectOf(p); R.cssPx = [Math.round(rest.w), Math.round(rest.h)]; R.diam = [rest.cw, rest.ch]; R.rasioDiam = +(rest.cw / rest.w).toFixed(3);
+  R.anisotropiMaks = await p.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('EXT_texture_filter_anisotropic'); return e ? g.getParameter(e.MAX_TEXTURE_MAX_ANISOTROPY_EXT) : 1; });
+  R.anisotropiDipakai = await p.evaluate(async () => (await (await fetch('/hero3d/hero3d.js')).text()).match(/getMaxAnisotropy\(\),innerWidth<=720\|\|matchMedia\("\(pointer: coarse\)"\)\.matches\?8:16/) ? 'HP: min(maks, 8); desktop: maks perangkat' : 'maks perangkat');
+  // gambar label 1:1 piksel perangkat (potongan kanvas) untuk serum dan moisturizer
+  if (live === 'live' && vp.dpr !== 1) for (const id of ['serum', 'moisturizer']) {
+    await p.evaluate((id) => document.querySelector(`[role=tab][data-p="${id}"]`).click(), id); await wait(5200);
+    const r = await rectOf(p); await p.screenshot({ path: `${SHOTS}/${TAG}-${n}-${id}.png`, clip: { x: r.x, y: r.y, width: r.w, height: r.h }, captureBeyondViewport: false }); R[`canvas_${id}`] = [r.cw, r.ch];
+  }
+  // selama gerak: lebar kanvas tiap frame saat ganti produk
+  await p.evaluate(() => { window.__cw = []; const c = document.querySelector('canvas.stage3d'); const a = window.__h3d.api; const t = () => { window.__cw.push([Math.round(performance.now()), c.width, a.quality.pixelRatio, a.mode, a.still]); window.__cwr = requestAnimationFrame(t); }; t(); });
+  await p.evaluate(() => document.querySelector('[role=tab][data-p="toner"]').click()); await wait(4500);
+  const cw = await p.evaluate(() => { cancelAnimationFrame(window.__cwr); return window.__cw; });
+  if (process.env.DBG) { let pv = ''; for (const l of cw) { const k = l.slice(1).join('/'); if (k !== pv) { console.log('DBGL', l.join(',')); pv = k; } } }
+  if (process.env.DBG) console.log('DBG', cw.length, await p.evaluate(() => [document.querySelector('.hero').dataset.p, window.__h3d.state, window.__h3d.why, scrollY, document.querySelector('canvas.stage3d')?.width]));
+  const widths = [...new Set(cw.map((x) => x[1]))]; R.lebarSelamaGantiProduk = widths; R.lebarKanvasAkhir = (await rectOf(p)).cw;
+  // diputar tangan: turun ke rasio gerak, lepas: naik lagi
+  const r0 = await rectOf(p), cx = r0.x + r0.w / 2, cy = r0.y + r0.h * .6;
+  const frames = await record(p, async () => { await p.mouse.move(cx, cy); await wait(500); await p.mouse.down(); await wait(700);
+    for (let i = 0; i < 12; i++) { await p.mouse.move(cx + i * 6, cy); await wait(30); } await wait(300); await p.mouse.up(); await wait(400); const t0 = Date.now(); await p.waitForFunction((w) => document.querySelector('canvas.stage3d').width >= w, { timeout: 14000, polling: 50 }, R.lebarKanvasAkhir).catch(() => {}); R.tajamLagi_ms_setelahLepas = Date.now() - t0 + 400; await wait(800); }, { w: 360 });
+  R.lebarSetelahDiputar = (await rectOf(p)).cw;
+  // warna: rata-rata RGB kanvas di rasio gerak vs rasio diam, pose sama (tanpa menggeser: pointerdown saja)
+  await wait(1500); const rr = await rectOf(p), clip = { x: rr.x, y: rr.y, width: rr.w, height: rr.h };
+  const hi = await tone(await p.screenshot({ clip, captureBeyondViewport: false })); await p.mouse.move(cx, cy); await p.mouse.down(); await wait(700);
+  const lo = await tone(await p.screenshot({ clip, captureBeyondViewport: false })); const loW = (await rectOf(p)).cw; await p.mouse.up(); await wait(2500);
+  R.warnaDiam = hi; R.warnaGerak = lo; R.selisihWarna = hi.map((v, i) => +Math.abs(v - lo[i]).toFixed(2)); R.lebarKanvasGeraksaatDiukur = loW;
+  const d = await diffs(frames); const med = median(d.map((x) => x.d)), mx = Math.max(...d.map((x) => x.d)); R.frameDiffMedian = med; R.frameDiffMaks = mx; R.jumlahFrameRekam = d.length;
+  // waktu frame dengan CPU throttle 4×: median saat bergerak (ganti produk) dan satu frame diam (bench pada rasio diam)
+  if (live === 'live') {
+    await p.emulateCPUThrottling(4);
+    await wait(1500); await p.evaluate(() => window.__h3d.api.resetFrames()); await p.evaluate(() => document.querySelector('[role=tab][data-p="serum"]').click()); await wait(5000);
+    R.frameBergerak_ms_median_cpu4x = median(await p.evaluate(() => window.__h3d.api.frameTimes)); if (R.frameBergerak_ms_median_cpu4x != null) R.frameBergerak_ms_median_cpu4x = +R.frameBergerak_ms_median_cpu4x.toFixed(2);
+    R.frameDiam_ms_cpu4x = await p.evaluate(() => { const a = window.__h3d.api, q = a.quality.pixelRatio, out = {}; for (const r of [1.25, 1.5, 2].filter((r) => r <= Math.max(devicePixelRatio, 1.25))) { a.setQuality({ pixelRatio: r }); out[r] = +a.bench(6).ms.toFixed(2); } a.setQuality({ pixelRatio: q }); return out; });
+    await p.emulateCPUThrottling(null);
+    R.marks = await p.evaluate(() => window.__h3d.marks);
+  }
+  const mob = n !== 'd1440-dpr1';
+  const tier = R.lebarKanvasAkhir === Math.round(rest.w * Math.min(vp.dpr, 2)) && R.lebarSetelahDiputar === R.lebarKanvasAkhir;
+  const moveOk = widths.some((w) => w < R.lebarKanvasAkhir) && Math.min(...widths) <= Math.round(rest.w * 1.25) + 1;
+  const pass = live !== 'live' ? false : mob ? (tier && moveOk && loW <= Math.round(rest.w * 1.25) + 1 && Math.max(...R.selisihWarna) <= 2.5 && mx <= 3 && R.rasioDiam >= 1.5) : (R.rasioDiam === 1 || R.rasioDiam === 1.5 && vp.dpr > 1);
+  if (TAG === 'before') console.log('CATAT', `L-26 ${n}`, JSON.stringify(R)); else ok(`L-26 ${n}`, { status3d: live, ...R }, pass);
+  if (TAG === 'before') R.pass = null;
+  await p.close();
+}
+
 await b.close();
 if (errors.length) { console.log('ERROR CONSOLE', JSON.stringify(errors)); fails++; }
 if (OUT) await writeFile(OUT, JSON.stringify(R, null, 1));

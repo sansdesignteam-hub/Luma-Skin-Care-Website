@@ -1,0 +1,6 @@
+https://luma.sansbrothers.com/ [{"head":6283,"dock":6590,"hot":6590,"h0":false,"d0":true,"o0":true,"my":26,"headDone":6657,"introOn":false},{"head":5981,"dock":6327,"hot":6327,"h0":false,"d0":true,"o0":true,"my":26,"headDone":6436,"introOn":false},{"head":6465,"dock":6781,"hot":6781,"h0":false,"d0":true,"o0":true,"my":26,"headDone":7022,"introOn":false}]
+head [ 6283, 5981, 6465 ] median 6283
+headDone [ 6657, 6436, 7022 ] median 6657
+dock [ 6590, 6327, 6781 ] median 6590
+hot [ 6590, 6327, 6781 ] median 6590
+dock - headline (ms): [ 307, 346, 316 ]

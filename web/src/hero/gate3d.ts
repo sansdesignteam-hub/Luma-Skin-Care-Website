@@ -17,6 +17,8 @@ export interface Hero3D {
   preload(ids?: ProductId[]): Promise<unknown>;
   bench(n?: number): { ms: number };
   setQuality(q: Partial<Quality>): void;
+  /** D-116: true = jam digerakkan tangan: layout() menggambar langsung (tanpa frame kosong); false = kembali ke jam biasa */
+  manual(on?: boolean): void;
   /** melepas konteks grafis; elemen kanvasnya tidak bisa dipakai lagi */
   dispose(): unknown;
   readonly product: ProductId | undefined;

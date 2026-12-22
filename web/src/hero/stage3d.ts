@@ -44,6 +44,10 @@ export function createStage(hero: HTMLElement, hooks: StageHooks) {
   let canvas: HTMLCanvasElement | null = null;
   let h3d: Hero3D | null = null;
   let live = false, ready = false, failed = false;
+  // D-116 L-26: dua tingkat resolusi di HP/tablet. Saat bergerak (masuk, ganti produk, diputar) kanvas memakai rasio modul (1,25);
+  // saat diam ('still': tak ada yang bergerak dan tak ada yang digambar) satu frame digambar ulang pada min(DPR, 2). Pergantiannya lewat
+  // manual(): layout() menggambar saat itu juga, jadi tidak ada frame kosong di antaranya.
+  let rest = 0, moveRatio = 1, crisp = false;   // rest = rasio saat diam (0 = tanpa dua tingkat)
   // Keadaan gerak masuk Hero: 'intro' = Intro belum membuka Hero; 'entering' = gambar diam sedang naik; 'rest' = diam.
   let phase: 'intro' | 'entering' | 'rest' = document.documentElement.classList.contains('intro-on') ? 'intro' : 'rest';
   const waiters: { id: ProductId; state: State; done: () => void }[] = [];
@@ -72,6 +76,14 @@ export function createStage(hero: HTMLElement, hooks: StageHooks) {
   function emit(state: State, id: ProductId) {
     for (let i = waiters.length - 1; i >= 0; i--) if (waiters[i].id === id && waiters[i].state === state) { waiters[i].done(); waiters.splice(i, 1); }
   }
+
+  /** pasang rasio piksel tanpa frame kosong; hanya bila berubah */
+  function ratio(to: number) {
+    if (!h3d) return;
+    h3d.manual(true); h3d.setQuality({ pixelRatio: to }); h3d.manual(false);
+  }
+  function sharpen() { if (rest && h3d && live && !crisp && !failed) { crisp = true; ratio(rest); marks.crisp = Math.round(performance.now()); } }
+  function soften() { if (rest && h3d && crisp) { crisp = false; ratio(moveRatio); } }
 
   /** Kembali ke gambar diam untuk seterusnya. */
   function stay(why: string) {
@@ -132,6 +144,10 @@ export function createStage(hero: HTMLElement, hooks: StageHooks) {
     place();
     const quality = qualityFor(mod);
     let watched = false;
+    // dua tingkat hanya untuk kualitas HP dan hanya bila layar lebih rapat dari rasio gerak
+    moveRatio = Math.min(devicePixelRatio || 1, quality.pixelRatio);
+    const want = quality === mod.QUALITY.phone ? Math.min(devicePixelRatio || 1, 2) : 0;
+    rest = want > moveRatio ? want : 0;
     try {
       h3d = mod.createHero3D({
         canvas, assets: `${BASE}webp/`, light: `${BASE}light/`, product: hooks.current(), quality, start: 'hidden', frameOf,
@@ -145,22 +161,36 @@ export function createStage(hero: HTMLElement, hooks: StageHooks) {
               watched = true;
               const mid = ft.slice().sort((a, b) => a - b)[ft.length >> 1];
               marks.entranceMs = Math.round(mid * 10) / 10;
-              if (mid > SLOW && h3d.quality.pixelRatio > mod.QUALITY.low.pixelRatio) h3d.setQuality(mod.QUALITY.low);
+              if (mid > SLOW && h3d.quality.pixelRatio > mod.QUALITY.low.pixelRatio) { rest = 0; crisp = false; moveRatio = mod.QUALITY.low.pixelRatio; h3d.setQuality(mod.QUALITY.low); }
             }
           }
+          if (state === 'enter' || state === 'exit') soften();
+          else if (state === 'still') sharpen();
           emit(state, id);
         },
       });
     } catch (e) { stay(`WebGL: ${(e as Error).message}`); return; }
     info.api = h3d; // untuk scripts/hero3d-check.mjs
+    // diputar tangan atau panah: kembali ke rasio gerak sebelum frame pertama (pendengar modul sudah terpasang lebih dulu)
+    canvas.addEventListener('pointerdown', soften); canvas.addEventListener('keydown', soften);
     try { await h3d.ready; } catch (e) { stay(`load: ${(e as Error).message}`); return; }
     if (!h3d || failed) return;
     mark('ready');
     // Apakah frame cukup cepat di sini? Delapan frame digambar tanpa terlihat dan diukur. Terlalu lambat: turun satu tingkat, lalu gambar diam.
     let b = h3d.bench(8);
     marks.probeMs = Math.round(b.ms * 10) / 10;
-    if (b.ms > SLOW) { h3d.setQuality(mod.QUALITY.low); b = h3d.bench(8); marks.probeLowMs = Math.round(b.ms * 10) / 10; }
+    if (b.ms > SLOW) { moveRatio = Math.min(moveRatio, mod.QUALITY.low.pixelRatio); h3d.setQuality(mod.QUALITY.low); b = h3d.bench(8); marks.probeLowMs = Math.round(b.ms * 10) / 10; }
     if (b.ms > SLOW) { verdict.slow = true; stay(`a frame takes ${b.ms.toFixed(0)} ms`); return; }
+    // tingkat diam: satu frame pada 2× tidak boleh terasa sebagai tersendat (≤ 2 × SLOW). 2 → 1,5 → tanpa dua tingkat (rasio gerak)
+    if (rest) {
+      const hold = h3d.quality.pixelRatio;
+      for (const r of [rest, Math.min(rest, 1.5)]) {
+        h3d.setQuality({ pixelRatio: r }); const t = h3d.bench(3).ms; marks[`rest${r}Ms`] = Math.round(t * 10) / 10;
+        if (t <= SLOW * 2) { rest = r; break; }
+        rest = 0;
+      }
+      h3d.setQuality({ pixelRatio: hold }); marks.restRatio = rest;
+    }
     ready = true; info.state = 'ready';
     takeOverAtRest();
   }

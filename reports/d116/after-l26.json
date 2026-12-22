@@ -1,0 +1,260 @@
+{
+ "L-26 p390-dpr2": {
+  "status3d": "live",
+  "ratioCss": null,
+  "cssPx": [
+   304,
+   584
+  ],
+  "diam": [
+   608,
+   1168
+  ],
+  "rasioDiam": 2,
+  "anisotropiMaks": 16,
+  "anisotropiDipakai": "HP: min(maks, 8); desktop: maks perangkat",
+  "canvas_serum": [
+   608,
+   1168
+  ],
+  "canvas_moisturizer": [
+   608,
+   1168
+  ],
+  "lebarSelamaGantiProduk": [
+   608,
+   380
+  ],
+  "lebarKanvasAkhir": 608,
+  "tajamLagi_ms_setelahLepas": 5374,
+  "lebarSetelahDiputar": 608,
+  "warnaDiam": [
+   224.6,
+   198.29,
+   174.18
+  ],
+  "warnaGerak": [
+   224.59,
+   198.33,
+   174.25
+  ],
+  "selisihWarna": [
+   0.01,
+   0.04,
+   0.07
+  ],
+  "lebarKanvasGeraksaatDiukur": 380,
+  "frameDiffMedian": 0.08,
+  "frameDiffMaks": 0.78,
+  "jumlahFrameRekam": 413,
+  "frameBergerak_ms_median_cpu4x": 16.7,
+  "frameDiam_ms_cpu4x": {
+   "2": 6.65,
+   "1.25": 5.78,
+   "1.5": 6.07
+  },
+  "marks": {
+   "fetch": 235,
+   "module": 296,
+   "ready": 647,
+   "probeMs": 3.4,
+   "rest2Ms": 5.1,
+   "restRatio": 2,
+   "crisp": 39395,
+   "live": 849,
+   "all": 944,
+   "entranceMs": 16.7
+  },
+  "pass": true
+ },
+ "L-26 p390-dpr3": {
+  "status3d": "live",
+  "ratioCss": null,
+  "cssPx": [
+   304,
+   584
+  ],
+  "diam": [
+   608,
+   1168
+  ],
+  "rasioDiam": 2,
+  "anisotropiMaks": 16,
+  "anisotropiDipakai": "HP: min(maks, 8); desktop: maks perangkat",
+  "canvas_serum": [
+   608,
+   1168
+  ],
+  "canvas_moisturizer": [
+   608,
+   1168
+  ],
+  "lebarSelamaGantiProduk": [
+   608,
+   380
+  ],
+  "lebarKanvasAkhir": 608,
+  "tajamLagi_ms_setelahLepas": 5358,
+  "lebarSetelahDiputar": 608,
+  "warnaDiam": [
+   223.96,
+   197.63,
+   173.51
+  ],
+  "warnaGerak": [
+   223.97,
+   197.69,
+   173.59
+  ],
+  "selisihWarna": [
+   0.01,
+   0.06,
+   0.08
+  ],
+  "lebarKanvasGeraksaatDiukur": 380,
+  "frameDiffMedian": 0.08,
+  "frameDiffMaks": 0.78,
+  "jumlahFrameRekam": 411,
+  "frameBergerak_ms_median_cpu4x": 16.7,
+  "frameDiam_ms_cpu4x": {
+   "2": 5.7,
+   "1.25": 6.63,
+   "1.5": 4.95
+  },
+  "marks": {
+   "fetch": 152,
+   "module": 184,
+   "ready": 540,
+   "probeMs": 2.3,
+   "rest2Ms": 2.7,
+   "restRatio": 2,
+   "crisp": 39757,
+   "live": 657,
+   "all": 770,
+   "entranceMs": 16.7
+  },
+  "pass": true
+ },
+ "L-26 t768-dpr2": {
+  "status3d": "live",
+  "ratioCss": null,
+  "cssPx": [
+   400,
+   724
+  ],
+  "diam": [
+   800,
+   1448
+  ],
+  "rasioDiam": 2,
+  "anisotropiMaks": 16,
+  "anisotropiDipakai": "HP: min(maks, 8); desktop: maks perangkat",
+  "canvas_serum": [
+   800,
+   1448
+  ],
+  "canvas_moisturizer": [
+   800,
+   1448
+  ],
+  "lebarSelamaGantiProduk": [
+   800,
+   500
+  ],
+  "lebarKanvasAkhir": 800,
+  "tajamLagi_ms_setelahLepas": 5368,
+  "lebarSetelahDiputar": 800,
+  "warnaDiam": [
+   226.75,
+   199.45,
+   172.71
+  ],
+  "warnaGerak": [
+   226.78,
+   199.53,
+   172.83
+  ],
+  "selisihWarna": [
+   0.03,
+   0.08,
+   0.12
+  ],
+  "lebarKanvasGeraksaatDiukur": 500,
+  "frameDiffMedian": 0.06,
+  "frameDiffMaks": 0.52,
+  "jumlahFrameRekam": 411,
+  "frameBergerak_ms_median_cpu4x": 16.7,
+  "frameDiam_ms_cpu4x": {
+   "2": 5.5,
+   "1.25": 8,
+   "1.5": 7.5
+  },
+  "marks": {
+   "fetch": 141,
+   "module": 175,
+   "ready": 389,
+   "probeMs": 2.5,
+   "rest2Ms": 3.1,
+   "restRatio": 2,
+   "crisp": 40550,
+   "live": 511,
+   "all": 572,
+   "entranceMs": 16.7
+  },
+  "pass": true
+ },
+ "L-26 d1440-dpr1": {
+  "status3d": "live",
+  "ratioCss": null,
+  "cssPx": [
+   584,
+   760
+  ],
+  "diam": [
+   584,
+   760
+  ],
+  "rasioDiam": 1,
+  "anisotropiMaks": 16,
+  "anisotropiDipakai": "HP: min(maks, 8); desktop: maks perangkat",
+  "lebarSelamaGantiProduk": [
+   584
+  ],
+  "lebarKanvasAkhir": 584,
+  "tajamLagi_ms_setelahLepas": 409,
+  "lebarSetelahDiputar": 584,
+  "warnaDiam": [
+   220.21,
+   195.87,
+   173.69
+  ],
+  "warnaGerak": [
+   220.22,
+   195.87,
+   173.69
+  ],
+  "selisihWarna": [
+   0.01,
+   0,
+   0
+  ],
+  "lebarKanvasGeraksaatDiukur": 584,
+  "frameDiffMedian": 0.08,
+  "frameDiffMaks": 0.56,
+  "jumlahFrameRekam": 193,
+  "frameBergerak_ms_median_cpu4x": 16.7,
+  "frameDiam_ms_cpu4x": {
+   "1.25": 5.22
+  },
+  "marks": {
+   "fetch": 1307,
+   "module": 1423,
+   "ready": 2008,
+   "probeMs": 2.5,
+   "live": 2122,
+   "all": 2234,
+   "entranceMs": 16.7
+  },
+  "pass": true
+ }
+}
